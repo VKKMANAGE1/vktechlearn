@@ -33,6 +33,7 @@ def noindex_slugs():
 STATIC_PAGES = [
     ("/", 1.0, "weekly"),
     ("/courses/", 0.8, "monthly"),
+    ("/ai-tools.html", 0.9, "monthly"),
     ("/courses/basic-computer/", 0.9, "monthly"),
     ("/pdf/", 0.9, "monthly"),
     ("/img/", 0.9, "monthly"),
