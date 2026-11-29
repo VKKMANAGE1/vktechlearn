@@ -82,6 +82,16 @@
 
       <h2>Terraform kaise kaam karta hai</h2>
 
+    <aside class="free-tools" aria-label="Free tools">
+      <p class="ft-title">🛠️ काम आने वाले फ्री टूल्स</p>
+      <ul>
+      <li><a href="/pdfcraft/" target="_blank" rel="noopener noreferrer">PdfCraft</a> — PDF मर्ज, कंप्रेस, साइन और एडिट — सीधे ब्राउज़र में।</li>
+      <li><a href="/pdf/" target="_blank" rel="noopener noreferrer">PDF टूल्स</a> — 20+ अलग PDF टूल्स — मर्ज, स्प्लिट, OCR, JPG↔PDF, साइन</li>
+      <li><a href="/wordcraft/" target="_blank" rel="noopener noreferrer">WordCraft</a> — डॉक्यूमेंट लिखें, फॉर्मेट करें और PDF/DOCX में सेव करें।</li>
+      </ul>
+      <p class="ft-note">सारे टूल्स आपके ब्राउज़र में ही चलते हैं — फाइल सर्वर पर अपलोड नहीं होती, इंस्टॉल या लॉगिन की ज़रूरत नहीं।</p>
+    </aside>
+
       <p>Terraform की files <code>.tf</code> extension की होती हैं और उनमें HCL भाषा लिखी जाती है। हर resource एक block होता है — जैसे "एक storage bucket बनाओ" या "एक virtual machine बनाओ"। Terraform उन blocks को पढ़कर provider की API से बात करता है।</p>
 
       <p>Provider वह plugin है जो Terraform को बताता है कि AWS, Azure, Google Cloud या किसी और service से कैसे बात करनी है। जब आप पहली बार <code>terraform init</code> चलाते हैं, तो Terraform provider download करता है — यही कारण है कि हर project folder में एक <code>.terraform</code> directory बनती है।</p>

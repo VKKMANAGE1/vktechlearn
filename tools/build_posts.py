@@ -148,9 +148,30 @@ footer.site-foot {
   border-top: 1px solid var(--line); padding: 1.4rem 0 2.2rem;
   font-size: .8rem; color: var(--muted); text-align: center;
 }
+.free-tools {
+  margin: 1.7rem 0; padding: .95rem 1.05rem;
+  background: rgba(0, 229, 255, .05);
+  border: 1px solid rgba(0, 229, 255, .28);
+  border-left: 3px solid var(--cyan);
+  border-radius: 12px;
+}
+.free-tools .ft-title {
+  margin: 0 0 .55rem; font-family: Sora, Mukta, sans-serif;
+  font-size: .95rem; font-weight: 600; color: var(--text) !important;
+  text-align: left;
+}
+.free-tools ul { margin: 0; padding-left: 1.1rem; }
+.free-tools li { margin: .3rem 0; font-size: .92rem; line-height: 1.7; text-align: left; }
+.free-tools a { color: var(--cyan); text-decoration: none; font-weight: 600; }
+.free-tools a:hover { text-decoration: underline; }
+.free-tools .ft-note {
+  margin: .6rem 0 0; font-size: .78rem; line-height: 1.6;
+  color: var(--muted) !important; text-align: left;
+}
 @media (max-width: 520px) {
   body { font-size: 16px; }
   .post-head .wrap { padding: .65rem 0; }
+  .free-tools { padding: .85rem .9rem; }
 }
 """
 
@@ -578,6 +599,168 @@ def update_index(posts):
     return len(posts)
 
 
+TOOLS_HEADING_RELEVANT = "🛠️ इस पोस्ट से जुड़े फ्री टूल्स"
+TOOLS_HEADING_DEFAULT = "🛠️ काम आने वाले फ्री टूल्स"
+TOOLS_NOTE = (
+    "सारे टूल्स आपके ब्राउज़र में ही चलते हैं — फाइल सर्वर पर अपलोड नहीं होती, "
+    "इंस्टॉल या लॉगिन की ज़रूरत नहीं।"
+)
+TOOL_ORDER = ["pdfcraft", "photocraft", "wordcraft", "gridcraft", "deckcraft", "cadcraft"]
+TOOL_INFO = {
+    "pdfcraft": {
+        "name": "PdfCraft",
+        "path": "/pdfcraft/",
+        "desc": "PDF मर्ज, कंप्रेस, साइन और एडिट — सीधे ब्राउज़र में।",
+        "tokens": {
+            "pdf", "pdfs", "merge", "compress", "compression", "split", "sign",
+            "signature", "scan", "scanner", "form", "forms", "print", "ebook", "adobe",
+        },
+        "phrases": ("portable document",),
+        "hub": ("/pdf/", "20+ अलग PDF टूल्स — मर्ज, स्प्लिट, OCR, JPG↔PDF, साइन"),
+    },
+    "photocraft": {
+        "name": "PhotoCraft",
+        "path": "/photocraft/",
+        "desc": "फोटो क्रॉप, रीटच, बैकग्राउंड और एक्सपोर्ट — ब्राउज़र में।",
+        "tokens": {
+            "photo", "photos", "image", "images", "pic", "pics", "picture", "pictures",
+            "wallpaper", "thumbnail", "thumbnails", "graphic", "graphics", "screenshot",
+            "screenshots", "camera", "cover", "poster",
+        },
+        "phrases": ("photo editing", "image editing"),
+    },
+    "wordcraft": {
+        "name": "WordCraft",
+        "path": "/wordcraft/",
+        "desc": "डॉक्यूमेंट लिखें, फॉर्मेट करें और PDF/DOCX में सेव करें।",
+        "tokens": {
+            "word", "words", "document", "documents", "docs", "resume", "cv", "typing",
+            "letter", "notes", "writing", "writer", "blog", "blogger", "proofread", "marathi",
+        },
+        "phrases": ("ms word",),
+    },
+    "gridcraft": {
+        "name": "GridCraft",
+        "path": "/gridcraft/",
+        "desc": "स्प्रेडशीट, फ़ॉर्मूला और Excel/CSV इम्पोर्ट-एक्सपोर्ट।",
+        "tokens": {
+            "excel", "spreadsheet", "spreadsheets", "sheet", "csv", "formula", "formulas",
+            "budget", "budgeting", "table", "pandas", "cleaning", "analytics",
+        },
+        "phrases": ("data analysis", "data cleaning"),
+    },
+    "deckcraft": {
+        "name": "DeckCraft",
+        "path": "/deckcraft/",
+        "desc": "स्लाइड डेक बनाएं और प्रेज़ेंट करें — कुछ भी इंस्टॉल किए बिना।",
+        "tokens": {"presentation", "presentations", "slide", "slides", "ppt", "pitch", "deck", "keynote"},
+        "phrases": ("power point", "powerpoint"),
+    },
+    "cadcraft": {
+        "name": "CADCraft",
+        "path": "/cadcraft/",
+        "desc": "2D CAD ड्रॉइंग, फ्लोर प्लान और डिज़ाइन ब्राउज़र में।",
+        "tokens": {"cad", "autocad", "3d", "blueprint", "drafting", "floorplan", "dwg"},
+        "phrases": ("floor plan", "floor plans", "cad drawing"),
+    },
+}
+TOOLS_FALLBACK = ["pdfcraft", "wordcraft"]
+TOOLS_ASIDE_RE = re.compile(r'\n*[ \t]*<aside class="free-tools".*?</aside>[ \t]*\n*', re.S)
+
+
+def _normalise(text):
+    return " " + re.sub(r"[^a-z0-9]+", " ", text.lower()).strip() + " "
+
+
+def pick_tools(slug, title="", labels=()):
+    """Choose at most two tools whose keywords really appear in the post."""
+    text = _normalise(" ".join([slug.replace("-", " "), title, " ".join(labels)]))
+    words = set(text.split())
+    scored = []
+    for key in TOOL_ORDER:
+        info = TOOL_INFO[key]
+        hits = len(words & info["tokens"])
+        phrases = sum(2 for phrase in info["phrases"] if phrase.strip() and phrase.strip() in text)
+        if hits + phrases:
+            scored.append((hits + phrases, -TOOL_ORDER.index(key), key))
+    if not scored:
+        return TOOLS_FALLBACK, False
+    scored.sort(reverse=True)
+    return [key for _, _, key in scored[:2]], True
+
+
+def tools_block(tool_keys, relevant=True):
+    items = []
+    for key in tool_keys:
+        info = TOOL_INFO[key]
+        items.append(
+            '      <li><a href="{}" target="_blank" rel="noopener noreferrer">{}</a> — {}</li>'.format(
+                info["path"], info["name"], info["desc"]
+            )
+        )
+        if info.get("hub") and key == "pdfcraft":
+            hub_path, hub_desc = info["hub"]
+            items.append(
+                '      <li><a href="{}" target="_blank" rel="noopener noreferrer">PDF टूल्स</a> — {}</li>'.format(
+                    hub_path, hub_desc
+                )
+            )
+    heading = TOOLS_HEADING_RELEVANT if relevant else TOOLS_HEADING_DEFAULT
+    return (
+        '    <aside class="free-tools" aria-label="Free tools">\n'
+        f'      <p class="ft-title">{heading}</p>\n'
+        "      <ul>\n"
+        + "\n".join(items)
+        + "\n      </ul>\n"
+        f'      <p class="ft-note">{TOOLS_NOTE}</p>\n'
+        "    </aside>"
+    )
+
+
+def _insert_tools_block(page, block):
+    page = TOOLS_ASIDE_RE.sub("\n", page)
+    start = page.find('<article class="post-body">')
+    if start == -1:
+        return page
+    end = page.find("</article>", start)
+    if end == -1:
+        return page
+    headings = [m.end() for m in re.finditer(r"</h2>", page[start:end])]
+    pos = start + headings[1] if len(headings) >= 2 else end
+    head = page[:pos].rstrip()
+    return head + "\n\n" + block + "\n" + page[pos:]
+
+
+def apply_tools_blocks(posts_dir=None):
+    """Add a small category-aware "Free Tools" panel to every post page.
+
+    Idempotent: the previous panel is stripped before the new one is placed, so a
+    changed keyword rule updates the page and re-runs never duplicate the block.
+    Article text and the sources block are left untouched.
+    """
+    posts_dir = posts_dir or OUT_DIR
+    changed = 0
+    for name in sorted(os.listdir(posts_dir)):
+        if not name.endswith(".html"):
+            continue
+        path = os.path.join(posts_dir, name)
+        with open(path, encoding="utf-8") as handle:
+            page = handle.read()
+        title_match = re.search(r'<h1 class="post-title">(.*?)</h1>', page, re.S | re.I)
+        title = html.unescape(re.sub(r"<[^>]+>", "", title_match.group(1))).strip() if title_match else ""
+        labels = [
+            html.unescape(re.sub(r"<[^>]+>", "", item)).strip()
+            for item in re.findall(r'<span class="tag">(.*?)</span>', page, re.S | re.I)
+        ]
+        keys, relevant = pick_tools(name[:-5], title, labels)
+        updated = _insert_tools_block(page, tools_block(keys, relevant))
+        if updated != page:
+            with open(path, "w", encoding="utf-8") as handle:
+                handle.write(updated)
+            changed += 1
+    return changed
+
+
 LINKS_PATH = os.path.join(ROOT, "tools", "post_sources.json")
 LINK_BLOCKS = (
     re.compile(r'\n?[ \t]*<h2 id="post-sources">.*?</ul>\n', re.S),
@@ -650,6 +833,10 @@ def apply_post_links(posts_dir=None):
 def main():
     if "--apply-links" in sys.argv[1:]:
         print("post sources/links applied:", apply_post_links(), "files")
+        print("free tools blocks applied:", apply_tools_blocks(), "files")
+        return
+    if "--apply-tools" in sys.argv[1:]:
+        print("free tools blocks applied:", apply_tools_blocks(), "files")
         return
     if "--apply-flags" in sys.argv[1:]:
         print("audit flags applied:", apply_audit_flags(), "files")
@@ -759,6 +946,7 @@ def main():
 
     print("audit flags applied:", apply_audit_flags(), "files")
     print("post sources/links applied:", apply_post_links(), "files")
+    print("free tools blocks applied:", apply_tools_blocks(), "files")
 
     total = sum(os.path.getsize(os.path.join(OUT_DIR, f)) for f in os.listdir(OUT_DIR))
     print(f"posts written: {len(prepared)} | html bytes: {total} | css: {os.path.getsize(CSS_PATH)}")

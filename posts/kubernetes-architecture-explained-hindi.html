@@ -81,6 +81,16 @@
 
       <h2>Architecture ke do hisse</h2>
 
+    <aside class="free-tools" aria-label="Free tools">
+      <p class="ft-title">🛠️ काम आने वाले फ्री टूल्स</p>
+      <ul>
+      <li><a href="/pdfcraft/" target="_blank" rel="noopener noreferrer">PdfCraft</a> — PDF मर्ज, कंप्रेस, साइन और एडिट — सीधे ब्राउज़र में।</li>
+      <li><a href="/pdf/" target="_blank" rel="noopener noreferrer">PDF टूल्स</a> — 20+ अलग PDF टूल्स — मर्ज, स्प्लिट, OCR, JPG↔PDF, साइन</li>
+      <li><a href="/wordcraft/" target="_blank" rel="noopener noreferrer">WordCraft</a> — डॉक्यूमेंट लिखें, फॉर्मेट करें और PDF/DOCX में सेव करें।</li>
+      </ul>
+      <p class="ft-note">सारे टूल्स आपके ब्राउज़र में ही चलते हैं — फाइल सर्वर पर अपलोड नहीं होती, इंस्टॉल या लॉगिन की ज़रूरत नहीं।</p>
+    </aside>
+
       <p>पहला हिस्सा control plane है — cluster का दिमाग। इसमें API server, etcd, scheduler और controller manager आते हैं। दूसरा हिस्सा worker nodes हैं — मांसपेशियाँ, जहाँ containers असल में चलते हैं। हर node पर kubelet, kube-proxy और एक container runtime होता है।</p>
 
       <p>यह बँटवारा सिर्फ सैद्धांतिक नहीं है। इसका सीधा फायदा यह है कि control plane छोटा और स्थिर रह सकता है, जबकि nodes की संख्या ज़रूरत के हिसाब से बढ़ती-घटती रहती है। जब आप सुनते हैं कि "cluster upgrade", तो इसका मतलब control plane और nodes के versions को क्रम से बदलना होता है।</p>

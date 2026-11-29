@@ -128,6 +128,7 @@ footer.site-foot {
 @media (max-width: 520px) {
   body { font-size: 16px; }
   .post-head .wrap { padding: .65rem 0; }
+  .free-tools { padding: .85rem .9rem; }
   .post-body pre { font-size: .74rem; padding: .8rem; }
   .post-body th, .post-body td { padding: .4rem .5rem; }
 }
@@ -136,3 +137,23 @@ footer.site-foot {
 .post-hero { margin: 1.2rem 0 1.6rem; }
 .post-hero img { max-width: 100%; height: auto; border-radius: 12px; display: block; margin: 0 auto; }
 .post-hero figcaption { color: var(--muted); font-size: .82rem; text-align: center; margin-top: .5rem; }
+.free-tools {
+  margin: 1.7rem 0; padding: .95rem 1.05rem;
+  background: rgba(0, 229, 255, .05);
+  border: 1px solid rgba(0, 229, 255, .28);
+  border-left: 3px solid var(--cyan);
+  border-radius: 12px;
+}
+.free-tools .ft-title {
+  margin: 0 0 .55rem; font-family: Sora, Mukta, sans-serif;
+  font-size: .95rem; font-weight: 600; color: var(--text) !important;
+  text-align: left;
+}
+.free-tools ul { margin: 0; padding-left: 1.1rem; }
+.free-tools li { margin: .3rem 0; font-size: .92rem; line-height: 1.7; text-align: left; }
+.free-tools a { color: var(--cyan); text-decoration: none; font-weight: 600; }
+.free-tools a:hover { text-decoration: underline; }
+.free-tools .ft-note {
+  margin: .6rem 0 0; font-size: .78rem; line-height: 1.6;
+  color: var(--muted) !important; text-align: left;
+}
