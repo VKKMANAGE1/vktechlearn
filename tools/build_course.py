@@ -1,29 +1,26 @@
 #!/usr/bin/env python3
-"""Build the Courses section: hub, Basic Computer playlist and lesson pages.
+"""Build the Courses hub and the Basic Computer course (page, lessons, tests).
 
-Lesson bodies live as HTML fragments in tools/course/lessons/<slug>.html so the
-long content is easy to edit. Run this after changing a fragment:
+Course data lives here; all page markup comes from tools/course_builder.py so
+both courses share one implementation. Lesson bodies live as HTML fragments in
+tools/course/lessons/<slug>.html and the chapter tests in
+tools/course/quizzes/chapter-N.json. Run:
 
     python3 tools/build_course.py
-
-It writes courses/index.html, courses/basic-computer/index.html and one page per
-lesson. tools/build_index_files.py picks the lesson pages up for the sitemap.
 """
 
-import html
-import json
 import os
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LESSON_DIR = os.path.join(ROOT, "tools", "course", "lessons")
-OUT = os.path.join(ROOT, "courses")
-SITE = "https://vktechlearn.site"
-AUTHOR = "Vïnâý Kúshwâhå"
+import course_builder as cb
+
+ROOT = cb.ROOT
+HUB = os.path.join(ROOT, "courses")
+OUT = os.path.join(HUB, "basic-computer")
+SITE = cb.SITE
 SOURCE = (
     "https://home.rajasthan.gov.in/content/dam/homeportal/ptsjodhpur/pdf/"
     "StudyMaterial/Basic%20Computer%20Fundamentals%20Merged.pdf"
 )
-UPDATED = "2026-11-28"
 
 CHAPTERS = [
     (1, "Computer Basics", "कंप्यूटर की बुनियाद — यह क्या है, कैसे विकसित हुआ और अंदर क्या-क्या लगा है।"),
@@ -58,9 +55,6 @@ LESSONS = [
     ("excel-vlookup-pivot-table", "Excel VLOOKUP, Sort-Filter, Chart और Pivot Table", 6, "डेटा में से जानकारी निकालना, सॉर्ट-फ़िल्टर, चार्ट बनाना और Pivot Table से रिपोर्ट।", 9),
 ]
 
-CHAPTER_TITLES = {num: title for num, title, _ in CHAPTERS}
-CHAPTER_INTROS = {num: intro for num, _, intro in CHAPTERS}
-
 CHAPTER_IMAGES = {
     1: ("ch1.jpg", "डेस्कटॉप कंप्यूटर, CPU चिप, RAM और फ़ोल्डर के आइकन"),
     2: ("ch2.jpg", "कीबोर्ड, माउस, प्रिंटर और पोर्टेबल हार्ड डिस्क के आइकन"),
@@ -69,99 +63,24 @@ CHAPTER_IMAGES = {
     5: ("ch5.jpg", "डॉक्यूमेंट, स्लाइड और स्प्रेडशीट वाले तीन कार्ड"),
     6: ("ch6.jpg", "स्प्रेडशीट ग्रिड से उठते बार और पाई चार्ट"),
 }
-QUIZ_DIR = os.path.join(ROOT, "tools", "course", "quizzes")
 
-
-def chapter_figure(num, css="fig"):
-    name, alt = CHAPTER_IMAGES[num]
-    return (
-        f'<figure class="{css}"><img src="/img/courses/{name}" alt="{alt}" width="1200" height="648" loading="lazy" decoding="async">'
-        f'<figcaption>{alt} — Chapter {num}: {CHAPTER_TITLES[num]}</figcaption></figure>'
-    )
-
-
-def esc(text):
-    return html.escape(text, quote=True)
-
-
-def head(title, description, canonical, extra=""):
-    return f"""<!doctype html>
-<html lang="hi">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{esc(title)} — VK Tech Learn</title>
-<meta name="description" content="{esc(description)}">
-<link rel="canonical" href="{canonical}">
-<meta property="og:type" content="article">
-<meta property="og:site_name" content="VK Tech Learn">
-<meta property="og:locale" content="hi_IN">
-<meta property="og:title" content="{esc(title)}">
-<meta property="og:description" content="{esc(description)}">
-<meta property="og:url" content="{canonical}">
-<meta property="og:image" content="{SITE}/img/og-home.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{esc(title)}">
-<meta name="twitter:description" content="{esc(description)}">
-<meta name="twitter:image" content="{SITE}/img/og-home.jpg">
-<link rel="icon" type="image/png" href="/img/favicon.png">
-<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Mukta:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/course.css">{extra}
-</head>
-<body>
-<header class="c-head">
-  <div class="wrap">
-    <a class="brand" href="/">VK <span>TECH</span> LEARN</a>
-    <nav aria-label="मुख्य लिंक">
-      <a href="/">Home</a>
-      <a href="/courses/" aria-current="page">Courses</a>
-      <a href="/courses/basic-computer/">Basic Computer</a>
-      <a href="/courses/ethical-hacking/">Ethical Hacking</a>
-      <a href="/courses/#word">MS Word</a>
-      <a href="/courses/#excel">MS Excel</a>
-    </nav>
-  </div>
-</header>
-"""
-
-
-def foot():
-    return f"""
-<footer class="c-foot">
-  <div class="wrap">
-    <span>&copy; 2026 VK Tech Learn &middot; by {AUTHOR}</span>
-    <span><a href="/courses/">Courses</a> &middot; <a href="/about.html">About</a> &middot; <a href="/privacy-policy.html">Privacy</a></span>
-  </div>
-</footer>
-</body>
-</html>
-"""
-
-
-def course_jsonld(lessons):
-    items = []
-    for index, (slug, title, chapter, summary, minutes) in enumerate(lessons, 1):
-        items.append(
-            '{' + f'"@type":"ListItem","position":{index},"name":"{title}",'
-            f'"url":"{SITE}/courses/basic-computer/{slug}.html"' + '}'
-        )
-    return (
-        '<script type="application/ld+json">{"@context":"https://schema.org","@graph":['
-        '{"@type":"Course","name":"Basic Computer Course in Hindi",'
-        f'"description":"Basic Computer Fundamentals का पूरा मुफ़्त कोर्स — कंप्यूटर, हार्डवेयर, नेटवर्किंग, इंटरनेट, MS Word, PowerPoint और Excel।",'
-        f'"inLanguage":"hi","url":"{SITE}/courses/basic-computer/",'
-        f'"provider":{{"@type":"Organization","name":"VK Tech Learn","url":"{SITE}/"}},'
-        f'"hasCourseInstance":{{"@type":"CourseInstance","courseMode":"online","courseWorkload":"PT3H"}}}},'
-        '{"@type":"BreadcrumbList","itemListElement":['
-        '{"@type":"ListItem","position":1,"name":"Home","item":"' + SITE + '/"},'
-        '{"@type":"ListItem","position":2,"name":"Courses","item":"' + SITE + '/courses/"},'
-        '{"@type":"ListItem","position":3,"name":"Basic Computer","item":"' + SITE + '/courses/basic-computer/"}]},'
-        '{"@type":"ItemList","name":"Basic Computer Course lessons","itemListElement":['
-        + ",".join(items) + "]}]}</script>"
-    )
+COURSE = cb.Course(
+    slug="basic-computer",
+    label="Basic Computer",
+    out_dir=OUT,
+    lesson_dir=os.path.join(ROOT, "tools", "course", "lessons"),
+    quiz_dir=os.path.join(ROOT, "tools", "course", "quizzes"),
+    chapters=CHAPTERS,
+    images=CHAPTER_IMAGES,
+    og_image="/img/og-home.jpg",
+    source_note=(
+        f'इस लेसन का विषय <a href="{SOURCE}" rel="nofollow noopener" target="_blank">'
+        "PTS Jodhpur — Basic Computer Fundamentals, Chapter {chapter}</a> से लिया गया है। "
+        "भाषा और उदाहरण आसान Hinglish में नए सिरे से लिखे गए हैं।"
+    ),
+    lesson_jsonld=True,
+    schema_name="Basic Computer Course in Hindi",
+)
 
 
 def build_hub():
@@ -220,43 +139,26 @@ def build_hub():
   <p><a class="cta" href="/courses/basic-computer/">Basic Computer कोर्स खोलें</a></p>
 </div>
 </main>
-{foot()}"""
-    page = head(
-        "Courses — Free Computer Courses in Hindi",
-        "VK Tech Learn के मुफ़्त कोर्स — Basic Computer (पूरा), MS Word, MS Excel और Ethical Hacking। छोटे लेसन में, आसान Hinglish में।",
-        f"{SITE}/courses/",
-    ) + body
-    write("index.html", page)
-
-
-def build_course(lessons):
-    tests_nav = "".join(
-        f'<li><a href="/courses/basic-computer/quiz-chapter-{num}.html"><b>Chapter {num}</b>'
-        f'<small>{title} · 20 सवाल</small></a></li>'
-        for num, title, _ in CHAPTERS
-    )
-    sections = []
-    for num, title, intro in CHAPTERS:
-        rows = []
-        for index, (slug, name, chapter, summary, minutes) in enumerate(lessons, 1):
-            if chapter != num:
-                continue
-            rows.append(
-                f"""<li><a class="lesson-row" href="/courses/basic-computer/{slug}.html">
-<span class="idx">{index:02d}</span>
-<span><b>{name}</b><small>{summary}</small></span>
-<span class="mins">{minutes} मिनट</span></a></li>"""
-            )
-        count = len(rows)
-        sections.append(
-            f"""<section class="chapter" id="chapter-{num}">
-<div class="chapter-head"><span class="num">CHAPTER {num}</span><h2>{title}</h2><span class="count">{count} लेसन</span></div>
-<p style="color:var(--muted);margin-top:-.3rem">{intro}</p>
-{chapter_figure(num, "fig")}
-<ul class="lesson-list">{''.join(rows)}</ul>
-<p class="quiz-cta"><a class="cta ghost" href="/courses/basic-computer/quiz-chapter-{num}.html">Chapter {num} टेस्ट — 20 सवाल</a></p>
-</section>"""
+{cb.foot()}"""
+    page = (
+        cb.head(
+            "Courses — Free Computer Courses in Hindi",
+            "VK Tech Learn के मुफ़्त कोर्स — Basic Computer (पूरा), MS Word, MS Excel और Ethical Hacking। छोटे लेसन में, आसान Hinglish में।",
+            f"{SITE}/courses/",
+            "/img/og-home.jpg",
         )
+        + body
+    )
+    cb.write(HUB, "index.html", page)
+
+
+def build_course_page():
+    jsonld = cb.course_jsonld(
+        COURSE,
+        LESSONS,
+        "Basic Computer Course in Hindi",
+        "Basic Computer Fundamentals का पूरा मुफ़्त कोर्स — कंप्यूटर, हार्डवेयर, नेटवर्किंग, इंटरनेट, MS Word, PowerPoint और Excel।",
+    )
 
     body = f"""<main class="wrap">
 <div class="crumbs"><a href="/">Home</a><span>/</span><a href="/courses/">Courses</a><span>/</span>Basic Computer</div>
@@ -265,8 +167,8 @@ def build_course(lessons):
   <h1>Basic Computer Course in Hindi — शुरू से Excel तक</h1>
   <p class="lead">कंप्यूटर क्या है, उसके अंदर क्या लगा है, इंटरनेट और ईमेल कैसे चलते हैं, और MS Word, PowerPoint व Excel में काम कैसे करें — सब कुछ 21 छोटे लेसन में। हर लेसन के बाद एक practical टास्क है, इसलिए सिर्फ़ पढ़ना नहीं, करके सीखना होगा।</p>
   <ul class="chips"><li>21 लेसन</li><li>6 चैप्टर</li><li>~2.5 घंटे</li><li>बिल्कुल मुफ़्त</li><li>Hindi + Hinglish</li></ul>
-  <a class="cta" href="/courses/basic-computer/{lessons[0][0]}.html">पहला लेसन शुरू करें</a>
-  {chapter_figure(1)}
+  <a class="cta" href="/courses/basic-computer/{LESSONS[0][0]}.html">पहला लेसन शुरू करें</a>
+  {COURSE.figure(1)}
 </section>
 
 <div class="panel">
@@ -286,7 +188,7 @@ def build_course(lessons):
   <p style="color:var(--muted)">जहाँ से पढ़ना हो वहाँ क्लिक करें। हर लेसन के अंत में अगले लेसन का बटन भी मिलेगा।</p>
 </div>
 
-{''.join(sections)}
+{cb.playlist(COURSE, LESSONS)}
 
 <div class="panel">
   <h2>पढ़ने का सही तरीका</h2>
@@ -298,11 +200,7 @@ def build_course(lessons):
   </ul>
 </div>
 
-<div class="panel">
-  <h2>Chapter टेस्ट — हर चैप्टर के 20 सवाल</h2>
-  <p style="color:var(--muted)">हर चैप्टर के बाद 20 सवालों का टेस्ट है। पहले खुद जवाब दें, फिर अंत में दी उत्तर-कुंजी से जाँचें।</p>
-  <ul class="test-grid">{tests_nav}</ul>
-</div>
+{cb.tests_panel(COURSE)}
 
 <div class="panel">
   <h2>स्रोत और भाषा</h2>
@@ -310,155 +208,29 @@ def build_course(lessons):
   <p style="color:var(--muted);font-size:.9rem">अगर किसी लेसन में कोई ग़लती दिखे या सवाल हो, <a href="/contact.html">Contact</a> से बताइए — सुधार कर दिया जाएगा।</p>
 </div>
 </main>
-{foot()}"""
-    page = head(
-        "Basic Computer Course in Hindi — 21 Free Lessons",
-        "Basic Computer का पूरा मुफ़्त कोर्स — कंप्यूटर बेसिक्स, हार्डवेयर, नेटवर्किंग, इंटरनेट, MS Word, PowerPoint और Excel, 21 आसान Hinglish लेसन में।",
-        f"{SITE}/courses/basic-computer/",
-        course_jsonld(lessons),
-    ) + body
-    write("basic-computer/index.html", page)
-
-
-def build_lesson(index, lessons):
-    slug, title, chapter, summary, minutes = lessons[index - 1]
-    body_path = os.path.join(LESSON_DIR, slug + ".html")
-    with open(body_path, encoding="utf-8") as handle:
-        article = handle.read().strip()
-
-    prev_link = '<span class="empty"></span>'
-    next_link = '<span class="empty"></span>'
-    if index > 1:
-        pslug, ptitle = lessons[index - 2][0], lessons[index - 2][1]
-        prev_link = f'<a class="prev" href="/courses/basic-computer/{pslug}.html"><small>← पिछला लेसन</small><b>{ptitle}</b></a>'
-    if index < len(lessons):
-        nslug, ntitle = lessons[index][0], lessons[index][1]
-        next_link = f'<a class="next" href="/courses/basic-computer/{nslug}.html"><small>अगला लेसन →</small><b>{ntitle}</b></a>'
-
-    percent = round(index * 100 / len(lessons))
-    jsonld = (
-        '<script type="application/ld+json">{"@context":"https://schema.org","@graph":['
-        '{"@type":"Article","headline":"' + title.replace('"', '\\"') + '",'
-        f'"description":"{summary}","inLanguage":"hi","url":"{SITE}/courses/basic-computer/{slug}.html",'
-        f'"author":{{"@type":"Person","name":"{AUTHOR}","url":"{SITE}/about.html"}},'
-        f'"publisher":{{"@type":"Organization","name":"VK Tech Learn","url":"{SITE}/"}},'
-        f'"isPartOf":{{"@type":"Course","name":"Basic Computer Course in Hindi","url":"{SITE}/courses/basic-computer/"}}}},'
-        '{"@type":"BreadcrumbList","itemListElement":['
-        '{"@type":"ListItem","position":1,"name":"Home","item":"' + SITE + '/"},'
-        '{"@type":"ListItem","position":2,"name":"Courses","item":"' + SITE + '/courses/"},'
-        '{"@type":"ListItem","position":3,"name":"Basic Computer","item":"' + SITE + '/courses/basic-computer/"},'
-        '{"@type":"ListItem","position":4,"name":"' + title.replace('"', '\\"') + '","item":"' + SITE + f'/courses/basic-computer/{slug}.html"}}]}}]}}</script>'
+{cb.foot()}"""
+    page = (
+        cb.head(
+            "Basic Computer Course in Hindi — 21 Free Lessons",
+            "Basic Computer का पूरा मुफ़्त कोर्स — कंप्यूटर बेसिक्स, हार्डवेयर, नेटवर्किंग, इंटरनेट, MS Word, PowerPoint और Excel, 21 आसान Hinglish लेसन में।",
+            f"{SITE}/courses/basic-computer/",
+            COURSE.og_image,
+            jsonld,
+        )
+        + body
     )
-
-    page = head(title, summary, f"{SITE}/courses/basic-computer/{slug}.html", jsonld) + f"""
-<main class="wrap">
-<div class="crumbs"><a href="/">Home</a><span>/</span><a href="/courses/">Courses</a><span>/</span><a href="/courses/basic-computer/">Basic Computer</a><span>/</span>लेसन {index}</div>
-<header class="lesson-head">
-  <span class="badge">Chapter {chapter} · {CHAPTER_TITLES[chapter]}</span>
-  <h1>{title}</h1>
-  <div class="lesson-meta"><span>लेसन {index} / {len(lessons)}</span><span>·</span><span>~{minutes} मिनट</span><span>·</span><span>by {AUTHOR}</span></div>
-  <div class="progress" aria-hidden="true"><i style="width:{percent}%"></i></div>
-</header>
-<article class="lesson-body">
-{chapter_figure(chapter)}
-{article}
-<div class="source-note">इस लेसन का विषय <a href="{SOURCE}" rel="nofollow noopener" target="_blank">PTS Jodhpur — Basic Computer Fundamentals, Chapter {chapter}</a> से लिया गया है। भाषा और उदाहरण आसान Hinglish में नए सिरे से लिखे गए हैं।</div>
-</article>
-<nav class="pager" aria-label="लेसन नेविगेशन">{prev_link}{next_link}</nav>
-</main>
-{foot()}"""
-    write(f"basic-computer/{slug}.html", page)
-
-
-def build_quiz(num, lessons):
-    path = os.path.join(QUIZ_DIR, f"chapter-{num}.json")
-    with open(path, encoding="utf-8") as handle:
-        questions = json.load(handle)["questions"]
-
-    items = []
-    for index, question in enumerate(questions, 1):
-        options = "".join(
-            '<li><label><input type="radio" name="q{}:{}" value="{}"><span class="opt-key">{})</span> {}</label></li>'.format(
-                num, index, i, "abcd"[i], esc(option)
-            )
-            for i, option in enumerate(question["options"])
-        )
-        correct = esc(question["options"][question["answer"]])
-        items.append(
-            f'<li data-answer="{question["answer"]}"><p>{esc(question["q"])}</p>'
-            f'<ol class="q-options">{options}</ol>'
-            f'<div class="quiz-explain" hidden><b>सही उत्तर: {correct}</b> — {esc(question["why"])}</div></li>'
-        )
-
-    answers = []
-    for index, question in enumerate(questions, 1):
-        letter = "abcd"[question["answer"]]
-        answers.append(
-            f'<li><b>Q{index} — ({letter})</b> {esc(question["options"][question["answer"]])}'
-            f'<br><span style="color:var(--muted)">{esc(question["why"])}</span></li>'
-        )
-
-    prev_link = '<span class="empty"></span>'
-    next_link = '<a class="next" href="/courses/basic-computer/"><small>कोर्स पर वापस</small><b>Basic Computer playlist</b></a>'
-    if num > 1:
-        prev_link = f'<a class="prev" href="/courses/basic-computer/quiz-chapter-{num-1}.html"><small>← पिछला टेस्ट</small><b>Chapter {num-1} टेस्ट</b></a>'
-    if num < len(CHAPTERS):
-        next_link = f'<a class="next" href="/courses/basic-computer/quiz-chapter-{num+1}.html"><small>अगला टेस्ट →</small><b>Chapter {num+1} टेस्ट</b></a>'
-
-    title = f"Chapter {num} टेस्ट — 20 सवाल ({CHAPTER_TITLES[num]})"
-    description = f"{CHAPTER_TITLES[num]} चैप्टर पर 20 MCQs का मुफ़्त टेस्ट, उत्तर और छोटी व्याख्या अंत में। Basic Computer कोर्स, Chapter {num}।"
-    page = head(
-        title,
-        description,
-        f"{SITE}/courses/basic-computer/quiz-chapter-{num}.html",
-    ) + f"""
-<main class="wrap">
-<div class="crumbs"><a href="/">Home</a><span>/</span><a href="/courses/">Courses</a><span>/</span><a href="/courses/basic-computer/">Basic Computer</a><span>/</span>Chapter {num} टेस्ट</div>
-<header class="lesson-head">
-  <span class="badge">Chapter {num} · {CHAPTER_TITLES[num]}</span>
-  <h1>Chapter {num} टेस्ट — 20 सवाल</h1>
-  <div class="lesson-meta"><span>20 प्रश्न</span><span>·</span><span>हर सवाल 1 अंक</span><span>·</span><span>उत्तर अंत में</span></div>
-</header>
-<p class="quiz-note">हर सवाल का एक विकल्प चुनें और नीचे <b>जवाब जमा करें</b> दबाएँ — स्कोर और हर सवाल की व्याख्या तुरंत दिखेगी। 16 या ज़्यादा सही मतलब चैप्टर ठीक से समझ आ गया है।</p>
-<form class="quiz-form" novalidate>
-<ol class="quiz">{''.join(items)}</ol>
-<div class="quiz-actions">
-  <button class="cta" type="submit">जवाब जमा करें</button>
-  <button class="cta ghost" type="reset" hidden>फिर से करें</button>
-  <span class="quiz-count" aria-live="polite">0 / {len(questions)} चुने</span>
-</div>
-<div class="quiz-result" hidden tabindex="-1"></div>
-</form>
-<details class="answer-key-box" id="answers">
-  <summary>उत्तर-कुंजी — सभी {len(questions)}</summary>
-  <ol class="answer-key">{''.join(answers)}</ol>
-</details>
-<nav class="pager" aria-label="टेस्ट नेविगेशन">{prev_link}{next_link}</nav>
-<p class="quiz-note">इस चैप्टर के लेसन फिर देखने हों तो <a href="/courses/basic-computer/#chapter-{num}">Chapter {num} की playlist</a> खोलें।</p>
-<script src="/quiz.js" defer></script>
-</main>
-{foot()}"""
-    write(f"basic-computer/quiz-chapter-{num}.html", page)
-
-
-def write(relative, content):
-    path = os.path.join(OUT, relative)
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, "w", encoding="utf-8") as handle:
-        handle.write(content)
+    cb.write(OUT, "index.html", page)
 
 
 def main():
-    missing = [items[0] for items in LESSONS if not os.path.exists(os.path.join(LESSON_DIR, items[0] + ".html"))]
+    missing = COURSE.missing_lessons(LESSONS)
     if missing:
         raise SystemExit("missing lesson fragments: " + ", ".join(missing))
     build_hub()
-    build_course(LESSONS)
-    for index in range(1, len(LESSONS) + 1):
-        build_lesson(index, LESSONS)
-    for num, _, _ in CHAPTERS:
-        build_quiz(num, LESSONS)
-    print(f"courses built: hub + course page + {len(LESSONS)} lessons + {len(CHAPTERS)} tests")
+    build_course_page()
+    cb.build_lessons(COURSE, LESSONS)
+    cb.build_quizzes(COURSE, LESSONS)
+    print(f"courses built: hub + course page + {len(LESSONS)} lessons + {len(COURSE.chapters)} tests")
 
 
 if __name__ == "__main__":
