@@ -13,6 +13,8 @@ import html
 import json
 import os
 
+import adsense
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://vktechlearn.site"
 AUTHOR = "Vïnâý Kúshwâhå"
@@ -49,6 +51,7 @@ def head(title, description, canonical, og_image, extra=""):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Mukta:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/course.css">{extra}
+{adsense.SNIPPET}
 </head>
 <body>
 <header class="c-head">

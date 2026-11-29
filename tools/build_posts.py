@@ -17,6 +17,7 @@ import urllib.request
 from datetime import datetime
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import adsense  # noqa: E402  (site-wide ads.txt loader)
 import post_seo  # noqa: E402  (shared SEO head + hero images)
 
 FEED_URL = os.environ.get("FEED_URL", "https://www.blogger.com/feeds/994118461602418597/posts/default?alt=json&max-results=500")
@@ -172,6 +173,7 @@ PAGE = """<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Mukta:wght@400;500;600;700&family=Sora:wght@600;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../post.min.css">
+{adsense}
 </head>
 <body>
 <header class="post-head">
@@ -738,6 +740,7 @@ def main():
             date=date_text,
             hero_html=hero,
             seo_html=seo_html,
+            adsense=adsense.SNIPPET,
             body="\n".join(("      " + line) if line.strip() else "" for line in body.splitlines()),
         )
         with open(os.path.join(OUT_DIR, f"{post['slug']}.html"), "w", encoding="utf-8") as handle:
