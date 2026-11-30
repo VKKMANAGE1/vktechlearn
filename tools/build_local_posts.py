@@ -96,7 +96,13 @@ def render(meta):
         body="\n".join(("      " + line) if line.strip() else "" for line in body.splitlines()),
     )
     tool_keys, relevant = bp.pick_tools(slug, title, labels)
-    return bp._insert_tools_block(page, bp.tools_block(tool_keys, relevant))
+    page = bp._insert_tools_block(page, bp.tools_block(tool_keys, relevant))
+    blocks = bp._source_blocks(bp._read_json(bp.LINKS_PATH, {}).get(slug) or {})
+    if blocks:
+        pos = page.rfind("</article>")
+        if pos != -1:
+            page = page[:pos].rstrip() + "\n\n" + "\n".join(blocks) + "\n    " + page[pos:]
+    return page
 
 
 def main():

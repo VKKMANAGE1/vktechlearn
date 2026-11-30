@@ -1022,6 +1022,10 @@
   "docker-kya-hai-hindi": {
     "related": [
       {
+        "slug": "build-your-own-x-hindi-guide",
+        "title": "Build Your Own X: Apna Database, Browser aur AI Khud Banayein"
+      },
+      {
         "slug": "web-hosting-kya-hai-hindi",
         "title": "Web Hosting Kya Hai? Shared, VPS aur Cloud ka Farq"
       },
@@ -2746,6 +2750,66 @@
       {
         "slug": "ai-presentation-behtar-kaise-kare-8-steps",
         "title": "AI se Presentation Behtar Kaise Karein: Planning se Delivery Tak 8…"
+      }
+    ]
+  },
+  "python-seekhne-ka-roadmap-hindi": {
+    "related": [
+      {
+        "slug": "build-your-own-x-hindi-guide",
+        "title": "Build Your Own X: Apna Database, Browser aur AI Khud Banayein"
+      },
+      {
+        "slug": "data-science-roadmap-india-hindi",
+        "title": "Data Science Roadmap India: Skills, Projects aur Job Reality"
+      }
+    ]
+  },
+  "git-github-kya-hai-hindi-guide": {
+    "related": [
+      {
+        "slug": "build-your-own-x-hindi-guide",
+        "title": "Build Your Own X: Apna Database, Browser aur AI Khud Banayein"
+      },
+      {
+        "slug": "docker-kya-hai-hindi",
+        "title": "Docker Kya Hai? Container aur VM ka Farq Aasan Bhasha Me"
+      }
+    ]
+  },
+  "database-indexing-hindi": {
+    "related": [
+      {
+        "slug": "build-your-own-x-hindi-guide",
+        "title": "Build Your Own X: Apna Database, Browser aur AI Khud Banayein"
+      },
+      {
+        "slug": "sql-kya-hai-hindi",
+        "title": "SQL Kya Hai? SELECT, JOIN aur GROUP BY Aasan Bhasha Me"
+      }
+    ]
+  },
+  "system-design-basics-hindi": {
+    "related": [
+      {
+        "slug": "build-your-own-x-hindi-guide",
+        "title": "Build Your Own X: Apna Database, Browser aur AI Khud Banayein"
+      },
+      {
+        "slug": "database-indexing-hindi",
+        "title": "Database Indexing Kya Hai? Slow Query ka Asli Karan aur Fix"
+      }
+    ]
+  },
+  "neural-network-kya-hai-hindi": {
+    "related": [
+      {
+        "slug": "build-your-own-x-hindi-guide",
+        "title": "Build Your Own X: Apna Database, Browser aur AI Khud Banayein"
+      },
+      {
+        "slug": "machine-learning-vs-deep-learning-hindi",
+        "title": "Machine Learning vs Deep Learning: Farq aur Kab Kya Chunein"
       }
     ]
   }
