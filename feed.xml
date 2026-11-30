@@ -5,8 +5,15 @@
     <link>https://vktechlearn.site/</link>
     <description>Tech News, Computer सीखें और Free Tools — आसान हिंदी में।</description>
     <language>hi</language>
-    <lastBuildDate>Sun, 29 Nov 2026 14:52:03 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 30 Nov 2026 06:07:55 +0000</lastBuildDate>
     <atom:link href="https://vktechlearn.site/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Build Your Own X: Apna Database, Browser aur AI Khud Banayein</title>
+      <link>https://vktechlearn.site/posts/build-your-own-x-hindi-guide.html</link>
+      <guid isPermaLink="true">https://vktechlearn.site/posts/build-your-own-x-hindi-guide.html</guid>
+      <pubDate>Mon, 30 Nov 2026 10:15:00 +0530</pubDate>
+      <description>Build Your Own X repo se kya bana sakte hain — 27 categories, beginner plan, kitna samay lagega, 5 aam galtiyan aur AI ka sach, easy Hinglish guide.</description>
+    </item>
     <item>
       <title>AI Automation: Zapier aur n8n se Roz ke Kaam Aasan Guide</title>
       <link>https://vktechlearn.site/posts/ai-automation-zapier-n8n-hindi.html</link>
@@ -174,13 +181,6 @@
       <guid isPermaLink="true">https://vktechlearn.site/posts/internet-kaise-kaam-karta-hai-hindi.html</guid>
       <pubDate>Thu, 26 Nov 2026 09:00:00 +0530</pubDate>
       <description>Internet kaise kaam karta hai — IP address, DNS lookup, HTTP request aur packet switching, ek page load ke poore safar ke saath, aasan Hinglish me samjhein.</description>
-    </item>
-    <item>
-      <title>Data Cleaning Kya Hai? Ganda Data Saaf Karne ka 7-Step Process</title>
-      <link>https://vktechlearn.site/posts/data-cleaning-hindi-guide.html</link>
-      <guid isPermaLink="true">https://vktechlearn.site/posts/data-cleaning-hindi-guide.html</guid>
-      <pubDate>Wed, 25 Nov 2026 23:40:00 +0530</pubDate>
-      <description>Data cleaning ka 7-step process — missing values, duplicates, type, date format, outliers aur validation, Python aur Excel ke saath — checklist ke saath.</description>
     </item>
   </channel>
 </rss>

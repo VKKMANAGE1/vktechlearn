@@ -79,7 +79,7 @@ def render(meta):
         image=image,
         image_alt=title,
     )
-    return bp.PAGE.format(
+    page = bp.PAGE.format(
         title=html.escape(title),
         description=html.escape(description),
         url=html.escape(canonical),
@@ -92,14 +92,20 @@ def render(meta):
         date=f"{dt.day} {dt.strftime('%B %Y')}",
         hero_html=hero,
         seo_html=seo_html,
+        adsense=bp.adsense.SNIPPET,
         body="\n".join(("      " + line) if line.strip() else "" for line in body.splitlines()),
     )
+    tool_keys, relevant = bp.pick_tools(slug, title, labels)
+    return bp._insert_tools_block(page, bp.tools_block(tool_keys, relevant))
 
 
 def main():
     check = "--check" in sys.argv[1:]
+    only = {a for a in sys.argv[1:] if not a.startswith("--")}
     stale = []
     for meta in load_posts():
+        if only and meta["slug"] not in only:
+            continue
         page = render(meta)
         path = os.path.join(OUT, f"{meta['slug']}.html")
         current = ""

@@ -1,0 +1,15 @@
+{
+  "slug": "build-your-own-x-hindi-guide",
+  "title": "Build Your Own X: Apna Database, Browser aur AI Khud Banayein",
+  "description": "Build Your Own X repo se kya bana sakte hain — 27 categories, beginner plan, kitna samay lagega, 5 aam galtiyan aur AI ka sach, easy Hinglish guide.",
+  "published": "2026-11-30T10:15:00+05:30",
+  "labels": [
+    "Programming",
+    "Learning",
+    "AI"
+  ],
+  "hero": "img/posts/build-your-own-x-hero-hindi.jpg",
+  "hero_width": 1392,
+  "hero_height": 752,
+  "hero_caption": "Har badi technology chhote hisson se banti hai — repo bas wahi hisse dikhata hai, ek-ek karke jodne ke liye"
+}
