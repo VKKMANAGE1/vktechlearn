@@ -672,8 +672,17 @@ def _normalise(text):
     return " " + re.sub(r"[^a-z0-9]+", " ", text.lower()).strip() + " "
 
 
+TOOLS_PINNED = {
+    # A single "Analytics" label should not replace the general-purpose panel
+    # that this post already ships with.
+    "bi-tools-comparison-hindi": TOOLS_FALLBACK,
+}
+
+
 def pick_tools(slug, title="", labels=()):
     """Choose at most two tools whose keywords really appear in the post."""
+    if slug in TOOLS_PINNED:
+        return list(TOOLS_PINNED[slug]), TOOLS_PINNED[slug] != TOOLS_FALLBACK
     text = _normalise(" ".join([slug.replace("-", " "), title, " ".join(labels)]))
     words = set(text.split())
     scored = []
@@ -728,7 +737,8 @@ def _insert_tools_block(page, block):
     headings = [m.end() for m in re.finditer(r"</h2>", page[start:end])]
     pos = start + headings[1] if len(headings) >= 2 else end
     head = page[:pos].rstrip()
-    return head + "\n\n" + block + "\n" + page[pos:]
+    # exactly one blank line on either side, so a re-run reproduces the page
+    return head + "\n\n" + block + "\n\n" + page[pos:].lstrip("\n")
 
 
 def apply_tools_blocks(posts_dir=None):

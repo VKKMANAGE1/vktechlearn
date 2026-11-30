@@ -259,7 +259,7 @@
 <script>
   (function () {
     try {
-      var m = /\/posts\/([a-z0-9-]+)\.html$/i.exec(location.pathname);
+      var m = /[/]posts[/]([a-z0-9-]+)[.]html$/i.exec(location.pathname);
       if (!m) return;
       var slug = m[1];
       var key = "vk-post-views";
