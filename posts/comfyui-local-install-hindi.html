@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ComfyUI Kya Hai? Local Install aur Pehli AI Image Guide — VK Tech Learn</title>
+<meta name="description" content="ComfyUI local install Hinglish me: GPU kitna chahiye, model kahan rakhein, ready workflow JSON, pehli image ke sahi settings aur 6 common errors ka aasan fix.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ComfyUI Kya Hai? Local Install aur Pehli AI Image Guide">
+<meta property="og:description" content="ComfyUI local install Hinglish me: GPU kitna chahiye, model kahan rakhein, ready workflow JSON, pehli image ke sahi settings aur 6 common errors ka aasan fix.">
+<meta property="og:url" content="https://vktechlearn.site/posts/comfyui-local-install-hindi.html">
+<link rel="canonical" href="https://vktechlearn.site/posts/comfyui-local-install-hindi.html">
+<!--seo:start-->
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#05070d">
+<meta name="keywords" content="AI, Tools, Guide">
+<meta property="og:site_name" content="VK Tech Learn">
+<meta property="og:locale" content="hi_IN">
+<meta property="og:image" content="https://vktechlearn.site/img/posts/comfyui-hero-hindi.jpg">
+<meta property="og:image:alt" content="ComfyUI Kya Hai? Local Install aur Pehli AI Image Guide">
+<meta property="article:published_time" content="2026-11-30T12:30:00+05:30">
+<meta property="article:modified_time" content="2026-11-30T12:30:00+05:30">
+<meta property="article:author" content="Vïnâý Kúshwâhå">
+<meta property="article:section" content="AI">
+<meta property="article:tag" content="AI">
+<meta property="article:tag" content="Tools">
+<meta property="article:tag" content="Guide">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ComfyUI Kya Hai? Local Install aur Pehli AI Image Guide">
+<meta name="twitter:description" content="ComfyUI local install Hinglish me: GPU kitna chahiye, model kahan rakhein, ready workflow JSON, pehli image ke sahi settings aur 6 common errors ka aasan fix.">
+<meta name="twitter:image" content="https://vktechlearn.site/img/posts/comfyui-hero-hindi.jpg">
+<meta name="twitter:image:alt" content="ComfyUI Kya Hai? Local Install aur Pehli AI Image Guide">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"ComfyUI Kya Hai? Local Install aur Pehli AI Image Guide","description":"ComfyUI local install Hinglish me: GPU kitna chahiye, model kahan rakhein, ready workflow JSON, pehli image ke sahi settings aur 6 common errors ka aasan fix.","inLanguage":"hi","mainEntityOfPage":{"@type":"WebPage","@id":"https://vktechlearn.site/posts/comfyui-local-install-hindi.html"},"author":{"@type":"Person","name":"Vïnâý Kúshwâhå","url":"https://vktechlearn.site/about.html"},"publisher":{"@type":"Organization","name":"VK Tech Learn","url":"https://vktechlearn.site/","logo":{"@type":"ImageObject","url":"https://vktechlearn.site/img/posts/publisher-logo.png"}},"url":"https://vktechlearn.site/posts/comfyui-local-install-hindi.html","image":[{"@type":"ImageObject","url":"https://vktechlearn.site/img/posts/comfyui-hero-hindi.jpg"}],"thumbnailUrl":"https://vktechlearn.site/img/posts/comfyui-hero-hindi.jpg","datePublished":"2026-11-30T12:30:00+05:30","dateModified":"2026-11-30T12:30:00+05:30","articleSection":"AI","keywords":"AI, Tools, Guide"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://vktechlearn.site/"},{"@type":"ListItem","position":2,"name":"ComfyUI Kya Hai? Local Install aur Pehli AI Image Guide","item":"https://vktechlearn.site/posts/comfyui-local-install-hindi.html"}]}]}</script>
+<!--seo:end-->
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Mukta:wght@400;500;600;700&family=Sora:wght@600;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../post.min.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6586397768938605"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="post-head">
+  <div class="wrap">
+    <a class="brand" href="../index.html">VK <span>TECH</span> LEARN</a>
+    <a class="back" href="../index.html#latest">&larr; All posts</a>
+  </div>
+</header>
+<main class="post">
+  <div class="wrap">
+    <div class="meta">
+      <span class="tag">AI</span><span class="tag">Tools</span>
+      <time datetime="2026-11-30T12:30:00+05:30">30 November 2026</time>
+      <span class="author" style="color: var(--muted); font-size: .78rem;">by Vïnâý Kúshwâhå</span>
+    </div>
+    <h1 class="post-title">ComfyUI Kya Hai? Local Install aur Pehli AI Image Guide</h1>
+        <figure class="post-hero">
+      <img src="../img/posts/comfyui-hero-hindi.jpg" alt="ComfyUI Kya Hai? Local Install aur Pehli AI Image Guide" width="1392" height="752" loading="eager" decoding="async" fetchpriority="high">
+      <figcaption>ComfyUI me image ek node graph se banti hai — model, prompt, sampler aur output, sab alag nodes me judte hain</figcaption>
+    </figure>
+    <article class="post-body">
+      <p>Pehli baar ComfyUI khola to pandrah minute tak main sirf canvas dekhta raha. Koi "Generate" button nahi, koi prompt box nahi — bas khaali grid aur ek chhota default graph jisme saat nodes the. Tab samajh aaya ki ye tool waise nahi chalta jaise Midjourney ya ChatGPT ka image feature chalta hai. Yahan aapko pehle batana padta hai ki image kis model se banegi, kitne steps me banegi, aur output kahan jayegi.</p>
+
+      <p><strong>ComfyUI</strong> ek local AI image generation tool hai jo aapke apne computer par chalta hai. Iska interface node graph hai — har kaam ka ek dabba (node) hota hai, aur aap unhe lines se jodte hain. Is guide me main poora raasta dikhaunga: GPU ka hisaab, install ke teen tareeke, model kahan rakhna hai, ek ready workflow JSON jo seedha chalta hai, aur pehli image banane ke chhah steps. Saath me wo galtiyan bhi, jinme naye users phans kar chhod dete hain.</p>
+
+      <p><strong>Chhota jawab:</strong> ComfyUI ek free, open-source (GPL-3.0) app hai jo aapke GPU par AI images banata hai — bilkul offline, bina subscription. Install teen tareeke se hota hai: Comfy Desktop (sabse aasan), Windows Portable, ya manual Python install. 8GB VRAM wala GPU comfortable hai, 4GB par bhi chhote model chal jate hain. Phir ek checkpoint model download karo, default workflow me prompt badlo, aur Queue dabao — pehli image ek ghante ke andar ban jati hai.</p>
+
+      <h2>ComfyUI kya hai — aur web AI tools se kaise alag hai</h2>
+
+      <p>Official repo khud ko "modular diffusion model GUI, API aur backend with a graph/nodes interface" kehta hai. Simple bhasha me: neeche ek inference engine hai jo diffusion models (Stable Diffusion, SDXL, Flux, Qwen Image jaise) chalata hai, aur upar ek visual editor jisme aap workflow banate hain. Same engine ko aap mouse se bhi chala sakte ho aur HTTP API se bhi.</p>
+
+      <p>Iska matlab ye hai ki ComfyUI sirf image generator nahi hai. Isi ek interface me log video (Wan, LTX-Video), audio, 3D model aur text generation bhi chalate hain — model badalta hai, graph ka dhaancha wahi rehta hai. Yahi cheez ise baaki tools se alag banati hai: aap ek baar workflow bana lete ho, use JSON me save karte ho, aur baad me wahi file dobara kholkar bilkul same output paate ho, seed tak same.</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Pehlu</th>
+            <th>ComfyUI (local)</th>
+            <th>Web AI tools</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Control</td>
+            <td>Har parameter khula — model, sampler, steps, LoRA, ControlNet</td>
+            <td>Sirf jo company de, usi tak seemit</td>
+          </tr>
+          <tr>
+            <td>Kharch</td>
+            <td>Software free; paisa sirf bijli aur GPU ka</td>
+            <td>Monthly subscription ya per-image credit</td>
+          </tr>
+          <tr>
+            <td>Privacy</td>
+            <td>Image aapke computer se bahar nahi jati</td>
+            <td>Upload server par jata hai, policy ke hisaab se use hota hai</td>
+          </tr>
+          <tr>
+            <td>Seekhne ka samay</td>
+            <td>Pehla din mushkil, ek hafte me aadat</td>
+            <td>Paanch minute me pehla result</td>
+          </tr>
+          <tr>
+            <td>Repeatability</td>
+            <td>Workflow JSON + seed se same output</td>
+            <td>Model update ho jaye to output badal jata hai</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>Ek baat saaf kar doon — ye beginner ke liye sabse aasan tool nahi hai. Agar aapko bas ek poster chahiye, to web tool behtar hai. ComfyUI tab sahi hai jab aapko ek hi cheez baar-baar, ek hi style me, sau images me chahiye — ya jab aapko samajhna ho ki image andar se banti kaise hai.</p>
+
+      <h2>Install se pehle: GPU, RAM aur disk ka sahi hisaab</h2>
+
+    <aside class="free-tools" aria-label="Free tools">
+      <p class="ft-title">🛠️ इस पोस्ट से जुड़े फ्री टूल्स</p>
+      <ul>
+      <li><a href="/photocraft/" target="_blank" rel="noopener noreferrer">PhotoCraft</a> — फोटो क्रॉप, रीटच, बैकग्राउंड और एक्सपोर्ट — ब्राउज़र में।</li>
+      </ul>
+      <p class="ft-note">सारे टूल्स आपके ब्राउज़र में ही चलते हैं — फाइल सर्वर पर अपलोड नहीं होती, इंस्टॉल या लॉगिन की ज़रूरत नहीं।</p>
+    </aside>
+
+      <p>ComfyUI ka official README kehta hai ki ye 4GB VRAM aur 8GB RAM par bhi bade open-source models chala leta hai, kyunki model ke weights zarurat par RAM/disk se stream hote hain. Ye sach hai, par practical baat ye hai ki 4GB par model load hone me minute lagte hain aur har image dheere banti hai. Neeche ka table mere experience aur model sizes ke hisaab se andaza hai, guarantee nahi.</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>GPU VRAM</th>
+            <th>Kya aaram se chalega</th>
+            <th>Kya mushkil hoga</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>4–6 GB</td>
+            <td>SD 1.5, 512–768px, quantized models</td>
+            <td>SDXL full, video</td>
+          </tr>
+          <tr>
+            <td>8 GB</td>
+            <td>SDXL 1024px, SD 1.5 fast, chhote LoRA</td>
+            <td>Flux full, 1080p video</td>
+          </tr>
+          <tr>
+            <td>12–16 GB</td>
+            <td>Flux/SD 3.5 quantized, chhoti video, upscaling</td>
+            <td>Bade video models, batch 8+</td>
+          </tr>
+          <tr>
+            <td>24 GB+</td>
+            <td>Flux full, video, 4x upscale, bade batch</td>
+            <td>—</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>Doosri cheez jo log bhool jate hain — disk. Ek checkpoint 2GB se 7GB tak ka hota hai, Flux ke bade versions 12–24GB tak jaate hain, aur har model ke saath VAE aur text encoder alag files me aate hain. 20–30GB khaali jagah rakho, warna pata chalega ki C drive full hai.</p>
+
+      <p>Software side par Python 3.12 se 3.14 recommended hai (3.13 sabse safe mana jata hai), aur PyTorch kam se kam 2.7 chahiye. NVIDIA 20-series ya usse naye card par CUDA 13 build (cu130) chahiye — purana PyTorch ho to pehle wahi update karo, warna "CUDA out of memory" jaisi errors aati hain jo asal me version ki dikkat hoti hain. AMD, Intel Arc aur Apple Silicon bhi supported hain, par unke steps alag hain.</p>
+
+      <figure>
+      <img src="../img/posts/comfyui-install-gpu-hindi.jpg" alt="ComfyUI local install — laptop par node graph aur GPU card, local AI image generation ka setup" loading="lazy" decoding="async">
+      <figcaption>Local setup ka core yahi hai — ek GPU, ek Python environment aur ComfyUI ka folder. Baaki sab uske upar chadhta hai</figcaption>
+      </figure>
+
+      <h2>Local install: teen raste aur step-by-step commands</h2>
+
+      <h3>1. Comfy Desktop — sabse aasan (Windows aur macOS)</h3>
+
+      <p>comfy.org se desktop app download karo, installer chalao, aur bas. Ye stable release par banta hai, isliye bilkul latest features kabhi-kabhi thoda late aate hain. Agar aapka kaam "bas chalu ho jaye" hai, to yahin se shuru karo.</p>
+
+      <h3>2. Windows Portable — bina Python setup</h3>
+
+      <p>Ye ek zip hai jo apne andar Python aur saari dependencies le kar aati hai. Extract karo, aur NVIDIA GPU ke liye <code>run_nvidia_gpu.bat</code> par double click karo. Iska fayda — system Python se koi takkar nahi, aur latest commits turant milte hain. Nuksan — har update par naya package, aur disk me 10GB se zyada jagah.</p>
+
+      <h3>3. Manual install — Linux aur poore control ke liye</h3>
+
+      <p>Yahi tareeka main use karta hoon, kyunki isme main jaanta hoon ki kaun sa package kahan hai. NVIDIA ke liye pehle CUDA wala PyTorch, phir ComfyUI:</p>
+
+      <pre><code>pip install torch torchvision torchaudio --extra-index-url https://download.pytorch.org/whl/cu130
+
+      git clone https://github.com/Comfy-Org/ComfyUI.git
+      cd ComfyUI
+      pip install -r requirements.txt
+      python main.py</code></pre>
+
+      <p>Virtual environment banana behtar hai — <code>python -m venv venv</code> aur phir activate — warna system ke doosre Python projects toot sakte hain. Start hone ke baad terminal me link aata hai: <code>http://127.0.0.1:8188</code>. Browser me wahi kholo.</p>
+
+      <p>Sirf apne computer par chalane ke liye ye default theek hai. Agar aap same Wi-Fi par phone se kholna chahte ho, to <code>python main.py --listen</code> chalao — par yaad rakho, us port par network ka koi bhi insaan pahunch sakta hai, isliye public Wi-Fi par ye mat karo.</p>
+
+      <p>Ek salah jo README khud deta hai: performance ke naam par random flags mat lagao. Log aksar YouTube se <code>--highvram</code>, <code>--force-fp16</code> jaise flags copy karte hain, aur unka ulta asar hota hai. Default settings hi zyadatar cases me best hain.</p>
+
+      <h2>Pehli baar kholne par: canvas, nodes aur queue ka tour</h2>
+
+      <p>Canvas par jo default graph dikhta hai, wo ek poori image banane ki recipe hai — saat nodes, saat kaam. Har node ka apna input (left side ke dots) aur output (right side ka dot) hota hai. Output dot se drag karke doosre node ke input par chhodo, aur connection ban jata hai. Galat connection ho to line par click karke delete karo.</p>
+
+      <ul>
+        <li><strong>Canvas:</strong> nodes yahan rakhe jate hain. Mouse wheel se zoom, khaali jagah par drag se poora graph move.</li>
+        <li><strong>Node library:</strong> left sidebar me search — "load", "sampler", "upscale" likho aur node canvas par drag karo.</li>
+        <li><strong>Queue panel:</strong> right side me pending aur running jobs. Ek baar me ek image banti hai, baaki line me wait karti hain.</li>
+        <li><strong>Queue / Run button:</strong> top par. "Queue" current settings ke saath job daalta hai, "Queue (Front)" line me sabse aage.</li>
+        <li><strong>Output:</strong> image seedha <code>ComfyUI/output/</code> folder me save hoti hai, aur browser me preview dikhti hai. History panel se purani images dobara khul jati hain.</li>
+      </ul>
+
+      <p>Ek kaam ka shortcut — ComfyUI se bani koi bhi image canvas par drag karo, aur poora workflow wapas aa jata hai, seed ke saath. Ye feature naye logon ko sabse zyada pasand aata hai, kyunki kisi ki banayi image se aap seekh sakte ho ki usne kya settings use ki.</p>
+
+      <h3>Model kahan rakhein</h3>
+
+      <p>Model file <code>ComfyUI/models/checkpoints/</code> folder me jati hai. VAE <code>models/vae/</code>, LoRA <code>models/loras/</code>, upscaler <code>models/upscale_models/</code> me. File <code>.safetensors</code> ho to best — ye format unsafe pickle load nahi karta, isliye internet se aaye model ke liye yahi chuno.</p>
+
+      <p>Copy karne ke baad ComfyUI me <code>R</code> dabao (ya page refresh karo), warna node ki list me naya model nahi dikhega. Agar model kisi doosri drive par hai, to <code>extra_model_paths.yaml.example</code> ko copy karke apne path daal do — poora folder move karne ki zarurat nahi.</p>
+
+      <h2>Ready workflow: ek JSON jo seedha chal jata hai</h2>
+
+      <p>ComfyUI do format me workflow samajhta hai. UI format wo hai jo aap canvas par dekhte ho (nodes, positions, links) — ise file me save karke drag-drop kar sakte ho. API format chhota hota hai: sirf node id, class aur inputs. Neeche API format wala JSON hai, jo seedha server ko bheja ja sakta hai. Isme SDXL ka standard text-to-image graph hai — model load, prompt, negative prompt, khaali canvas, sampler, decode, save.</p>
+
+      <pre><code>{
+        "prompt": {
+          "4": {
+            "class_type": "CheckpointLoaderSimple",
+            "inputs": { "ckpt_name": "sd_xl_base_1.0.safetensors" }
+          },
+          "5": {
+            "class_type": "EmptyLatentImage",
+            "inputs": { "width": 1024, "height": 1024, "batch_size": 1 }
+          },
+          "6": {
+            "class_type": "CLIPTextEncode",
+            "inputs": {
+              "text": "a cozy mountain cabin at dusk, warm light in the windows, snow covered pines, soft cinematic light, highly detailed",
+              "clip": ["4", 1]
+            }
+          },
+          "7": {
+            "class_type": "CLIPTextEncode",
+            "inputs": {
+              "text": "blurry, low quality, watermark, text, extra fingers, distorted",
+              "clip": ["4", 1]
+            }
+          },
+          "3": {
+            "class_type": "KSampler",
+            "inputs": {
+              "seed": 42,
+              "steps": 25,
+              "cfg": 7.0,
+              "sampler_name": "euler",
+              "scheduler": "normal",
+              "denoise": 1.0,
+              "model": ["4", 0],
+              "positive": ["6", 0],
+              "negative": ["7", 0],
+              "latent_image": ["5", 0]
+            }
+          },
+          "8": {
+            "class_type": "VAEDecode",
+            "inputs": { "samples": ["3", 0], "vae": ["4", 2] }
+          },
+          "9": {
+            "class_type": "SaveImage",
+            "inputs": { "filename_prefix": "comfyui-pehli-image", "images": ["8", 0] }
+          }
+        }
+      }</code></pre>
+
+      <p>Ise <code>workflow.json</code> naam se save karo, ComfyUI chalu rakho, aur terminal se bhejo:</p>
+
+      <pre><code>curl -X POST http://127.0.0.1:8188/prompt \
+        -H "Content-Type: application/json" \
+        -d @workflow.json</code></pre>
+
+      <p>Response me ek <code>prompt_id</code> milega. Image banne ke baad wo <code>output/</code> folder me <code>comfyui-pehli-image_00001_.png</code> ke naam se hogi. Har node ka kaam samajhna zaroori hai, warna JSON sirf jaadu lagta hai:</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Node</th>
+            <th>Kaam</th>
+            <th>Kya badal sakte ho</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>CheckpointLoaderSimple</td>
+            <td>Model, CLIP aur VAE load karta hai</td>
+            <td><code>ckpt_name</code> — apni file ka naam</td>
+          </tr>
+          <tr>
+            <td>EmptyLatentImage</td>
+            <td>Khaali canvas banata hai</td>
+            <td>Width, height, batch</td>
+          </tr>
+          <tr>
+            <td>CLIPTextEncode (do baar)</td>
+            <td>Prompt ko model ki bhasha me badalta hai</td>
+            <td>Positive aur negative text</td>
+          </tr>
+          <tr>
+            <td>KSampler</td>
+            <td>Noise se image banata hai</td>
+            <td>Seed, steps, CFG, sampler</td>
+          </tr>
+          <tr>
+            <td>VAEDecode</td>
+            <td>Latent ko asli pixels me badalta hai</td>
+            <td>VAE (checkpoint ka default theek hai)</td>
+          </tr>
+          <tr>
+            <td>SaveImage</td>
+            <td>PNG output folder me likhta hai</td>
+            <td>File prefix</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>Do baatein dhyan me rakho. Pehli — <code>ckpt_name</code> me wahi naam likho jo aapki file ka hai, warna error aayega "Value not in list". Doosri — agar aap canvas par kaam karna chahte ho, to is JSON ko drag mat karo (wo API format hai, UI use nahi karta). Canvas se aisa JSON nikalne ke liye Workflow menu me "Export (API)" hota hai; aur default workflow jo pehle se khula aata hai, wo isi graph ka UI version hai.</p>
+
+      <h2>Pehli image: 6 steps me prompt se PNG tak</h2>
+
+      <p>Ab wahi kaam UI se karte hain, kyunki shuruat me visual feedback zaroori hai. Neeche ke chhah steps follow karo — har step ka ek clear output hai.</p>
+
+      <ol>
+        <li><strong>Model chuno.</strong> Checkpoint node ke dropdown me apni downloaded file chuno. List khaali ho to file galat folder me hai ya refresh nahi hua.</li>
+        <li><strong>Prompt likho.</strong> Positive prompt wale node me apna scene likho. Pehli baar 15–25 shabd kaafi hain — subject, jagah, light, style.</li>
+        <li><strong>Negative prompt chhodo.</strong> Default wala hi theek hai. Naye log yahan 50 shabd daal dete hain aur image kharab ho jati hai.</li>
+        <li><strong>Size set karo.</strong> SDXL ke liye 1024x1024, SD 1.5 ke liye 512x512. Isse zyada dena sirf VRAM khata hai, detail nahi badhti.</li>
+        <li><strong>Queue dabao.</strong> Progress bar chalega. 8GB card par 1024px ki SDXL image 20–40 second me ban jati hai.</li>
+        <li><strong>Output dekho.</strong> Image preview me khulti hai aur <code>output/</code> folder me save hoti hai. Pasand na aaye to seed badal kar dobara queue karo.</li>
+      </ol>
+
+      <h3>Settings ka matlab — ek line me</h3>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Setting</th>
+            <th>Default</th>
+            <th>Matlab</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Seed</td>
+            <td>42 ya random</td>
+            <td>Same seed + same settings = same image</td>
+          </tr>
+          <tr>
+            <td>Steps</td>
+            <td>20–30</td>
+            <td>Zyada steps = zyada detail, par 30 ke baad fayda kam</td>
+          </tr>
+          <tr>
+            <td>CFG</td>
+            <td>6–8</td>
+            <td>Prompt ko kitni sakhti se follow kare; 12+ par colors jal jate hain</td>
+          </tr>
+          <tr>
+            <td>Sampler</td>
+            <td>euler / dpmpp_2m</td>
+            <td>Image banane ka tareeka; beginner ke liye euler kaafi hai</td>
+          </tr>
+          <tr>
+            <td>Denoise</td>
+            <td>1.0</td>
+            <td>Text-to-image me 1.0 hi rehta hai; img2img me 0.4–0.7</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Teen prompts jo turant kaam karte hain</h3>
+
+      <p>Prompt ko scene ki tarah likho, label ki tarah nahi. "Beautiful image" kuch nahi karta; "ek chhoti chai ki dukan, subah ki dhoop, bhaap, shallow depth of field" kaam karta hai.</p>
+
+      <ul>
+        <li><strong>Portrait:</strong> "close-up portrait of an elderly Indian farmer, weathered face, warm evening light, 85mm lens, shallow depth of field, natural skin texture"</li>
+        <li><strong>Product:</strong> "matte black wireless earbuds on a dark stone surface, single soft key light, subtle reflection, minimal composition, high detail"</li>
+        <li><strong>Blog hero:</strong> "abstract dark navy background with glowing cyan and violet node graph, glass cubes connected by light lines, clean space on the left for text"</li>
+      </ul>
+
+      <h3>Meri pehli image: 22 minute aur ek OOM</h3>
+
+      <p>Maine pehli image 6GB wale laptop par banayi thi. 1024x1024 par seedha "CUDA out of memory" aaya, aur maine socha card chhota hai. Asli wajah alag thi — Chrome ke 30 tabs aur ek background game ne 2GB VRAM khud le liya tha. Browser band kiya, resolution 768x768 kiya, aur image 30 second me ban gayi.</p>
+
+      <p>Us din do cheezein samajh aayi jo kisi tutorial me itni seedhi nahi milti. Pehli — VRAM sirf model nahi khata, poora system khata hai; task manager me GPU memory dekhna aadat bana lo. Doosri — resolution se zyada farq "kaun sa model" aur "kitne steps" se padta hai. Aaj main naye logon ko kehta hoon: pehle 768px par ek achi image banao, phir upscale karo. Seedha 1024 ya 2048 par jaana sabse aam shuruaati galti hai.</p>
+
+      <h2>Jab image na bane: 6 common errors aur unka fix</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Error / dikkat</th>
+            <th>Asli wajah</th>
+            <th>Fix</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>CUDA out of memory</td>
+            <td>VRAM kam pad gaya</td>
+            <td>Resolution ya batch ghatao, browser band karo, chhota model lo</td>
+          </tr>
+          <tr>
+            <td>Value not in list: ckpt_name</td>
+            <td>Model file missing ya galat folder</td>
+            <td>File <code>models/checkpoints/</code> me rakho, phir <code>R</code> dabao</td>
+          </tr>
+          <tr>
+            <td>Node red / "missing node"</td>
+            <td>Workflow kisi custom node ka hai jo install nahi</td>
+            <td>ComfyUI-Manager se wahi node install karo, phir reload</td>
+          </tr>
+          <tr>
+            <td>Kaali ya grey image</td>
+            <td>VAE mismatch ya steps 0</td>
+            <td>VAE decode node me checkpoint ka VAE chuno, steps 20+ karo</td>
+          </tr>
+          <tr>
+            <td>Page nahi khul raha</td>
+            <td>Galat port ya server band</td>
+            <td><code>http://127.0.0.1:8188</code> try karo, terminal me server chal raha ho</td>
+          </tr>
+          <tr>
+            <td>Sab kuch bahut slow</td>
+            <td>CPU par chal raha hai</td>
+            <td>Terminal me "Using device: cuda" check karo; nahi likha to PyTorch CUDA build install karo</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>Debugging ka sabse seedha tareeka — terminal window ko band mat karo. Wahan har step ka time likha aata hai ("Prompt executed in 12.4 seconds") aur asli error bhi wahin dikhta hai. Browser me sirf laal border dikhta hai; kahani terminal me hoti hai.</p>
+
+      <p>Aage ka raasta: yahan se aap LoRA, img2img, inpainting aur upscaling add kar sakte ho — graph me nodes badhte jate hain, engine wahi rehta hai. Prompt likhne ki gehraai chahiye to <a href="/posts/ai-image-generation-hindi-guide.html">AI image generation guide</a> padho, jahan prompt ke hisse aur poster workflow detail me hain. Apne server par AI chalane ka bada plan ho to <a href="/posts/private-llm-enterprise-self-host-guide.html">private LLM self-host guide</a> me GPU planning ka hisaab hai. Aur Python environment me comfortable hona ho to <a href="/posts/python-seekhne-ka-roadmap-hindi.html">Python roadmap</a> se shuru karo — ComfyUI ke custom nodes isi bhasha me likhe jate hain.</p>
+
+      <h2>अक्सर पूछे जाने वाले सवाल</h2>
+
+      <h3>Kya ComfyUI bilkul free hai?</h3>
+
+      <p>Software free hai aur GPL-3.0 license ke saath aata hai. Kharch GPU aur bijli ka hai. Model files alag-alag license ke hote hain — commercial use se pehle us model ka license padho.</p>
+
+      <h3>Kitna VRAM zaroori hai?</h3>
+
+      <p>4GB par SD 1.5 chal jata hai, 8GB par SDXL aaram se, aur 12GB+ par quantized Flux ya chhoti video. VRAM se zyada farq is baat ka padta hai ki aap kaun sa model chala rahe ho.</p>
+
+      <h3>Kya laptop par chalega?</h3>
+
+      <p>Haan. NVIDIA wala gaming laptop sabse aasan hai. Apple Silicon Mac par bhi chalta hai (Desktop app se), aur AMD/Intel GPU ke liye alag install steps hain. Sirf CPU par bhi chalega, par 10–20 guna slow.</p>
+
+      <h3>Kya ComfyUI ke liye internet chahiye?</h3>
+
+      <p>Install aur model download ke liye haan. Uske baad poora kaam offline hota hai — core khud se kuch download nahi karta. <code>--offline</code> flag se paid API nodes bhi band ho jate hain.</p>
+
+      <h3>Hindi prompt likh sakte hain?</h3>
+
+      <p>SDXL aur Flux jaise models English prompt par best kaam karte hain, kyunki training data English me tha. Hindi ya Hinglish ke liye Qwen Image jaise multilingual models behtar hain — warna prompt English me likho aur result par focus karo.</p>
+
+      <h2>स्रोत</h2>
+
+      <ul>
+        <li><a href="https://github.com/Comfy-Org/ComfyUI" rel="nofollow noopener" target="_blank">Comfy-Org/ComfyUI — features, system requirements aur install commands</a></li>
+        <li><a href="https://docs.comfy.org/installation" rel="nofollow noopener" target="_blank">ComfyUI docs — installation aur supported hardware</a></li>
+      </ul>
+    </article>
+    <div class="post-foot">
+      <a href="../index.html#latest">&larr; Back to all posts</a>
+    </div>
+  </div>
+</main>
+<footer class="site-foot">
+  <div class="wrap">&copy; 2026 VK Tech Learn &middot; All rights reserved &middot; <a href="../index.html">vktechlearn</a></div>
+</footer>
+<script>
+  (function () {
+    try {
+      var m = /[/]posts[/]([a-z0-9-]+)[.]html$/i.exec(location.pathname);
+      if (!m) return;
+      var slug = m[1];
+      var key = "vk-post-views";
+      var seen = "vk-viewed:" + slug;
+      if (sessionStorage.getItem(seen)) return;
+      var map = JSON.parse(localStorage.getItem(key) || "{}");
+      map[slug] = (map[slug] || 0) + 1;
+      localStorage.setItem(key, JSON.stringify(map));
+      sessionStorage.setItem(seen, "1");
+      fetch("https://vktechlearn-views-api-ptsde1-preview.freebuff.site/api/view", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ slug: slug }),
+        keepalive: true
+      }).catch(function () {});
+    } catch (e) {}
+  })();
+</script>
+</body>
+</html>

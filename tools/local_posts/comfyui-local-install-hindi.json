@@ -1,0 +1,15 @@
+{
+  "slug": "comfyui-local-install-hindi",
+  "title": "ComfyUI Kya Hai? Local Install aur Pehli AI Image Guide",
+  "description": "ComfyUI local install Hinglish me: GPU kitna chahiye, model kahan rakhein, ready workflow JSON, pehli image ke sahi settings aur 6 common errors ka aasan fix.",
+  "published": "2026-11-30T12:30:00+05:30",
+  "labels": [
+    "AI",
+    "Tools",
+    "Guide"
+  ],
+  "hero": "img/posts/comfyui-hero-hindi.jpg",
+  "hero_width": 1392,
+  "hero_height": 752,
+  "hero_caption": "ComfyUI me image ek node graph se banti hai — model, prompt, sampler aur output, sab alag nodes me judte hain"
+}
