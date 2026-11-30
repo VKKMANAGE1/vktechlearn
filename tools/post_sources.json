@@ -1918,6 +1918,10 @@
     ],
     "related": [
       {
+        "slug": "comfyui-local-install-hindi",
+        "title": "ComfyUI Kya Hai? Local Install aur Pehli AI Image Guide"
+      },
+      {
         "slug": "pandas-llm-data-analysis-hindi",
         "title": "Pandas + LLM se Data Analysis: Practical Workflow Guide"
       },
@@ -2755,6 +2759,10 @@
   },
   "python-seekhne-ka-roadmap-hindi": {
     "related": [
+      {
+        "slug": "comfyui-local-install-hindi",
+        "title": "ComfyUI Kya Hai? Local Install aur Pehli AI Image Guide"
+      },
       {
         "slug": "build-your-own-x-hindi-guide",
         "title": "Build Your Own X: Apna Database, Browser aur AI Khud Banayein"
