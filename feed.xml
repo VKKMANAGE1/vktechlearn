@@ -50,11 +50,11 @@
       <description>AI इमेज जनरेशन का प्रैक्टिकल गाइड: प्रॉम्प्ट के पाँच हिस्से, सही टूल का चुनाव, पोस्टर का 7-स्टेप वर्कफ़्लो, टेक्स्ट और licensing की दिक्कतें, असली तजुर्बा।</description>
     </item>
     <item>
-      <title>Pandas + LLM se Data Analysis: Practical Workflow Guide</title>
+      <title>Pandas + LLM से Data Analysis: Practical Workflow Guide</title>
       <link>https://vktechlearn.site/posts/pandas-llm-data-analysis-hindi.html</link>
       <guid isPermaLink="true">https://vktechlearn.site/posts/pandas-llm-data-analysis-hindi.html</guid>
       <pubDate>Fri, 27 Nov 2026 22:30:00 +0530</pubDate>
-      <description>Pandas aur LLM se data analysis ka practical workflow: cleaning, groupby, LLM se code aur summary, number verification aur report kaise banayein bina galti.</description>
+      <description>Pandas और LLM से data analysis का practical workflow: data cleaning, groupby, LLM से code और summary, number verification और report — आसान हिंदी guide।</description>
     </item>
     <item>
       <title>AI Chatbot कैसे बनाएँ: No-Code से API तक पूरी Practical Guide</title>
@@ -99,11 +99,11 @@
       <description>Transformer architecture कैसे काम करती है — attention, query-key-value, multi-head और positional encoding, आसान उदाहरण के साथ हिंदी में समझाया गया है।</description>
     </item>
     <item>
-      <title>Neural Network Kya Hai? Layer, Weight aur Training Guide</title>
+      <title>Neural Network क्या है? Layer, Weight और Training की पूरी Guide</title>
       <link>https://vktechlearn.site/posts/neural-network-kya-hai-hindi.html</link>
       <guid isPermaLink="true">https://vktechlearn.site/posts/neural-network-kya-hai-hindi.html</guid>
       <pubDate>Fri, 27 Nov 2026 21:00:00 +0530</pubDate>
-      <description>Neural network kya hai, neuron ke andar weight aur bias ka kaam, layers, training loop, overfitting aur kab zaroorat nahi — seedhi aur saaf Hinglish guide.</description>
+      <description>Neural network क्या है, neuron में weight और bias का काम, layers, training loop, overfitting और कब ज़रूरत नहीं — शुरुआत से समझने वाली आसान हिंदी guide।</description>
     </item>
     <item>
       <title>Monitoring aur Logging: Production Me Kya Napein</title>

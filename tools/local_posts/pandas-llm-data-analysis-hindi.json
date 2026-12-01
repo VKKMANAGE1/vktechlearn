@@ -1,7 +1,7 @@
 {
   "slug": "pandas-llm-data-analysis-hindi",
-  "title": "Pandas + LLM se Data Analysis: Practical Workflow Guide",
-  "description": "Pandas aur LLM se data analysis ka practical workflow: cleaning, groupby, LLM se code aur summary, number verification aur report kaise banayein bina galti.",
+  "title": "Pandas + LLM से Data Analysis: Practical Workflow Guide",
+  "description": "Pandas और LLM से data analysis का practical workflow: data cleaning, groupby, LLM से code और summary, number verification और report — आसान हिंदी guide।",
   "published": "2026-11-27T22:30:00+05:30",
   "labels": [
     "AI",
@@ -11,5 +11,5 @@
   "hero": "img/posts/pandas-llm-hero-hindi.jpg",
   "hero_width": 1392,
   "hero_height": 752,
-  "hero_caption": "LLM se analysis tez hoti hai, par har number ka source pandas ka output hona chahiye"
+  "hero_caption": "LLM से analysis तेज़ होती है, पर हर number का source pandas का output होना चाहिए"
 }

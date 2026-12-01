@@ -1,136 +1,136 @@
-<p>“Neural network” naam sun kar lagta hai andar koi dimaag baitha hai jo soch raha hai। Asliyat isse zyada boring aur isse zyada sundar dono hai — andar sirf numbers ka ek lamba silsila hai, jisme har number ko thoda-thoda adjust kiya jata hai jab tak output theek na aane lage. Jo cheez ise khaas banati hai, woh hai <strong>galti se seekhne ka tarika</strong>: har prediction ke baad model ko bataya jata hai ki woh kitna galat tha, aur woh apne andar ke numbers ko us galti ke hisaab se badalta hai.</p>
+<p>“Neural network” नाम सुन कर लगता है अंदर कोई दिमाग़ बैठा है जो सोच रहा है। असलियत इससे ज़्यादा boring और इससे ज़्यादा सुंदर दोनों है — अंदर सिर्फ़ numbers का एक लंबा सिलसिला है, जिसमें हर number को थोड़ा-थोड़ा adjust किया जाता है जब तक output ठीक न आने लगे। जो चीज़ इसे ख़ास बनाती है, वो है <strong>गलती से सीखने का तरीका</strong>: हर prediction के बाद model को बताया जाता है कि वो कितना गलत था, और वो अपने अंदर के numbers को उस गलती के हिसाब से बदलता है।</p>
 
-<p>Is guide me main neural network ko bilkul shuru se kholunga — ek neuron ke andar kya hota hai, layer ka matlab, weight aur bias ka role, training loop ke chaar step, overfitting kyun hoti hai aur uske practical ilaaj, aur sabse zaroori baat: kab aapko neural network ki zaroorat hi nahi hai. Ye samajhna isliye zaroori hai ki aaj har “AI” product ke peeche lagbhag yahi cheez hoti hai, chahe woh chat model ho ya photo me chehra pehchanne wala filter.</p>
+<p>इस guide में मैं neural network को बिलकुल शुरू से खोलूँगा — एक neuron के अंदर क्या होता है, layer का मतलब, weight और bias का role, training loop के चार step, overfitting क्यों होती है और उसके practical इलाज, और सबसे ज़रूरी बात: कब आपको neural network की ज़रूरत ही नहीं है। ये समझना इसलिए ज़रूरी है कि आज हर “AI” product के पीछे लगभग यही चीज़ होती है, चाहे वो chat model हो या photo में चेहरा पहचानने वाला filter।</p>
 
-<p><strong>Chhota jawab:</strong> Neural network numbers ka ek layered structure hai jo input leta hai, har layer me un numbers ko weight ke saath jodta hai, ek non-linear function se guzarta hai, aur aakhir me output deta hai. Training ka matlab hai hazaaron examples par output ko sahi answer se compare karna, galti (loss) naapna, aur backpropagation se har weight ko thoda adjust karna — yahi cycle lakhon baar chalta hai.</p>
+<p><strong>छोटा जवाब:</strong> Neural network numbers का एक layered structure है जो input लेता है, हर layer में उन numbers को weight के साथ जोड़ता है, एक non-linear function से गुज़रता है, और आख़िर में output देता है। Training का मतलब है हज़ारों examples पर output को सही answer से compare करना, गलती (loss) नापना, और backpropagation से हर weight को थोड़ा adjust करना — यही cycle लाखों बार चलता है।</p>
 
-<h2>Neural network kya hai — ek line se shuru</h2>
+<h2>Neural network क्या है — एक line से शुरू</h2>
 
-<p>Ek neural network ek function hai. Aap usme kuch input daalte hain — jaise ghar ka area, kamre, location — aur woh ek output deta hai, jaise ghar ka price. Function ke andar jo numbers fix nahi hote, unhe <strong>parameters</strong> ya weights kehte hain. Training ka poora maksad sirf itna hai ki un numbers ka aisa set mile jisme galti sabse kam ho.</p>
+<p>एक neural network एक function है। आप उसमें कुछ input डालते हैं — जैसे घर का area, कमरे, location — और वो एक output देता है, जैसे घर का price। Function के अंदर जो numbers fix नहीं होते, उन्हें <strong>parameters</strong> या weights कहते हैं। Training का पूरा मक़सद सिर्फ़ इतना है कि उन numbers का ऐसा set मिले जिसमें गलती सबसे कम हो।</p>
 
-<p>Ise aise samjhein: aapke paas ek recipe hai jisme masalon ki matra likhi hai, par woh matra galat hai. Aap dish banate hain, chakhte hain, “namak kam hai” kehte hain, aur agli baar namak thoda badha dete hain. Neural network bilkul yahi karta hai — bas hazaaron masale ek saath, aur chakhne ka kaam ek loss function karta hai.</p>
+<p>इसे ऐसे समझें: आपके पास एक recipe है जिसमें मसालों की मात्रा लिखी है, पर वो मात्रा गलत है। आप dish बनाते हैं, चखते हैं, “नमक कम है” कहते हैं, और अगली बार नमक थोड़ा बढ़ा देते हैं। Neural network बिलकुल यही करता है — बस हज़ारों मसाले एक साथ, और चखने का काम एक loss function करता है।</p>
 
-<p>Ek baat shuru me hi saaf kar lein: neural network “samajhta” nahi hai. Woh pattern pakadta hai. Agar aapke training data me kutta hamesha ghaas par hi dikha hai, to model ghaas ko kutta samajh sakta hai. Isi wajah se data ki quality aur variety itni important hai — aur isi se aage hallucination aur bias wale mudde nikalte hain.</p>
+<p>एक बात शुरू में ही साफ़ कर लें: neural network “समझता” नहीं है। वो pattern पकड़ता है। अगर आपके training data में कुत्ता हमेशा घास पर ही दिखा है, तो model घास को कुत्ता समझ सकता है। इसी वजह से data की quality और variety इतनी important है — और इसी से आगे hallucination और bias वाले मुद्दे निकलते हैं।</p>
 
-<h2>Ek neuron ke andar kya hota hai</h2>
+<h2>एक neuron के अंदर क्या होता है</h2>
 
-<p>Sabse chhoti iकाई neuron hai. Uske andar teen cheezein hoti hain: input, weight, aur ek activation function. Formula ek line ka hai — har input ko uske weight se guna karo, sab jodo, bias jodo, aur result ko activation function se guzaro.</p>
+<p>सबसे छोटी इकाई neuron है। उसके अंदर तीन चीज़ें होती हैं: input, weight, और एक activation function। Formula एक line का है — हर input को उसके weight से गुणा करो, सब जोड़ो, bias जोड़ो, और result को activation function से गुज़ारो।</p>
 
 <pre><code>z = (x1 * w1) + (x2 * w2) + ... + b
 a = activation(z)</code></pre>
 
-<p><strong>Weight</strong> batata hai ki kis input ko kitni ahmiyat deni hai. Ghar ke price me area ka weight zyada ho sakta hai aur paint colour ka kam. <strong>Bias</strong> ek chhota offset hai jo model ko shift karne deta hai — jaise “is area me price thoda upar hi rehta hai”. <strong>Activation function</strong> woh mod hai jahan se seedhi line toot kar mud jaati hai; iske bina sau layers bhi ek hi seedhi line ke barabar hote hain.</p>
+<p><strong>Weight</strong> बताता है कि किस input को कितनी अहमियत देनी है। घर के price में area का weight ज़्यादा हो सकता है और paint colour का कम। <strong>Bias</strong> एक छोटा offset है जो model को shift करने देता है — जैसे “इस area में price थोड़ा ऊपर ही रहता है”। <strong>Activation function</strong> वो मोड़ है जहाँ से सीधी line टूट कर मुड़ जाती है; इसके बिना सौ layers भी एक ही सीधी line के बराबर होते हैं।</p>
 
-<p>Sabse aam activation hai ReLU — “agar negative hai to zero, warna jaisa hai waisa”. Simple lagta hai, par yahi chhoti si mudan model ko complex pattern seekhne deti hai. Output layer par kaam ke hisaab se alag function lagta hai: classification me softmax (probability), regression me seedha number.</p>
+<p>सबसे आम activation है ReLU — “अगर negative है तो zero, वरना जैसा है वैसा”। Simple लगता है, पर यही छोटी सी मोड़ model को complex pattern सीखने देती है। Output layer पर काम के हिसाब से अलग function लगता है: classification में softmax (probability), regression में सीधा number।</p>
 
 <figure>
-<img src="../img/posts/neural-network-layers-hindi.jpg" alt="Neural network ki layers — input, hidden aur output layer ka kaam" width="1392" height="752" loading="lazy" decoding="async">
-<figcaption>Input layer data leti hai, hidden layers pattern banati hain, output layer jawab deti hai</figcaption>
+<img src="../img/posts/neural-network-layers-hindi.jpg" alt="Neural network की layers — input, hidden और output layer का काम" width="1392" height="752" loading="lazy" decoding="async">
+<figcaption>Input layer data लेती है, hidden layers pattern बनाती हैं, output layer जवाब देती है</figcaption>
 </figure>
 
-<h2>Layers: input, hidden aur output</h2>
+<h2>Layers: input, hidden और output</h2>
 
-<p><strong>Input layer</strong> koi calculation nahi karti — woh sirf data ko andar le jaati hai. Ek image ke liye har pixel ek number hota hai, ek sentence ke liye har token. <strong>Hidden layers</strong> asli kaam karti hain: pehli layer chhote pattern pakadti hai (kinare, brightness), aage ki layers unhe jodkar bade pattern banati hain (aankh, kaan, poora chehra). <strong>Output layer</strong> aakhir me faisla deti hai — “billi 92%, kutta 8%”.</p>
+<p><strong>Input layer</strong> कोई calculation नहीं करती — वो सिर्फ़ data को अंदर ले जाती है। एक image के लिए हर pixel एक number होता है, एक sentence के लिए हर token। <strong>Hidden layers</strong> असली काम करती हैं: पहली layer छोटे pattern पकड़ती है (किनारे, brightness), आगे की layers उन्हें जोड़कर बड़े pattern बनाती हैं (आँख, कान, पूरा चेहरा)। <strong>Output layer</strong> आख़िर में फ़ैसला देती है — “बिल्ली 92%, कुत्ता 8%”।</p>
 
-<p>“Deep” learning ka matlab bas yahi hai ki hidden layers kai hain. 2012 ke baad jo kranti aayi, woh naye math se nahi — teen cheezon se aayi: GPU par sasta compute, bada data (ImageNet jaisa), aur aise tricks jo gehri layers ko train hone dete hain. Yahi wajah hai ki purane neural network aur aaj ke model ka basic math ek hi hai.</p>
+<p>“Deep” learning का मतलब बस यही है कि hidden layers कई हैं। 2012 के बाद जो क्रांति आई, वो नए math से नहीं — तीन चीज़ों से आई: GPU पर सस्ता compute, बड़ा data (ImageNet जैसा), और ऐसे tricks जो गहरी layers को train होने देते हैं। यही वजह है कि पुराने neural network और आज के model का basic math एक ही है।</p>
 
-<p>Layer count badhane se model zyada complex pattern seekh sakta hai, par saath me overfit hone ka khatra bhi badhta hai aur training slow hoti hai. Isliye “jitni gehri, utni acchi” galat soch hai. Chhoti tabular problem par 2–3 layer ka network bade transformer se behtar aur sasta nikal sakta hai.</p>
+<p>Layer count बढ़ाने से model ज़्यादा complex pattern सीख सकता है, पर साथ में overfit होने का ख़तरा भी बढ़ता है और training slow होती है। इसलिए “जितनी गहरी, उतनी अच्छी” गलत सोच है। छोटी tabular problem पर 2–3 layer का network बड़े transformer से बेहतर और सस्ता निकल सकता है।</p>
 
-<h2>Training kaise hoti hai — loss se gradient tak</h2>
+<h2>Training कैसे होती है — loss से gradient तक</h2>
 
-<p>Training ka poora cycle chaar step ka hai, aur yahi neural network ka dil hai. Ise samajh liya to baaki sab aasan ho jata hai.</p>
+<p>Training का पूरा cycle चार step का है, और यही neural network का दिल है। इसे समझ लिया तो बाकी सब आसान हो जाता है।</p>
 
 <figure>
-<img src="../img/posts/neural-network-training-hindi.jpg" alt="Neural network training loop — forward pass, loss, backpropagation aur weight update" width="1392" height="752" loading="lazy" decoding="async">
-<figcaption>Chaar step, lakhon baar — yahi loop model ko “seekhne” wala bana deta hai</figcaption>
+<img src="../img/posts/neural-network-training-hindi.jpg" alt="Neural network training loop — forward pass, loss, backpropagation और weight update" width="1392" height="752" loading="lazy" decoding="async">
+<figcaption>चार step, लाखों बार — यही loop model को “सीखने” वाला बना देता है</figcaption>
 </figure>
 
 <ol>
-<li><strong>Forward pass.</strong> Input ko network se guzara jata hai aur prediction nikalti hai. Shuru me weights random hote hain, isliye prediction bakwas hoti hai — aur yahi theek hai.</li>
-<li><strong>Loss.</strong> Prediction ko sahi answer se compare karke ek number nikala jata hai. Classification me cross-entropy, regression me mean squared error aam hai.</li>
-<li><strong>Backpropagation.</strong> Loss ko peeche ki taraf bhej kar har weight ka hissa nikala jata hai — “is galti me tumhari kitni bhool thi”. Iske liye chain rule lagta hai, aur framework yeh kaam khud karta hai.</li>
-<li><strong>Update.</strong> Ek optimizer (SGD ya Adam) har weight ko gradient ke ulti direction me thoda sa badalta hai. Learning rate batata hai ki kitna bada kadam lena hai.</li>
+<li><strong>Forward pass.</strong> Input को network से गुज़ारा जाता है और prediction निकलती है। शुरू में weights random होते हैं, इसलिए prediction बकवास होती है — और यही ठीक है।</li>
+<li><strong>Loss.</strong> Prediction को सही answer से compare करके एक number निकाला जाता है। Classification में cross-entropy, regression में mean squared error आम है।</li>
+<li><strong>Backpropagation.</strong> Loss को पीछे की तरफ़ भेज कर हर weight का हिस्सा निकाला जाता है — “इस गलती में तुम्हारी कितनी भूल थी”। इसके लिए chain rule लगता है, और framework ये काम खुद करता है।</li>
+<li><strong>Update.</strong> एक optimizer (SGD या Adam) हर weight को gradient की उल्टी direction में थोड़ा सा बदलता है। Learning rate बताता है कि कितना बड़ा कदम लेना है।</li>
 </ol>
 
-<p>Yeh poora cycle ek <em>batch</em> par chalta hai, phir agle batch par. Poore dataset par ek chakkar ko <em>epoch</em> kehte hain; aam taur par 10 se 100 epoch chalte hain. Beech me validation data par loss dekha jata hai — agar training loss gir raha hai par validation loss badh raha hai, to model rat raha hai, seekh nahi raha.</p>
+<p>ये पूरा cycle एक <em>batch</em> पर चलता है, फिर अगले batch पर। पूरे dataset पर एक चक्कर को <em>epoch</em> कहते हैं; आम तौर पर 10 से 100 epoch चलते हैं। बीच में validation data पर loss देखा जाता है — अगर training loss गिर रहा है पर validation loss बढ़ रहा है, तो model रट रहा है, सीख नहीं रहा।</p>
 
-<h3>Learning rate: sabse chhota sabse bada button</h3>
+<h3>Learning rate: सबसे छोटा सबसे बड़ा button</h3>
 
-<p>Learning rate bahut bada ho to loss uchhal kood kar kabhi sthir nahi hota; bahut chhota ho to training ghanton me bhi aage nahi badhti. Practical shuruaat: Adam ke saath 0.001, phir loss curve dekh kar ghatao. Agar loss shuru me hi NaN ho jaye, to learning rate ya data scaling me gadbad hai.</p>
+<p>Learning rate बहुत बड़ा हो तो loss उछल-कूद कर कभी स्थिर नहीं होता; बहुत छोटा हो तो training घंटों में भी आगे नहीं बढ़ती। Practical शुरुआत: Adam के साथ 0.001, फिर loss curve देख कर घटाएँ। अगर loss शुरू में ही NaN हो जाए, तो learning rate या data scaling में गड़बड़ है।</p>
 
-<h2>Ek chhota example — churn prediction</h2>
+<h2>एक छोटा example — churn prediction</h2>
 
-<p>Maan lijiye ek chhoti SaaS company jaanna chahti hai kaun sa customer agle mahine cancel karega. Input: mahine ka usage, support tickets, plan ka type, account ki age. Output: cancel hone ki probability. Yeh tabular problem hai, aur yahan ek 3-layer network kaafi hai — 2,000 se 20,000 rows me.</p>
+<p>मान लीजिए एक छोटी SaaS company जानना चाहती है कौन सा customer अगले महीने cancel करेगा। Input: महीने का usage, support tickets, plan का type, account की age। Output: cancel होने की probability। ये tabular problem है, और यहाँ एक 3-layer network काफ़ी है — 2,000 से 20,000 rows में।</p>
 
-<p>Data ko train, validation aur test me baanto — 70/15/15. Numeric columns ko scale karo, categories ko one-hot ya embedding me badlo. Phir model train karo aur <em>precision</em> dekho, accuracy nahi: agar 5% customers hi churn karte hain, to “sab bache rahenge” kehne wala model 95% accurate hoga aur bilkul bekaar. Aisi galtiyon se bachne ka poora tarika model evaluation wale post me khula hai.</p>
+<p>Data को train, validation और test में बाँटें — 70/15/15। Numeric columns को scale करें, categories को one-hot या embedding में बदलें। फिर model train करें और <em>precision</em> देखें, accuracy नहीं: अगर 5% customers ही churn करते हैं, तो “सब बचे रहेंगे” कहने वाला model 95% accurate होगा और बिलकुल बेकार। ऐसी गलतियों से बचने का पूरा तरीका model evaluation वाले post में खुला है।</p>
 
-<p>Ek aur baat — business me aksar sawaal “kaun churn karega” se zyada “kis customer par call karein” hota hai. Model ka score laakhon me se top 200 customers chunne ke liye istemal hota hai. Isliye model ko usi tarah naapo jis tarah woh istemal hoga — top 200 me kitne asli churners aaye, na ki poore dataset ki accuracy.</p>
+<p>एक और बात — business में अक्सर सवाल “कौन churn करेगा” से ज़्यादा “किस customer पर call करें” होता है। Model का score लाखों में से top 200 customers चुनने के लिए इस्तेमाल होता है। इसलिए model को उसी तरह नापें जिस तरह वो इस्तेमाल होगा — top 200 में कितने असली churners आए, न कि पूरे dataset की accuracy।</p>
 
-<h2>Overfitting aur uske chaar ilaaj</h2>
+<h2>Overfitting और उसके चार इलाज</h2>
 
-<p>Overfitting ka matlab hai model ne pattern nahi, examples yaad kar liye. Training data par 99% aur naye data par 70% — yeh classic signature hai. Iske chaar practical ilaaj hain, aur chaaron saath me istemal hote hain.</p>
+<p>Overfitting का मतलब है model ने pattern नहीं, examples याद कर लिए। Training data पर 99% और नए data पर 70% — ये classic signature है। इसके चार practical इलाज हैं, और चारों साथ में इस्तेमाल होते हैं।</p>
 
-<p><strong>1. Zyada data.</strong> Sabse asar-dar ilaaj. Data augmentation (image ghumana, crop karna, text ka paraphrase) sasta shortcut hai jahan asli data nahi milta.</p>
+<p><strong>1. ज़्यादा data।</strong> सबसे असरदार इलाज। Data augmentation (image घुमाना, crop करना, text का paraphrase) सस्ता shortcut है जहाँ असली data नहीं मिलता।</p>
 
-<p><strong>2. Regularization.</strong> L2 penalty weights ko chhota rakhti hai; dropout training ke dauraan kuch neurons ko randomly band kar deta hai, jisse model kisi ek raaste par depend nahi karta.</p>
+<p><strong>2. Regularization.</strong> L2 penalty weights को छोटा रखती है; dropout training के दौरान कुछ neurons को randomly बंद कर देता है, जिससे model किसी एक रास्ते पर depend नहीं करता।</p>
 
-<p><strong>3. Early stopping।</strong> Validation loss jab badhne lage, training wahin rok do. Sabse sasta aur sabse underrated trick.</p>
+<p><strong>3. Early stopping।</strong> Validation loss जब बढ़ने लगे, training वहीं रोक दो। सबसे सस्ता और सबसे underrated trick।</p>
 
-<p><strong>4. Simple model.</strong> Layers ya neurons ghatao. Agar chhota model barabar kaam kar raha hai, to bada model sirf risk hai.</p>
+<p><strong>4. Simple model।</strong> Layers या neurons घटाओ। अगर छोटा model बराबर काम कर रहा है, तो बड़ा model सिर्फ़ risk है।</p>
 
-<p>Inke alawa ek cheez log bhool jate hain — data leakage. Agar test set ka koi hissa training me chala gaya, ya future ka data past ke saath mix ho gaya, to score achha dikhega aur production me sab gir jayega. Split banane se pehle socho ki “production me model ko kya dikhega”, aur usi ke hisaab se split karo.</p>
+<p>इनके अलावा एक चीज़ लोग भूल जाते हैं — data leakage। अगर test set का कोई हिस्सा training में चला गया, या future का data past के साथ mix हो गया, तो score अच्छा दिखेगा और production में सब गिर जाएगा। Split बनाने से पहले सोचें कि “production में model को क्या दिखेगा”, और उसी के हिसाब से split करें।</p>
 
-<h2>Kitna data aur kitna compute chahiye</h2>
+<h2>कितना data और कितना compute चाहिए</h2>
 
-<p>Iska koi fixed jawab nahi, par ek seedha hisaab madad karta hai: parameters ke mukable examples. Chhoti tabular problem me hazaaron rows kaafi hoti hain; image classification me har class ke hazaar-se-lakh images; language model me arabon tokens. Jab data kam ho, to pretrained model ka fine-tuning ya classical ML (gradient boosting) aksar behtar nikalta hai.</p>
+<p>इसका कोई fixed जवाब नहीं, पर एक सीधा हिसाब मदद करता है: parameters के मुक़ाबले examples। छोटी tabular problem में हज़ारों rows काफ़ी होती हैं; image classification में हर class के हज़ार-से-लाख images; language model में अरबों tokens। जब data कम हो, तो pretrained model का fine-tuning या classical ML (gradient boosting) अक्सर बेहतर निकलता है।</p>
 
-<p>Compute ki baat karein to laptop par bhi chhote network train ho jate hain. Image ya text ke bade model ke liye GPU chahiye — aur wahan asli kharch training nahi, <em>experiments</em> hote hain: sau baar train karke pata karna ki kaun sa setup theek hai. Isliye pehle chhote subset par pipeline theek karo, phir poore data par jao.</p>
+<p>Compute की बात करें तो laptop पर भी छोटे network train हो जाते हैं। Image या text के बड़े model के लिए GPU चाहिए — और वहाँ असली खर्च training नहीं, <em>experiments</em> होते हैं: सौ बार train करके पता करना कि कौन सा setup ठीक है। इसलिए पहले छोटे subset पर pipeline ठीक करें, फिर पूरे data पर जाएँ।</p>
 
-<p>Ek practical niyam: har experiment ka ek hi badlav rakho. Agar aap architecture, learning rate aur data ek saath badloge, to pata nahi chalega ki farq kis cheez se aaya. Chhoti team ke liye yeh anushasan sabse zyada samay bachata hai.</p>
+<p>एक practical नियम: हर experiment में एक ही बदलाव रखें। अगर आप architecture, learning rate और data एक साथ बदलेंगे, तो पता नहीं चलेगा कि फ़र्क किस चीज़ से आया। छोटी team के लिए ये अनुशासन सबसे ज़्यादा समय बचाता है।</p>
 
-<h2>Neural network kab nahi chahiye</h2>
+<h2>Neural network कब नहीं चाहिए</h2>
 
-<p>Yeh section shayad sabse zyada paisa bachata hai. Agar aapke paas 2,000 rows aur 15 columns hain, to XGBoost ya logistic regression aksar neural network se barabar ya behtar deta hai — aur samjhane me aasan hota hai. Bank, insurance aur credit scoring me aaj bhi aise model chalte hain, kyunki regulator ko batana padta hai ki faisla kaise hua.</p>
+<p>ये section शायद सबसे ज़्यादा पैसा बचाता है। अगर आपके पास 2,000 rows और 15 columns हैं, तो XGBoost या logistic regression अक्सर neural network से बराबर या बेहतर देता है — और समझाने में आसान होता है। Bank, insurance और credit scoring में आज भी ऐसे model चलते हैं, क्योंकि regulator को बताना पड़ता है कि फ़ैसला कैसे हुआ।</p>
 
-<p>Neural network tab chuno jab data bada, unstructured (image, audio, text) ho, ya pattern itna complex ho ki haath se features banana mushkil ho. Warna pehle simple baseline banao. Baseline ka ek aur fayda hai — woh batata hai ki problem me asli signal kitna hai. Kabhi-kabhi baseline hi 92% de deta hai aur poori deep learning ki zaroorat khatam ho jati hai.</p>
+<p>Neural network तब चुनें जब data बड़ा, unstructured (image, audio, text) हो, या pattern इतना complex हो कि हाथ से features बनाना मुश्किल हो। वरना पहले simple baseline बनाओ। Baseline का एक और फ़ायदा है — वो बताता है कि problem में असली signal कितना है। कभी-कभी baseline ही 92% दे देता है और पूरी deep learning की ज़रूरत खत्म हो जाती है।</p>
 
-<h2>Mera anubhav</h2>
+<h2>मेरा अनुभव</h2>
 
-<p>Pehla neural network maine ek customer support ticket classifier ke liye banaya tha — 8 categories, 6,000 tickets. Maine seedha 4-layer network liya, kyunki tutorial me wahi dikha tha. Do hafte lagakar 71% accuracy aayi. Phir ek senior ne kaha, “TF-IDF aur logistic regression try karo.” Woh 30 minute me 78% de gaya.</p>
+<p>पहला neural network मैंने एक customer support ticket classifier के लिए बनाया था — 8 categories, 6,000 tickets। मैंने सीधा 4-layer network लिया, क्योंकि tutorial में वही दिखा था। दो हफ़्ते लगाकर 71% accuracy आई। फिर एक senior ने कहा, “TF-IDF और logistic regression try करो।” वो 30 मिनट में 78% दे गया।</p>
 
-<p>Isse jo seekha, woh aaj bhi kaam aata hai: <strong>pehle sabse simple cheez se shuru karo, aur metric pehle tay karo.</strong> Us project me asli dikkat model nahi thi — 8 categories me se 3 aisi thi jo aapas me milti-julti thi, aur unhe alag karna data ka problem tha, math ka nahi. Jab humne un 3 ko merge karke 5 categories kiya, dono model behtar ho gaye.</p>
+<p>इससे जो सीखा, वो आज भी काम आता है: <strong>पहले सबसे simple चीज़ से शुरू करो, और metric पहले तय करो।</strong> उस project में असली दिक्कत model नहीं थी — 8 categories में से 3 ऐसी थीं जो आपस में मिलती-जुलती थीं, और उन्हें अलग करना data का problem था, math का नहीं। जब हमने उन 3 को merge करके 5 categories किया, दोनों model बेहतर हो गए।</p>
 
-<p>Doosri sikh — training loop ko chhote data par pehle chalao. Ek baar mera loss NaN aa raha tha aur maine do din architecture badalte guzaar diye; asli wajah thi ek column me missing values jo scale hone ke baad infinite ban gayi thi. Ab main pehle 100 rows par overfit karke dekhta hoon — agar model 100 rows ko bhi yaad nahi kar pa raha, to bug code me hai, data me nahi.</p>
+<p>दूसरी सीख — training loop को छोटे data पर पहले चलाओ। एक बार मेरा loss NaN आ रहा था और मैंने दो दिन architecture बदलते गुज़ार दिए; असली वजह थी एक column में missing values जो scale होने के बाद infinite बन गई थीं। अब मैं पहले 100 rows पर overfit करके देखता हूँ — अगर model 100 rows को भी याद नहीं कर पा रहा, तो bug code में है, data में नहीं।</p>
 
-<h2>Nateeja</h2>
+<h2>नतीजा</h2>
 
-<p>Neural network ek layered function hai jo weights se pattern seekhta hai. Neuron ke andar guna, jod, aur activation hai; layers milakar complex pattern banate hain; training forward pass, loss, backpropagation aur update ka loop hai. Overfitting ko data, regularization aur early stopping se roko, aur simple baseline se shuru karo.</p>
+<p>Neural network एक layered function है जो weights से pattern सीखता है। Neuron के अंदर गुणा, जोड़, और activation है; layers मिलकर complex pattern बनाते हैं; training forward pass, loss, backpropagation और update का loop है। Overfitting को data, regularization और early stopping से रोकें, और simple baseline से शुरू करें।</p>
 
-<p>Agar aap aaj hi shuru karna chahte hain, to ek chhoti si practice karein: kisi public dataset par ek 2-layer network likhein, pehle 100 rows par overfit karke dekhein ki code sahi hai, phir poore data par chala kar training aur validation loss dono plot karein. Yeh ek exercise aapko theory se zyada sikhayegi.</p>
+<p>अगर आप आज ही शुरू करना चाहते हैं, तो एक छोटी सी practice करें: किसी public dataset पर एक 2-layer network लिखें, पहले 100 rows पर overfit करके देखें कि code सही है, फिर पूरे data पर चला कर training और validation loss दोनों plot करें। ये एक exercise आपको theory से ज़्यादा सिखाएगी।</p>
 
-<p>Aage padhein: <a href="/posts/machine-learning-vs-deep-learning-hindi.html">machine learning vs deep learning</a> — dono ka farq aur kab kaunsa chuno; <a href="/posts/llm-tokens-context-window-hindi-guide.html">LLM tokens aur context window</a> — jahan aaj ke bade model isi basic cheez par kaise khade hain; aur <a href="/posts/data-cleaning-hindi-guide.html">data cleaning</a> — kyunki 80% samay data par hi jata hai.</p>
+<p>आगे पढ़ें: <a href="/posts/machine-learning-vs-deep-learning-hindi.html">machine learning vs deep learning</a> — दोनों का फ़र्क और कब कौन सा चुनें; <a href="/posts/llm-tokens-context-window-hindi-guide.html">LLM tokens और context window</a> — जहाँ आज के बड़े model इसी basic चीज़ पर कैसे खड़े हैं; और <a href="/posts/data-cleaning-hindi-guide.html">data cleaning</a> — क्योंकि 80% समय data पर ही जाता है।</p>
 
 <h2>अक्सर पूछे जाने वाले सवाल</h2>
 
-<h3>Neural network seekhne ke liye kitni math chahiye?</h3>
+<h3>Neural network सीखने के लिए कितनी math चाहिए?</h3>
 
-<p>Basic linear algebra aur derivative ka intuition kaafi hai shuruat ke liye। Deep math baad me, zaroorat padne par seekhein.</p>
+<p>Basic linear algebra और derivative का intuition काफ़ी है शुरुआत के लिए। Deep math बाद में, ज़रूरत पड़ने पर सीखें।</p>
 
-<h3>Kya neural network bina GPU train ho sakta hai?</h3>
+<h3>क्या neural network बिना GPU train हो सकता है?</h3>
 
-<p>Chhote tabular aur text model haan, laptop par minutes me. Image aur bade language model ke liye GPU practically zaroori hai.</p>
+<p>छोटे tabular और text model हाँ, laptop पर minutes में। Image और बड़े language model के लिए GPU practically ज़रूरी है।</p>
 
-<h3>Weights aur parameters ek hi cheez hain?</h3>
+<h3>Weights और parameters एक ही चीज़ हैं?</h3>
 
-<p>Lagbhag. Parameters me weights aur biases dono aate hain; rozmarra ki baat me log dono ko weight hi kehte hain.</p>
+<p>लगभग। Parameters में weights और biases दोनों आते हैं; रोज़मर्रा की बात में लोग दोनों को weight ही कहते हैं।</p>
 
-<h3>Model kitne epoch chalana chahiye?</h3>
+<h3>Model कितने epoch चलाना चाहिए?</h3>
 
-<p>Fixed number nahi. Validation loss jab badhne lage wahin rok dein — ise early stopping kehte hain.</p>
+<p>Fixed number नहीं। Validation loss जब बढ़ने लगे वहीं रोक दें — इसे early stopping कहते हैं।</p>
 
-<h3>Kya zyada layers hamesha behtar hain?</h3>
+<h3>क्या ज़्यादा layers हमेशा बेहतर हैं?</h3>
 
-<p>Nahi. Zyada layers overfit aur slow ho sakti hain. Chhote model se shuru karke zaroorat par badhayein.</p>
+<p>नहीं। ज़्यादा layers overfit और slow हो सकती हैं। छोटे model से शुरू करके ज़रूरत पर बढ़ाएँ।</p>
 
 <h2>स्रोत</h2>
 
