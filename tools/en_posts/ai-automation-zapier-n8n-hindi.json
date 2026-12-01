@@ -1,0 +1,15 @@
+{
+  "slug": "ai-automation-zapier-n8n-hindi",
+  "title": "AI Automation with Zapier and n8n: A Practical Workflow Guide",
+  "description": "AI automation in practice: Zapier vs n8n, trigger-action design, five everyday workflows, where an AI step helps, error handling, cost, safety and maintenance.",
+  "published": "2026-11-28T10:30:00+05:30",
+  "labels": [
+    "AI",
+    "Automation",
+    "Productivity"
+  ],
+  "hero": "img/posts/automation-hero-hindi.jpg",
+  "hero_caption": "The first automation question is not the tool — it is which task repeats daily, and what its trigger is",
+  "hero_width": 1392,
+  "hero_height": 752
+}

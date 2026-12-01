@@ -1,0 +1,242 @@
+<p>Two years ago an interviewer asked me how an index works inside a database. I answered immediately: "B-tree." The next question was, "Which problem does a B-tree solve?" and I went quiet. I remembered the definition, not the idea. That day taught me that reading about something and building it yourself are two completely different things.</p>
+
+<p><strong>Build Your Own X</strong> is a GitHub repository built to close exactly that gap. It has 27 categories — database, Git, Docker, browser, operating system, programming language, AI model — and every category is a list of step-by-step tutorials. The repo does not give you code; it gives you a route, showing how each big technology can be broken into small parts and rebuilt. In this guide I will show what you can build from it, where a beginner should start, how long it takes, and the five mistakes that stop people halfway.</p>
+
+<p><strong>Short answer:</strong> from this repo you can build your own mini database, Git, Docker, HTTP server, shell, regex engine, text editor, 3D renderer, CHIP-8 emulator, a small GPT and the core of a browser — each in a week to a month, purely to learn. None of it becomes production software; it builds understanding. And a "powerful AI" will not come out of it — that needs data, GPUs and a crore-rupee budget, which is not what these tutorials are about.</p>
+
+<h2>What Build Your Own X is — and why people like it</h2>
+
+<p>The repo's tagline says it plainly: "Master programming by recreating your favorite technologies from scratch." In other words, take something you use every day — Git, Docker, a SQL database, Chrome — and rebuild a small version of it. Not the whole product, just its heart. A database becomes a key-value store with a simple query layer; a browser becomes an HTML parser plus layout; Docker becomes namespaces and chroot wrapped around a basic container.</p>
+
+<p>Behind it sits a simple idea Richard Feynman once put on a blackboard: "What I cannot create, I do not understand." Until you rebuild something, you have only read about it. That is why the repo is so popular among developers: it does not teach new frameworks, it brings back the old computer science that frameworks hide.</p>
+
+<p>One clarification — this is not a library or a course. There is no original code inside. It is a <em>curated index</em>: more than 350 tutorial links, split across 27 categories, each tagged with its language. You still open the tutorial, read it and write the code yourself. The repo only says: "the best explanation for this thing is here."</p>
+
+<h2>What's inside: 27 categories at a glance</h2>
+
+<p>The categories fall into three rough groups — small projects that finish in a weekend, medium ones that take two to four weeks, and large ones that need more than a month. The times below are my estimate for an average beginner putting in one or two hours a day.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Category</th>
+      <th>What you build</th>
+      <th>Time</th>
+      <th>Language</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Regex engine</td>
+      <td>Your own pattern matcher — <code>\d</code>, <code>*</code>, groups</td>
+      <td>1 weekend</td>
+      <td>Python, JS, C</td>
+    </tr>
+    <tr>
+      <td>Command-line tool</td>
+      <td>A small CLI with flags, stdin and formatted output</td>
+      <td>2–3 days</td>
+      <td>Go, Rust, Node</td>
+    </tr>
+    <tr>
+      <td>Shell</td>
+      <td>Mini bash — prompt, commands, pipes</td>
+      <td>1 week</td>
+      <td>C, Rust, Go</td>
+    </tr>
+    <tr>
+      <td>Web server</td>
+      <td>An HTTP server that parses requests and answers</td>
+      <td>1 week</td>
+      <td>C, Go, Python</td>
+    </tr>
+    <tr>
+      <td>Template engine</td>
+      <td>A Mustache-style engine — variables, loops, conditions</td>
+      <td>3–5 days</td>
+      <td>JS, Python, Go</td>
+    </tr>
+    <tr>
+      <td>Database</td>
+      <td>Key-value up to SQL — storage, index, query</td>
+      <td>3–4 weeks</td>
+      <td>Go, Rust, C, Python</td>
+    </tr>
+    <tr>
+      <td>Git</td>
+      <td>Mini git — objects, index, commit, branch</td>
+      <td>2–3 weeks</td>
+      <td>Python, JS, Ruby</td>
+    </tr>
+    <tr>
+      <td>Docker</td>
+      <td>A container — namespaces, chroot, filesystem isolation</td>
+      <td>2 weeks</td>
+      <td>Go, Python, C</td>
+    </tr>
+    <tr>
+      <td>Emulator / VM</td>
+      <td>Start with CHIP-8, then NES or Game Boy</td>
+      <td>1–4 weeks</td>
+      <td>C, C++, Rust, JS</td>
+    </tr>
+    <tr>
+      <td>3D renderer</td>
+      <td>A ray tracer or software rasterizer — pixels to image</td>
+      <td>2–3 weeks</td>
+      <td>C++, JS, Python</td>
+    </tr>
+    <tr>
+      <td>Neural network</td>
+      <td>Write backprop yourself and train a small model</td>
+      <td>1–2 weeks</td>
+      <td>Python, C, JS</td>
+    </tr>
+    <tr>
+      <td>Operating system</td>
+      <td>Bootloader, kernel, memory and scheduling basics</td>
+      <td>1–3 months</td>
+      <td>C, Assembly, Rust</td>
+    </tr>
+    <tr>
+      <td>Programming language</td>
+      <td>Lexer, parser, interpreter — your own small language</td>
+      <td>3 weeks – 2 months</td>
+      <td>C, Go, Haskell, JS</td>
+    </tr>
+    <tr>
+      <td>Web browser</td>
+      <td>HTML parsing, DOM, layout and simple rendering</td>
+      <td>1–2 months</td>
+      <td>Any</td>
+    </tr>
+    <tr>
+      <td>Blockchain</td>
+      <td>Blocks, hashing, proof-of-work, a wallet</td>
+      <td>2 weeks</td>
+      <td>JS, Python, Go</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>You will notice that the small categories (regex, CLI, template engine) pay off immediately — run the code and you see output, so motivation survives. The big ones (OS, browser, language) show nothing for weeks except a single line in the terminal that says "booted". That is exactly why I always say: pick a small first project, even if you are experienced.</p>
+
+<h2>Where to start: a four-week beginner plan</h2>
+
+<p>If you have never built anything like this, do not start with a database or a browser. This plan is four weeks long and each week ends in a clear output.</p>
+
+<ol>
+  <li><strong>Week 1 — regex engine.</strong> Write a small matcher in Python or JavaScript that understands <code>a.b</code>, <code>a*</code> and character classes. You get your first taste of recursion and backtracking. Output: 200–300 lines, 20 test cases.</li>
+  <li><strong>Week 2 — HTTP server.</strong> Start from a socket, parse the request line, read headers, serve a file. This is where you learn where "404" and "Content-Type" actually come from. Output: your own page opens in the browser, served by your own server.</li>
+  <li><strong>Week 3 — mini Git.</strong> Build blob, tree and commit objects, hash them with SHA-1, and write a <code>log</code>-like command. Here the real model of version control appears — the one daily <code>git commit</code> hides.</li>
+  <li><strong>Week 4 — CHIP-8 emulator.</strong> It has 35 opcodes, a 64x32 display, and runs a game like Pong. This is the most satisfying project — the first time your code visibly <em>does</em> something.</li>
+</ol>
+
+<p>In four weeks you have touched four different worlds — text matching, networking, storage and emulation. After that you will know which project to take next, because your own weak spots become visible. That is the real benefit of the repo: it does not tell you what you don't know, it makes you feel it.</p>
+
+<h2>The three most popular routes: database, Git and Docker</h2>
+
+<p>These three categories hold the most links in the repo, and the reason is obvious — they come up daily, they are asked in interviews, and their internal design is genuinely beautiful.</p>
+
+<h3>Build your own database</h3>
+
+<p>A database project teaches three things every backend engineer needs: how data is written to disk (storage format), how data is found fast (index), and how a query runs (parser plus executor). At the start, an append-only file and a hash map are enough. Then add a B-tree index, then a simple SQL parser. In my view the most valuable chapter is the index — after it, the idea of a slow query is permanently clear. We also have a <a href="/posts/database-indexing-hindi.html">database indexing guide</a> if you want the theory first.</p>
+
+<h3>Mini Git</h3>
+
+<p>Building Git becomes fun the moment you find out that <code>git commit</code> really just writes one file — into an object database, compressed with zlib, named by a SHA-1 hash. When you write your own <code>cat-file</code>-style command and read an old commit back, the fear of Git disappears. Branch, merge and rebase questions become easier afterwards. For the everyday commands, read our <a href="/posts/git-github-kya-hai-hindi-guide.html">Git and GitHub guide</a>, and go to the Pro Git book for depth.</p>
+
+<h3>Docker and containers</h3>
+
+<p>Docker tutorials show you the exact thing interviews ask about — a container is not a VM, it is a combination of Linux namespaces and chroot. Putting a process into its own filesystem, its own process list and its own network takes one evening of code, and after that reading a Dockerfile is easy. Container basics are in our <a href="/posts/docker-kya-hai-hindi.html">Docker guide</a>.</p>
+
+<h2>The AI part: a small model, not a "powerful AI"</h2>
+
+<p>This is the most common question, so here is a direct answer. The AI Model section has only a handful of tutorials — a nanoGPT-style small GPT, a transformer written from scratch, a tokenizer you build yourself. With them you can train a model that generates character-level text, such as your blog's headlines or Hinglish jokes. That model will be 1–10 MB and its quality will be nursery level. Excellent for learning, useless as a product.</p>
+
+<p>A ChatGPT-class model needs billions of parameters, trillions of training tokens and thousands of GPUs — not something an individual can do. Three things are within reach: (1) train a small model yourself to understand the maths inside, (2) fine-tune an open model on your own data, which costs roughly ₹50–200 per hour on rented GPUs, and (3) build a useful product on top of an API. The third is the most practical route, and it is how 90% of "AI products" are actually made. For the basics, start with our <a href="/posts/neural-network-kya-hai-hindi.html">neural network guide</a>.</p>
+
+<h2>How to read: six rules that change the outcome</h2>
+
+<p>The same tutorial turns one person into a confident builder and makes another quit. The difference is not the tutorial, it is the method. These six rules are the ones I follow myself.</p>
+
+<h3>1. No copy-paste — type it</h3>
+
+<p>Copying code does not train your fingers or your brain. Type every line, even when it looks identical. Questions appear while typing — "why this variable?", "when does this loop stop?" — and those questions are the learning.</p>
+
+<h3>2. Think first, then read the tutorial</h3>
+
+<p>Spend twenty minutes sketching your own approach before reading anything. You will get it wrong, but you will think. Then read the tutorial — whatever you got wrong sticks for good.</p>
+
+<h3>3. Commit at every milestone</h3>
+
+<p>Use Git in your own project, even at 300 lines. When something breaks you can go back. And the habit of writing commit messages pays off in interviews and in teamwork.</p>
+
+<h3>4. Tests before features</h3>
+
+<p>Write three or four small tests per component. Patterns for the regex engine, one request for the HTTP server, a commit round trip for Git. Tests let you refactor bravely; without them code is written in fear.</p>
+
+<h3>5. Read with a debugger, not with prints</h3>
+
+<p>Drop <code>print</code> once and run a debugger. Stopping at a breakpoint and inspecting variables and the stack is a skill that will serve you for the next ten years. Running a tutorial's code in a debugger also shows you the flow of its design.</p>
+
+<h3>6. Write down what you learned</h3>
+
+<p>After each project, write a ten-line README — what you built, how to run it, what you could not finish. Two benefits: it becomes proof for your portfolio, and writing exposes the holes in your understanding.</p>
+
+<h2>Five mistakes that make people abandon a project</h2>
+
+<p>People do not quit because a tutorial is hard — they quit because the planning is wrong. These five patterns show up again and again.</p>
+
+<ul>
+  <li><strong>Starting too big:</strong> choosing "my own OS" as a first project. Result: two weeks lost to a boot loop. Pick small.</li>
+  <li><strong>Chasing perfect code:</strong> refactoring a 50-line parser forever and never finishing the feature. Make it work, then make it clean.</li>
+  <li><strong>Feature creep:</strong> adding replication, auth and a UI to a mini database. Finish one thing, then start another project.</li>
+  <li><strong>Comparison:</strong> measuring your 300-line server against nginx. That is twenty years and a hundred engineers; your target is understanding, not a product.</li>
+  <li><strong>Only reading, never writing:</strong> finishing three tutorials and zero projects. One completed project beats three that were read.</li>
+</ul>
+
+<h2>My experience: 900 lines and one small HTTP server</h2>
+
+<p>When I first wrote my own HTTP server, the biggest shock was how little code it needed. Sockets, request parsing, static files and a basic router fit into 900 lines. But the real lesson was different — a bug that cost me two nights. The server would sometimes stall mid-response and the browser spinner kept turning. The cause: I was sending the wrong <code>Content-Length</code>, because I counted characters instead of file bytes. The bug appeared on every file with Hindi text and never on an English one.</p>
+
+<p>That single bug taught me three things no tutorial had spelled out that clearly: bytes and characters are different things, a wrong header breaks the whole protocol, and raw tools like <code>curl -v</code> tell more truth than a browser. Today, when I see a Unicode or encoding problem in an API, that night comes back instantly. This is the real return of the repo — one small project, one large bug, and one permanent piece of understanding.</p>
+
+<h2>What the skill is worth: jobs, interviews, confidence</h2>
+
+<p>These projects are not about writing "built my own database" on a resume — that line alone says nothing. The effect shows up in two places. First, interviews: when someone asks how an index works, you answer with an example, not a definition. Second, daily work: when connection pools, caching or encoding break in production, you do not panic, because you know what is happening underneath.</p>
+
+<p>And the third thing, which matters most — confidence. Once you have built a database, a server or an emulator yourself, new frameworks stop being scary, because you know the framework is doing the same basic things, only better. Learning a new tool starts to feel like a weekend, not a two-year dread.</p>
+
+<p>Python is enough to begin — the <a href="/posts/python-seekhne-ka-roadmap-hindi.html">Python roadmap</a> has a 60-day plan. And if you want to move toward AI, write one neural network first, then move to RAG or agent projects; the layer below makes the layer above easier.</p>
+
+<p>Read next: <a href="/posts/system-design-basics-hindi.html">system design basics</a> for how these small components connect into big systems, and the <a href="/posts/ai-agents-kya-hain-hindi-guide.html">AI agents guide</a> for building a product on top of a model.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Does Build Your Own X include code?</h3>
+
+<p>No. It is a curated list — links to tutorials written by other people, grouped by category. You write the code; the repo only shows the route.</p>
+
+<h3>Which project should a beginner start with?</h3>
+
+<p>A regex engine or a command-line tool. Both finish in a weekend, show output immediately, and give you a first taste of recursion and parsing.</p>
+
+<h3>How long does one project take?</h3>
+
+<p>At one or two hours a day, a small project takes 3–7 days, medium ones (Git, Docker, database) take 2–4 weeks, and large ones (OS, browser, language) take 1–3 months. Consistency matters more than time.</p>
+
+<h3>Do these projects get you a job?</h3>
+
+<p>Not on their own. They show depth in interviews and help in real debugging. A job needs a real project alongside them, with tests and a README — following a tutorial alone is not a portfolio.</p>
+
+<h3>Can you build a powerful AI from this?</h3>
+
+<p>No. The AI section gives you a small GPT or neural network for learning. A powerful model needs large data, a GPU cluster and a team; the practical route is fine-tuning an open model or building on an API.</p>
+
+<h2>Sources</h2>
+
+<ul>
+  <li><a href="https://github.com/codecrafters-io/build-your-own-x" rel="nofollow noopener" target="_blank">codecrafters-io/build-your-own-x — the full category index and tutorial links</a></li>
+  <li><a href="https://git-scm.com/book/en/v2" rel="nofollow noopener" target="_blank">Pro Git (git-scm.com) — the official book on Git objects and internals</a></li>
+</ul>
