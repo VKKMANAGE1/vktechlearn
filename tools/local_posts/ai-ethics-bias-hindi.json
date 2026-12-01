@@ -1,7 +1,7 @@
 {
   "slug": "ai-ethics-bias-hindi",
-  "title": "AI Ethics aur Bias: Business Ke Liye 7 Practical Checks",
-  "description": "AI ethics aur bias kya hai, bias ke paanch source, fairness metrics, DPDP ke hisaab se 7 practical checks — chhoti team ke liye seedha Hinglish guide.",
+  "title": "AI Ethics और Bias: छोटी team के लिए 7 Practical Checks की गाइड",
+  "description": "AI bias के पाँच source, सात practical checks, fairness metrics का सच और DPDP Act का context — छोटी team के लिए आसान ethics guide, साथ में audit template।",
   "published": "2026-11-27T21:50:00+05:30",
   "labels": [
     "AI",
@@ -11,5 +11,5 @@
   "hero": "img/posts/ai-ethics-hero-hindi.jpg",
   "hero_width": 1392,
   "hero_height": 752,
-  "hero_caption": "Ethics ka sawaal “model sahi hai ya nahi” nahi — “kiske liye sahi hai” hai"
+  "hero_caption": "Bias code में नहीं आता — वो data, labels और feedback के रास्ते से आता है"
 }

@@ -1,7 +1,7 @@
 {
   "slug": "ai-model-evaluation-hindi",
-  "title": "AI Model Evaluation: Accuracy Se Aage Kya Dekhein Guide",
-  "description": "AI model evaluation kaise karein — precision, recall, F1, latency, cost, human review aur golden dataset ka practical Hinglish guide, example ke saath.",
+  "title": "AI Model Evaluation: सिर्फ़ accuracy से आगे क्या देखें, पूरी गाइड",
+  "description": "AI model evaluation: accuracy का धोखा, precision-recall और F1, LLM के लिए golden dataset, और production metrics — practical हिंदी गाइड, बिना भारी शब्दजाल।",
   "published": "2026-11-27T21:40:00+05:30",
   "labels": [
     "AI",
@@ -11,5 +11,5 @@
   "hero": "img/posts/model-eval-hero-hindi.jpg",
   "hero_width": 1392,
   "hero_height": 752,
-  "hero_caption": "Ek number kabhi poora sach nahi batata — evaluation kai sawaalon ka jawab hai"
+  "hero_caption": "चार box, और उनसे निकले तीन number — यही accuracy से आगे का पहला step है"
 }

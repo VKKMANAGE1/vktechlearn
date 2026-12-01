@@ -64,18 +64,18 @@
       <description>AI chatbot banane ka poora tarika: no-code tools, system prompt, RAG, API integration, cost aur testing ke saath seedhi Hinglish guide for small teams.</description>
     </item>
     <item>
-      <title>AI Ethics aur Bias: Business Ke Liye 7 Practical Checks</title>
+      <title>AI Ethics और Bias: छोटी team के लिए 7 Practical Checks की गाइड</title>
       <link>https://vktechlearn.site/posts/ai-ethics-bias-hindi.html</link>
       <guid isPermaLink="true">https://vktechlearn.site/posts/ai-ethics-bias-hindi.html</guid>
       <pubDate>Fri, 27 Nov 2026 21:50:00 +0530</pubDate>
-      <description>AI ethics aur bias kya hai, bias ke paanch source, fairness metrics, DPDP ke hisaab se 7 practical checks — chhoti team ke liye seedha Hinglish guide.</description>
+      <description>AI bias के पाँच source, सात practical checks, fairness metrics का सच और DPDP Act का context — छोटी team के लिए आसान ethics guide, साथ में audit template।</description>
     </item>
     <item>
-      <title>AI Model Evaluation: Accuracy Se Aage Kya Dekhein Guide</title>
+      <title>AI Model Evaluation: सिर्फ़ accuracy से आगे क्या देखें, पूरी गाइड</title>
       <link>https://vktechlearn.site/posts/ai-model-evaluation-hindi.html</link>
       <guid isPermaLink="true">https://vktechlearn.site/posts/ai-model-evaluation-hindi.html</guid>
       <pubDate>Fri, 27 Nov 2026 21:40:00 +0530</pubDate>
-      <description>AI model evaluation kaise karein — precision, recall, F1, latency, cost, human review aur golden dataset ka practical Hinglish guide, example ke saath.</description>
+      <description>AI model evaluation: accuracy का धोखा, precision-recall और F1, LLM के लिए golden dataset, और production metrics — practical हिंदी गाइड, बिना भारी शब्दजाल।</description>
     </item>
     <item>
       <title>LLM Hallucination: क्यों होती है और इसे कैसे कम करें? पूरी गाइड</title>
