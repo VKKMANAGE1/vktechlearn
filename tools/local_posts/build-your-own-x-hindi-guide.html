@@ -1,252 +1,252 @@
-<p>Do saal pehle ek interview me mujhse poocha gaya — "database me index kaise kaam karta hai?" Maine turant jawab diya, "B-tree." Agla sawaal aaya, "B-tree kis problem ko solve karta hai?" Aur wahan main chup ho gaya. Definition yaad thi, samajh nahi. Us din samajh aaya ki kisi cheez ko sirf padhna aur usko khud banana do bilkul alag cheezein hain.</p>
+<p>दो साल पहले एक interview में मुझसे पूछा गया — “database में index कैसे काम करता है?” मैंने तुरंत जवाब दिया, “B-tree।” अगला सवाल आया, “B-tree किस problem को solve करता है?” और वहाँ मैं चुप हो गया। Definition याद थी, समझ नहीं। उस दिन समझ आया कि किसी चीज़ को सिर्फ़ पढ़ना और उसे खुद बनाना दो बिलकुल अलग चीज़ें हैं।</p>
 
-<p><strong>Build Your Own X</strong> naam ka GitHub repo isi gap ko bharne ke liye bana hai. Isme 27 categories hain — database, Git, Docker, browser, operating system, programming language, AI model — aur har category me step-by-step tutorials ke links. Ye repo khud code nahi deta; ye raasta batata hai ki har badi technology ko chhote hisson me todkar khud kaise banaya jaye. Is guide me main dikhaunga ki is repo se kya-kya bana sakte hain, beginner kis cheez se shuru kare, kitna samay lagega, aur kaun si paanch galtiyan logon ko beech me hi rok deti hain.</p>
+<p><strong>Build Your Own X</strong> नाम का GitHub repo इसी gap को भरने के लिए बना है। इसमें 27 categories हैं — database, Git, Docker, browser, operating system, programming language, AI model — और हर category में step-by-step tutorials के links। ये repo खुद code नहीं देता; ये रास्ता बताता है कि हर बड़ी technology को छोटे हिस्सों में तोड़कर खुद कैसे बनाया जाए। इस guide में मैं दिखाऊँगा कि इस repo से क्या-क्या बना सकते हैं, beginner किस चीज़ से शुरू करे, कितना समय लगेगा, और कौन सी पाँच गलतियाँ लोगों को बीच में ही रोक देती हैं।</p>
 
-<p><strong>Chhota jawab:</strong> is repo se aap apna mini database, Git, Docker, HTTP server, shell, regex engine, text editor, 3D renderer, CHIP-8 emulator, chhota GPT aur browser ka core bana sakte hain — har cheez ek hafte se ek mahine me, sirf seekhne ke liye. Par ye production software nahi banega; ye samajh banayega. Aur "powerful AI" yahan se nahi banega — uske liye data, GPU aur crore-rupee budget chahiye, jo is repo ke tutorials ka topic hi nahi hai.</p>
+<p><strong>छोटा जवाब:</strong> इस repo से आप अपना mini database, Git, Docker, HTTP server, shell, regex engine, text editor, 3D renderer, CHIP-8 emulator, छोटा GPT और browser का core बना सकते हैं — हर चीज़ एक हफ़्ते से एक महीने में, सिर्फ़ सीखने के लिए। पर ये production software नहीं बनेगा; ये समझ बनाएगा। और “powerful AI” यहाँ से नहीं बनेगा — उसके लिए data, GPU और करोड़-रुपये budget चाहिए, जो इस repo के tutorials का topic ही नहीं है।</p>
 
-<h2>Build Your Own X kya hai — aur log ise kyun pasand karte hain</h2>
+<h2>Build Your Own X क्या है — और लोग इसे क्यों पसंद करते हैं</h2>
 
-<p>Repo ka tagline hi seedha hai: "Master programming by recreating your favorite technologies from scratch." Matlab jo cheez aap roz use karte hain — Git, Docker, SQL database, Chrome — usko chhote scale par dobara banao. Poora product nahi, uska dil. Jaise database me sirf key-value store aur ek simple query layer; browser me sirf HTML parser aur layout; Docker me sirf namespace aur chroot wala basic container.</p>
+<p>Repo का tagline ही सीधा है: “Master programming by recreating your favorite technologies from scratch.” मतलब जो चीज़ आप रोज़ use करते हैं — Git, Docker, SQL database, Chrome — उसे छोटे scale पर दोबारा बनाओ। पूरा product नहीं, उसका दिल। जैसे database में सिर्फ़ key-value store और एक simple query layer; browser में सिर्फ़ HTML parser और layout; Docker में सिर्फ़ namespace और chroot वाला basic container।</p>
 
-<p>Iske peeche ek simple soch hai jo Richard Feynman ne kahii thi — "What I cannot create, I do not understand." Jab tak aap cheez ko dobara nahi banate, aap sirf uske baare me padha hai, usko samjha nahi. Aur isi wajah se ye repo developers ke beech itna popular hai: ye naye frameworks nahi sikhata, ye computer science ki wahi purani cheezein wapas laata hai jo framework ke peeche chhup gayi hain.</p>
+<p>इसके पीछे एक simple सोच है जो Richard Feynman ने कही थी — “What I cannot create, I do not understand.” जब तक आप चीज़ को दोबारा नहीं बनाते, आप सिर्फ़ उसके बारे में पढ़ा है, उसे समझा नहीं। और इसी वजह से ये repo developers के बीच इतना popular है: ये नए frameworks नहीं सिखाता, ये computer science की वही पुरानी चीज़ें वापस लाता है जो framework के पीछे छुप गई हैं।</p>
 
-<p>Ek baat saaf kar doon — ye repo ek library ya course nahi hai. Isme koi apna code nahi hai. Ye ek <em>curated index</em> hai: 350 se zyada tutorials ke links, 27 categories me baante hue, har link ke saath language ka naam. Aapko tutorial kholna padega, padhna padega, aur code khud likhna padega. Repo sirf itna kehta hai — "is cheez ke liye sabse achha explanation yahan hai."</p>
+<p>एक बात साफ़ कर दूँ — ये repo एक library या course नहीं है। इसमें कोई अपना code नहीं है। ये एक <em>curated index</em> है: 350 से ज़्यादा tutorials के links, 27 categories में बाँटे हुए, हर link के साथ language का नाम। आपको tutorial खोलना पड़ेगा, पढ़ना पड़ेगा, और code खुद लिखना पड़ेगा। Repo सिर्फ़ इतना कहता है — “इस चीज़ के लिए सबसे अच्छा explanation यहाँ है।”</p>
 
-<h2>Repo me kya-kya hai: 27 categories ek nazar me</h2>
+<h2>Repo में क्या-क्या है: 27 categories एक नज़र में</h2>
 
-<p>Categories ko unke swabhav se teen hisson me baant sakte hain — chhote projects jo ek weekend me ban jayein, medium projects jo do se char hafte lein, aur bade projects jo ek mahine se zyada maangein. Neeche table me waqt ka andaza average beginner ke liye hai, roz 1–2 ghante lagane par.</p>
+<p>Categories को उनके स्वभाव से तीन हिस्सों में बाँट सकते हैं — छोटे projects जो एक weekend में बन जाएँ, medium projects जो दो से चार हफ़्ते लें, और बड़े projects जो एक महीने से ज़्यादा माँगें। नीचे table में वक़्त का अंदाज़ा average beginner के लिए है, रोज़ 1–2 घंटे लगाने पर।</p>
 
 <table>
   <thead>
     <tr>
       <th>Category</th>
-      <th>Aap kya banayenge</th>
-      <th>Samay</th>
+      <th>आप क्या बनाएँगे</th>
+      <th>समय</th>
       <th>Language</th>
     </tr>
   </thead>
   <tbody>
     <tr>
       <td>Regex engine</td>
-      <td>Apna pattern matcher — <code>\d</code>, <code>*</code>, groups</td>
+      <td>अपना pattern matcher — <code>\d</code>, <code>*</code>, groups</td>
       <td>1 weekend</td>
       <td>Python, JS, C</td>
     </tr>
     <tr>
       <td>Command-line tool</td>
-      <td>Ek chhota CLI jisme flags, stdin aur output formatting ho</td>
-      <td>2–3 din</td>
+      <td>एक छोटा CLI जिसमें flags, stdin और output formatting हो</td>
+      <td>2–3 दिन</td>
       <td>Go, Rust, Node</td>
     </tr>
     <tr>
       <td>Shell</td>
       <td>Mini bash — prompt, commands, pipes</td>
-      <td>1 hafta</td>
+      <td>1 हफ़्ता</td>
       <td>C, Rust, Go</td>
     </tr>
     <tr>
       <td>Web server</td>
-      <td>HTTP server jo request parse karke response de</td>
-      <td>1 hafta</td>
+      <td>HTTP server जो request parse करके response दे</td>
+      <td>1 हफ़्ता</td>
       <td>C, Go, Python</td>
     </tr>
     <tr>
       <td>Template engine</td>
-      <td>Mustache jaisa engine — variables, loops, conditions</td>
-      <td>3–5 din</td>
+      <td>Mustache जैसा engine — variables, loops, conditions</td>
+      <td>3–5 दिन</td>
       <td>JS, Python, Go</td>
     </tr>
     <tr>
       <td>Database</td>
-      <td>Key-value se SQL tak — storage, index, query</td>
-      <td>3–4 hafte</td>
+      <td>Key-value से SQL तक — storage, index, query</td>
+      <td>3–4 हफ़्ते</td>
       <td>Go, Rust, C, Python</td>
     </tr>
     <tr>
       <td>Git</td>
       <td>Mini git — objects, index, commit, branch</td>
-      <td>2–3 hafte</td>
+      <td>2–3 हफ़्ते</td>
       <td>Python, JS, Ruby</td>
     </tr>
     <tr>
       <td>Docker</td>
       <td>Container — namespace, chroot, filesystem isolation</td>
-      <td>2 hafte</td>
+      <td>2 हफ़्ते</td>
       <td>Go, Python, C</td>
     </tr>
     <tr>
       <td>Emulator / VM</td>
-      <td>CHIP-8 se shuru, phir NES ya Game Boy</td>
-      <td>1–4 hafte</td>
+      <td>CHIP-8 से शुरू, फिर NES या Game Boy</td>
+      <td>1–4 हफ़्ते</td>
       <td>C, C++, Rust, JS</td>
     </tr>
     <tr>
       <td>3D renderer</td>
-      <td>Ray tracer ya software rasterizer — pixel se image</td>
-      <td>2–3 hafte</td>
+      <td>Ray tracer या software rasterizer — pixel से image</td>
+      <td>2–3 हफ़्ते</td>
       <td>C++, JS, Python</td>
     </tr>
     <tr>
       <td>Neural network</td>
-      <td>Backprop khud likhkar chhota model train karna</td>
-      <td>1–2 hafte</td>
+      <td>Backprop खुद लिखकर छोटा model train करना</td>
+      <td>1–2 हफ़्ते</td>
       <td>Python, C, JS</td>
     </tr>
     <tr>
       <td>Operating system</td>
-      <td>Bootloader, kernel, memory aur scheduling ka basic</td>
-      <td>1–3 mahine</td>
+      <td>Bootloader, kernel, memory और scheduling का basic</td>
+      <td>1–3 महीने</td>
       <td>C, Assembly, Rust</td>
     </tr>
     <tr>
       <td>Programming language</td>
-      <td>Lexer, parser, interpreter — apni chhoti bhasha</td>
-      <td>3 hafte – 2 mahine</td>
+      <td>Lexer, parser, interpreter — अपनी छोटी भाषा</td>
+      <td>3 हफ़्ते – 2 महीने</td>
       <td>C, Go, Haskell, JS</td>
     </tr>
     <tr>
       <td>Web browser</td>
-      <td>HTML parse, DOM, layout aur simple rendering</td>
-      <td>1–2 mahine</td>
+      <td>HTML parse, DOM, layout और simple rendering</td>
+      <td>1–2 महीने</td>
       <td>Any</td>
     </tr>
     <tr>
       <td>Blockchain</td>
       <td>Blocks, hashing, proof-of-work, wallet</td>
-      <td>2 hafte</td>
+      <td>2 हफ़्ते</td>
       <td>JS, Python, Go</td>
     </tr>
   </tbody>
 </table>
 
-<p>Aap dekhenge ki chhoti categories (regex, CLI, template engine) ka result turant dikhta hai — code chalte hi output aata hai, isliye motivation bani rehti hai. Badi categories (OS, browser, language) me hafton tak kuch dikhta nahi, sirf terminal me ek line aati hai "booted". Isi liye main hamesha kehta hoon — pehla project chhota chuno, chahe aap experienced ho.</p>
+<p>आप देखेंगे कि छोटी categories (regex, CLI, template engine) का result तुरंत दिखता है — code चलते ही output आता है, इसलिए motivation बनी रहती है। बड़ी categories (OS, browser, language) में हफ़्तों तक कुछ दिखता नहीं, सिर्फ़ terminal में एक line आती है “booted”। इसी लिए मैं हमेशा कहता हूँ — पहला project छोटा चुनो, चाहे आप experienced हो।</p>
 
 <figure>
-<img src="../img/posts/build-your-own-x-categories-hindi.jpg" alt="Build Your Own X categories — database, browser, terminal, processor, game aur Git ke tutorials" width="1392" height="752" loading="lazy" decoding="async">
-<figcaption>Har cube ek category hai — ek chuno, poora karo, phir agla. Ek saath teen shuru karna sabse aam galti hai</figcaption>
+<img src="../img/posts/build-your-own-x-categories-hindi.jpg" alt="Build Your Own X categories — database, browser, terminal, processor, game और Git के tutorials" width="1392" height="752" loading="lazy" decoding="async">
+<figcaption>हर cube एक category है — एक चुनो, पूरा करो, फिर अगला। एक साथ तीन शुरू करना सबसे आम गलती है</figcaption>
 </figure>
 
-<h2>Shuru kahan se karein: 4 hafte ka beginner plan</h2>
+<h2>शुरू कहाँ से करें: 4 हफ़्ते का beginner plan</h2>
 
-<p>Agar aapne kabhi aisi cheez nahi banayi, to seedha database ya browser mat chuno. Ye plan 4 hafte ka hai aur ismein har hafte ka ek clear output hai.</p>
+<p>अगर आपने कभी ऐसी चीज़ नहीं बनाई, तो सीधा database या browser मत चुनो। ये plan 4 हफ़्ते का है और इसमें हर हफ़्ते का एक clear output है।</p>
 
 <ol>
-  <li><strong>Hafta 1 — regex engine.</strong> Python ya JavaScript me ek chhota matcher likho jo <code>a.b</code>, <code>a*</code> aur character class samjhe. Isme recursion aur backtracking ka pehla taste milega. Output: 200–300 lines, 20 test cases.</li>
-  <li><strong>Hafta 2 — HTTP server.</strong> Socket se shuru karo, request line parse karo, headers padho, file serve karo. Yahan aapko pata chalega ki "404" aur "Content-Type" kahan se aate hain. Output: browser me apna page khulega, apne server se.</li>
-  <li><strong>Hafta 3 — mini Git.</strong> Blob, tree, commit object banao, SHA-1 hash karo, aur <code>log</code> jaisa command likho. Yahan aapko version control ka asli model dikhega — jo roz ka <code>git commit</code> chhupa deta hai.</li>
-  <li><strong>Hafta 4 — CHIP-8 emulator.</strong> Isme 35 opcodes hote hain, display 64x32 ka hota hai, aur Pong jaisa game chal jata hai. Ye sabse satisfying project hai — pehli baar aapka code kuch <em>chalta</em> hua dikhta hai.</li>
+  <li><strong>हफ़्ता 1 — regex engine।</strong> Python या JavaScript में एक छोटा matcher लिखो जो <code>a.b</code>, <code>a*</code> और character class समझे। इसमें recursion और backtracking का पहला taste मिलेगा। Output: 200–300 lines, 20 test cases।</li>
+  <li><strong>हफ़्ता 2 — HTTP server।</strong> Socket से शुरू करो, request line parse करो, headers पढ़ो, file serve करो। यहाँ आपको पता चलेगा कि “404” और “Content-Type” कहाँ से आते हैं। Output: browser में अपना page खुलेगा, अपने server से।</li>
+  <li><strong>हफ़्ता 3 — mini Git।</strong> Blob, tree, commit object बनाओ, SHA-1 hash करो, और <code>log</code> जैसा command लिखो। यहाँ आपको version control का असली model दिखेगा — जो रोज़ का <code>git commit</code> छुपा देता है।</li>
+  <li><strong>हफ़्ता 4 — CHIP-8 emulator।</strong> इसमें 35 opcodes होते हैं, display 64x32 का होता है, और Pong जैसा game चल जाता है। ये सबसे satisfying project है — पहली बार आपका code कुछ <em>चलता</em> हुआ दिखता है।</li>
 </ol>
 
-<p>Char hafte me aapne chaar alag duniya dekhi — text matching, networking, storage aur emulation. Iske baad aapko khud pata chal jayega ki agla project kaunsa lena hai, kyunki aapko apni kamzori dikhne lagegi. Yahi is repo ka asli fayda hai: ye aapko batata nahi ki aap kya nahi jaante, ye aapko khud mehsoos karwata hai.</p>
+<p>चार हफ़्ते में आपने चार अलग दुनिया देखी — text matching, networking, storage और emulation। इसके बाद आपको खुद पता चल जाएगा कि अगला project कौन सा लेना है, क्योंकि आपको अपनी कमज़ोरी दिखने लगेगी। यही इस repo का असली फ़ायदा है: ये आपको बताता नहीं कि आप क्या नहीं जानते, ये आपको खुद महसूस करवाता है।</p>
 
-<h2>Teen sabse popular raste: database, Git aur Docker</h2>
+<h2>तीन सबसे popular रास्ते: database, Git और Docker</h2>
 
-<p>Repo me sabse zyada links inhi teen categories me hain, aur wajah bhi saaf hai — ye roz kaam aate hain, interview me poochhe jate hain, aur inka andar ka design sach me sundar hai.</p>
+<p>Repo में सबसे ज़्यादा links इन्हीं तीन categories में हैं, और वजह भी साफ़ है — ये रोज़ काम आते हैं, interview में पूछे जाते हैं, और इनका अंदर का design सच में सुंदर है।</p>
 
-<h3>Apna database</h3>
+<h3>अपना database</h3>
 
-<p>Database wala project aapko teen cheezein sikhata hai jo kisi bhi backend engineer ke liye zaroori hain: data disk par kaise likha jaye (storage format), data jaldi kaise mile (index), aur query kaise chale (parser + executor). Shuru me sirf ek append-only file aur ek hash map kaafi hai. Phir B-tree index jodo, phir ek simple SQL parser. Mere hisaab se is project ka sabse valuable hissa index wala chapter hai — uske baad slow query ka concept hamesha ke liye clear ho jata hai. Isi topic par hamari <a href="/posts/database-indexing-hindi.html">database indexing guide</a> bhi hai, agar pehle theory chahiye.</p>
+<p>Database वाला project आपको तीन चीज़ें सिखाता है जो किसी भी backend engineer के लिए ज़रूरी हैं: data disk पर कैसे लिखा जाए (storage format), data जल्दी कैसे मिले (index), और query कैसे चले (parser + executor)। शुरू में सिर्फ़ एक append-only file और एक hash map काफ़ी है। फिर B-tree index जोड़ो, फिर एक simple SQL parser। मेरे हिसाब से इस project का सबसे valuable हिस्सा index वाला chapter है — उसके बाद slow query का concept हमेशा के लिए clear हो जाता है। इसी topic पर हमारी <a href="/posts/database-indexing-hindi.html">database indexing guide</a> भी है, अगर पहले theory चाहिए।</p>
 
 <h3>Mini Git</h3>
 
-<p>Git banane ka maza tab aata hai jab aapko pata chalta hai ki <code>git commit</code> asal me sirf ek file likhta hai — object database me, zlib se compress karke, SHA-1 naam ke saath. Jab aap khud <code>cat-file</code> jaisa command likhte hain aur purana commit padh lete hain, to Git ka dar khatam ho jata hai. Branch, merge aur rebase ke sawaal uske baad aasan lagne lagte hain. Basic commands ke liye <a href="/posts/git-github-kya-hai-hindi-guide.html">Git aur GitHub guide</a> padh sakte hain, aur gehrai ke liye Pro Git kitab.</p>
+<p>Git बनाने का मज़ा तब आता है जब आपको पता चलता है कि <code>git commit</code> असल में सिर्फ़ एक file लिखता है — object database में, zlib से compress करके, SHA-1 नाम के साथ। जब आप खुद <code>cat-file</code> जैसा command लिखते हैं और पुराना commit पढ़ लेते हैं, तो Git का डर खत्म हो जाता है। Branch, merge और rebase के सवाल उसके बाद आसान लगने लगते हैं। Basic commands के लिए <a href="/posts/git-github-kya-hai-hindi-guide.html">Git और GitHub guide</a> पढ़ सकते हैं, और गहराई के लिए Pro Git किताब।</p>
 
-<h3>Docker aur container</h3>
+<h3>Docker और container</h3>
 
-<p>Docker ke tutorial aapko wahi cheez dikhate hain jo interview me poochhi jati hai — container ek VM nahi hai, wo Linux ke namespace aur chroot ka combination hai. Aap ek process ko alag filesystem, alag process list aur alag network me kaise daalenge, ye khud likhkar dekhna ek shaam ka kaam hai, aur uske baad Dockerfile padhna bilkul aasan ho jata hai. Containers ki basics hamari <a href="/posts/docker-kya-hai-hindi.html">Docker guide</a> me hain.</p>
+<p>Docker के tutorial आपको वही चीज़ दिखाते हैं जो interview में पूछी जाती है — container एक VM नहीं है, वो Linux के namespace और chroot का combination है। आप एक process को अलग filesystem, अलग process list और अलग network में कैसे डालेंगे, ये खुद लिखकर देखना एक शाम का काम है, और उसके बाद Dockerfile पढ़ना बिलकुल आसान हो जाता है। Containers की basics हमारी <a href="/posts/docker-kya-hai-hindi.html">Docker guide</a> में हैं।</p>
 
-<h2>AI ka hissa: chhota model banega, "powerful AI" nahi</h2>
+<h2>AI का हिस्सा: छोटा model बनेगा, “powerful AI” नहीं</h2>
 
-<p>Yeh sawaal sabse zyada poochha jata hai, isliye seedha jawab de deta hoon. Repo ke AI Model section me kuch hi tutorials hain — nanoGPT style chhota GPT, transformer ko scratch se likhna, tokenizer banana. Inse aap ek aisa model train kar sakte hain jo character-level text generate kare — jaise apne blog ke headlines, ya Hinglish jokes. Wo model 1–10 MB ka hoga aur uski quality nursery level ki hogi. Seekhne ke liye ye shandaar hai, product ke liye bekaar.</p>
+<p>ये सवाल सबसे ज़्यादा पूछा जाता है, इसलिए सीधा जवाब दे देता हूँ। Repo के AI Model section में कुछ ही tutorials हैं — nanoGPT style छोटा GPT, transformer को scratch से लिखना, tokenizer बनाना। इनसे आप एक ऐसा model train कर सकते हैं जो character-level text generate करे — जैसे अपने blog के headlines, या Hinglish jokes। वो model 1–10 MB का होगा और उसकी quality nursery level की होगी। सीखने के लिए ये शानदार है, product के लिए बेकार।</p>
 
-<p>ChatGPT jaisa model banane ke liye arabon parameters, trillion tokens ka data aur hazaron GPU chahiye — ye individual ke bas ki baat nahi hai. Jo cheez aapke bas ki hai, wo teen hain: (1) chhota model khud train karke andar ka hisaab samajhna, (2) kisi open model ko apne data par fine-tune karna — rented GPU par ye ₹50–200 per hour me ho jata hai, aur (3) API ke upar apna useful product banana. Teesra raasta sabse practical hai aur 90% "AI products" isi tarah bante hain. Neural network ki basics ke liye <a href="/posts/neural-network-kya-hai-hindi.html">neural network guide</a> se shuru karein.</p>
+<p>ChatGPT जैसा model बनाने के लिए अरबों parameters, trillion tokens का data और हज़ारों GPU चाहिए — ये individual के बस की बात नहीं है। जो चीज़ आपके बस की है, वो तीन हैं: (1) छोटा model खुद train करके अंदर का हिसाब समझना, (2) किसी open model को अपने data पर fine-tune करना — rented GPU पर ये ₹50–200 per hour में हो जाता है, और (3) API के ऊपर अपना useful product बनाना। तीसरा रास्ता सबसे practical है और 90% “AI products” इसी तरह बनते हैं। Neural network की basics के लिए <a href="/posts/neural-network-kya-hai-hindi.html">neural network guide</a> से शुरू करें।</p>
 
 <figure>
-<img src="../img/posts/build-your-own-x-desk-hindi.jpg" alt="Raat me laptop par from-scratch project — code editor, terminal aur notebook me diagrams" width="1392" height="752" loading="lazy" decoding="async">
-<figcaption>Asli seekhna desk par hota hai — tutorial padhna 20% hai, code likhna aur todna 80%</figcaption>
+<img src="../img/posts/build-your-own-x-desk-hindi.jpg" alt="रात में laptop पर from-scratch project — code editor, terminal और notebook में diagrams" width="1392" height="752" loading="lazy" decoding="async">
+<figcaption>असली सीखना desk पर होता है — tutorial पढ़ना 20% है, code लिखना और तोड़ना 80%</figcaption>
 </figure>
 
-<h2>Padhne ka tarika: 6 rules jo farq layenge</h2>
+<h2>पढ़ने का तरीका: 6 rules जो फ़र्क लाएँगे</h2>
 
-<p>Same tutorial se koi expert ban jata hai aur koi chhod deta hai. Farq tutorial me nahi, tarike me hota hai. Ye chhe rules maine khud follow kiye hain aur mere hisaab se sabse zyada asar dalte hain.</p>
+<p>Same tutorial से कोई expert बन जाता है और कोई छोड़ देता है। फ़र्क tutorial में नहीं, तरीके में होता है। ये छह rules मैंने खुद follow किए हैं और मेरे हिसाब से सबसे ज़्यादा असर डालते हैं।</p>
 
-<h3>1. Copy-paste band, type karo</h3>
+<h3>1. Copy-paste बंद, type करो</h3>
 
-<p>Code copy karne me ungliyan yaad nahi karti. Har line type karo, chahe wahi dikh rahi ho. Type karte waqt dimaag me sawaal aate hain — "ye variable kyun?", "ye loop kab rukega?" — aur wahi sawaal seekhna hai.</p>
+<p>Code copy करने में उँगलियाँ याद नहीं करतीं। हर line type करो, चाहे वही दिख रही हो। Type करते वक़्त दिमाग़ में सवाल आते हैं — “ये variable क्यों?”, “ये loop कब रुकेगा?” — और वही सवाल सीखना है।</p>
 
-<h3>2. Pehle chhota version, phir tutorial</h3>
+<h3>2. पहले छोटा version, फिर tutorial</h3>
 
-<p>Tutorial padhne se pehle 20 minute khud socho ki aap kaise banaoge. Galat banaoge, par sochoge. Phir tutorial padho — jo cheez aapne galat socha thi, wo hamesha yaad rehti hai.</p>
+<p>Tutorial पढ़ने से पहले 20 मिनट खुद सोचो कि आप कैसे बनाओगे। गलत बनाओगे, पर सोचोगे। फिर tutorial पढ़ो — जो चीज़ आपने गलत सोची थी, वो हमेशा याद रहती है।</p>
 
-<h3>3. Har milestone par commit</h3>
+<h3>3. हर milestone पर commit</h3>
 
-<p>Apne project me Git use karo, chahe wo 300 lines ka ho. Jab kuch toot jaye, aap wapas ja sakte ho. Aur commit messages likhne ki aadat interview aur teamwork dono me kaam aati hai.</p>
+<p>अपने project में Git use करो, चाहे वो 300 lines का हो। जब कुछ टूट जाए, आप वापस जा सकते हो। और commit messages लिखने की आदत interview और teamwork दोनों में काम आती है।</p>
 
-<h3>4. Test pehle, feature baad me</h3>
+<h3>4. Test पहले, feature बाद में</h3>
 
-<p>Har component ke 3–4 chhote test likho. Regex engine me patterns, HTTP server me ek request, Git me ek commit ka round trip. Test hone se aap himmat se refactor kar sakte ho — warna code darr ke saath likha jata hai.</p>
+<p>हर component के 3–4 छोटे test लिखो। Regex engine में patterns, HTTP server में एक request, Git में एक commit का round trip। Test होने से आप हिम्मत से refactor कर सकते हो — वरना code डर के साथ लिखा जाता है।</p>
 
-<h3>5. Debugger se padho, print se nahi</h3>
+<h3>5. Debugger से पढ़ो, print से नहीं</h3>
 
-<p>Ek baar <code>print</code> chhodo aur debugger chalao. Breakpoint par rukkar variables dekhna, stack dekhna — ye skill aapko agle 10 saal kaam aayegi. Tutorial ka code debugger me chalane se design ka flow samajh aata hai.</p>
+<p>एक बार <code>print</code> छोड़ो और debugger चलाओ। Breakpoint पर रुककर variables देखना, stack देखना — ये skill आपको अगले 10 साल काम आएगी। Tutorial का code debugger में चलाने से design का flow समझ आता है।</p>
 
-<h3>6. Likho ki aapne kya seekha</h3>
+<h3>6. लिखो कि आपने क्या सीखा</h3>
 
-<p>Project ke baad 10 line ka README likho — kya banaya, kaise chalayein, kya nahi ban paya. Isse do fayde hain: portfolio ke liye proof ban jata hai, aur likhte waqt aapko apni samajh ke holes dikhte hain.</p>
+<p>Project के बाद 10 line का README लिखो — क्या बनाया, कैसे चलाएँ, क्या नहीं बन पाया। इससे दो फ़ायदे हैं: portfolio के लिए proof बन जाता है, और लिखते वक़्त आपको अपनी समझ के holes दिखते हैं।</p>
 
-<h2>Paanch galtiyan jo project beech me chhod deti hain</h2>
+<h2>पाँच गलतियाँ जो project बीच में छोड़ देती हैं</h2>
 
-<p>Log tutorial chhodte nahi kyunki mushkil hai — chhodte hain kyunki planning galat hoti hai. Ye paanch pattern maine baar-baar dekhe hain.</p>
+<p>लोग tutorial छोड़ते नहीं क्योंकि मुश्किल है — छोड़ते हैं क्योंकि planning गलत होती है। ये पाँच pattern मैंने बार-बार देखे हैं।</p>
 
 <ul>
-  <li><strong>Bada project pehle:</strong> pehla project "apna OS" chunna. Result: do hafte me boot loop par haar. Chhota chuno.</li>
-  <li><strong>Perfect code chase:</strong> 50 line ka parser refactor karte rehna, kabhi feature pura na karna. Pehle chalne do, phir saaf karo.</li>
-  <li><strong>Feature creep:</strong> mini database me replication, auth aur UI jodna. Ek cheez khatam karo, phir agla project lo.</li>
-  <li><strong>Comparison:</strong> apne 300-line server ko nginx se compare karna. Wo 20 saal aur sau engineers ka kaam hai; aapka target samajh hai, product nahi.</li>
-  <li><strong>Sirf padhna, likhna nahi:</strong> teen tutorials padh lena aur ek bhi project pura na karna. Ek project pura karna teen padhne se behtar hai.</li>
+  <li><strong>बड़ा project पहले:</strong> पहला project “अपना OS” चुनना। Result: दो हफ़्ते में boot loop पर हार। छोटा चुनो।</li>
+  <li><strong>Perfect code chase:</strong> 50 line का parser refactor करते रहना, कभी feature पूरा न करना। पहले चलने दो, फिर साफ़ करो।</li>
+  <li><strong>Feature creep:</strong> mini database में replication, auth और UI जोड़ना। एक चीज़ खत्म करो, फिर अगला project लो।</li>
+  <li><strong>Comparison:</strong> अपने 300-line server को nginx से compare करना। वो 20 साल और सौ engineers का काम है; आपका target समझ है, product नहीं।</li>
+  <li><strong>सिर्फ़ पढ़ना, लिखना नहीं:</strong> तीन tutorials पढ़ लेना और एक भी project पूरा न करना। एक project पूरा करना तीन पढ़ने से बेहतर है।</li>
 </ul>
 
-<h2>Mera tajurba: 900 lines aur ek chhota HTTP server</h2>
+<h2>मेरा तजुर्बा: 900 lines और एक छोटा HTTP server</h2>
 
-<p>Jab maine pehli baar apna HTTP server likha, to sabse bada jhatka ye tha ki kitna kam code chahiye. 900 lines me socket, request parsing, static files aur ek basic router aa gaya. Par asli seekh doosri thi — ek bug jo mujhe do raat lagaa. Server kabhi kabhi response ke beech me atak jata tha, aur browser spinner ghumata rehta tha. Wajah: main <code>Content-Length</code> galat bhej raha tha, kyunki file bytes ke bajaye characters count kar raha tha. Hindi text wali file par ye bug har baar aata tha, English file par nahi.</p>
+<p>जब मैंने पहली बार अपना HTTP server लिखा, तो सबसे बड़ा झटका ये था कि कितना कम code चाहिए। 900 lines में socket, request parsing, static files और एक basic router आ गया। पर असली सीख दूसरी थी — एक bug जो मुझे दो रात लगा। Server कभी-कभी response के बीच में अटक जाता था, और browser spinner घुमाता रहता था। वजह: मैं <code>Content-Length</code> गलत भेज रहा था, क्योंकि file bytes के बजाय characters count कर रहा था। हिंदी text वाली file पर ये bug हर बार आता था, English file पर नहीं।</p>
 
-<p>Us ek bug ne mujhe teen cheezein sikha di jo kisi tutorial ne itni saaf nahi batayi thi: bytes aur characters alag cheezein hain, header galat ho to poora protocol fail hota hai, aur <code>curl -v</code> jaise raw tools browser se zyada sach bolte hain. Aaj jab main kisi API me Unicode ya encoding wali dikkat dekhta hoon, to turant wahi raat yaad aati hai. Yahi is repo ka asli return hai — ek chhota project, ek bada bug, aur ek permanent samajh.</p>
+<p>उस एक bug ने मुझे तीन चीज़ें सिखा दीं जो किसी tutorial ने इतनी साफ़ नहीं बताई थीं: bytes और characters अलग चीज़ें हैं, header गलत हो तो पूरा protocol fail होता है, और <code>curl -v</code> जैसे raw tools browser से ज़्यादा सच बोलते हैं। आज जब मैं किसी API में Unicode या encoding वाली दिक्कत देखता हूँ, तो तुरंत वही रात याद आती है। यही इस repo का असली return है — एक छोटा project, एक बड़ा bug, और एक permanent समझ।</p>
 
-<h2>Ye skill kis kaam ki hai — job, interview aur confidence</h2>
+<h2>ये skill किस काम की है — job, interview और confidence</h2>
 
-<p>Ye projects resume me "built my own database" likhne ke liye nahi hain — wo line akele kuch nahi kehti. Asar do jagah dikhta hai. Pehla, interview me: jab poochha jaye ki index kaise kaam karta hai, aap example se bata sakte ho, definition se nahi. Doosra, roz ke kaam me: jab production me connection pool, caching ya encoding wali dikkat aati hai, aap panic nahi karte — aapko pata hota hai ki neeche kya ho raha hai.</p>
+<p>ये projects resume में “built my own database” लिखने के लिए नहीं हैं — वो line अकेले कुछ नहीं कहती। असर दो जगह दिखता है। पहला, interview में: जब पूछा जाए कि index कैसे काम करता है, आप example से बता सकते हो, definition से नहीं। दूसरा, रोज़ के काम में: जब production में connection pool, caching या encoding वाली दिक्कत आती है, आप panic नहीं करते — आपको पता होता है कि नीचे क्या हो रहा है।</p>
 
-<p>Aur teesri cheez, jo sabse zyada matter karti hai — confidence. Jab aapne ek database, ek server ya ek emulator khud banaya ho, to naye framework ka dar kam ho jata hai, kyunki aapko pata hai ki framework bhi wahi basic cheezein kar raha hai, bas better. Naya tool seekhna ek weekend ka kaam lagne lagta hai, do saal ka darr nahi.</p>
+<p>और तीसरी चीज़, जो सबसे ज़्यादा matter करती है — confidence। जब आपने एक database, एक server या एक emulator खुद बनाया हो, तो नए framework का डर कम हो जाता है, क्योंकि आपको पता है कि framework भी वही basic चीज़ें कर रहा है, बस better। नया tool सीखना एक weekend का काम लगने लगता है, दो साल का डर नहीं।</p>
 
-<p>Shuruaat ke liye Python hi kaafi hai — <a href="/posts/python-seekhne-ka-roadmap-hindi.html">Python roadmap</a> me 60 din ka plan hai. Aur agar aap AI side me jaana chahte hain, to pehle ek neural network khud likho, phir RAG ya agent wale projects par aao — neeche ka samajh hone se upar ka kaam aasan ho jata hai.</p>
+<p>शुरुआत के लिए Python ही काफ़ी है — <a href="/posts/python-seekhne-ka-roadmap-hindi.html">Python roadmap</a> में 60 दिन का plan है। और अगर आप AI side में जाना चाहते हैं, तो पहले एक neural network खुद लिखो, फिर RAG या agent वाले projects पर आओ — नीचे की समझ होने से ऊपर का काम आसान हो जाता है।</p>
 
-<p>Aage padhein: <a href="/posts/system-design-basics-hindi.html">system design basics</a> — jab aapko ye samajhna ho ki ye chhote components bade system me kaise judte hain; aur <a href="/posts/ai-agents-kya-hain-hindi-guide.html">AI agents guide</a> — jab aap model ke upar apna product banana chahein.</p>
+<p>आगे पढ़ें: <a href="/posts/system-design-basics-hindi.html">system design basics</a> — जब आपको ये समझना हो कि ये छोटे components बड़े system में कैसे जुड़ते हैं; और <a href="/posts/ai-agents-kya-hain-hindi-guide.html">AI agents guide</a> — जब आप model के ऊपर अपना product बनाना चाहें।</p>
 
 <h2>अक्सर पूछे जाने वाले सवाल</h2>
 
-<h3>Kya Build Your Own X me code milta hai?</h3>
+<h3>क्या Build Your Own X में code मिलता है?</h3>
 
-<p>Nahi. Ye ek curated list hai — har category me doosre logon ke likhe tutorials ke links. Code aapko khud likhna hota hai; repo sirf raasta dikhata hai.</p>
+<p>नहीं। ये एक curated list है — हर category में दूसरे लोगों के लिखे tutorials के links। Code आपको खुद लिखना होता है; repo सिर्फ़ रास्ता दिखाता है।</p>
 
-<h3>Beginner kis project se shuru kare?</h3>
+<h3>Beginner किस project से शुरू करे?</h3>
 
-<p>Regex engine ya command-line tool se. Dono ek weekend me ban jate hain, output turant dikhta hai, aur code me recursion aur parsing ka pehla taste mil jata hai.</p>
+<p>Regex engine या command-line tool से। दोनों एक weekend में बन जाते हैं, output तुरंत दिखता है, और code में recursion और parsing का पहला taste मिल जाता है।</p>
 
-<h3>Kitna time lagta hai ek project pura karne me?</h3>
+<h3>कितना time लगता है एक project पूरा करने में?</h3>
 
-<p>Roz 1–2 ghante dein to chhota project 3–7 din, medium (Git, Docker, database) 2–4 hafte, aur bada (OS, browser, language) 1–3 mahine. Time se zyada consistency matter karti hai.</p>
+<p>रोज़ 1–2 घंटे दें तो छोटा project 3–7 दिन, medium (Git, Docker, database) 2–4 हफ़्ते, और बड़ा (OS, browser, language) 1–3 महीने। Time से ज़्यादा consistency matter करती है।</p>
 
-<h3>Kya ye projects job dilate hain?</h3>
+<h3>क्या ये projects job दिलाते हैं?</h3>
 
-<p>Akele nahi. Ye interview me depth dikhate hain aur real debugging me kaam aate hain. Job ke liye inke saath ek asli project, tests aur README chahiye — sirf tutorial follow karna portfolio nahi banta.</p>
+<p>अकेले नहीं। ये interview में depth दिखाते हैं और real debugging में काम आते हैं। Job के लिए इनके साथ एक असली project, tests और README चाहिए — सिर्फ़ tutorial follow करना portfolio नहीं बनता।</p>
 
-<h3>Kya isse powerful AI bana sakte hain?</h3>
+<h3>क्या इससे powerful AI बना सकते हैं?</h3>
 
-<p>Nahi. AI section se chhota GPT ya neural network banega jo seekhne ke liye hai. Powerful model ke liye bada data, GPU cluster aur team chahiye; practical raasta open model fine-tune karna ya API ke upar product banana hai.</p>
+<p>नहीं। AI section से छोटा GPT या neural network बनेगा जो सीखने के लिए है। Powerful model के लिए बड़ा data, GPU cluster और team चाहिए; practical रास्ता open model fine-tune करना या API के ऊपर product बनाना है।</p>
 
 <h2>स्रोत</h2>
 
 <ul>
-  <li><a href="https://github.com/codecrafters-io/build-your-own-x" rel="nofollow noopener" target="_blank">codecrafters-io/build-your-own-x — poora category index aur tutorial links</a></li>
-  <li><a href="https://git-scm.com/book/en/v2" rel="nofollow noopener" target="_blank">Pro Git (git-scm.com) — Git ke objects aur internals ki official kitab</a></li>
+  <li><a href="https://github.com/codecrafters-io/build-your-own-x" rel="nofollow noopener" target="_blank">codecrafters-io/build-your-own-x — पूरा category index और tutorial links</a></li>
+  <li><a href="https://git-scm.com/book/en/v2" rel="nofollow noopener" target="_blank">Pro Git (git-scm.com) — Git के objects और internals की official किताब</a></li>
 </ul>

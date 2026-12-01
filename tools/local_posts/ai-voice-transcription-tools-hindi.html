@@ -1,142 +1,142 @@
-<p>Ek 45 minute ki client call ke baad notes likhna woh kaam hai jo koi nahi karna chahta. Pehle main call ke dauraan likhta tha aur aadhi baat miss kar deta tha; phir recording sun kar likhta tha aur 90 minute lagte the. Aaj wahi kaam ek transcription tool 3 minute me kar deta hai — par sirf tab, jab maine use theek se set kiya ho. Bina set kiye woh “Hinglish” ko aisi Angrezi me badal deta hai jo kisi ne boli hi nahi.</p>
+<p>एक 45 मिनट की client call के बाद notes लिखना वो काम है जो कोई नहीं करना चाहता। पहले मैं call के दौरान लिखता था और आधी बात miss कर देता था; फिर recording सुन कर लिखता था और 90 मिनट लगते थे। आज वही काम एक transcription tool 3 मिनट में कर देता है — पर सिर्फ़ तब, जब मैंने उसे ठीक से set किया हो। बिना set किए वो “Hinglish” को ऐसी अंग्रेज़ी में बदल देता है जो किसी ने बोली ही नहीं।</p>
 
-<p>Is guide me AI voice tools ka poora practical side hai: transcription andar se kaise kaam karta hai, tool kaise chunein, Hindi aur Hinglish me accuracy kaise badhayein, meeting notes ka workflow, subtitles, text-to-speech aur dubbing, aur privacy ke woh sawaal jo office recording ke saath zaroori ho jate hain. Saath me apne do anubhav bhi, jinme ek me maine client ki recording galat jagah upload kar di thi.</p>
+<p>इस guide में AI voice tools का पूरा practical side है: transcription अंदर से कैसे काम करता है, tool कैसे चुनें, हिंदी और Hinglish में accuracy कैसे बढ़ाएँ, meeting notes का workflow, subtitles, text-to-speech और dubbing, और privacy के वो सवाल जो office recording के साथ ज़रूरी हो जाते हैं। साथ में अपने दो अनुभव भी, जिनमें एक में मैंने client की recording गलत जगह upload कर दी थी।</p>
 
-<p><strong>Chhota jawab:</strong> Voice AI ke teen kaam hain — <em>speech to text</em> (transcription), <em>text to speech</em> (voice generation) aur <em>translation/dubbing</em>. Transcription ke liye Whisper family ka model sabse aam hai; meeting notes ke liye tool ke saath speaker labels aur summary chahiye; dubbing ke liye voice cloning ka consent zaroori hai. Har case me 80% quality tool se aati hai aur 20% aapke audio aur glossary se — isliye recording saaf karna aur naam pehle se list karna sabse bada shortcut hai.</p>
+<p><strong>छोटा जवाब:</strong> Voice AI के तीन काम हैं — <em>speech to text</em> (transcription), <em>text to speech</em> (voice generation) और <em>translation/dubbing</em>। Transcription के लिए Whisper family का model सबसे आम है; meeting notes के लिए tool के साथ speaker labels और summary चाहिए; dubbing के लिए voice cloning का consent ज़रूरी है। हर case में 80% quality tool से आती है और 20% आपके audio और glossary से — इसलिए recording साफ़ करना और नाम पहले से list करना सबसे बड़ा shortcut है।</p>
 
-<h2>Voice AI ke teen alag kaam</h2>
+<h2>Voice AI के तीन अलग काम</h2>
 
-<p>“AI voice” ek cheez nahi hai, teen hain, aur inke tools alag hain. Pehla — <strong>speech to text</strong>: audio ko text me badalna. Isme meeting notes, interviews, podcast transcripts aur subtitles aate hain. Doosra — <strong>text to speech</strong>: likhe hue text ko natural awaaz me badalna. Isme voiceover, audiobook aur reels ki voice aati hai. Teesra — <strong>translation aur dubbing</strong>: ek bhasha ki awaaz ko doosri bhasha me, awaaz ke character ke saath badalna.</p>
+<p>“AI voice” एक चीज़ नहीं है, तीन हैं, और इनके tools अलग हैं। पहला — <strong>speech to text</strong>: audio को text में बदलना। इसमें meeting notes, interviews, podcast transcripts और subtitles आते हैं। दूसरा — <strong>text to speech</strong>: लिखे हुए text को natural आवाज़ में बदलना। इसमें voiceover, audiobook और reels की voice आती है। तीसरा — <strong>translation और dubbing</strong>: एक भाषा की आवाज़ को दूसरी भाषा में, आवाज़ के character के साथ बदलना।</p>
 
-<p>Teeno ka business case alag hai, isliye tool bhi alag chuno. Jo tool meeting notes me best hai woh dubbing me nahi chalta, aur jo voice cloning me best hai woh 10 ghante ki recording transcribe karne me mehnga padta hai. Pehle apna kaam tay karo, phir tool.</p>
+<p>तीनों का business case अलग है, इसलिए tool भी अलग चुनें। जो tool meeting notes में best है वो dubbing में नहीं चलता, और जो voice cloning में best है वो 10 घंटे की recording transcribe करने में महँगा पड़ता है। पहले अपना काम तय करें, फिर tool।</p>
 
-<p>Ek chautha kaam bhi hai jo aaj kal tez badh raha hai — <strong>voice agents</strong>, yani phone par baat karne wale bots. Woh is guide ke bahar hai, kyunki usme latency, telephony aur turn-taking ka poora alag engineering hai. Yahan hum recording se text, text se awaaz, aur unke practical use par rahenge.</p>
+<p>एक चौथा काम भी है जो आजकल तेज़ बढ़ रहा है — <strong>voice agents</strong>, यानी phone पर बात करने वाले bots। वो इस guide के बाहर है, क्योंकि उसमें latency, telephony और turn-taking की पूरी अलग engineering है। यहाँ हम recording से text, text से आवाज़, और उनके practical use पर रहेंगे।</p>
 
-<h2>Transcription andar se kaise kaam karta hai</h2>
+<h2>Transcription अंदर से कैसे काम करता है</h2>
 
-<p>Modern transcription models (Whisper family sabse aam hai) audio ko chhote tukdon me baant kar unhe text me badalte hain. Do cheezein isme important hain. Pehli — <strong>audio quality</strong>. Model background noise, echo aur door ki awaaz par turant kamzor hota hai. Doosri — <strong>context</strong>. Model ko pehle se pata nahi hota ki “Sundar” naam hai ya “sundar” adjective, isliye woh spelling apne hisaab se chunta hai.</p>
-
-<figure>
-<img src="../img/posts/transcription-pipeline-hindi.jpg" alt="Transcription pipeline — audio, chunking, speech model, speaker labels aur clean text" width="1392" height="752" loading="lazy" decoding="async">
-<figcaption>Audio se text tak — beech ke do step (labels aur clean-up) hi use-able notes banate hain</figcaption>
-</figure>
-
-<p>Meeting tools iske upar do cheezein jodte hain: <strong>diarization</strong> (kaun bol raha hai) aur <strong>summary</strong> (kya decide hua). Diarization aksar “Speaker 1 / Speaker 2” deta hai — naam nahi. Summary LLM se banti hai, isliye woh transcript par depend karti hai: agar transcript me numbers galat hain, summary me bhi galat jayenge. Yeh chain samajhna zaroori hai, kyunki log summary ko sach maan lete hain.</p>
-
-<p>Ek technical baat jo kaam aati hai: audio ko 16 kHz mono me convert karna. Zyadatar models isi par train hain, aur stereo 48 kHz file dene se quality nahi badhti — bas file badi hoti hai aur processing slow. `ffmpeg -i input.mp3 -ar 16000 -ac 1 out.wav` — yeh ek line 20% speed bacha deti hai.</p>
-
-<h2>Tool chunna — kaam ke hisaab se</h2>
-
-<p>Market me 50 tools hain, par unhe teen categories me baantna kaafi hai. Faisla teen sawaalon se hota hai: kitna audio, kaun si bhasha, aur data kahan ja sakta hai.</p>
+<p>Modern transcription models (Whisper family सबसे आम है) audio को छोटे टुकड़ों में बाँट कर उन्हें text में बदलते हैं। दो चीज़ें इसमें important हैं। पहली — <strong>audio quality</strong>। Model background noise, echo और दूर की आवाज़ पर तुरंत कमज़ोर होता है। दूसरी — <strong>context</strong>। Model को पहले से पता नहीं होता कि “Sundar” नाम है या “sundar” adjective, इसलिए वो spelling अपने हिसाब से चुनता है।</p>
 
 <figure>
-<img src="../img/posts/voice-tool-pick-hindi.jpg" alt="Voice tool chunne ke teen raaste — local Whisper, meeting app aur studio dubbing tool" width="1392" height="752" loading="lazy" decoding="async">
-<figcaption>Teen zarooratein, teen tools — ek hi tool sab kaam nahi karta</figcaption>
+<img src="../img/posts/transcription-pipeline-hindi.jpg" alt="Transcription pipeline — audio, chunking, speech model, speaker labels और clean text" width="1392" height="752" loading="lazy" decoding="async">
+<figcaption>Audio से text तक — बीच के दो step (labels और clean-up) ही use-able notes बनाते हैं</figcaption>
 </figure>
 
-<p><strong>Local Whisper</strong> (open-source, apne laptop par) — free, private aur offline. 1 ghante ki recording laptop par 5–15 minute me transcribe ho jati hai, model ke size par depend. Meeting notes ke liye speaker labels nahi milte, par privacy sabse zyada. Client ke confidential calls ke liye main yahi use karta hoon.</p>
+<p>Meeting tools इसके ऊपर दो चीज़ें जोड़ते हैं: <strong>diarization</strong> (कौन बोल रहा है) और <strong>summary</strong> (क्या decide हुआ)। Diarization अक्सर “Speaker 1 / Speaker 2” देता है — नाम नहीं। Summary LLM से बनती है, इसलिए वो transcript पर depend करती है: अगर transcript में numbers गलत हैं, summary में भी गलत जाएँगे। ये chain समझना ज़रूरी है, क्योंकि लोग summary को सच मान लेते हैं।</p>
 
-<p><strong>Meeting tools</strong> (Otter, Fireflies, Google Meet ke built-in notes) — Zoom/Meet se seedha join karte hain, speaker labels dete hain, summary aur action items banate hain. Sabse aasan, par audio cloud me jata hai aur free plan me minute limit hoti hai.</p>
+<p>एक technical बात जो काम आती है: audio को 16 kHz mono में convert करना। ज़्यादातर models इसी पर train हैं, और stereo 48 kHz file देने से quality नहीं बढ़ती — बस file बड़ी होती है और processing slow। `ffmpeg -i input.mp3 -ar 16000 -ac 1 out.wav` — ये एक line 20% speed बचा देती है।</p>
 
-<p><strong>Studio tools</strong> — subtitles ke liye (Descript, Kapwing) aur dubbing/TTS ke liye (ElevenLabs aur similar). Inme editing, voice choice aur timing control milta hai. Yeh content creation ke liye hain, meeting notes ke liye nahi.</p>
+<h2>Tool चुनना — काम के हिसाब से</h2>
 
-<p>Mera practical mix: confidential kaam local Whisper par, internal meetings meeting tool par, aur client-facing video/subtitles studio tool par. Teen jagah teen tarah ka data, aur har jagah woh policy jo us data ke liye theek hai.</p>
+<p>Market में 50 tools हैं, पर उन्हें तीन categories में बाँटना काफ़ी है। फ़ैसला तीन सवालों से होता है: कितना audio, कौन सी भाषा, और data कहाँ जा सकता है।</p>
 
-<h2>Hindi aur Hinglish me accuracy kaise badhayein</h2>
+<figure>
+<img src="../img/posts/voice-tool-pick-hindi.jpg" alt="Voice tool चुनने के तीन रास्ते — local Whisper, meeting app और studio dubbing tool" width="1392" height="752" loading="lazy" decoding="async">
+<figcaption>तीन ज़रूरतें, तीन tools — एक ही tool सब काम नहीं करता</figcaption>
+</figure>
 
-<p>Hindi transcription English se mushkil hai, aur Hinglish usse bhi. Wajah simple hai — code-switching. Ek hi sentence me “meeting kal 4 baje hai” aata hai, aur model ko har baar faisla karna padta hai ki “meeting” ko Devanagari me likhe ya Latin me. Isliye output me consistency nahi aati: kabhi “मीटिंग”, kabhi “meeting”, kabhi “mitin”.</p>
+<p><strong>Local Whisper</strong> (open-source, अपने laptop पर) — free, private और offline। 1 घंटे की recording laptop पर 5–15 मिनट में transcribe हो जाती है, model के size पर depend। Meeting notes के लिए speaker labels नहीं मिलते, पर privacy सबसे ज़्यादा। Client के confidential calls के लिए मैं यही use करता हूँ।</p>
 
-<p>Accuracy badhane ke paanch practical tarike hain, aur maine sab try kiye hain:</p>
+<p><strong>Meeting tools</strong> (Otter, Fireflies, Google Meet के built-in notes) — Zoom/Meet से सीधा join करते हैं, speaker labels देते हैं, summary और action items बनाते हैं। सबसे आसान, पर audio cloud में जाता है और free plan में minute limit होती है।</p>
+
+<p><strong>Studio tools</strong> — subtitles के लिए (Descript, Kapwing) और dubbing/TTS के लिए (ElevenLabs और similar)। इनमें editing, voice choice और timing control मिलता है। ये content creation के लिए हैं, meeting notes के लिए नहीं।</p>
+
+<p>मेरा practical mix: confidential काम local Whisper पर, internal meetings meeting tool पर, और client-facing video/subtitles studio tool पर। तीन जगह तीन तरह का data, और हर जगह वो policy जो उस data के लिए ठीक है।</p>
+
+<h2>हिंदी और Hinglish में accuracy कैसे बढ़ाएँ</h2>
+
+<p>हिंदी transcription English से मुश्किल है, और Hinglish उससे भी। वजह simple है — code-switching। एक ही sentence में “meeting कल 4 बजे है” आता है, और model को हर बार फ़ैसला करना पड़ता है कि “meeting” को Devanagari में लिखे या Latin में। इसलिए output में consistency नहीं आती: कभी “मीटिंग”, कभी “meeting”, कभी “mitin”।</p>
+
+<p>Accuracy बढ़ाने के पाँच practical तरीके हैं, और मैंने सब try किए हैं:</p>
 
 <ol>
-<li><strong>Audio saaf karo.</strong> Fan band karo, mic muh ke paas rakho, aur echo wale kamre se bacho. Yeh sabse bada farq hai — 10% se 20% tak.</li>
-<li><strong>Bhasha force karo.</strong> Whisper me `language="hi"` set karo. Auto-detect Hinglish par confuse hota hai aur kabhi English me transcribe kar deta hai.</li>
-<li><strong>Prompt me naam do.</strong> Whisper ka `initial_prompt` me company ke naam, product ke naam aur logon ke naam likh do. Model unhe sahi spell karta hai.</li>
-<li><strong>30 second chunk.</strong> Whisper 30 second ke window par kaam karta hai. Lambi file me silence par cut karo, warna sentence beech me toot jata hai.</li>
-<li><strong>Glossary rakho.</strong> Har project ke liye 20–30 terms ki list, aur transcript par search-replace. “Kubernetes” ko “cooper netis” likha jana aam hai.</li>
+<li><strong>Audio साफ़ करें।</strong> Fan बंद करें, mic मुँह के पास रखें, और echo वाले कमरे से बचें। ये सबसे बड़ा फ़र्क है — 10% से 20% तक।</li>
+<li><strong>भाषा force करें।</strong> Whisper में `language="hi"` set करें। Auto-detect Hinglish पर confuse होता है और कभी English में transcribe कर देता है।</li>
+<li><strong>Prompt में नाम दें।</strong> Whisper के `initial_prompt` में company के नाम, product के नाम और लोगों के नाम लिख दें। Model उन्हें सही spell करता है।</li>
+<li><strong>30 second chunk.</strong> Whisper 30 second के window पर काम करता है। लंबी file में silence पर cut करें, वरना sentence बीच में टूट जाता है।</li>
+<li><strong>Glossary रखें।</strong> हर project के लिए 20–30 terms की list, और transcript पर search-replace। “Kubernetes” को “cooper netis” लिखा जाना आम है।</li>
 </ol>
 
-<p>Ek chhoti si trick aur — <strong>do pass me chalao</strong>. Pehle Hindi me transcribe karo, phir usi text ko LLM se clean-up karwao: “is transcript me spelling theek karo, filler words hatao, par kuch jodo mat.” Yeh clean-up readability bahut badha deta hai. Par rule yeh hai ki clean-up ke baad numbers haath se check karo — model “5 lakh” ko “50 lakh” kar sakta hai, aur meeting notes me yeh mehnga ho sakta hai.</p>
+<p>एक छोटी सी trick और — <strong>दो pass में चलाएँ</strong>। पहले हिंदी में transcribe करें, फिर उसी text को LLM से clean-up करवाएँ: “इस transcript में spelling ठीक करो, filler words हटाओ, पर कुछ जोड़ो मत।” ये clean-up readability बहुत बढ़ा देता है। पर rule ये है कि clean-up के बाद numbers हाथ से check करें — model “5 लाख” को “50 लाख” कर सकता है, और meeting notes में ये महँगा हो सकता है।</p>
 
-<h2>Meeting notes ka workflow</h2>
+<h2>Meeting notes का workflow</h2>
 
-<p>Transcription ka kaam transcript dena hai. Note ka kaam yeh batana hai ki <em>kya decide hua aur kaun kya karega</em>. In dono me farq hai, aur zyadatar log pehle par ruk jate hain. Mera workflow chaar step ka hai.</p>
+<p>Transcription का काम transcript देना है। Note का काम ये बताना है कि <em>क्या decide हुआ और कौन क्या करेगा</em>। इन दोनों में फ़र्क है, और ज़्यादातर लोग पहले पर रुक जाते हैं। मेरा workflow चार step का है।</p>
 
-<p><strong>1. Recording se pehle bolo.</strong> Meeting ke shuru me saaf keh do ki recording ho rahi hai aur notes AI se banenge. Yeh legal requirement bhi hai aur trust ka sawaal bhi. India me recording ke consent ke rules alag-alag context me alag hain, isliye “sab log theek hain?” poochhna aadat bana lo.</p>
+<p><strong>1. Recording से पहले बोलें।</strong> Meeting के शुरू में साफ़ कह दें कि recording हो रही है और notes AI से बनेंगे। ये legal requirement भी है और trust का सवाल भी। भारत में recording के consent के rules अलग-अलग context में अलग हैं, इसलिए “सब लोग ठीक हैं?” पूछना आदत बना लें।</p>
 
-<p><strong>2. Transcript par summary mat banao — pehle structure do.</strong> LLM ko transcript ke saath yeh template do: “Decisions, Action items (owner + date), Open questions, Numbers mentioned.” Bina structure ke summary dhundhla aata hai.</p>
+<p><strong>2. Transcript पर summary मत बनाएँ — पहले structure दें।</strong> LLM को transcript के साथ ये template दें: “Decisions, Action items (owner + date), Open questions, Numbers mentioned।” बिना structure के summary धुँधला आता है।</p>
 
-<p><strong>3. Action items verify karo.</strong> Har action item ka owner aur date transcript me hai ya nahi, check karo. Model kabhi kabhi “team” ko owner bana deta hai, jo action item nahi hota.</p>
+<p><strong>3. Action items verify करें।</strong> हर action item का owner और date transcript में है या नहीं, check करें। Model कभी-कभी “team” को owner बना देता है, जो action item नहीं होता।</p>
 
-<p><strong>4. 5 line ka email bhejo.</strong> Poora transcript attach karo, par email me sirf 5 line — kya decide hua, kya karna hai, kisne, kab tak. Log 40 page transcript nahi padhte.</p>
+<p><strong>4. 5 line का email भेजें।</strong> पूरा transcript attach करें, पर email में सिर्फ़ 5 line — क्या decide हुआ, क्या करना है, किसने, कब तक। लोग 40 page transcript नहीं पढ़ते।</p>
 
-<p>Is workflow se mera meeting ke baad ka kaam 40 minute se 6 minute par aa gaya. Sabse zyada time ab bhi step 3 me jata hai, aur wahi sahi jagah hai — kyunki galat action item ka nuksan transcript ke galat word se zyada hota hai.</p>
+<p>इस workflow से मेरा meeting के बाद का काम 40 मिनट से 6 मिनट पर आ गया। सबसे ज़्यादा समय अब भी step 3 में जाता है, और वही सही जगह है — क्योंकि गलत action item का नुक़सान transcript के गलत word से ज़्यादा होता है।</p>
 
-<h2>Subtitles, captions aur video ke liye</h2>
+<h2>Subtitles, captions और video के लिए</h2>
 
-<p>Video ke liye transcription ka output seedha use nahi hota. Subtitles me do cheezein chahiye jo transcript me nahi hoti: <strong>timing</strong> aur <strong>line length</strong>. Ek subtitle 42 characters se lamba nahi hona chahiye aur 1–6 second tak screen par rehna chahiye — warna mobile par padhna mushkil hota hai. Zyadatar tools SRT file dete hain, jise aap video editor me import kar sakte hain.</p>
+<p>Video के लिए transcription का output सीधा use नहीं होता। Subtitles में दो चीज़ें चाहिए जो transcript में नहीं होती: <strong>timing</strong> और <strong>line length</strong>। एक subtitle 42 characters से लंबा नहीं होना चाहिए और 1–6 second तक screen पर रहना चाहिए — वरना mobile पर पढ़ना मुश्किल होता है। ज़्यादातर tools SRT file देते हैं, जिसे आप video editor में import कर सकते हैं।</p>
 
-<p>Auto-generated subtitles ko “word-level timing” wale tool se banwayein. Woh har shabd ka time deta hai, isliye line breaks sahi jagah aate hain. Phir bhi 10–15% jagah haath se theek karna padta hai — khaas kar naam, numbers aur English-Hindi mix wale hisson me.</p>
+<p>Auto-generated subtitles को “word-level timing” वाले tool से बनवाएँ। वो हर शब्द का time देता है, इसलिए line breaks सही जगह आते हैं। फिर भी 10–15% जगह हाथ से ठीक करना पड़ता है — ख़ासकर नाम, numbers और English-Hindi mix वाले हिस्सों में।</p>
 
-<p>Ek practical tip: subtitles ko <em>transcript</em> ki tarah mat likho. Boli hui baat me repetition hoti hai (“matlab, basically, you know”). Subtitles me woh hata do, warna viewer ki aankh thak jati hai. Aur Hindi subtitles me Devanagari vs Roman ka faisla audience se karo — Instagram par Roman Hinglish zyada padhi jati hai, YouTube par Devanagari better chalti hai.</p>
+<p>एक practical tip: subtitles को <em>transcript</em> की तरह मत लिखो। बोली हुई बात में repetition होती है (“मतलब, basically, you know”)। Subtitles में वो हटा दो, वरना viewer की आँख थक जाती है। और हिंदी subtitles में Devanagari vs Roman का फ़ैसला audience से करें — Instagram पर Roman Hinglish ज़्यादा पढ़ी जाती है, YouTube पर Devanagari better चलती है।</p>
 
-<h2>Text-to-speech aur dubbing — power aur zimmedari</h2>
+<h2>Text-to-speech और dubbing — power और ज़िम्मेदारी</h2>
 
-<p>TTS aaj itna natural hai ki farq mushkil se pata chalta hai. Iska fayda content creators ko hai: script likho, voice chuno, aur 10 minute me voiceover tayyar. Audiobook, course module, reels — sab me kaam aata hai. Par do cheezein dhyan me rakho.</p>
+<p>TTS आज इतना natural है कि फ़र्क मुश्किल से पता चलता है। इसका फ़ायदा content creators को है: script लिखो, voice चुनो, और 10 मिनट में voiceover तैयार। Audiobook, course module, reels — सब में काम आता है। पर दो चीज़ें ध्यान में रखें।</p>
 
-<p>Pehli — <strong>pronunciation</strong>. Hindi ke saath English words, brand names aur numbers par TTS aksar galat padhta hai. Har tool me “pronunciation dictionary” hoti hai; usme apne 20 common words daal do (jaise “API” ko “ay-pee-eye” nahi, “A-P-I” padhna hai). Yeh 5 minute ka kaam poore project ki quality badal deta hai.</p>
+<p>पहली — <strong>pronunciation</strong>। हिंदी के साथ English words, brand names और numbers पर TTS अक्सर गलत पढ़ता है। हर tool में “pronunciation dictionary” होती है; उसमें अपने 20 common words डाल दो (जैसे “API” को “ay-pee-eye” नहीं, “A-P-I” पढ़ना है)। ये 5 मिनट का काम पूरे project की quality बदल देता है।</p>
 
-<p>Doosri — <strong>consent</strong>. Kisi ki awaaz ki nakal (voice cloning) bina permission ke banana galat bhi hai aur kai jagah illegal bhi. Apni awaaz, ya likhit permission wali awaaz — bas wahi. Dubbing ke liye bhi: original speaker ki permission ke bina uski awaaz doosri bhasha me daalna risk hai, chahe content aapka ho.</p>
+<p>दूसरी — <strong>consent</strong>। किसी की आवाज़ की नकल (voice cloning) बिना permission के बनाना गलत भी है और कई जगह illegal भी। अपनी आवाज़, या लिखित permission वाली आवाज़ — बस वही। Dubbing के लिए भी: original speaker की permission के बिना उसकी आवाज़ दूसरी भाषा में डालना risk है, चाहे content आपका हो।</p>
 
-<p>Dubbing ka workflow simple hai par mehnat maangta hai: transcript banao, translate karo (meaning ke saath, shabd-ba-shabd nahi), phir timing match karo. 10 minute ke video ki dubbing me 2–3 ghante lagte hain, jisme 80% time lip-sync aur timing ka hota hai. AI pehla draft deta hai, final polish insaan karta hai.</p>
+<p>Dubbing का workflow simple है पर मेहनत माँगता है: transcript बनाओ, translate करो (meaning के साथ, शब्द-ब-शब्द नहीं), फिर timing match करो। 10 मिनट के video की dubbing में 2–3 घंटे लगते हैं, जिसमें 80% time lip-sync और timing का होता है। AI पहला draft देता है, final polish इंसान करता है।</p>
 
-<h2>Privacy, cost aur limits</h2>
+<h2>Privacy, cost और limits</h2>
 
-<p>Meeting recordings me sabse zyada sensitive data hota hai — pricing, layoffs, client ke numbers. Isliye teen sawaal har tool se pehle poochho: audio kahan store hota hai, kitne din rehta hai, aur kya woh training ke liye use hota hai? Zyadatar paid plans me “training nahi” ka option hota hai; free plans me aksar nahi hota.</p>
+<p>Meeting recordings में सबसे ज़्यादा sensitive data होता है — pricing, layoffs, client के numbers। इसलिए तीन सवाल हर tool से पहले पूछें: audio कहाँ store होता है, कितने दिन रहता है, और क्या वो training के लिए use होता है? ज़्यादातर paid plans में “training नहीं” का option होता है; free plans में अक्सर नहीं होता।</p>
 
-<p>Cost ka hisaab simple hai. Local Whisper free hai, par laptop ka time lagta hai. Hosted transcription aam taur par per minute charge karti hai — 1 ghante ka audio kuch rupaye se kuch dollar tak, model aur tool par depend. Meeting tools per seat charge karte hain, jo 5 logon ki team par mahine ka fixed kharcha ban jata hai. Pehle mahine apna actual volume naapo, phir plan chuno — 90% log apne use se bada plan le lete hain.</p>
+<p>Cost का हिसाब simple है। Local Whisper free है, पर laptop का time लगता है। Hosted transcription आम तौर पर per minute charge करती है — 1 घंटे का audio कुछ रुपये से कुछ dollar तक, model और tool पर depend। Meeting tools per seat charge करते हैं, जो 5 लोगों की team पर महीने का fixed खर्चा बन जाता है। पहले महीने अपना actual volume नापें, फिर plan चुनें — 90% लोग अपने use से बड़ा plan ले लेते हैं।</p>
 
-<p>Limits bhi jaan lo: hosted tools ki file size limit (aksar 2 GB), duration limit (kuch me 2 ghante), aur language support. Hindi ke liye model support check karo — sab tools Devanagari output nahi dete, kuch sirf Roman Hinglish dete hain.</p>
+<p>Limits भी जान लें: hosted tools की file size limit (अक्सर 2 GB), duration limit (कुछ में 2 घंटे), और language support। हिंदी के लिए model support check करें — सब tools Devanagari output नहीं देते, कुछ सिर्फ़ Roman Hinglish देते हैं।</p>
 
-<h2>Mera anubhav</h2>
+<h2>मेरा अनुभव</h2>
 
-<p>Ek baar maine ek client ki 2 ghante ki discovery call transcribe ki. Audio me network ki dikkat thi, isliye maine usse ek free online tool par upload kar diya — bina soche ki usme pricing aur unke andar ke numbers the. Tool ne kaam kar diya, par agle din mujhe yaad aaya ki free plan ka matlab yeh bhi ho sakta hai ki audio unke system me rehta hai. Maine turant delete kiya aur client ko bataya. Kuch nahi hua, par us din ke baad maine rule bana liya: <strong>client ka audio sirf local Whisper par.</strong> Ab woh 12 minute lagta hai, par neend achhi aati hai.</p>
+<p>एक बार मैंने एक client की 2 घंटे की discovery call transcribe की। Audio में network की दिक्कत थी, इसलिए मैंने उसे एक free online tool पर upload कर दिया — बिना सोचे कि उसमें pricing और उनके अंदर के numbers थे। Tool ने काम कर दिया, पर अगले दिन मुझे याद आया कि free plan का मतलब ये भी हो सकता है कि audio उनके system में रहता है। मैंने तुरंत delete किया और client को बताया। कुछ नहीं हुआ, पर उस दिन के बाद मैंने rule बना लिया: <strong>client का audio सिर्फ़ local Whisper पर।</strong> अब वो 12 मिनट लगता है, पर नींद अच्छी आती है।</p>
 
-<p>Doosri sikh accuracy ki thi. Main sochta tha Hindi transcription “kaafi theek” hai jab tak ek transcript padha jisme “GST” ko “जी एस टी” aur “invoice” ko “इनवॉइस” likha tha — technically sahi, par use karna mushkil. Phir maine `language="hi"` ke saath `initial_prompt` me company ke 15 naam daale. Wahi audio, wahi model, par readability kaafi behtar. Uske baad har project me main pehle 10 minute glossary banata hoon, phir transcribe karta hoon. Woh 10 minute poore project ka sabse achha invest nikla.</p>
+<p>दूसरी सीख accuracy की थी। मैं सोचता था हिंदी transcription “काफ़ी ठीक” है जब तक एक transcript पढ़ा जिसमें “GST” को “जी एस टी” और “invoice” को “इनवॉइस” लिखा था — technically सही, पर use करना मुश्किल। फिर मैंने `language="hi"` के साथ `initial_prompt` में company के 15 नाम डाले। वही audio, वही model, पर readability काफ़ी बेहतर। उसके बाद हर project में मैं पहले 10 मिनट glossary बनाता हूँ, फिर transcribe करता हूँ। वो 10 मिनट पूरे project का सबसे अच्छा invest निकला।</p>
 
-<h2>Nateeja</h2>
+<h2>नतीजा</h2>
 
-<p>Voice AI ke teen kaam hain — transcription, TTS aur dubbing — aur har ek ka tool alag hai. Transcription ki quality audio aur glossary se banti hai, sirf model se nahi. Hindi/Hinglish me language force karo, naam prompt me do, aur 30 second chunks me kaam karo. Meeting notes ke liye structure do, action items verify karo, aur 5 line ka email bhejo. TTS aur dubbing me pronunciation dictionary aur consent — dono zaroori hain. Aur privacy: confidential audio local rakho.</p>
+<p>Voice AI के तीन काम हैं — transcription, TTS और dubbing — और हर एक का tool अलग है। Transcription की quality audio और glossary से बनती है, सिर्फ़ model से नहीं। हिंदी/Hinglish में language force करें, नाम prompt में दें, और 30 second chunks में काम करें। Meeting notes के लिए structure दें, action items verify करें, और 5 line का email भेजें। TTS और dubbing में pronunciation dictionary और consent — दोनों ज़रूरी हैं। और privacy: confidential audio local रखें।</p>
 
-<p>Aaj shuru karna ho to ek 5 minute ki recording lo, usse local Whisper se transcribe karo, aur output me apne 10 common galat words dhoondho. Woh list aapki glossary hai — aur wahi list agli baar 90% mehnat bacha degi.</p>
+<p>आज शुरू करना हो तो एक 5 मिनट की recording लें, उसे local Whisper से transcribe करें, और output में अपने 10 common गलत words ढूँढें। वो list आपकी glossary है — और वही list अगली बार 90% मेहनत बचा देगी।</p>
 
-<p>Aage padhein: <a href="/posts/ai-video-editing-shorts-hindi.html">shorts workflow</a> — transcript se captions tak ka raasta; aur <a href="/posts/ai-automation-zapier-n8n-hindi.html">AI automation guide</a> — meeting notes se action items seedha task tool me bhejne ka tarika.</p>
+<p>आगे पढ़ें: <a href="/posts/ai-video-editing-shorts-hindi.html">shorts workflow</a> — transcript से captions तक का रास्ता; और <a href="/posts/ai-automation-zapier-n8n-hindi.html">AI automation guide</a> — meeting notes से action items सीधा task tool में भेजने का तरीका।</p>
 
 <h2>अक्सर पूछे जाने वाले सवाल</h2>
 
-<h3>Hindi transcription ke liye kaun sa tool best hai?</h3>
+<h3>हिंदी transcription के लिए कौन सा tool best है?</h3>
 
-<p>Whisper family ke models Hindi me sabse consistent hain, khaas kar `language="hi"` set karne par. Meeting tools aasan hain par unki Hindi quality tool ke hisaab se badalti hai — apni recording par test karein.</p>
+<p>Whisper family के models हिंदी में सबसे consistent हैं, ख़ासकर `language="hi"` set करने पर। Meeting tools आसान हैं पर उनकी हिंदी quality tool के हिसाब से बदलती है — अपनी recording पर test करें।</p>
 
-<h3>Hinglish transcript me consistency kaise laayein?</h3>
+<h3>Hinglish transcript में consistency कैसे लाएँ?</h3>
 
-<p>Language force karein, glossary banayein aur transcript par clean-up pass chalaayein. Devanagari ya Roman — ek script tay karein aur usi me output maangein.</p>
+<p>Language force करें, glossary बनाएँ और transcript पर clean-up pass चलाएँ। Devanagari या Roman — एक script तय करें और उसी में output माँगें।</p>
 
-<h3>Meeting record karne se pehle kya batana chahiye?</h3>
+<h3>Meeting record करने से पहले क्या बताना चाहिए?</h3>
 
-<p>Saaf batao ki recording ho rahi hai aur AI notes banayenge, aur sabki permission lo. Company ki policy aur local rules bhi check karein.</p>
+<p>साफ़ बताओ कि recording हो रही है और AI notes बनेंगे, और सबकी permission लो। Company की policy और local rules भी check करें।</p>
 
-<h3>Kya AI voice se apni awaaz clone kar sakte hain?</h3>
+<h3>क्या AI voice से अपनी आवाज़ clone कर सकते हैं?</h3>
 
-<p>Apni awaaz haan, tool ke terms ke andar. Kisi doosre ki awaaz sirf likhit permission ke saath — bina consent cloning galat aur kai jagah illegal hai.</p>
+<p>अपनी आवाज़ हाँ, tool के terms के अंदर। किसी दूसरे की आवाज़ सिर्फ़ लिखित permission के साथ — बिना consent cloning गलत और कई जगह illegal है।</p>
 
-<h3>Free me transcription kaise karein?</h3>
+<h3>Free में transcription कैसे करें?</h3>
 
-<p>Local Whisper open-source hai aur free chalta hai; laptop par 1 ghante ka audio 5–15 minute me. Hosted free plans me minute limit aur privacy trade-off hota hai.</p>
+<p>Local Whisper open-source है और free चलता है; laptop पर 1 घंटे का audio 5–15 मिनट में। Hosted free plans में minute limit और privacy trade-off होता है।</p>
 
 <h2>स्रोत</h2>
 
 <ul>
   <li><a href="https://github.com/openai/whisper" rel="nofollow noopener" target="_blank">OpenAI — Whisper speech recognition model (official repo)</a></li>
-  <li><a href="https://elevenlabs.io/docs/overview" rel="nofollow noopener" target="_blank">ElevenLabs — Voice generation aur cloning docs (official)</a></li>
+  <li><a href="https://elevenlabs.io/docs/overview" rel="nofollow noopener" target="_blank">ElevenLabs — Voice generation और cloning docs (official)</a></li>
 </ul>
