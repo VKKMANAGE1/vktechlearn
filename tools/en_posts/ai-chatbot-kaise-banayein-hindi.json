@@ -1,0 +1,15 @@
+{
+  "slug": "ai-chatbot-kaise-banayein-hindi",
+  "title": "How to Build an AI Chatbot: No-Code to API, Step by Step",
+  "description": "Build an AI chatbot the practical way: scope, a no-code first version, the system prompt, RAG on your documents, the API route, WhatsApp and release testing.",
+  "published": "2026-11-27T22:00:00+05:30",
+  "labels": [
+    "AI",
+    "Chatbot",
+    "No-Code"
+  ],
+  "hero": "img/posts/chatbot-hero-hindi.jpg",
+  "hero_caption": "A chatbot's job is not answering — it is taking the right question to the right document",
+  "hero_width": 1392,
+  "hero_height": 752
+}

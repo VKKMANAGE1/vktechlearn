@@ -1,0 +1,143 @@
+<p>A team built a fraud detection model and reported 99.2% accuracy. Leadership was pleased. Then production showed the model had caught not a single fraud — it called everything genuine, and since only one transaction in a hundred is fraud, 99% accuracy arrived on its own. The model was useless, but the number looked beautiful. That is why AI model evaluation does not start with accuracy — it goes <em>beyond</em> accuracy.</p>
+
+<p>In this guide I will open up everything you should look at before a model reaches production: what the confusion matrix really means, the precision-recall trade-off, when F1 misleads, regression metrics, how to evaluate generative AI (LLMs) where there is no single right answer, how to build a golden dataset, and the production numbers that never appear in an offline benchmark.</p>
+
+<p><strong>Short answer:</strong> model evaluation means turning the business question into a metric first, then measuring that metric on data that looks like production. Accuracy is only a start; alongside it you need precision, recall, latency, cost and the pattern of failures. For LLMs, rubric-based human review and a golden dataset are more useful than any single score.</p>
+
+<h2>The accuracy trap</h2>
+
+<p>Accuracy means how many predictions were right. That is fine while every class is equally common. As soon as one class is rare (fraud, disease, churn, spam), accuracy starts lying. On data with 1% fraud, a model that says "all genuine" is 99% accurate.</p>
+
+<p>So the first question is not "what is the accuracy" but <strong>what does being wrong mean?</strong> A false positive (wrong alarm) and a false negative (missed case) cost different amounts. In fraud, a missed case is expensive; in a spam filter, blocking a real email is expensive. The metric should come from that cost, not from a generic number.</p>
+
+<h2>The confusion matrix: four boxes that explain everything</h2>
+
+<p>Binary classification has four outcomes: true positive (correctly caught), true negative (correctly left), false positive (wrong alarm), false negative (missed). The table of those four is the confusion matrix, and every other metric comes out of it.</p>
+
+<p><strong>Precision</strong> = TP / (TP + FP). "Of the cases I called positive, how many really were?" This matters when a wrong alarm is expensive — a spam filter, or when a team works manually through the cases the model flags.</p>
+
+<p><strong>Recall</strong> = TP / (TP + FN). "Of the cases that really had a problem, how many did I catch?" This matters when missing one is expensive — cancer screening, fraud, security alerts.</p>
+
+<p><strong>F1 score</strong> is the harmonic mean of the two. It is a convenient number, but its weakness is that it hides the trade-off between precision and recall. If you know false negatives are more expensive, do not chase F1 — look at recall and find out the price of precision.</p>
+
+<h3>The threshold is a business decision</h3>
+
+<p>A model gives a probability; the decision comes from a threshold. A threshold of 0.5 is not a natural law. If false negatives are expensive, lower it (0.3) — more people get caught, some wrongly. If the team has little bandwidth, raise it (0.8) — fewer cases, more accurate ones.</p>
+
+<p>So reporting numbers at a single threshold is incomplete. Plot the precision-recall curve across five or six thresholds and pick, with the business, the point where the total cost is lowest. That is one meeting's work and it beats a month of tuning.</p>
+
+<h2>Handling class imbalance</h2>
+
+<p>When the positive class is 1%, three things are necessary. First, a stratified split so the test set also holds 1%. Second, class weights or resampling so the model does not ignore the minority class. Third, change the metric: instead of accuracy, look at precision-recall AUC or recall at a fixed precision.</p>
+
+<p>One practical point — PR-AUC (the area under the precision-recall curve) gives a better picture than ROC-AUC on imbalanced data. ROC-AUC can look very optimistic when the negative class is huge, because false positives weigh less in it.</p>
+
+<h2>What to check in regression</h2>
+
+<p>For models predicting numbers, MAE (average absolute error), RMSE (heavier penalty on large errors) and R² are common. Each has a meaning, but the most important thing is the <strong>distribution of errors</strong> — not only the average.</p>
+
+<p>Say you are predicting delivery time. The average error is twenty minutes, but 5% of cases are off by three hours. The average looks fine, but those 5% of customers will be angry. So look at the residual plot, and measure p95 error too — "how wrong were 95% of cases".</p>
+
+<p>Avoid MAPE (percentage error) when values can be small — a two-minute error on a four-minute delivery becomes 50%. That metric paints a useless picture in such cases.</p>
+
+<h2>Evaluating LLMs and generative AI</h2>
+
+<p>Here there is no single right answer. "Explain the refund policy" can have ten good answers. So the old metrics (accuracy, F1) do not apply directly — you need a different framework.</p>
+
+<p><strong>1. Golden dataset.</strong> Fifty to 150 real questions, each with a list of expected facts and a rubric. This is the most important asset; without it everything else is guesswork.</p>
+
+<p><strong>2. Rubric scoring.</strong> Score each answer from 1 to 5, but keep the dimensions separate: factual correctness, completeness, tone, format, safety. One overall score hides everything — the facts could be right while the tone is rude.</p>
+
+<p><strong>3. LLM-as-judge.</strong> Asking another model to score is cheap and fast, but it carries three risks: the judge's own bias (longer answers score higher), position bias (whichever came first scores higher), and self-preference (liking its own family's output). So give the judge a rubric, test with the order swapped, and cross-check 10% of cases with a human.</p>
+
+<p><strong>4. Pairwise comparison.</strong> Show two models' answers and ask "which is better". This is more reliable than absolute scoring, because humans are consistent when comparing.</p>
+
+<p><strong>5. Task success.</strong> In the end the real question is whether the user's job got done. Did the chatbot resolve the ticket? Did the code run? Was the email good enough to send? This binary metric tells more truth than any rubric.</p>
+
+<h2>Error buckets: the work that saves the most time</h2>
+
+<p>When thirty of a hundred answers are wrong, counting them is pointless — <em>split</em> them. In my experience four to six buckets usually appear: retrieval miss, wrong number, tone issue, broken format, refusal in the wrong place, and claims beyond the context. Once the buckets exist, you discover that eighteen of the thirty mistakes share one cause.</p>
+
+<p>It feels manual, but it takes two hours and sets the direction for a month of tuning. Without bucketing, a team keeps fixing different things and the metric does not move.</p>
+
+<h2>Production metrics that benchmarks never show</h2>
+
+<p><strong>Latency.</strong> Look at p95, not the average. An 800ms average looks great, but if 5% of requests take six seconds, those 5% of users will be furious.</p>
+
+<p><strong>Cost per request.</strong> Token cost, embedding cost, vector database queries and retries. The real cost of one chat turn is often three times the estimate.</p>
+
+<p><strong>Refusal rate.</strong> How often the model declines. Too many refusals is also a failure, however safe it looks.</p>
+
+<p><strong>Fallback and error rate.</strong> How often the primary model failed and a backup took over. That is a hidden signal that something is breaking.</p>
+
+<p><strong>User feedback.</strong> Raw thumbs up/down counts are useless; join them to task success. A thumbs down where the user still finished the job is a different case.</p>
+
+<h2>A/B tests and guardrails</h2>
+
+<p>A new model always <em>seems</em> better than the old one — an A/B test tells you whether it matters in production. Send 5–10% of traffic to the new model and watch the primary metric alongside <em>guardrail metrics</em>: latency, cost, error rate, complaints. Sometimes quality rises 3% while cost rises 40% — that is a business decision, not an engineering one.</p>
+
+<p>One necessary discipline: change one thing at a time. Change the model, prompt, retrieval and temperature together and you will never know what caused the difference. For a small team this saves the most time.</p>
+
+<p>The offline-online gap shows up most here. Offline evaluation runs on a fixed set, while production questions keep changing — new products, new typos, new seasons. So once a month add ten new real questions to the golden set and remove the ones that are no longer relevant. Otherwise your benchmark slowly measures things users never ask. One more signal: the model's confidence against user behaviour. Where the model was confident and the user immediately asked again, something is wrong — those cases are the best candidates for the golden set.</p>
+
+<h2>Baselines, sample size and honest reporting</h2>
+
+<p>Every metric needs a baseline, otherwise the number has no meaning. A 78% F1 sounds decent until you learn that a simple rule-based system already reached 76%. Three baselines are usually enough: the current manual process, the simplest possible heuristic, and the previous model version. If the new model does not clearly beat all three, the extra complexity is not buying anything.</p>
+
+<p>Sample size matters as well. A hundred test cases give a rough direction; thirty can flip on two lucky answers. If the difference between two models is two points on a set of fifty cases, treat it as a tie and run a proper A/B test before promising anyone an improvement. And report the full picture in one line — metric, sample size and threshold — because a score without those three numbers cannot be reproduced or challenged.</p>
+
+<h2>Eight common mistakes</h2>
+
+<p><strong>1. Accuracy only.</strong> On imbalanced data it lies.</p>
+<p><strong>2. Leakage into the test set.</strong> Put training data in test and the score is fake.</p>
+<p><strong>3. One threshold.</strong> Choose the threshold from business costs, not the default.</p>
+<p><strong>4. Trusting a benchmark.</strong> A public benchmark does not measure your problem.</p>
+<p><strong>5. Treating an LLM judge as final.</strong> It carries bias; cross-check with a human.</p>
+<p><strong>6. Average latency only.</strong> Look at p95, or the experience of 5% of users disappears.</p>
+<p><strong>7. Ignoring cost as a metric.</strong> Measure cost with quality, or the bill will surprise you.</p>
+<p><strong>8. Not using users' questions.</strong> Your team's clean questions differ from the real world.</p>
+
+<h2>My experience</h2>
+
+<p>While working on a resume-screening model we reported 94% accuracy. An advisor asked, "what is the precision?" It turned out to be 61% — meaning 39% of the resumes the model shortlisted were wrong. Recruiters spent their whole day on those wrong resumes and simply stopped using the tool.</p>
+
+<p>After that we moved the threshold from 0.5 to 0.75. Accuracy fell from 94% to 89%, but precision rose to 84% and recruiters started using the tool. The lesson: pick the metric that makes the user's work easier, not the one that looks good in a report.</p>
+
+<p>The second lesson: building a golden dataset takes two days, and those two days pay back the most. When we built a set of eighty real questions, we found that 30% of the mistakes had one cause: resumes with "2023–Present" were not being parsed. That single fix was the biggest improvement of the whole project.</p>
+
+<h2>Takeaway</h2>
+
+<p>Evaluation starts with a business question, not with accuracy. Get precision and recall out of the confusion matrix, choose the threshold from business costs, use PR-AUC on imbalanced data, watch p95 error in regression, and keep a golden dataset plus rubric plus task success for LLMs. In production, measure latency, cost, refusals and fallbacks too.</p>
+
+<p>If you do one thing today, make it this: build a golden set of fifty real cases, verify their answers, and score every build with a small script. That one file becomes the compass for the whole project's quality.</p>
+
+<p>Read next: <a href="/posts/unit-testing-kya-hai-guide.html">unit testing</a> for the same discipline in code; <a href="/posts/llm-hallucination-hindi.html">LLM hallucination</a> for a complete framework around one specific failure mode; and <a href="/posts/ai-ethics-bias-hindi.html">AI ethics and bias</a> for why subgroup-level evaluation matters.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Should I choose precision or recall?</h3>
+
+<p>Look at the cost of being wrong. Precision when a wrong alarm is expensive; recall when a missed case is expensive.</p>
+
+<h3>Is F1 score enough?</h3>
+
+<p>It is convenient but hides the precision-recall trade-off. Look at both separately, shaped by the business.</p>
+
+<h3>How many samples for LLM evaluation?</h3>
+
+<p>Start with 50–100 real cases. Patterns appear at 30, but 100 gives better confidence.</p>
+
+<h3>Is LLM-as-judge reliable?</h3>
+
+<p>A good first filter, not a final answer. It has bias — swap the order, give a rubric, and check 10% with a human.</p>
+
+<h3>What score counts as good?</h3>
+
+<p>There is no universal number. Compare against a baseline and agree the acceptable error rate with the business.</p>
+
+<h2>Sources</h2>
+
+<ul>
+  <li><a href="https://scikit-learn.org/stable/modules/model_evaluation.html" rel="nofollow noopener" target="_blank">scikit-learn — model evaluation metrics (official docs)</a></li>
+  <li><a href="https://developers.google.com/machine-learning/guides/rules-of-ml" rel="nofollow noopener" target="_blank">Google — Rules of Machine Learning (official guide)</a></li>
+</ul>
