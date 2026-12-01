@@ -1,0 +1,170 @@
+<p>Every analyst who moves past Excel has the same complaint: "in pandas you have to write everything, and I can't remember it." And now, with AI around, the opposite complaint shows up too: "AI does all of it, so why learn pandas?" Both are half true. An LLM hands you code, but it does not run that code, does not know your data's shape, and is not accountable for the numbers. Pandas is accountable for the numbers. So the two have different jobs — and that is the whole point of this guide.</p>
+
+<p>I will show how a useful analysis comes out of a real CSV: understand the data first, then ask questions with pandas, use the LLM only for writing code and drafting the summary, verify every number, and finish with a report you can show in a meeting. Along the way I will describe mistakes I made myself, because those are the ones that stick.</p>
+
+<p><strong>Short answer:</strong> treat the LLM as a <em>translator</em> in data analysis, not an <em>oracle</em>. You write the business question in plain language, the LLM turns it into pandas code, you run the code, you check the output by hand, then you ask the LLM to summarise that output. A number should never come from the LLM's head — only from pandas output.</p>
+
+<h2>Where the LLM helps and where it does not</h2>
+
+<p>Start by drawing the boundary. An LLM is very good at reading column names to understand a schema, writing pandas code, reading an error message and suggesting a fix, sorting messy text into categories, and turning a set of numbers into plain-language summary. All of that is language work, and that is where the model is strong.</p>
+
+<p>An LLM is dangerous at remembering exact numbers, reporting the total of a large CSV, joining two files in its head, and answering "what is interesting in this data" without having seen the data. The model has not read your file — it has read only what you pasted into the prompt. So when you ask "how many customers do I have", it can produce a confident number, and that number will be wrong.</p>
+
+<p>One simple rule I built into my workflow: <strong>the LLM is never the source of a number.</strong> Every number comes from a pandas print, and next to it sits one short line saying which code produced it. The same line stays in the report. Two benefits — mistakes are easy to catch, and the same analysis can be rerun the next day.</p>
+
+<h2>The four steps of the workflow</h2>
+
+<p>Every analysis, small or large, goes through these four steps. Skipping them is the most common mistake — people jump straight to "make a chart" and later discover the data had duplicate rows.</p>
+
+<ol>
+<li><strong>Understand the data.</strong> Shape, columns, dtypes, missing values, duplicates, and min/max for every numeric column. Ten lines of work that save the next ten hours.</li>
+<li><strong>Turn the question into code.</strong> Write the business question, then ask the LLM for pandas code. Read the code — is it doing what you asked?</li>
+<li><strong>Run and verify.</strong> Check the total, the row count and a known value or two by hand. Cross-check with a second method (a SQL query, for example).</li>
+<li><strong>Write the summary.</strong> Give the LLM only verified output and ask for a three-to-five-line summary. That summary goes into the report; the numbers do not change.</li>
+</ol>
+
+<p>Step 1 is the most underrated part of the loop. I once analysed 40,000 rows of sales data and discovered two days later that 6,000 rows were duplicates — the export tool had re-sent orders after a retry. Two days of analysis had to be thrown away. Today I write three lines on every file first: <code>df.shape</code>, <code>df.duplicated().sum()</code> and <code>df.isna().sum()</code>. Three seconds of work.</p>
+
+<h2>Pandas basics that do 80% of the job</h2>
+
+<p>Pandas has a hundred functions, but six things cover 80% of daily analysis. Learn these properly; the rest you can look up. Here they are, with short examples:</p>
+
+<pre><code>import pandas as pd
+
+df = pd.read_csv("orders.csv", parse_dates=["order_date"])
+
+# 1. Filter — only the rows the question needs
+paid = df[df["status"] == "paid"]
+
+# 2. Group + aggregate — revenue per city
+city = paid.groupby("city")["amount"].agg(["sum", "count", "mean"])
+
+# 3. Pivot — month x city table
+monthly = paid.pivot_table(index="order_date", columns="city",
+                          values="amount", aggfunc="sum", fill_value=0)
+
+# 4. Merge — join two files on a key
+customers = pd.read_csv("customers.csv")
+joined = paid.merge(customers, on="customer_id", how="left",
+                    validate="many_to_one")
+
+# 5. Date to period — pull out the month
+paid = paid.assign(month=paid["order_date"].dt.to_period("M"))
+
+# 6. Sort + top N
+top = city.sort_values("sum", ascending=False).head(10)</code></pre>
+
+<p>Two things worth learning from the start. First, pass a list to <code>agg</code> after <code>groupby</code>, because you usually want sum, count and mean on the same group, and writing three separate lines multiplies the chances of a mistake. Second, add <code>validate="many_to_one"</code> to <code>merge</code>. That tells pandas the right-side key must be unique; if it is not, you get an error instead of data that silently doubles. That one argument once helped me catch a revenue figure that was 3x too high.</p>
+
+<p>If you come from SQL, the mental model is simple: filter = WHERE, groupby = GROUP BY, merge = JOIN, pivot_table = PIVOT. That is also why learning SQL before pandas pays off — read our <a href="/posts/sql-kya-hai-hindi.html">SQL basics guide</a> if this part feels new.</p>
+
+<h2>Getting code from the LLM: how to prompt</h2>
+
+<p>A prompt like "analyse my data" is useless. A good prompt carries the schema, the question and the shape of the output. Giving the model the schema is the most important part, because 90% of wrong code comes from guessed column names.</p>
+
+<pre><code>This is the schema of my DataFrame (df):
+order_id (int), customer_id (int), order_date (datetime),
+city (str), category (str), amount (float), status (str),
+discount (float, 0-1), is_returned (bool)
+
+Question: net revenue per city — paid orders only,
+excluding returns, after discount. Top 10 cities, descending.
+
+Rules:
+- Use pandas only, no new packages.
+- Give one code block, comments in English.
+- Print at the end: total revenue, row count, top city.
+- Do not write any number yourself — only code.</code></pre>
+
+<p>Three things are working in that prompt. The schema fixes the column names. "Excluding returns, after discount" brings the business logic into the code, otherwise the model just sums. And "only code, no numbers" keeps invented figures out of the response.</p>
+
+<p>Once the code arrives, read it. Ask yourself three questions: is the filter right? Is the discount treated the way the finance team treats it? And did any row drop out after the groupby (orders with a NaN city, for example)? Those three questions catch half the mistakes. If a line is unclear, ask the LLM for a line-by-line explanation — but do not take the explanation as truth; run the code and look at the output.</p>
+
+<h2>Verifying the numbers: the most important step</h2>
+
+<p>This section matters more than the rest of the post. The biggest risk in AI-assisted analysis is not wrong code — it is <em>a wrong number that looks right</em>. A chart looks nice, the summary sounds convincing, and nobody in the meeting asks where the 18% came from.</p>
+
+<p>My verification routine has three levels. First, <strong>row count match</strong>: compare the count before and after the filter, and understand why rows went away. Second, <strong>total match</strong>: compare the gross total against an independent source (the raw CSV in Excel, or a SQL query). Third, <strong>spot check</strong>: compute one city or one month by hand and compare.</p>
+
+<p>One small trick that pays off: after getting the pandas code, ask for the same question in SQL and compare the totals. If pandas says 1,284,300 and SQL says 1,284,300, the odds of correct code are very high. If they differ, finding the reason is the real analysis — usually duplicates, nulls or a timezone issue.</p>
+
+<p>One privacy rule as well: never paste real customer data into a public LLM. A schema and five dummy rows are enough to get code written. If you need the full data, use a local model or the company's approved endpoint, and drop PII columns first. It sounds boring until you read about one leak.</p>
+
+<h2>Using the LLM to categorise text</h2>
+
+<p>Unstructured text is pandas' weak spot. Sorting 5,000 support tickets into "billing", "delivery", "product" is hard in pandas but easy with an LLM. The pattern: send each ticket's text to the LLM, ask for a label from a fixed list, and add the output back to the DataFrame. Then run the rest of the analysis in pandas.</p>
+
+<pre><code>labels = ["billing", "delivery", "product", "account", "other"]
+
+def classify(text):
+    resp = client.chat.completions.create(
+        model="gpt-4.1-mini",
+        temperature=0,
+        messages=[
+            {"role": "system", "content":
+             "Put the ticket in one of these labels: " + ", ".join(labels) +
+             ". Write only the label name, nothing else."},
+            {"role": "user", "content": text[:1500]},
+        ],
+    )
+    return resp.choices[0].message.content.strip().lower()
+
+tickets["label"] = tickets["text"].apply(classify)
+print(tickets["label"].value_counts())</code></pre>
+
+<p>Three practical notes. First, keep <code>temperature=0</code>, otherwise the same ticket can get different labels on two runs. Second, put the label list in the prompt and validate the output; if the model answers outside the list, put it in "other". Third, test on 100 tickets first and compare with hand labels. Above 85% agreement, go ahead; below that, sharpen the label definitions.</p>
+
+<p>A cost estimate: 5,000 tickets at roughly 300 tokens each on a small model is a few dollars. At 50,000 tickets it grows, so sample first to measure accuracy, then run the full data. And yes — keep anything that came from the LLM in a column named <code>ai_label</code>, so it is obvious later that it was not a human decision.</p>
+
+<h2>Report and charts: making the analysis presentable</h2>
+
+<p>The last 10% of an analysis is the most ignored: the report. A good report holds three things — one question, one answer, and one number that supports the answer. Everything else is decoration. I have seen plenty of reports with twelve charts where none of them said what decision to take.</p>
+
+<p>For charts, matplotlib or seaborn alongside pandas is enough. Two rules: one message per chart, and units on the axis. Writing "Revenue (₹ lakh)" instead of "Revenue" is a small change that removes confusion. In a time series, keep the date as datetime rather than a string, otherwise the line chart sorts alphabetically — every new analyst makes that mistake.</p>
+
+<p>How to get the summary written: give the LLM only the verified table, and do not hand it your conclusion in advance. Put this in the prompt: "Write three insights from these numbers, quote the number each insight comes from, and do not write about anything that is not in the data." That way every claim in the summary carries its number, and you can instantly see whether a line has no data behind it.</p>
+
+<h2>My experience</h2>
+
+<p>Once I had to analyse "which products are being returned" for a D2C brand. I asked the LLM straight for code, it returned a <code>groupby("product")</code>, I made a chart, and the top product showed a 34% return rate. Everyone in the meeting was surprised — it was the best-selling product. Someone asked, "return rate on what base?" It turned out the code divided returns by total orders, but that product had many cancelled orders, and cancelled orders do not produce returns. The correct base was delivered orders only. The number fell from 34% to 9%.</p>
+
+<p>After that day I added one line to every analysis: <strong>"what is the denominator?"</strong> for every rate and every percentage. Getting the LLM to write code is easy; choosing the right business definition is the work only a human can do. Today I write it into the prompt — "base is delivered orders only, drop cancelled and pending" — and the code follows.</p>
+
+<p>The second lesson was about speed. I used to spend two hours exploring every new dataset. Now I build a "data card" in fifteen minutes — shape, missing values, duplicates, date range, top categories — and hand it to the LLM, then start asking questions. The analysis got faster, but more importantly mistakes are caught at the start, when they are cheap to fix.</p>
+
+<h2>Takeaway</h2>
+
+<p>Pandas and the LLM are not competitors; they are a pair. Pandas tells the truth — how many rows, what total, which group. The LLM does the language work — understanding the schema, writing code, fixing errors, drafting the summary. You do the verification: is the denominator, the filter and the base correct?</p>
+
+<p>To start today, take a small path: download any public CSV, run <code>df.shape</code>, <code>df.isna().sum()</code> and <code>df.duplicated().sum()</code>, then write one business question and ask the LLM for its pandas code. Run the code, check the total by hand, and write a three-line summary. That one exercise will teach you more than twenty tutorials, because you will make the same mistake every analyst makes.</p>
+
+<p>Read next: the <a href="/posts/prompt-engineering-hindi-guide.html">prompt engineering guide</a> for the structure of asking an LLM for code and summaries, and the <a href="/posts/excel-formulas-hindi-guide.html">Excel formulas guide</a> for when the data is small enough that pandas is overkill.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Can an LLM do the whole analysis?</h3>
+
+<p>No. It can write code and summaries, but running it, verifying it and deciding the business definition is human work. Without verification, the numbers can be wrong.</p>
+
+<h3>Do I still need to learn pandas if AI exists?</h3>
+
+<p>Yes, at least the basics. You need the pandas mental model to read, run and debug the code the LLM writes — otherwise mistakes are hard to catch.</p>
+
+<h3>Pandas gets slow on big data — what should I do?</h3>
+
+<p>Fix dtypes first and read only the columns you need. Above ten million rows, try Polars or DuckDB, or aggregate in SQL and bring a smaller result into pandas.</p>
+
+<h3>Is it safe to send my data to an LLM?</h3>
+
+<p>Sending a schema and dummy rows is safe. Do not send real customer data with PII to a public model — drop those columns or use the company's approved endpoint or a local model.</p>
+
+<h3>Which charts belong in a report?</h3>
+
+<p>One chart, one message. A line for trends, a bar for comparisons, a histogram for distributions. Three clear charts beat twelve.</p>
+
+<h2>Sources</h2>
+
+<ul>
+  <li><a href="https://pandas.pydata.org/docs/user_guide/10min.html" rel="nofollow noopener" target="_blank">pandas — 10 minutes to pandas (official guide)</a></li>
+  <li><a href="https://platform.openai.com/docs/guides/text" rel="nofollow noopener" target="_blank">OpenAI — text generation guide (official)</a></li>
+</ul>

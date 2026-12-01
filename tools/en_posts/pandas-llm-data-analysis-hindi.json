@@ -1,0 +1,15 @@
+{
+  "slug": "pandas-llm-data-analysis-hindi",
+  "title": "Pandas + LLM Data Analysis: A Practical Workflow Guide",
+  "description": "Pandas and LLM data analysis in practice: cleaning, groupby, code and summaries from an LLM, verifying every number, and turning it into a usable report.",
+  "published": "2026-11-27T22:30:00+05:30",
+  "labels": [
+    "AI",
+    "Data Analysis",
+    "Python"
+  ],
+  "hero": "img/posts/pandas-llm-hero-hindi.jpg",
+  "hero_caption": "The LLM makes analysis faster, but every number should come from pandas output",
+  "hero_width": 1392,
+  "hero_height": 752
+}

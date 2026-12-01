@@ -1,0 +1,134 @@
+<p>The first time I generated an image with AI, my prompt was: "make a beautiful poster for a business." The output was a glowing abstract shape that was good for nothing. On the second attempt I wrote a full brief: product, audience, mood, colours, leave space on the right, no text. The output was ten times better than the first try. The difference was not the model — it was the brief.</p>
+
+<p>AI image generation is now so common that every tool promises "a poster in one click". The truth is that the tool can produce an image, but to produce a <em>useful</em> image you still need the design thinking you always needed: composition, hierarchy, colour and message. In this guide I will walk that whole path — how diffusion works inside, how to pick a tool, the parts of a prompt, a step-by-step poster workflow, the text problem, and the licensing rules people ignore the most.</p>
+
+<p><strong>Short answer:</strong> an AI image tool is a very fast junior designer who follows a brief but does not understand context. To get a good output, give the prompt five things — subject, style, composition, lighting and output format — and do not ask AI for text or logos; add those later in a design tool. For a poster, generate three or four variations, pick one, and then fix 20% of it by hand.</p>
+
+<h2>What happens inside: diffusion in one line</h2>
+
+<p>Most modern image models run on diffusion. During training the model is shown millions of images with the same lesson: add a little noise, then remove it. When you write a prompt, the model starts from random noise and turns it into a clean image over many steps — each step removes a little noise and adds detail that matches the prompt. That is why the first step is the most "creative" and the last steps refine detail.</p>
+
+<p>Two practical things come out of this mechanics. First, the <strong>seed</strong> number. The same prompt with the same seed gives roughly the same image; change the seed and you get a completely new one. When you like an output, save the seed so you can recreate that image with a small change. Second, the <strong>guidance scale</strong> (called "CFG" in some tools). A higher value follows the prompt more strictly but can make the image flat and over-saturated; a lower value gets loose and creative. Start between 6 and 8.</p>
+
+<p>Today's models have one more input — a <strong>reference image</strong>. You can hand over a photo or a moodboard and the model follows its style, colour or composition. For poster work this is the biggest upgrade, because giving one reference beats writing the brand's colours and layout into every prompt.</p>
+
+<h2>Choosing a tool: three kinds of options</h2>
+
+<p>No tool is "the best"; the question is what you need. There are three categories, and the choice comes from your work, not from a brand.</p>
+
+<p><strong>Chat-based tools</strong> (image generation inside ChatGPT, Gemini) are the easiest way to start. You talk in plain language, they improve the prompt, and iteration is conversational. The downside: less exact control, and style consistency across the same prompt is hard.</p>
+
+<p><strong>Design-focused tools</strong> (Midjourney, Ideogram, Adobe Firefly) are strong on aesthetics and text rendering. For posters and thumbnails, Midjourney's output often looks the most "finished". Ideogram writes text a little better, though not perfectly. Firefly's advantage is that it is built on commercially safer training data — that matters where a legal team is strict.</p>
+
+<p><strong>Local models</strong> (the Stable Diffusion family, with ComfyUI) give you full control — LoRA, inpainting, custom workflows, and data that never leaves your machine. The price is setup and tuning time, plus a GPU for good results. If you need 200+ images a month or you are showing a client's confidential product, a local setup starts to make sense.</p>
+
+<p>My suggestion: spend the first week on a chat-based tool and learn only to write prompts. Once prompt sense is in place, pick a design tool or a local setup according to your use case. Switching tools is easy; writing a brief is hard — that is the real skill.</p>
+
+<h2>The five parts of a prompt</h2>
+
+<p>A good image prompt is a small brief. Write it in five parts, in this order — the model reads it that way too. Below is a real poster prompt I reused many times:</p>
+
+<pre><code>Subject: a small skincare serum bottle, glass, amber colour,
+         placed on fabric, in morning light
+Style: minimal product photography, clean, soft shadows, editorial
+Composition: 4:5 portrait, bottle in the left third, right side empty
+             (for text), some negative space at the top
+Lighting: soft window light, warm, a faint reflection
+Details: water droplets, a small green leaf, muted beige background
+Avoid: text, logo, watermark, extra bottles, hands
+
+Aspect ratio: 4:5
+Seed: 48213</code></pre>
+
+<p>Notice that the prompt has no words like "beautiful" or "amazing". They tell the model nothing. "Soft window light" tells it something. The more concrete you are, the more control you get. And the "Avoid" line is the most important one — telling the model what you do not want often works better than describing what you do.</p>
+
+<p>One thing people miss: <strong>decide the aspect ratio first</strong>. Instagram post is 4:5, story is 9:16, blog hero is 16:9, print is A4. Generate a square image and crop it later and the composition is ruined. Put the ratio in the prompt and design the composition for it.</p>
+
+<h2>The poster workflow: seven steps</h2>
+
+<p>"Write a prompt, get an image, publish it" produces amateur output. A poster is a design, and a design has layers. This is my workflow, and AI sits in only one step of it.</p>
+
+<ol>
+<li><strong>Write the brief.</strong> One line with the message, the audience and the placement. "Skincare serum launch, 25–35 urban women, Instagram post." Every later decision gets easier.</li>
+<li><strong>Build a moodboard.</strong> Six to eight reference images. This matters more than your prompt, because showing the model is clearer than describing it.</li>
+<li><strong>Make three or four variations.</strong> Same prompt, different seeds. Never stop at the first image — the first image is the first draft of the brief.</li>
+<li><strong>Pick one, then inpaint.</strong> Mask the part that is wrong (the bottle's shape, a patch of background) and generate it again. That beats regenerating the whole image.</li>
+<li><strong>Move into a design tool.</strong> Canva, Figma or Photoshop — add the text, logo, price and CTA there. Not with AI.</li>
+<li><strong>Check the hierarchy.</strong> Is the message clear in two seconds? Is the headline readable at 30% zoom on a phone?</li>
+<li><strong>Export.</strong> Platform size, sRGB, and under the platform's file limit. For Instagram, 1080×1350 at quality 85–90.</li>
+</ol>
+
+<p>Step 5 is the most ignored. People treat the AI image as the final poster. But a real poster contains typography, spacing and brand colours — and those are built on top of the AI image, not inside it. The AI image is your background or hero visual, not the whole poster.</p>
+
+<h2>Text and logos: where AI is still weak</h2>
+
+<p>Image models write letters better now, but long text, small text and exact spelling are still a risk. Hindi and Devanagari even more so. So one clear rule: <strong>do not generate any text that has to be read.</strong> Headline, price, date, address, hashtag — type all of it in a design tool.</p>
+
+<p>If you do need text inside the image (on a packet, for example), do three things: keep the text short, zoom in to check the spelling after generating, and inpaint that area if needed. The model gets it right 90% of the time and turns "Serum" into "Semm" the other 10% — and that 10% is what the client will notice.</p>
+
+<p>The rule for logos is stricter: <em>do not</em> generate a logo with AI, however good it looks. A logo needs exact geometry, consistent scaling and a vector format. AI gives you a raster image that cannot be scaled cleanly to every size, and it often contains visual elements that already exist on the internet — a trademark risk. A designer or a vector tool is the right path for a logo.</p>
+
+<h2>Legal, licence and disclosure</h2>
+
+<p>This part feels boring until someone sends a notice. Three things are worth knowing. First, the <strong>tool's terms</strong>: every tool states whether commercial use of the output is allowed, and free plans often say no. Second, the <strong>training data</strong>: some models are trained on data where copyright questions exist; if your client or legal team does not want that risk, pick a tool that claims "commercially safe" data, like Firefly.</p>
+
+<p>Third, <strong>disclosure</strong>. Some platforms and publications require a label on AI-generated images, and in India the conversation about labelling AI content is moving forward. In advertising it matters more: if the image changes how the product looks (the serum bottle's size, colour or texture), it can be misleading. Keeping the real product photo as the reference or base is the safest approach.</p>
+
+<p>Avoid putting logos, celebrity faces, brand products and copyrighted characters into a prompt. The model will produce a face quite close to "a Bollywood actor", and the commercial use of that image is your responsibility. Keep the practice simple: your product, your mood, your colours.</p>
+
+<h2>Iteration and consistency: working with a brand</h2>
+
+<p>Making one good image is easy. Making a set of thirty that all look related is hard. That is the biggest challenge when working for a brand. There are three practical ways.</p>
+
+<p><strong>1. Save a style prompt.</strong> Build a "style line" for the brand that goes into every prompt — colours, lighting, camera, mood. Example: "muted beige background, soft window light, editorial product photography, 35mm, shallow depth of field." The same line in every image.</p>
+
+<p><strong>2. Use a reference image.</strong> Hand over one approved image as a reference. The model picks up its palette and lighting. This is more consistent than a style line.</p>
+
+<p><strong>3. Lock the seed and the model.</strong> Keep one model and one seed family for a campaign. Changing the model changes the look even when the prompt is identical.</p>
+
+<p>A local setup offers one more option — LoRA. A short training run on twenty or thirty of your own images gives you the brand's own "style model". It is the most consistent method, but it needs a GPU and some technical time. For anyone making 100+ images a month, it is worth it.</p>
+
+<h2>My experience</h2>
+
+<p>I made Diwali posters for a local bakery — eight posters in three days. On day one I typed prompts like "Diwali sweets, festive, warm" into Midjourney and got something that looked like generic stock photography: sweets, diyas, rangoli, everything except the bakery. The client said, "This could belong to anyone." They were right.</p>
+
+<p>On day two I changed the method. I took three photos of their actual sweets, used them as references, and put their brand colour (deep maroon) and their actual box into the prompt. The output started showing the same sweets, the same box, and a hint of the wooden shelf from their shop in the background. The poster now looked like theirs. Eight posters happened in three days — but the real work was not done by AI, it was done by their photos.</p>
+
+<p>The second lesson was about text. On the first poster I tried to get AI to write "Happy Diwali". Two of four attempts spelled it right, one repeated "Diwali" twice, and one used a font that did not match the brand. After that I made a rule: generate the image with empty space and put the text in Canva. Poster time dropped 40%, because the retries stopped.</p>
+
+<h2>Takeaway</h2>
+
+<p>AI image generation is a brief-following tool. Diffusion builds an image out of noise, seed and guidance control it, and a reference image is the strongest control of all. A prompt has five parts: subject, style, composition, lighting and ratio. The poster work has seven steps, and AI only supplies the image; text, logo and layout happen in a design tool. On the legal side, check three things: the tool's terms, its training data and the disclosure requirement.</p>
+
+<p>For a small exercise today: photograph something in your room, use it as a reference to generate a poster with the right side left empty, then add a headline in Canva. That one exercise teaches the difference between an AI image and a design in a way fifty tutorials cannot.</p>
+
+<p>Read next: the <a href="/posts/comfyui-local-install-hindi.html">ComfyUI local install guide</a> for doing the same job on your own GPU, offline and without a subscription; the <a href="/posts/prompt-engineering-hindi-guide.html">prompt engineering guide</a>, where the writing structure is the same but the output is text; and the <a href="/posts/ai-video-editing-shorts-hindi.html">shorts workflow</a> for using thumbnails and posters alongside video.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Can I use AI-generated images commercially?</h3>
+
+<p>It depends on the tool's terms. Paid plans usually allow it, free plans often do not. Before client work, read the commercial-use line on that tool's licence page.</p>
+
+<h3>How do I get text right inside an AI image?</h3>
+
+<p>Keep the text short, zoom in to check spelling, and inpaint that area if needed. The better route: generate empty space for the text and type it in a design tool.</p>
+
+<h3>Which tool is best for a beginner?</h3>
+
+<p>A conversational tool (ChatGPT or Gemini) is easiest for learning prompts. Midjourney for aesthetics and posters, Firefly for legal safety, local Stable Diffusion for full control.</p>
+
+<h3>How do I make 30 images in the same style?</h3>
+
+<p>Put one style line in every prompt, provide one approved image as a reference, and stay with one model and seed family. Train a LoRA if you need more consistency.</p>
+
+<h3>Should I generate a logo with AI?</h3>
+
+<p>No. A logo needs exact geometry, vector scaling and trademark safety. You can use AI images as inspiration; the final logo belongs in a designer's hands or a vector tool.</p>
+
+<h2>Sources</h2>
+
+<ul>
+  <li><a href="https://platform.openai.com/docs/guides/image-generation" rel="nofollow noopener" target="_blank">OpenAI — image generation guide (official)</a></li>
+  <li><a href="https://helpx.adobe.com/firefly/using/generative-ai-faq.html" rel="nofollow noopener" target="_blank">Adobe — Firefly generative AI FAQ and commercial use (official)</a></li>
+</ul>
