@@ -213,7 +213,7 @@
       border-bottom: 1px solid transparent; border-left: 2px solid transparent;
     }
     .main-nav .dropdown a:hover { border-left-color: var(--neon); }
-    html[data-theme="night"] .main-nav .dropdown { background: #fff; }
+    html[data-theme="day"] .main-nav .dropdown { background: #fff; }
     @media (min-width: 900px) {
       .main-nav .has-dropdown:hover > .dropdown { display: flex; }
       .main-nav .nav-toggle { width: auto; }
@@ -565,7 +565,7 @@
         border: 0; box-shadow: none; background: rgba(0, 240, 255, .05);
       }
       .main-nav .dropdown a { padding: .55rem .4rem; border-bottom: 0; }
-      html[data-theme="night"] .main-nav .dropdown { background: rgba(0, 119, 143, .07); }
+      html[data-theme="day"] .main-nav .dropdown { background: rgba(0, 119, 143, .07); }
       .brand-mark { height: 30px; }
       .brand-tag { letter-spacing: .14em; font-size: .68rem; }
     }
@@ -593,11 +593,11 @@
     }
     .theme-toggle:hover { box-shadow: 0 0 18px rgba(0, 240, 255, .4); }
     .theme-toggle .t-icon { font-size: 1rem; line-height: 1; }
-    .theme-toggle .t-night { display: none; }
-    html[data-theme="night"] .theme-toggle .t-day { display: none; }
-    html[data-theme="night"] .theme-toggle .t-night { display: inline; }
+    .theme-toggle .t-sun { display: none; }
+    html[data-theme="day"] .theme-toggle .t-sun { display: inline; }
+    html[data-theme="day"] .theme-toggle .t-moon { display: none; }
 
-    html[data-theme="night"] {
+    html[data-theme="day"] {
       --bg: #f4f7fb;
       --bg-soft: #e9eef7;
       --panel: rgba(255, 255, 255, .92);
@@ -616,42 +616,43 @@
       --grad: linear-gradient(100deg, #00778f, #5b3fc4 45%, #b3165f);
       color-scheme: light;
     }
-    html[data-theme="night"] .btn,
-    html[data-theme="night"] .skip-link { color: #fff; }
-    html[data-theme="night"] .btn-ghost { background: transparent; color: var(--neon); border: 1px solid var(--line-strong); }
-    html[data-theme="night"] .main-nav { background: rgba(255, 255, 255, .98); }
-    html[data-theme="night"] .main-nav a:hover,
-    html[data-theme="night"] .main-nav a[aria-current="page"] { color: #005f70; background: rgba(0, 119, 143, .10); }
-    html[data-theme="night"] .main-nav a.hot { color: #8c0b45 !important; }
-    html[data-theme="night"] .cat-chip[aria-pressed="true"] { color: #fff; }
-    html[data-theme="night"] .main-nav a.hot:hover { border-bottom-color: #9c0f4f; }
-    html[data-theme="night"] .chip[aria-pressed="true"] { color: #fff; }
-    html[data-theme="night"] .tag { color: var(--text); }
-    html[data-theme="night"] .chip:hover,
-    html[data-theme="night"] .cat-chip:hover,
-    html[data-theme="night"] .icon-btn:hover { color: var(--text); }
-    html[data-theme="night"] .thumb-art b { color: #fff; }
-    html[data-theme="night"] .featured-actions .btn-pink,
-    html[data-theme="night"] .btn-pink { color: #fff; }
-    html[data-theme="night"] .site-footer { background: #e8eef8; border-top-color: var(--line); }
-    html[data-theme="night"] .site-footer h2 { color: var(--text); }
-    html[data-theme="night"] .site-footer a { color: var(--muted); }
-    html[data-theme="night"] .site-footer a:hover { color: var(--neon); }
-    html[data-theme="night"] body { background: var(--bg); color: var(--text); }
-    html[data-theme="night"] .site-header { background: rgba(255, 255, 255, .92); }
-    html[data-theme="night"] .bg-grid,
-    html[data-theme="night"] .bg-scan { opacity: .25; }
-    html[data-theme="night"] .bg-glow { opacity: .18; }
-    html[data-theme="night"] .theme-toggle { background: #fff; color: #16233a; }
-    html[data-theme="night"] .post-card,
-    html[data-theme="night"] .panel,
-    html[data-theme="night"] .featured { box-shadow: 0 14px 34px -26px rgba(20, 40, 70, .5); }
+    html[data-theme="day"] .btn,
+    html[data-theme="day"] .skip-link { color: #fff; }
+    html[data-theme="day"] .btn-ghost { background: transparent; color: var(--neon); border: 1px solid var(--line-strong); }
+    html[data-theme="day"] .main-nav { background: rgba(255, 255, 255, .98); }
+    html[data-theme="day"] .main-nav a:hover,
+    html[data-theme="day"] .main-nav a[aria-current="page"] { color: #005f70; background: rgba(0, 119, 143, .10); }
+    html[data-theme="day"] .main-nav a.hot { color: #8c0b45 !important; }
+    html[data-theme="day"] .cat-chip[aria-pressed="true"] { color: #fff; }
+    html[data-theme="day"] .main-nav a.hot:hover { border-bottom-color: #9c0f4f; }
+    html[data-theme="day"] .chip[aria-pressed="true"] { color: #fff; }
+    html[data-theme="day"] .tag { color: var(--text); }
+    html[data-theme="day"] .chip:hover,
+    html[data-theme="day"] .cat-chip:hover,
+    html[data-theme="day"] .icon-btn:hover { color: var(--text); }
+    html[data-theme="day"] .thumb-art b { color: #fff; }
+    html[data-theme="day"] .featured-actions .btn-pink,
+    html[data-theme="day"] .btn-pink { color: #fff; }
+    html[data-theme="day"] .site-footer { background: #e8eef8; border-top-color: var(--line); }
+    html[data-theme="day"] .site-footer h2 { color: var(--text); }
+    html[data-theme="day"] .site-footer a { color: var(--muted); }
+    html[data-theme="day"] .site-footer a:hover { color: var(--neon); }
+    html[data-theme="day"] body { background: var(--bg); color: var(--text); }
+    html[data-theme="day"] .site-header { background: rgba(255, 255, 255, .92); }
+    html[data-theme="day"] .bg-grid,
+    html[data-theme="day"] .bg-scan { opacity: .25; }
+    html[data-theme="day"] .bg-glow { opacity: .18; }
+    html[data-theme="day"] .theme-toggle { background: #fff; color: #16233a; }
+    html[data-theme="day"] .post-card,
+    html[data-theme="day"] .panel,
+    html[data-theme="day"] .featured { box-shadow: 0 14px 34px -26px rgba(20, 40, 70, .5); }
     @media (max-width: 640px) {
       .theme-toggle { top: .7rem; right: .7rem; padding: .42rem .62rem; font-size: .74rem; }
     }
   </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6586397768938605"
      crossorigin="anonymous"></script>
+  <script src="theme.js"></script>
 </head>
 <body>
   <div class="bg-glow" aria-hidden="true"></div>
@@ -1845,37 +1846,6 @@
       updateFeedStatus();
       observeReveals();
       setLanguage(lang);
-    })();
-  </script>
-  <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Day / night theme badlein" title="Day / night theme">
-    <span class="t-icon t-day" aria-hidden="true">☀️</span>
-    <span class="t-icon t-night" aria-hidden="true">🌙</span>
-    <span id="theme-label">Day</span>
-  </button>
-  <script>
-    (function () {
-      var root = document.documentElement;
-      var btn = document.getElementById("theme-toggle");
-      var label = document.getElementById("theme-label");
-      if (!btn) return;
-      function apply(theme) {
-        if (theme === "night") {
-          root.setAttribute("data-theme", "night");
-          if (label) label.textContent = "Night";
-        } else {
-          root.removeAttribute("data-theme");
-          if (label) label.textContent = "Day";
-        }
-      }
-      var saved = null;
-      try { saved = localStorage.getItem("vk-theme"); } catch (e) {}
-      var prefersNight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
-      apply(saved === "night" || (!saved && prefersNight) ? "night" : "day");
-      btn.addEventListener("click", function () {
-        var next = root.getAttribute("data-theme") === "night" ? "day" : "night";
-        apply(next);
-        try { localStorage.setItem("vk-theme", next); } catch (e) {}
-      });
     })();
   </script>
   <script>
