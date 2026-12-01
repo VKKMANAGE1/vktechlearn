@@ -84,6 +84,8 @@ def render(meta):
         description=html.escape(description),
         url=html.escape(canonical),
         canonical=html.escape(canonical),
+        post_actions=bp.post_actions(slug),
+        alt_en=bp.alt_en(slug),
         author=bp.AUTHOR,
         year=dt.year,
         original=html.escape(canonical),

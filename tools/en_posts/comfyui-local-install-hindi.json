@@ -1,0 +1,14 @@
+{
+  "slug": "comfyui-local-install-hindi",
+  "title": "ComfyUI Local Install Guide: Your First AI Image, Step by Step",
+  "description": "ComfyUI local install explained plainly: how much GPU and disk you need, three install routes, a ready workflow JSON, and six steps to your first image.",
+  "published": "2026-11-30T12:30:00+05:30",
+  "labels": [
+    "AI",
+    "Tools"
+  ],
+  "hero": "img/posts/comfyui-install-gpu-hindi.jpg",
+  "hero_caption": "A local ComfyUI setup is just a GPU, a Python environment and one folder — everything else sits on top of it",
+  "hero_width": 1392,
+  "hero_height": 752
+}

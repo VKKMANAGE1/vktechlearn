@@ -187,6 +187,7 @@ PAGE = """<!doctype html>
 <meta property="og:description" content="{description}">
 <meta property="og:url" content="{canonical}">
 <link rel="canonical" href="{canonical}">
+{alt_en}
 {seo_html}
 <link rel="icon" type="image/png" href="../img/favicon.png">
 <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
@@ -202,7 +203,7 @@ PAGE = """<!doctype html>
 <header class="post-head">
   <div class="wrap">
     <a class="brand" href="../index.html"><img class="brand-mark" src="../img/logo.png" alt="" width="116" height="40" aria-hidden="true" decoding="async" /><span class="brand-name brand-glitch" data-text="VK TECH LEARN">VK <span>TECH</span> LEARN</span></a>
-    <a class="back" href="../index.html#latest">&larr; All posts</a>
+    {post_actions}
   </div>
 </header>
 <main class="post">
@@ -247,6 +248,94 @@ PAGE = """<!doctype html>
     }} catch (e) {{}}
   }})();
 </script>
+</body>
+</html>
+"""
+
+
+EN_DIR = os.path.join(ROOT, "posts", "en")
+BACK = '<a class="back" href="../index.html#latest">&larr; All posts</a>'
+
+
+def en_path(slug):
+    return os.path.join(EN_DIR, f"{slug}.html")
+
+
+def has_english(slug):
+    return os.path.isfile(en_path(slug))
+
+
+def post_actions(slug):
+    """Header actions: the language switch appears once an English page exists."""
+    link = (
+        f'<a class="lang-switch" href="en/{slug}.html" hreflang="en" lang="en">Read in English</a>'
+    )
+    if has_english(slug):
+        return f'<div class="post-actions">\n      {link}\n      {BACK}\n    </div>'
+    return BACK
+
+
+def alt_en(slug):
+    if not has_english(slug):
+        return ""
+    return f'<link rel="alternate" hreflang="en" href="{SITE_URL}/posts/en/{slug}.html">'
+
+
+PAGE_EN = """<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title} — VK Tech Learn</title>
+<meta name="description" content="{description}">
+<meta property="og:type" content="article">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{description}">
+<meta property="og:url" content="{canonical}">
+<meta property="og:locale" content="en_IN">
+<link rel="canonical" href="{canonical}">
+{alt_hi}
+{seo_html}
+<link rel="icon" type="image/png" href="../../img/favicon.png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Mukta:wght@400;500;600;700&family=Sora:wght@600;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../post.min.css">
+<link rel="stylesheet" href="../../theme.css">
+<script src="../../theme.js"></script>
+{adsense}
+</head>
+<body>
+<header class="post-head">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><img class="brand-mark" src="../../img/logo.png" alt="" width="116" height="40" aria-hidden="true" decoding="async" /><span class="brand-name brand-glitch" data-text="VK TECH LEARN">VK <span>TECH</span> LEARN</span></a>
+    <div class="post-actions">
+      <a class="lang-switch" href="../{slug}.html" hreflang="hi" lang="hi">हिंदी में पढ़ें</a>
+      <a class="back" href="../../index.html#latest">&larr; All posts</a>
+    </div>
+  </div>
+</header>
+<main class="post">
+  <div class="wrap">
+    <div class="meta">
+      {label_html}
+      <time datetime="{iso}">{date}</time>
+      <span class="author" style="color: var(--muted); font-size: .78rem;">by {author}</span>
+    </div>
+    <h1 class="post-title">{title}</h1>
+    {hero_html}
+    <article class="post-body">
+{body}
+    </article>
+    <div class="post-foot">
+      <a href="../../index.html#latest">&larr; Back to all posts</a>
+    </div>
+  </div>
+</main>
+<footer class="site-foot">
+  <div class="wrap">&copy; {year} VK Tech Learn &middot; All rights reserved &middot; <a href="../../index.html">vktechlearn</a></div>
+</footer>
 </body>
 </html>
 """
@@ -931,6 +1020,8 @@ def main():
             description=html.escape(excerpt or post["title"]),
             url=html.escape(post["url"]),
             canonical=html.escape(f"{SITE_URL}/posts/{post['slug']}.html"),
+            post_actions=post_actions(post['slug']),
+            alt_en=alt_en(post['slug']),
             author=AUTHOR,
             year=dt.year,
             original=html.escape(post["url"]),

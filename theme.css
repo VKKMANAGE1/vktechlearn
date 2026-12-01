@@ -192,3 +192,19 @@ a.brand { display: inline-flex; align-items: center; gap: .6rem; }
 a.brand .brand-mark { width: auto; height: 30px; display: block; }
 .brand span.brand-name { color: inherit; }
 .brand .brand-name span { color: var(--cyan, #22d3ee); }
+
+/* Language switch: Hindi post <-> English version */
+.post-actions { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; justify-content: flex-end; }
+.lang-switch {
+  font-size: .78rem; letter-spacing: .03em; text-decoration: none;
+  color: var(--cyan, #00e5ff); border: 1px solid rgba(0, 229, 255, .38);
+  border-radius: 999px; padding: .3rem .8rem; white-space: nowrap;
+  font-family: "Inter", "Mukta", "Segoe UI", system-ui, sans-serif;
+}
+.lang-switch:hover { color: #fff; border-color: var(--cyan, #00e5ff); text-decoration: none; }
+html[data-theme="day"] .lang-switch { color: #00778f; border-color: rgba(0, 119, 143, .4); }
+html[data-theme="day"] .lang-switch:hover { color: #005f70; border-color: #00778f; }
+@media (max-width: 520px) {
+  .post-actions { gap: .35rem; }
+  .post-actions .lang-switch, .post-actions .back { font-size: .72rem; padding: .28rem .6rem; }
+}

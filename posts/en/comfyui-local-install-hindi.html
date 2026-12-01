@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ComfyUI Local Install Guide: Your First AI Image, Step by Step — VK Tech Learn</title>
+<meta name="description" content="ComfyUI local install explained plainly: how much GPU and disk you need, three install routes, a ready workflow JSON, and six steps to your first image.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ComfyUI Local Install Guide: Your First AI Image, Step by Step">
+<meta property="og:description" content="ComfyUI local install explained plainly: how much GPU and disk you need, three install routes, a ready workflow JSON, and six steps to your first image.">
+<meta property="og:url" content="https://vktechlearn.site/posts/en/comfyui-local-install-hindi.html">
+<meta property="og:locale" content="en_IN">
+<link rel="canonical" href="https://vktechlearn.site/posts/en/comfyui-local-install-hindi.html">
+<link rel="alternate" hreflang="hi" href="https://vktechlearn.site/posts/comfyui-local-install-hindi.html">
+<meta property="og:locale:alternate" content="hi_IN">
+<!--seo:start-->
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#05070d">
+<meta name="keywords" content="AI, Tools">
+<meta property="og:site_name" content="VK Tech Learn">
+<meta property="og:locale" content="hi_IN">
+<meta property="og:image" content="https://vktechlearn.site/img/posts/comfyui-install-gpu-hindi.jpg">
+<meta property="og:image:alt" content="ComfyUI Local Install Guide: Your First AI Image, Step by Step">
+<meta property="article:published_time" content="2026-11-30T12:30:00+05:30">
+<meta property="article:modified_time" content="2026-11-30T12:30:00+05:30">
+<meta property="article:author" content="Vïnâý Kúshwâhå">
+<meta property="article:section" content="AI">
+<meta property="article:tag" content="AI">
+<meta property="article:tag" content="Tools">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ComfyUI Local Install Guide: Your First AI Image, Step by Step">
+<meta name="twitter:description" content="ComfyUI local install explained plainly: how much GPU and disk you need, three install routes, a ready workflow JSON, and six steps to your first image.">
+<meta name="twitter:image" content="https://vktechlearn.site/img/posts/comfyui-install-gpu-hindi.jpg">
+<meta name="twitter:image:alt" content="ComfyUI Local Install Guide: Your First AI Image, Step by Step">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"ComfyUI Local Install Guide: Your First AI Image, Step by Step","description":"ComfyUI local install explained plainly: how much GPU and disk you need, three install routes, a ready workflow JSON, and six steps to your first image.","inLanguage":"hi","mainEntityOfPage":{"@type":"WebPage","@id":"https://vktechlearn.site/posts/en/comfyui-local-install-hindi.html"},"author":{"@type":"Person","name":"Vïnâý Kúshwâhå","url":"https://vktechlearn.site/about.html"},"publisher":{"@type":"Organization","name":"VK Tech Learn","url":"https://vktechlearn.site/","logo":{"@type":"ImageObject","url":"https://vktechlearn.site/img/posts/publisher-logo.png"}},"url":"https://vktechlearn.site/posts/en/comfyui-local-install-hindi.html","image":[{"@type":"ImageObject","url":"https://vktechlearn.site/img/posts/comfyui-install-gpu-hindi.jpg"}],"thumbnailUrl":"https://vktechlearn.site/img/posts/comfyui-install-gpu-hindi.jpg","datePublished":"2026-11-30T12:30:00+05:30","dateModified":"2026-11-30T12:30:00+05:30","articleSection":"AI","keywords":"AI, Tools"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://vktechlearn.site/"},{"@type":"ListItem","position":2,"name":"ComfyUI Local Install Guide: Your First AI Image, Step by Step","item":"https://vktechlearn.site/posts/en/comfyui-local-install-hindi.html"}]}]}</script>
+<!--seo:end-->
+<link rel="icon" type="image/png" href="../../img/favicon.png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Mukta:wght@400;500;600;700&family=Sora:wght@600;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../post.min.css">
+<link rel="stylesheet" href="../../theme.css">
+<script src="../../theme.js"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6586397768938605"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="post-head">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><img class="brand-mark" src="../../img/logo.png" alt="" width="116" height="40" aria-hidden="true" decoding="async" /><span class="brand-name brand-glitch" data-text="VK TECH LEARN">VK <span>TECH</span> LEARN</span></a>
+    <div class="post-actions">
+      <a class="lang-switch" href="../comfyui-local-install-hindi.html" hreflang="hi" lang="hi">हिंदी में पढ़ें</a>
+      <a class="back" href="../../index.html#latest">&larr; All posts</a>
+    </div>
+  </div>
+</header>
+<main class="post">
+  <div class="wrap">
+    <div class="meta">
+      <span class="tag">AI</span><span class="tag">Tools</span>
+      <time datetime="2026-11-30T12:30:00+05:30">30 November 2026</time>
+      <span class="author" style="color: var(--muted); font-size: .78rem;">by Vïnâý Kúshwâhå</span>
+    </div>
+    <h1 class="post-title">ComfyUI Local Install Guide: Your First AI Image, Step by Step</h1>
+        <figure class="post-hero">
+      <img src="../../img/posts/comfyui-install-gpu-hindi.jpg" alt="ComfyUI Local Install Guide: Your First AI Image, Step by Step" width="1392" height="752" loading="eager" decoding="async" fetchpriority="high">
+      <figcaption>A local ComfyUI setup is just a GPU, a Python environment and one folder — everything else sits on top of it</figcaption>
+    </figure>
+    <article class="post-body">
+      <p>The first time I opened ComfyUI, I spent fifteen minutes just staring at the canvas. No "Generate" button, no prompt box — only an empty grid and a small default graph made of seven nodes. That was the moment I understood this tool does not work the way Midjourney or the image feature inside ChatGPT works. Here you have to say, up front, which model will draw the image, how many steps it should take, and where the output should go.</p>
+
+      <p><strong>ComfyUI</strong> is a local AI image generation tool that runs on your own computer. Its interface is a node graph: every task is a box (a node), and you connect those boxes with lines. In this guide I will walk the whole path — GPU maths, three ways to install it, where models belong, a ready workflow JSON that runs as-is, and the six steps that take you from prompt to your first PNG. I will also cover the mistakes that make new users quit halfway.</p>
+
+      <p><strong>Short answer:</strong> ComfyUI is a free, open-source (GPL-3.0) app that generates AI images on your GPU — completely offline, with no subscription. There are three install routes: Comfy Desktop (easiest), the Windows Portable build, or a manual Python install. An 8GB VRAM card is comfortable, and small models run even on 4GB. Then download one checkpoint model, change the prompt in the default workflow, and press Queue — your first image exists inside an hour.</p>
+
+      <h2>What ComfyUI is — and how it differs from web AI tools</h2>
+
+      <p>The official repository calls itself a "modular diffusion model GUI, API and backend with a graph/nodes interface". In plain words: underneath there is an inference engine that runs diffusion models (Stable Diffusion, SDXL, Flux, Qwen Image and similar), and on top there is a visual editor where you build workflows. The same engine can be driven with your mouse or over an HTTP API.</p>
+
+      <p>That means ComfyUI is not only an image generator. People run video (Wan, LTX-Video), audio, 3D models and text generation through the same interface — the model changes, the shape of the graph stays. This is what separates it from the rest: you build a workflow once, save it as JSON, and later reopen that file to get exactly the same output, down to the seed.</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Aspect</th>
+            <th>ComfyUI (local)</th>
+            <th>Web AI tools</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Control</td>
+            <td>Every parameter is open — model, sampler, steps, LoRA, ControlNet</td>
+            <td>Only what the company exposes</td>
+          </tr>
+          <tr>
+            <td>Cost</td>
+            <td>Software is free; you pay for electricity and your GPU</td>
+            <td>Monthly subscription or per-image credit</td>
+          </tr>
+          <tr>
+            <td>Privacy</td>
+            <td>Images never leave your machine</td>
+            <td>Uploads go to a server and are used per its policy</td>
+          </tr>
+          <tr>
+            <td>Learning time</td>
+            <td>First day is rough, a week makes it a habit</td>
+            <td>First result in five minutes</td>
+          </tr>
+          <tr>
+            <td>Repeatability</td>
+            <td>Workflow JSON plus seed gives the same image</td>
+            <td>A model update silently changes your output</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>Let me be clear about one thing — this is not the easiest tool for a beginner. If you just need one poster, a web tool is better. ComfyUI makes sense when you need the same look across a hundred images, repeatedly, or when you want to understand how an image is actually built from the inside.</p>
+
+      <h2>Before you install: GPU, RAM and disk maths</h2>
+
+      <p>The official README says ComfyUI can run large open-source models even on 4GB VRAM and 8GB RAM, because weights stream from RAM or disk when needed. That is true, but the practical version is that on 4GB a model takes minutes to load and every image crawls. The table below is an estimate from my own machines and model sizes, not a guarantee.</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>GPU VRAM</th>
+            <th>Runs comfortably</th>
+            <th>Gets painful</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>4–6 GB</td>
+            <td>SD 1.5, 512–768px, quantized models</td>
+            <td>Full SDXL, video</td>
+          </tr>
+          <tr>
+            <td>8 GB</td>
+            <td>SDXL at 1024px, fast SD 1.5, small LoRAs</td>
+            <td>Full Flux, 1080p video</td>
+          </tr>
+          <tr>
+            <td>12–16 GB</td>
+            <td>Quantized Flux/SD 3.5, short video, upscaling</td>
+            <td>Large video models, batch 8+</td>
+          </tr>
+          <tr>
+            <td>24 GB+</td>
+            <td>Full Flux, video, 4x upscale, big batches</td>
+            <td>—</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>The second thing people forget is disk. One checkpoint is 2GB to 7GB, the larger Flux builds reach 12–24GB, and every model brings a VAE and a text encoder as separate files. Keep 20–30GB free, or you will discover it when the C drive fills up mid-download.</p>
+
+      <p>On the software side, Python 3.12 to 3.14 is recommended (3.13 is considered safest) and PyTorch needs to be at least 2.7. On an NVIDIA 20-series or newer card you want the CUDA 13 build (cu130) — if your PyTorch is older, update it first, otherwise you get errors like "CUDA out of memory" that are really version mismatches. AMD, Intel Arc and Apple Silicon are supported too, but their steps differ.</p>
+
+      <h2>Local install: three routes and the commands</h2>
+
+      <h3>1. Comfy Desktop — the easiest (Windows and macOS)</h3>
+
+      <p>Download the desktop app from comfy.org, run the installer, done. It tracks stable releases, so the newest features sometimes arrive a little late. If your goal is simply "make it start", begin here.</p>
+
+      <h3>2. Windows Portable — no Python setup</h3>
+
+      <p>This is a zip that carries Python and every dependency inside it. Extract it and double-click <code>run_nvidia_gpu.bat</code> for an NVIDIA GPU. The upside: no clash with your system Python and the latest commits immediately. The downside: a fresh package for every update, and more than 10GB of disk.</p>
+
+      <h3>3. Manual install — Linux and full control</h3>
+
+      <p>This is the route I use, because I know exactly which package lives where. For NVIDIA, install the CUDA build of PyTorch first, then ComfyUI:</p>
+
+      <pre><code>pip install torch torchvision torchaudio --extra-index-url https://download.pytorch.org/whl/cu130
+
+      git clone https://github.com/Comfy-Org/ComfyUI.git
+      cd ComfyUI
+      pip install -r requirements.txt
+      python main.py</code></pre>
+
+      <p>Create a virtual environment first — <code>python -m venv venv</code>, then activate it — otherwise your other Python projects can break. Once it starts, the terminal prints a link: <code>http://127.0.0.1:8188</code>. Open that in your browser.</p>
+
+      <p>That default is fine for your own machine only. If you want to open it from a phone on the same Wi-Fi, run <code>python main.py --listen</code> — but remember that anyone on that network can reach the port, so never do it on public Wi-Fi.</p>
+
+      <p>One piece of advice that comes from the README itself: do not pile on random performance flags. People copy <code>--highvram</code> or <code>--force-fp16</code> from a video and often make things worse. Defaults are the best choice in most cases.</p>
+
+      <h2>First launch: canvas, nodes and queue</h2>
+
+      <p>The default graph on the canvas is a complete recipe for one image — seven nodes, seven jobs. Every node has inputs (dots on the left) and an output (a dot on the right). Drag from an output dot onto another node's input and the connection is made. If you connect the wrong pair, click the line and delete it.</p>
+
+      <ul>
+        <li><strong>Canvas:</strong> nodes live here. Mouse wheel zooms, dragging empty space moves the whole graph.</li>
+        <li><strong>Node library:</strong> search the left sidebar — type "load", "sampler", "upscale" and drag the node onto the canvas.</li>
+        <li><strong>Queue panel:</strong> pending and running jobs on the right. One image renders at a time, the rest wait in line.</li>
+        <li><strong>Queue / Run button:</strong> at the top. "Queue" adds a job with the current settings; "Queue (Front)" jumps the line.</li>
+        <li><strong>Output:</strong> images land straight in <code>ComfyUI/output/</code> and preview in the browser. The history panel reopens older images.</li>
+      </ul>
+
+      <p>A shortcut worth knowing: drag any image made with ComfyUI onto the canvas and the whole workflow returns, seed included. Newcomers love this the most, because someone else's image becomes a lesson in which settings they used.</p>
+
+      <h3>Where models go</h3>
+
+      <p>Model files belong in <code>ComfyUI/models/checkpoints/</code>. VAEs go in <code>models/vae/</code>, LoRAs in <code>models/loras/</code>, upscalers in <code>models/upscale_models/</code>. Prefer <code>.safetensors</code> — that format does not load unsafe pickles, which matters for anything downloaded from the internet.</p>
+
+      <p>After copying files, press <code>R</code> in ComfyUI (or refresh the page), otherwise the new model will not appear in the node's list. If your models live on another drive, copy <code>extra_model_paths.yaml.example</code>, fill in your path, and skip moving the whole folder.</p>
+
+      <h2>A ready workflow: one JSON that just runs</h2>
+
+      <p>ComfyUI understands two formats. The UI format is what you see on the canvas (nodes, positions, links) and can be saved to a file and dragged back in. The API format is smaller: node id, class and inputs only. Below is an API-format JSON you can post straight to the server. It is the standard SDXL text-to-image graph — load model, prompt, negative prompt, empty canvas, sampler, decode, save.</p>
+
+      <pre><code>{
+        "prompt": {
+          "4": {
+            "class_type": "CheckpointLoaderSimple",
+            "inputs": { "ckpt_name": "sd_xl_base_1.0.safetensors" }
+          },
+          "5": {
+            "class_type": "EmptyLatentImage",
+            "inputs": { "width": 1024, "height": 1024, "batch_size": 1 }
+          },
+          "6": {
+            "class_type": "CLIPTextEncode",
+            "inputs": {
+              "text": "a cozy mountain cabin at dusk, warm light in the windows, snow covered pines, soft cinematic light, highly detailed",
+              "clip": ["4", 1]
+            }
+          },
+          "7": {
+            "class_type": "CLIPTextEncode",
+            "inputs": {
+              "text": "blurry, low quality, watermark, text, extra fingers, distorted",
+              "clip": ["4", 1]
+            }
+          },
+          "3": {
+            "class_type": "KSampler",
+            "inputs": {
+              "seed": 42,
+              "steps": 25,
+              "cfg": 7.0,
+              "sampler_name": "euler",
+              "scheduler": "normal",
+              "denoise": 1.0,
+              "model": ["4", 0],
+              "positive": ["6", 0],
+              "negative": ["7", 0],
+              "latent_image": ["5", 0]
+            }
+          },
+          "8": {
+            "class_type": "VAEDecode",
+            "inputs": { "samples": ["3", 0], "vae": ["4", 2] }
+          },
+          "9": {
+            "class_type": "SaveImage",
+            "inputs": { "filename_prefix": "comfyui-first-image", "images": ["8", 0] }
+          }
+        }
+      }</code></pre>
+
+      <p>Save it as <code>workflow.json</code>, keep ComfyUI running, and send it from the terminal:</p>
+
+      <pre><code>curl -X POST http://127.0.0.1:8188/prompt \
+        -H "Content-Type: application/json" \
+        -d @workflow.json</code></pre>
+
+      <p>The response contains a <code>prompt_id</code>. When the image is done it appears in <code>output/</code> as <code>comfyui-first-image_00001_.png</code>. Understanding what each node does keeps the JSON from looking like magic:</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Node</th>
+            <th>Job</th>
+            <th>What you can change</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>CheckpointLoaderSimple</td>
+            <td>Loads model, CLIP and VAE</td>
+            <td><code>ckpt_name</code> — your file's name</td>
+          </tr>
+          <tr>
+            <td>EmptyLatentImage</td>
+            <td>Creates the empty canvas</td>
+            <td>Width, height, batch</td>
+          </tr>
+          <tr>
+            <td>CLIPTextEncode (twice)</td>
+            <td>Turns the prompt into the model's language</td>
+            <td>Positive and negative text</td>
+          </tr>
+          <tr>
+            <td>KSampler</td>
+            <td>Turns noise into an image</td>
+            <td>Seed, steps, CFG, sampler</td>
+          </tr>
+          <tr>
+            <td>VAEDecode</td>
+            <td>Converts latents into real pixels</td>
+            <td>The VAE (the checkpoint default is fine)</td>
+          </tr>
+          <tr>
+            <td>SaveImage</td>
+            <td>Writes a PNG into the output folder</td>
+            <td>File prefix</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>Two cautions. First, <code>ckpt_name</code> must match your file exactly, or you get "Value not in list". Second, do not drag this JSON onto the canvas — it is the API format and the UI cannot read it. To export from the canvas, use Workflow → "Export (API)"; the default workflow that opens on first launch is the UI version of this very graph.</p>
+
+      <h2>Your first image: prompt to PNG in six steps</h2>
+
+      <p>Now let us do the same job through the UI, because visual feedback matters at the start. Follow these six steps; each one has a clear output.</p>
+
+      <ol>
+        <li><strong>Pick a model.</strong> Choose your downloaded file in the checkpoint node's dropdown. If the list is empty, the file is in the wrong folder or the page was not refreshed.</li>
+        <li><strong>Write the prompt.</strong> Put your scene in the positive prompt node. For a first try 15–25 words is plenty — subject, place, light, style.</li>
+        <li><strong>Leave the negative prompt.</strong> The default is fine. Beginners stuff 50 words in there and make the image worse.</li>
+        <li><strong>Set the size.</strong> 1024x1024 for SDXL, 512x512 for SD 1.5. Anything larger only eats VRAM.</li>
+        <li><strong>Press Queue.</strong> A progress bar appears. On an 8GB card, a 1024px SDXL image takes 20–40 seconds.</li>
+        <li><strong>Look at the output.</strong> The image opens in the preview and saves into <code>output/</code>. If you do not like it, change the seed and queue again.</li>
+      </ol>
+
+      <h3>What the settings mean, in one line each</h3>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Setting</th>
+            <th>Default</th>
+            <th>Meaning</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Seed</td>
+            <td>42 or random</td>
+            <td>Same seed plus same settings gives the same image</td>
+          </tr>
+          <tr>
+            <td>Steps</td>
+            <td>20–30</td>
+            <td>More steps add detail, with little gain past 30</td>
+          </tr>
+          <tr>
+            <td>CFG</td>
+            <td>6–8</td>
+            <td>How strictly it follows the prompt; past 12 colours burn</td>
+          </tr>
+          <tr>
+            <td>Sampler</td>
+            <td>euler / dpmpp_2m</td>
+            <td>The drawing method; euler is enough to learn on</td>
+          </tr>
+          <tr>
+            <td>Denoise</td>
+            <td>1.0</td>
+            <td>Stays 1.0 for text-to-image, 0.4–0.7 for img2img</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Three prompts that work immediately</h3>
+
+      <p>Write a prompt like a scene, not a label. "Beautiful image" does nothing; "a small tea stall, morning sunlight, steam, shallow depth of field" does.</p>
+
+      <ul>
+        <li><strong>Portrait:</strong> "close-up portrait of an elderly Indian farmer, weathered face, warm evening light, 85mm lens, shallow depth of field, natural skin texture"</li>
+        <li><strong>Product:</strong> "matte black wireless earbuds on a dark stone surface, single soft key light, subtle reflection, minimal composition, high detail"</li>
+        <li><strong>Blog hero:</strong> "abstract dark navy background with glowing cyan and violet node graph, glass cubes connected by light lines, clean space on the left for text"</li>
+      </ul>
+
+      <h3>My first image: 22 minutes and one out-of-memory crash</h3>
+
+      <p>I made my first image on a 6GB laptop. At 1024x1024 it hit "CUDA out of memory" immediately, and my first thought was that the card was too small. The real reason was different: thirty Chrome tabs and a background game were holding 2GB of VRAM themselves. I closed the browser, dropped to 768x768, and the image appeared in 30 seconds.</p>
+
+      <p>Two lessons came out of that day, and neither is spelled out clearly in most tutorials. First, VRAM is not consumed only by the model — the whole system takes a share, so keep an eye on GPU memory in the task manager. Second, the model and the step count change the result more than resolution does. Today I tell newcomers: make one good image at 768px first, then upscale it. Jumping straight to 1024 or 2048 is the most common beginner mistake.</p>
+
+      <h2>When no image appears: six common errors</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Error or symptom</th>
+            <th>Real cause</th>
+            <th>Fix</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>CUDA out of memory</td>
+            <td>Not enough VRAM for the job</td>
+            <td>Lower resolution or batch, close the browser, use a smaller model</td>
+          </tr>
+          <tr>
+            <td>Value not in list: ckpt_name</td>
+            <td>Model file missing or in the wrong folder</td>
+            <td>Put it in <code>models/checkpoints/</code>, then press <code>R</code></td>
+          </tr>
+          <tr>
+            <td>Red node or "missing node"</td>
+            <td>The workflow needs a custom node you have not installed</td>
+            <td>Install that node with ComfyUI-Manager, then reload</td>
+          </tr>
+          <tr>
+            <td>Black or grey image</td>
+            <td>VAE mismatch or zero steps</td>
+            <td>Select the checkpoint's VAE in the decode node, set steps to 20+</td>
+          </tr>
+          <tr>
+            <td>Page will not open</td>
+            <td>Wrong port or the server stopped</td>
+            <td>Try <code>http://127.0.0.1:8188</code> and check the terminal is still running</td>
+          </tr>
+          <tr>
+            <td>Everything is extremely slow</td>
+            <td>It is running on the CPU</td>
+            <td>Look for "Using device: cuda" in the terminal; if absent, install the CUDA build of PyTorch</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>The most direct debugging trick: do not close the terminal window. It logs the time of every step ("Prompt executed in 12.4 seconds") and the real error. The browser only shows a red border; the story is in the terminal.</p>
+
+      <p>Where to go next: from here you can add LoRA, img2img, inpainting and upscaling — the graph grows, the engine stays the same. If you want depth on writing prompts, read the <a href="/posts/ai-image-generation-hindi-guide.html">AI image generation guide</a>, which breaks a prompt into parts and covers a full poster workflow. If you are planning to run AI on your own servers, the <a href="/posts/private-llm-enterprise-self-host-guide.html">private LLM self-hosting guide</a> covers GPU planning. And if Python environments still feel unfamiliar, start with the <a href="/posts/python-seekhne-ka-roadmap-hindi.html">Python roadmap</a> — ComfyUI custom nodes are written in that language.</p>
+
+      <h2>Frequently asked questions</h2>
+
+      <h3>Is ComfyUI completely free?</h3>
+
+      <p>The software is free and ships under GPL-3.0. Your costs are the GPU and electricity. Model files carry their own licences — read a model's licence before commercial use.</p>
+
+      <h3>How much VRAM do I need?</h3>
+
+      <p>4GB runs SD 1.5, 8GB runs SDXL comfortably, and 12GB+ handles quantized Flux or short video. Which model you run matters more than the VRAM number.</p>
+
+      <h3>Does it run on a laptop?</h3>
+
+      <p>Yes. An NVIDIA gaming laptop is the easiest path. Apple Silicon Macs work through the desktop app, and AMD/Intel GPUs have separate install steps. It even runs on CPU alone, but 10–20 times slower.</p>
+
+      <h3>Does ComfyUI need internet?</h3>
+
+      <p>For installation and model downloads, yes. After that everything is offline — the core does not download anything on its own. The <code>--offline</code> flag also disables the paid API nodes.</p>
+
+      <h3>Can I write prompts in Hindi?</h3>
+
+      <p>Models such as SDXL and Flux work best with English prompts, because their training data was English. For Hindi or Hinglish, multilingual models like Qwen Image do better — otherwise write the prompt in English and judge the result.</p>
+
+      <h2>Sources</h2>
+
+      <ul>
+        <li><a href="https://github.com/Comfy-Org/ComfyUI" rel="nofollow noopener" target="_blank">Comfy-Org/ComfyUI — features, system requirements and install commands</a></li>
+        <li><a href="https://docs.comfy.org/installation" rel="nofollow noopener" target="_blank">ComfyUI docs — installation and supported hardware</a></li>
+      </ul>
+    </article>
+    <div class="post-foot">
+      <a href="../../index.html#latest">&larr; Back to all posts</a>
+    </div>
+  </div>
+</main>
+<footer class="site-foot">
+  <div class="wrap">&copy; 2026 VK Tech Learn &middot; All rights reserved &middot; <a href="../../index.html">vktechlearn</a></div>
+</footer>
+</body>
+</html>
