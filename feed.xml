@@ -8,11 +8,11 @@
     <lastBuildDate>Mon, 30 Nov 2026 06:07:55 +0000</lastBuildDate>
     <atom:link href="https://vktechlearn.site/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
-      <title>ComfyUI Kya Hai? Local Install aur Pehli AI Image Guide</title>
+      <title>ComfyUI क्या है? लोकल इंस्टॉल और पहली AI इमेज बनाने की गाइड</title>
       <link>https://vktechlearn.site/posts/comfyui-local-install-hindi.html</link>
       <guid isPermaLink="true">https://vktechlearn.site/posts/comfyui-local-install-hindi.html</guid>
       <pubDate>Mon, 30 Nov 2026 12:30:00 +0530</pubDate>
-      <description>ComfyUI local install Hinglish me: GPU kitna chahiye, model kahan rakhein, ready workflow JSON, pehli image ke sahi settings aur 6 common errors ka aasan fix.</description>
+      <description>ComfyUI का लोकल इंस्टॉल हिंदी में: कितना GPU चाहिए, मॉडल कहाँ रखें, तैयार workflow JSON, पहली इमेज की सेटिंग्स और 6 आम गलतियों का आसान फ़िक्स, बिना झंझट।</description>
     </item>
     <item>
       <title>Build Your Own X: Apna Database, Browser aur AI Khud Banayein</title>
@@ -43,11 +43,11 @@
       <description>AI voice aur transcription tools ka practical guide: Whisper, meeting notes, subtitles, dubbing, Hinglish accuracy, privacy, cost aur safety ka poora hisaab.</description>
     </item>
     <item>
-      <title>AI Image Generation: Prompt se Poster Tak Complete Guide</title>
+      <title>AI इमेज जनरेशन: प्रॉम्प्ट से पोस्टर तक की पूरी प्रैक्टिकल गाइड</title>
       <link>https://vktechlearn.site/posts/ai-image-generation-hindi-guide.html</link>
       <guid isPermaLink="true">https://vktechlearn.site/posts/ai-image-generation-hindi-guide.html</guid>
       <pubDate>Sat, 28 Nov 2026 09:00:00 +0530</pubDate>
-      <description>AI image generation ka practical guide: prompt ke hisse, model choice, poster banane ka workflow, text ki dikkat, licensing aur editing ke practical rules.</description>
+      <description>AI इमेज जनरेशन का प्रैक्टिकल गाइड: प्रॉम्प्ट के पाँच हिस्से, सही टूल का चुनाव, पोस्टर का 7-स्टेप वर्कफ़्लो, टेक्स्ट और licensing की दिक्कतें, असली तजुर्बा।</description>
     </item>
     <item>
       <title>Pandas + LLM se Data Analysis: Practical Workflow Guide</title>
