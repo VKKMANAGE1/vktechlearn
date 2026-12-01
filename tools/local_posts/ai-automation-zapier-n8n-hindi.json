@@ -1,7 +1,7 @@
 {
   "slug": "ai-automation-zapier-n8n-hindi",
-  "title": "AI Automation: Zapier aur n8n se Roz ke Kaam Aasan Guide",
-  "description": "AI automation ka practical guide: Zapier vs n8n, trigger-action design, 5 roz ke workflows, error handling, cost, safety aur maintenance ke practical rules.",
+  "title": "AI Automation Guide: Zapier और n8n से रोज़ का काम आसान करें",
+  "description": "AI automation की practical guide: Zapier vs n8n, trigger-action design, पाँच रोज़ के workflows, error handling, cost, safety और maintenance — आसान rules.",
   "published": "2026-11-28T10:30:00+05:30",
   "labels": [
     "AI",
@@ -11,5 +11,5 @@
   "hero": "img/posts/automation-hero-hindi.jpg",
   "hero_width": 1392,
   "hero_height": 752,
-  "hero_caption": "Automation ka pehla sawaal tool nahi — kaun sa kaam roz dohra raha hai, aur uska trigger kya hai"
+  "hero_caption": "Automation का पहला सवाल tool नहीं — कौन सा काम रोज़ दोहरा रहा है, और उसका trigger क्या है"
 }

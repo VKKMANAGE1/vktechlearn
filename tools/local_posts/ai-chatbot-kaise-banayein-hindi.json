@@ -1,7 +1,7 @@
 {
   "slug": "ai-chatbot-kaise-banayein-hindi",
-  "title": "AI Chatbot Kaise Banayein: No-Code se API Tak Full Guide",
-  "description": "AI chatbot banane ka poora tarika: no-code tools, system prompt, RAG, API integration, cost aur testing ke saath seedhi Hinglish guide for small teams.",
+  "title": "AI Chatbot कैसे बनाएँ: No-Code से API तक पूरी Practical Guide",
+  "description": "AI chatbot बनाने का पूरा तरीका: no-code tools, system prompt, RAG, API integration, cost और testing के साथ छोटी teams के लिए आसान हिंदी guide — आसान rules.",
   "published": "2026-11-27T22:00:00+05:30",
   "labels": [
     "AI",
@@ -11,5 +11,5 @@
   "hero": "img/posts/chatbot-hero-hindi.jpg",
   "hero_width": 1392,
   "hero_height": 752,
-  "hero_caption": "Chatbot ka kaam jawab dena nahi — sahi sawaal ko sahi document tak pahunchana hai"
+  "hero_caption": "Chatbot का काम जवाब देना नहीं — सही सवाल को सही document तक पहुँचाना है"
 }

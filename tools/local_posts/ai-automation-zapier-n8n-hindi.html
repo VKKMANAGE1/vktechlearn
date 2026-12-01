@@ -1,132 +1,132 @@
-<p>Roz subah 20 minute ek hi kaam me jaate hain: form ka response copy karna, sheet me paste karna, client ko email bhejna, aur CRM me note lagana. Koi bhi isse “kaam” nahi kehta, par yeh 20 minute mahine ke 7 ghante hain. Automation ka poora point yahi hai — chhote, boring, dohrane wale kaam ko ek baar set karke bhool jana.</p>
+<p>रोज़ सुबह 20 मिनट एक ही काम में जाते हैं: form का response copy करना, sheet में paste करना, client को email भेजना, और CRM में note लगाना। कोई भी इसे “काम” नहीं कहता, पर ये 20 मिनट महीने के 7 घंटे हैं। Automation का पूरा point यही है — छोटे, boring, दोहराने वाले काम को एक बार set करके भूल जाना।</p>
 
-<p>Is guide me main AI automation ka practical side dikhaunga: Zapier aur n8n me farq, trigger-action kaise socho, paanch workflows jo aaj hi bana sakte hain, AI step kahan lagana chahiye aur kahan bilkul nahi, error handling, cost aur safety. Saath me apna anubhav — ek workflow jisne mahine me 6 ghante bachaye, aur ek jisne galti se 300 customers ko galat email bhej di.</p>
+<p>इस guide में मैं AI automation का practical side दिखाऊँगा: Zapier और n8n में फ़र्क, trigger-action कैसे सोचें, पाँच workflows जो आज ही बना सकते हैं, AI step कहाँ लगाना चाहिए और कहाँ बिलकुल नहीं, error handling, cost और safety। साथ में अपना अनुभव — एक workflow जिसने महीने में 6 घंटे बचाए, और एक जिसने गलती से 300 customers को गलत email भेज दिया।</p>
 
-<p><strong>Chhota jawab:</strong> Automation do hisson ka hota hai — <em>trigger</em> (kuch hua) aur <em>action</em> (kuch karo). Zapier ready-made connectors ke saath sabse aasan hai aur non-technical team ke liye best; n8n open-source hai, apne server par chal sakta hai, zyada control deta hai aur high volume par sasta padta hai. AI step ko beech me rakho — classify, summarize, extract — par hamesha aisa workflow banao jisme fail hone par insaan ko pata chale.</p>
+<p><strong>छोटा जवाब:</strong> Automation दो हिस्सों का होता है — <em>trigger</em> (कुछ हुआ) और <em>action</em> (कुछ करो)। Zapier ready-made connectors के साथ सबसे आसान है और non-technical team के लिए best; n8n open-source है, अपने server पर चल सकता है, ज़्यादा control देता है और high volume पर सस्ता पड़ता है। AI step को बीच में रखें — classify, summarize, extract — पर हमेशा ऐसा workflow बनाएँ जिसमें fail होने पर इंसान को पता चले।</p>
 
-<h2>Automation ka mental model — trigger, action, filter</h2>
+<h2>Automation का mental model — trigger, action, filter</h2>
 
-<p>Har automation teen cheezon se banta hai. <strong>Trigger</strong> woh event hai jo workflow shuru karta hai — naya form response, naya email, schedule (har subah 9 baje), ya webhook. <strong>Action</strong> woh kaam hai jo hota hai — sheet me row, email, Slack message, CRM update. Aur <strong>filter</strong> woh shart hai jo beech me lagti hai — “sirf tab chalao jab amount 10,000 se zyada ho”.</p>
+<p>हर automation तीन चीज़ों से बनता है। <strong>Trigger</strong> वो event है जो workflow शुरू करता है — नया form response, नया email, schedule (हर सुबह 9 बजे), या webhook। <strong>Action</strong> वो काम है जो होता है — sheet में row, email, Slack message, CRM update। और <strong>filter</strong> वो शर्त है जो बीच में लगती है — “सिर्फ़ तब चलाओ जब amount 10,000 से ज़्यादा हो”।</p>
 
-<p>Naye log pehla workflow bahut bada banate hain: 12 step, 4 apps, 3 conditions. Woh pehle hafte me kahin na kahin fail hota hai aur poora band ho jata hai. Mera niyam: <strong>pehla workflow 3 step ka</strong>. Trigger, ek action, ek notification. Jab woh 2 hafte chal jaye, tab step jodo. Ek chhota workflow jo chal raha hai, bade workflow se behtar hai jo kabhi kabhi chalta hai.</p>
-
-<figure>
-<img src="../img/posts/automation-trigger-hindi.jpg" alt="AI automation ka flow — trigger, filter, AI step, action aur notification" width="1392" height="752" loading="lazy" decoding="async">
-<figcaption>Chaar hisse — trigger, filter, AI step aur action; notification paanchva hissa hai jo aapko sach batata hai</figcaption>
-</figure>
-
-<p>Ek cheez jo shuru me hi socho: <strong>idempotency</strong>. Matlab agar trigger do baar aa jaye, to action do baar na ho. Form tools kabhi kabhi duplicate webhook bhejte hain, aur bina check ke aapka workflow do email bhej dega. Har workflow me ek “already processed?” check rakho — sheet me ID, ya database me unique key.</p>
-
-<h2>Zapier vs n8n — kaun kiske liye</h2>
-
-<p>Yeh sawaal har automation discussion me aata hai aur jawab simple hai: team aur volume par depend karta hai. Dono achhe hain, par alag problem solve karte hain.</p>
+<p>नए लोग पहला workflow बहुत बड़ा बनाते हैं: 12 step, 4 apps, 3 conditions। वो पहले हफ़्ते में कहीं न कहीं fail होता है और पूरा बंद हो जाता है। मेरा नियम: <strong>पहला workflow 3 step का</strong>। Trigger, एक action, एक notification। जब वो 2 हफ़्ते चल जाए, तब step जोड़ें। एक छोटा workflow जो चल रहा है, बड़े workflow से बेहतर है जो कभी-कभी चलता है।</p>
 
 <figure>
-<img src="../img/posts/automation-tool-pick-hindi.jpg" alt="Zapier aur n8n ka farq — ease vs control, cloud vs self-hosted" width="1392" height="752" loading="lazy" decoding="async">
-<figcaption>Ek hi sawaal ke do jawab — shuruaat aasan se, scale control wale se</figcaption>
+<img src="../img/posts/automation-trigger-hindi.jpg" alt="AI automation का flow — trigger, filter, AI step, action और notification" width="1392" height="752" loading="lazy" decoding="async">
+<figcaption>चार हिस्से — trigger, filter, AI step और action; notification पाँचवाँ हिस्सा है जो आपको सच बताता है</figcaption>
 </figure>
 
-<p><strong>Zapier</strong> me 7,000+ apps ke ready connectors hain, setup minutes me hota hai, aur non-technical log khud bana lete hain. Keemat: per-task pricing, isliye volume badhne par bill tez badhta hai, aur complex logic (loops, branching) me hadd aa jati hai. Chhoti team, 500–2,000 tasks/mahina, aur speed chahiye — Zapier.</p>
+<p>एक चीज़ जो शुरू में ही सोचें: <strong>idempotency</strong>। मतलब अगर trigger दो बार आ जाए, तो action दो बार न हो। Form tools कभी-कभी duplicate webhook भेजते हैं, और बिना check के आपका workflow दो email भेज देगा। हर workflow में एक “already processed?” check रखें — sheet में ID, या database में unique key।</p>
 
-<p><strong>n8n</strong> open-source hai, self-host ho sakta hai (Docker se), aur usme code node, loops, branching aur custom API calls sab free hain. Keemat: setup aur maintenance aapka, aur non-technical logon ke liye seekhna padta hai. Agar aapke paas developer hai, data sensitive hai, ya 10,000+ tasks/mahina hain — n8n sasta aur zyada flexible padta hai.</p>
+<h2>Zapier vs n8n — कौन किसके लिए</h2>
 
-<p>Mera mix: client-facing, simple workflows Zapier par (kyunki client khud dekh sakta hai), aur internal heavy workflows n8n par. Dono ko ek saath rakhna theek hai — bas har workflow ka owner ek hona chahiye, warna duplicate automation chalne lagte hain.</p>
+<p>ये सवाल हर automation discussion में आता है और जवाब सीधा है: team और volume पर depend करता है। दोनों अच्छे हैं, पर अलग problem solve करते हैं।</p>
 
-<h2>Paanch workflows jo aaj hi bana sakte hain</h2>
+<figure>
+<img src="../img/posts/automation-tool-pick-hindi.jpg" alt="Zapier और n8n का फ़र्क — ease vs control, cloud vs self-hosted" width="1392" height="752" loading="lazy" decoding="async">
+<figcaption>एक ही सवाल के दो जवाब — शुरुआत आसान से, scale control वाले से</figcaption>
+</figure>
 
-<p>Yeh paanch woh workflows hain jo maine sabse pehle banaye aur jo aaj bhi chal rahe hain. Har ek 3–5 step ka hai, aur har ek me ek clear fayda hai.</p>
+<p><strong>Zapier</strong> में 7,000+ apps के ready connectors हैं, setup minutes में होता है, और non-technical लोग खुद बना लेते हैं। कीमत: per-task pricing, इसलिए volume बढ़ने पर bill तेज़ बढ़ता है, और complex logic (loops, branching) में हद आ जाती है। छोटी team, 500–2,000 tasks/महीना, और speed चाहिए — Zapier।</p>
+
+<p><strong>n8n</strong> open-source है, self-host हो सकता है (Docker से), और उसमें code node, loops, branching और custom API calls सब free हैं। कीमत: setup और maintenance आपका, और non-technical लोगों के लिए सीखना पड़ता है। अगर आपके पास developer है, data sensitive है, या 10,000+ tasks/महीना हैं — n8n सस्ता और ज़्यादा flexible पड़ता है।</p>
+
+<p>मेरा mix: client-facing, simple workflows Zapier पर (क्योंकि client खुद देख सकता है), और internal heavy workflows n8n पर। दोनों को एक साथ रखना ठीक है — बस हर workflow का owner एक होना चाहिए, वरना duplicate automation चलने लगते हैं।</p>
+
+<h2>पाँच workflows जो आज ही बना सकते हैं</h2>
+
+<p>ये पाँच वो workflows हैं जो मैंने सबसे पहले बनाए और जो आज भी चल रहे हैं। हर एक 3–5 step का है, और हर एक में एक clear फ़ायदा है।</p>
 
 <ol>
-<li><strong>Form → Sheet → WhatsApp/Email.</strong> Naya lead form bhare, row sheet me jaye, aur aapko ek message aaye. 10 minute ka setup, roz 10 minute bachata hai.</li>
-<li><strong>Invoice email → Drive + Sheet.</strong> Supplier ka invoice email aaye, attachment Drive ke folder me save ho, aur sheet me date, amount aur vendor ka row ban jaye. AI step yahan PDF se amount aur date nikalta hai.</li>
-<li><strong>Support email → classify → route.</strong> Naya email aaye, AI use “billing / delivery / product” me classify kare, aur sahi label ke saath CRM me daale. Human ko sirf review karna hai.</li>
-<li><strong>Meeting notes → action items.</strong> Transcript aaye, AI se decisions aur action items nikaalo, aur unhe task tool me cards ke roop me bhejo.</li>
-<li><strong>Roz ka digest.</strong> Har subah 9 baje, pichhle din ke leads, orders aur support tickets ka summary email. Yeh sabse simple aur sabse zyada pasand aane wala workflow hai.</li>
+<li><strong>Form → Sheet → WhatsApp/Email.</strong> नया lead form भरे, row sheet में जाए, और आपको एक message आए। 10 मिनट का setup, रोज़ 10 मिनट बचाता है।</li>
+<li><strong>Invoice email → Drive + Sheet.</strong> Supplier का invoice email आए, attachment Drive के folder में save हो, और sheet में date, amount और vendor का row बन जाए। AI step यहाँ PDF से amount और date निकालता है।</li>
+<li><strong>Support email → classify → route.</strong> नया email आए, AI उसे “billing / delivery / product” में classify करे, और सही label के साथ CRM में डाले। Human को सिर्फ़ review करना है।</li>
+<li><strong>Meeting notes → action items.</strong> Transcript आए, AI से decisions और action items निकालें, और उन्हें task tool में cards के रूप में भेजें।</li>
+<li><strong>रोज़ का digest.</strong> हर सुबह 9 बजे, पिछले दिन के leads, orders और support tickets का summary email। ये सबसे simple और सबसे ज़्यादा पसंद आने वाला workflow है।</li>
 </ol>
 
-<p>In paanch me se koi bhi “AI” ke bina bhi ban sakta hai. AI sirf un jagah lagta hai jahan text samajhna ho — invoice se amount, email ka category, meeting ka action item. Yeh distinction important hai, kyunki log AI ko har jagah daal dete hain aur workflow slow, mehnga aur kam reliable ho jata hai.</p>
+<p>इन पाँच में से कोई भी “AI” के बिना भी बन सकता है। AI सिर्फ़ उन जगह लगता है जहाँ text समझना हो — invoice से amount, email का category, meeting का action item। ये distinction ज़रूरी है, क्योंकि लोग AI को हर जगह डाल देते हैं और workflow slow, महँगा और कम reliable हो जाता है।</p>
 
-<h2>AI step kahan lagayein — aur kahan nahi</h2>
+<h2>AI step कहाँ लगाएँ — और कहाँ नहीं</h2>
 
-<p>AI step ka fayda tab hota hai jab input <em>unstructured</em> ho — email ka text, PDF, chat message, audio transcript. Jahan data pehle se structured hai (form ke fields, sheet ke columns), wahan AI ki zaroorat nahi; seedha mapping karo. Yeh rule lagane se mera average workflow cost aadha ho gaya.</p>
+<p>AI step का फ़ायदा तब होता है जब input <em>unstructured</em> हो — email का text, PDF, chat message, audio transcript। जहाँ data पहले से structured है (form के fields, sheet के columns), वहाँ AI की ज़रूरत नहीं; सीधा mapping करें। ये rule लगाने से मेरा average workflow cost आधा हो गया।</p>
 
-<pre><code>System: Tum ek invoice parser ho. Diye gaye text se sirf yeh
-fields nikalo aur JSON me do:
+<pre><code>System: तुम एक invoice parser हो। दिए गए text से सिर्फ़ ये
+fields निकालो और JSON में दो:
 {"vendor": "", "invoice_no": "", "date": "YYYY-MM-DD",
  "amount": 0, "currency": "INR"}
-Agar koi field nahi mili to null rakho. Kuch aur mat likho.
+अगर कोई field नहीं मिली तो null रखो। कुछ और मत लिखो।
 
-User: [PDF se nikala hua text]</code></pre>
+User: [PDF से निकाला हुआ text]</code></pre>
 
-<p>AI step ke baad hamesha ek <strong>validation step</strong> rakho. JSON parse hua? amount number hai? date valid hai? Agar nahi, to workflow ko rukna chahiye aur aapko message jana chahiye — galat data ke saath aage badhna sabse khatarnak hai. Maine ek baar amount null ke saath invoice Drive me save kar diya tha, aur accounts team ko hafte baad pata chala.</p>
+<p>AI step के बाद हमेशा एक <strong>validation step</strong> रखें। JSON parse हुआ? amount number है? date valid है? अगर नहीं, तो workflow को रुकना चाहिए और आपको message जाना चाहिए — गलत data के साथ आगे बढ़ना सबसे ख़तरनाक है। मैंने एक बार amount null के साथ invoice Drive में save कर दिया था, और accounts team को हफ़्ते बाद पता चला।</p>
 
-<p>Ek aur baat: AI ka output <em>deterministic</em> nahi hota. Same email do baar bhejo to category kabhi badal sakti hai. Isliye jahan exact match chahiye (jaise GST number, invoice number), wahan regex ya lookup table use karo, AI nahi. AI ko sirf wahan lagao jahan “lagbhag sahi” kaafi ho, aur insaan review kar le.</p>
+<p>एक और बात: AI का output <em>deterministic</em> नहीं होता। Same email दो बार भेजें तो category कभी बदल सकती है। इसलिए जहाँ exact match चाहिए (जैसे GST number, invoice number), वहाँ regex या lookup table use करें, AI नहीं। AI को सिर्फ़ वहाँ लगाएँ जहाँ “लगभग सही” काफ़ी हो, और इंसान review कर ले।</p>
 
-<h2>Error handling — asli farq yahan banta hai</h2>
+<h2>Error handling — असली फ़र्क यहाँ बनता है</h2>
 
-<p>Demo me har workflow chalta hai. Production me woh fail hota hai: API down, rate limit, file bada, field missing. Jo workflow fail hone par chupchap band ho jaye, woh automation nahi, woh naya problem hai — kyunki aapko pata bhi nahi chalega.</p>
+<p>Demo में हर workflow चलता है। Production में वो fail होता है: API down, rate limit, file बड़ा, field missing। जो workflow fail होने पर चुपचाप बंद हो जाए, वो automation नहीं, वो नया problem है — क्योंकि आपको पता भी नहीं चलेगा।</p>
 
-<p>Teen cheezein har workflow me daalo. Pehli — <strong>error notification</strong>. Zapier aur n8n dono me “error par email/Slack” ka option hai; woh on karo. Doosri — <strong>retry with backoff</strong>. Temporary failure par 3 baar retry, badhte delay ke saath. n8n me yeh built-in hai; Zapier me “autoreplay” paid plans me. Teesri — <strong>dead letter</strong>. Jo item fail ho, usse ek sheet ya folder me daal do, taaki baad me haath se process ho sake.</p>
+<p>तीन चीज़ें हर workflow में डालें। पहली — <strong>error notification</strong>। Zapier और n8n दोनों में “error पर email/Slack” का option है; वो on करें। दूसरी — <strong>retry with backoff</strong>। Temporary failure पर 3 बार retry, बढ़ते delay के साथ। n8n में ये built-in है; Zapier में “autoreplay” paid plans में। तीसरी — <strong>dead letter</strong>। जो item fail हो, उसे एक sheet या folder में डाल दें, ताकि बाद में हाथ से process हो सके।</p>
 
-<p>Aur ek aadat jo sabse zyada bachati hai: <strong>pehle 3 din manual check</strong>. Naya workflow chalu karne ke baad 3 din tak har run ka output dekho. 90% galtiyan pehle 20 runs me hi pakdi jaati hain, aur unhe theek karna tab sasta hota hai. Uske baad weekly ek nazar daalo.</p>
+<p>और एक आदत जो सबसे ज़्यादा बचाती है: <strong>पहले 3 दिन manual check</strong>। नया workflow चालू करने के बाद 3 दिन तक हर run का output देखें। 90% गलतियाँ पहले 20 runs में ही पकड़ी जाती हैं, और उन्हें ठीक करना तब सस्ता होता है। उसके बाद weekly एक नज़र डालें।</p>
 
-<h2>Cost, limits aur scale</h2>
+<h2>Cost, limits और scale</h2>
 
-<p>Automation ka cost teen jagah se aata hai: platform ka plan (per task ya per execution), AI step ke tokens, aur aapka samay (maintenance). Pehla sabse visible hai, teesra sabse mehnga. Ek workflow jo mahine me 4 ghante bachata hai par 3 ghante maintenance khaata hai, woh faydemand nahi hai.</p>
+<p>Automation का cost तीन जगह से आता है: platform का plan (per task या per execution), AI step के tokens, और आपका समय (maintenance)। पहला सबसे visible है, तीसरा सबसे महँगा। एक workflow जो महीने में 4 घंटे बचाता है पर 3 घंटे maintenance खाता है, वो फ़ायदेमंद नहीं है।</p>
 
-<p>Volume ka hisaab karo. 1,000 tasks/mahina ka Zapier plan aaj kuch dollar ka hai, par 10,000 tasks par woh kai guna ho jata hai. AI step har task par chalta ho to tokens bhi jodo — ek chhota classification 100–200 tokens ka hota hai, par 20,000 runs par yeh number matter karta hai. Simple rules (contains, equals) pehle lagao, AI sirf un cases par jahan rule fail ho. Isse cost 60–80% tak kam hoti hai.</p>
+<p>Volume का हिसाब करें। 1,000 tasks/महीना का Zapier plan आज कुछ dollar का है, पर 10,000 tasks पर वो कई गुना हो जाता है। AI step हर task पर चलता हो तो tokens भी जोड़ें — एक छोटा classification 100–200 tokens का होता है, पर 20,000 runs पर ये number matter करता है। Simple rules (contains, equals) पहले लगाएँ, AI सिर्फ़ उन cases पर जहाँ rule fail हो। इससे cost 60–80% तक कम होती है।</p>
 
-<p>Rate limits bhi jaan lo: Gmail, Sheets aur WhatsApp API sab par per-minute limits hain. Bulk me 500 emails ek second me bhejne ki koshish karoge to API block kar dega. Batch me chalao, 1–2 second ka delay rakho, aur exponential backoff lagao.</p>
+<p>Rate limits भी जान लें: Gmail, Sheets और WhatsApp API सब पर per-minute limits हैं। Bulk में 500 emails एक second में भेजने की कोशिश करेंगे तो API block कर देगा। Batch में चलाएँ, 1–2 second का delay रखें, और exponential backoff लगाएँ।</p>
 
-<h2>Safety — automation ki asli khatra</h2>
+<h2>Safety — automation की असली ख़तरा</h2>
 
-<p>Automation ka sabse bada risk yeh hai ki woh <em>tez</em> hai. Ek galat workflow 10 minute me 300 logon ko galat email bhej sakta hai. Isliye do rules: <strong>destructive actions par approval</strong>, aur <strong>dry run pehle</strong>.</p>
+<p>Automation का सबसे बड़ा risk ये है कि वो <em>तेज़</em> है। एक गलत workflow 10 मिनट में 300 लोगों को गलत email भेज सकता है। इसलिए दो rules: <strong>destructive actions पर approval</strong>, और <strong>dry run पहले</strong>।</p>
 
-<p>Destructive action ka matlab — email bhejna, payment, delete, CRM me status badalna. Aise steps se pehle ek approval step rakho (Slack par “Approve” button, ya ek draft folder jisme email pehle jaye). Initial 2 hafte aise hi chalao, phir jab bharosa ban jaye tab auto karo. Yeh “slow” lagta hai, par ek galat bulk email se hamesha tez hai.</p>
+<p>Destructive action का मतलब — email भेजना, payment, delete, CRM में status बदलना। ऐसे steps से पहले एक approval step रखें (Slack पर “Approve” button, या एक draft folder जिसमें email पहले जाए)। Initial 2 हफ़्ते ऐसे ही चलाएँ, फिर जब भरोसा बन जाए तब auto करें। ये “slow” लगता है, पर एक गलत bulk email से हमेशा तेज़ है।</p>
 
-<p>Dry run ka matlab: workflow ko aise mode me chalao jisme action na ho, sirf log ho. n8n me “pin data” se, Zapier me test mode se. Pehle 10 test items par dekho ki har field sahi map ho rahi hai — khaas kar email address aur naam. “Hi {{name}}” me name khaali aaya to email “Hi ,” ban jayega.</p>
+<p>Dry run का मतलब: workflow को ऐसे mode में चलाएँ जिसमें action न हो, सिर्फ़ log हो। n8n में “pin data” से, Zapier में test mode से। पहले 10 test items पर देखें कि हर field सही map हो रही है — ख़ासकर email address और नाम। “Hi {{name}}” में name खाली आया तो email “Hi ,” बन जाएगा।</p>
 
-<h2>Mera anubhav</h2>
+<h2>मेरा अनुभव</h2>
 
-<p>Sabse pehla workflow maine ek chhote export business ke liye banaya — website form se lead aaye, Google Sheet me jaye, aur owner ko WhatsApp par message aaye. 3 step, 15 minute ka setup. Usne roz ka 20 minute bacha diya, aur 3 mahine me 4,000+ leads capture hue bina koi miss. Woh aaj bhi chalta hai. Iska raaz yeh tha ki woh bahut chhota tha.</p>
+<p>सबसे पहला workflow मैंने एक छोटे export business के लिए बनाया — website form से lead आए, Google Sheet में जाए, और owner को WhatsApp पर message आए। 3 step, 15 मिनट का setup। उसने रोज़ का 20 मिनट बचा दिया, और 3 महीने में 4,000+ leads capture हुए बिना कोई miss। वो आज भी चलता है। इसका राज़ ये था कि वो बहुत छोटा था।</p>
 
-<p>Doosra workflow woh tha jisne sabak sikhaya. Humne ek “naye customer ko welcome email” ka automation banaya — sheet me naya row aaye to email jaye. Test ke waqt sheet me 3 rows thi. Live karne ke baad pata chala ki sheet me purane 300 customers ka data pehle se tha, aur workflow ne sabko welcome email bhej diya. Kuch logon ne reply kiya “main 2 saal se customer hoon.” Sharmindagi hui, par us din ke baad maine rule bana liya: <strong>har trigger par ek “created after” filter</strong>, aur bulk actions se pehle dry run. Aaj main naya workflow 10 dummy items par chalata hoon, phir 1 real item par, phir live.</p>
+<p>दूसरा workflow वो था जिसने सबक सिखाया। हमने एक “नए customer को welcome email” का automation बनाया — sheet में नया row आए तो email जाए। Test के वक़्त sheet में 3 rows थीं। Live करने के बाद पता चला कि sheet में पुराने 300 customers का data पहले से था, और workflow ने सबको welcome email भेज दिया। कुछ लोगों ने reply किया “मैं 2 साल से customer हूँ।” शर्मिंदगी हुई, पर उस दिन के बाद मैंने rule बना लिया: <strong>हर trigger पर एक “created after” filter</strong>, और bulk actions से पहले dry run। आज मैं नया workflow 10 dummy items पर चलाता हूँ, फिर 1 real item पर, फिर live।</p>
 
-<p>Teesri sikh maintenance ki thi. Maine 12 workflows bana diye the aur unka record kahin nahi tha — kaun sa kya karta hai, kaun owner hai, kaunse API keys use hoti hain. 6 mahine baad ek workflow fail hua aur mujhe 2 ghante lag gaye samajhne me ki woh kya karta tha. Ab main ek simple sheet rakhta hoon: workflow ka naam, trigger, action, owner, aur last checked date. 5 minute ki yeh sheet do ghante bachati hai.</p>
+<p>तीसरी सीख maintenance की थी। मैंने 12 workflows बना दिए थे और उनका record कहीं नहीं था — कौन सा क्या करता है, कौन owner है, कौन सी API keys use होती हैं। 6 महीने बाद एक workflow fail हुआ और मुझे 2 घंटे लग गए समझने में कि वो क्या करता था। अब मैं एक simple sheet रखता हूँ: workflow का नाम, trigger, action, owner, और last checked date। 5 मिनट की ये sheet दो घंटे बचाती है।</p>
 
-<h2>Nateeja</h2>
+<h2>नतीजा</h2>
 
-<p>Automation trigger, filter aur action ka jod hai; AI ek optional step hai jo unstructured text ko structured banata hai. Zapier aasan aur fast hai, n8n control aur scale deta hai. Pehla workflow 3 step ka banao, error notification aur retry lagao, destructive actions par approval rakho, aur naya workflow pehle dry run karo. Cost ka asli hissa maintenance hai — isliye kam workflows, saaf naam aur ek register rakho.</p>
+<p>Automation trigger, filter और action का जोड़ है; AI एक optional step है जो unstructured text को structured बनाता है। Zapier आसान और fast है, n8n control और scale देता है। पहला workflow 3 step का बनाएँ, error notification और retry लगाएँ, destructive actions पर approval रखें, और नया workflow पहले dry run करें। Cost का असली हिस्सा maintenance है — इसलिए कम workflows, साफ़ नाम और एक register रखें।</p>
 
-<p>Aaj ka chhota kaam: apne pichhle hafte ke kaam me ek aisa task dhoondho jo roz dohrata hai aur jisme 10 minute lagte hain. Uska trigger aur action likho, aur kisi bhi free plan par 3 step ka workflow bana kar test karo. Ek workflow jo chal raha hai, das ideas se behtar hai.</p>
+<p>आज का छोटा काम: अपने पिछले हफ़्ते के काम में एक ऐसा task ढूँढें जो रोज़ दोहराता है और जिसमें 10 मिनट लगते हैं। उसका trigger और action लिखें, और किसी भी free plan पर 3 step का workflow बना कर test करें। एक workflow जो चल रहा है, दस ideas से बेहतर है।</p>
 
-<p>Aage padhein: <a href="/posts/ai-chatbot-kaise-banayein-hindi.html">AI chatbot guide</a> — jab automation ko customer se baat karni ho; aur <a href="/posts/pandas-llm-data-analysis-hindi.html">pandas + LLM analysis</a> — jab workflow ka output report me badalna ho.</p>
+<p>आगे पढ़ें: <a href="/posts/ai-chatbot-kaise-banayein-hindi.html">AI chatbot guide</a> — जब automation को customer से बात करनी हो; और <a href="/posts/pandas-llm-data-analysis-hindi.html">pandas + LLM analysis</a> — जब workflow का output report में बदलना हो।</p>
 
 <h2>अक्सर पूछे जाने वाले सवाल</h2>
 
-<h3>Zapier aur n8n me shuruat ke liye kaun better hai?</h3>
+<h3>Zapier और n8n में शुरुआत के लिए कौन better है?</h3>
 
-<p>Non-technical team aur simple workflows ke liye Zapier. Developer, sensitive data ya high volume ho to n8n — open-source, self-hosted aur sasta padta hai.</p>
+<p>Non-technical team और simple workflows के लिए Zapier। Developer, sensitive data या high volume हो तो n8n — open-source, self-hosted और सस्ता पड़ता है।</p>
 
-<h3>Kya automation ke liye coding chahiye?</h3>
+<h3>क्या automation के लिए coding चाहिए?</h3>
 
-<p>Zapier me nahi, n8n me basic bhi nahi — par code node se complex kaam aasan ho jate hain. AI step ke liye prompt likhna aana chahiye, coding nahi.</p>
+<p>Zapier में नहीं, n8n में basic भी नहीं — पर code node से complex काम आसान हो जाते हैं। AI step के लिए prompt लिखना आना चाहिए, coding नहीं।</p>
 
-<h3>AI step har workflow me lagana chahiye?</h3>
+<h3>AI step हर workflow में लगाना चाहिए?</h3>
 
-<p>Nahi. Structured data (form fields, sheet columns) par seedha mapping karo. AI sirf wahan lagao jahan email, PDF ya chat ka text samajhna ho — warna cost aur failure badhte hain.</p>
+<p>नहीं। Structured data (form fields, sheet columns) पर सीधा mapping करें। AI सिर्फ़ वहाँ लगाएँ जहाँ email, PDF या chat का text समझना हो — वरना cost और failure बढ़ते हैं।</p>
 
-<h3>Automation fail ho jaye to pata kaise chalega?</h3>
+<h3>Automation fail हो जाए तो पता कैसे चलेगा?</h3>
 
-<p>Error notification on karo (email/Slack), retry with backoff lagao, aur failed items ko ek sheet me daalo. Bina notification wala workflow chupchap band ho jata hai.</p>
+<p>Error notification on करें (email/Slack), retry with backoff लगाएँ, और failed items को एक sheet में डालें। बिना notification वाला workflow चुपचाप बंद हो जाता है।</p>
 
-<h3>Kya automation se account block ho sakta hai?</h3>
+<h3>क्या automation से account block हो सकता है?</h3>
 
-<p>Rate limit aur spam policy todne par haan. Bulk emails batch me bhejo, delay rakho, aur platform ke terms follow karo — khaas kar WhatsApp aur Gmail API ke.</p>
+<p>Rate limit और spam policy तोड़ने पर हाँ। Bulk emails batch में भेजें, delay रखें, और platform के terms follow करें — ख़ासकर WhatsApp और Gmail API के।</p>
 
 <h2>स्रोत</h2>
 
 <ul>
-  <li><a href="https://docs.n8n.io/" rel="nofollow noopener" target="_blank">n8n — Official documentation aur self-hosting guide</a></li>
-  <li><a href="https://help.zapier.com/hc/en-us/articles/8496291148685" rel="nofollow noopener" target="_blank">Zapier Help — Zaps aur task limits ki official guide</a></li>
+  <li><a href="https://docs.n8n.io/" rel="nofollow noopener" target="_blank">n8n — Official documentation और self-hosting guide</a></li>
+  <li><a href="https://help.zapier.com/hc/en-us/articles/8496291148685" rel="nofollow noopener" target="_blank">Zapier Help — Zaps और task limits की official guide</a></li>
 </ul>
