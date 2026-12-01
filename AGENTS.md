@@ -77,6 +77,35 @@ sentence structure with common English tech words, same as existing posts).
 - Outbound links 1–2 hi rakho (rule 4), isliye sirf wahi official sources chuno jo sabse
   zaroori claims cover karte hain.
 
+## Bilingual posts rule (apply to every new post, always)
+
+- Har naye post ka **English version bhi likhna hai** — hand-written, machine/Google Translate nahi.
+  Transliteration nahi, proper English translation: technical terms aur numbers wahi, tone natural.
+- English version ka source `tools/en_posts/<slug>.json` (title, description, published, labels,
+  hero, hero_caption) + `tools/en_posts/<slug>.html` (body) me rakho, aur render karo:
+  `python3 tools/build_en_posts.py` → page `posts/en/<slug>.html` banega.
+- Hindi page ke header me "Read in English" switch aur English page me "हिंदी में पढ़ें" switch
+  generator khud lagata hai (file hone par hi) — hand-edit mat karo, `post_actions()` dekhta hai.
+- English version bhi inhi rules ka paband hai: 2000+ words, ek `H1` (55–65 chars),
+  5–9 `H2`, quick-answer block, FAQ, 150–160 char meta description, 2–4 internal links,
+  1–2 official sources, author byline `by Vînâý Kúshwâhå`, hero + in-body images with alt text.
+- Dono pages ka `lang` attribute sahi ho (`hi` / `en`), canonical apna, aur dono taraf
+  `hreflang` alternate — ye generator already karta hai, isliye template se hi chalao.
+- Update ke baad check: `python3 tools/build_en_posts.py --check` aur
+  `python3 tools/build_local_posts.py --check` dono "nothing to write" bolein.
+
+## AdSense compliance is mandatory on every post
+
+- Naya post (Hindi ya English) publish karne se pehle ye sab check karo:
+  original insight ya "what I learned" paragraph, no AI phrases, no filler/padding,
+  no machine-translation tone, descriptive alt text aur captions, tables/code mobile par theek,
+  disclaimer/author box end me, aur ads ke beech content real value de (thin content nahi).
+- Kahin bhi copyrighted image, kisi aur site ka screenshot, ya duplicate copy-paste content nahi.
+- AdSense snippet (`ca-pub-6586397768938605`) har page ke `<head>` me rehna chahiye —
+  template se aata hai, use hatao mat.
+- Policy pages (privacy, terms, disclaimer, about, contact) live aur update rakho, kyunki
+  AdSense review inhe bhi dekhta hai.
+
 ## Publishing flow (important)
 
 - Write/update the post on **Blogger** (source of truth). GitHub Actions `sync.yml` rebuilds
