@@ -162,3 +162,33 @@ html[data-theme="day"] .updated { color: rgba(27, 20, 48, .65); }
 
 /* info pages: toggle sits in the top bar, not floating over the nav */
 .topbar .theme-toggle { position: static; flex: 0 0 auto; margin-left: .2rem; padding: .34rem .7rem; font-size: .76rem; }
+
+/* Glitch logo: homepage brand treatment carried over to the rest of the site */
+.brand-glitch { position: relative; display: inline-block; white-space: nowrap; }
+.brand-glitch::before,
+.brand-glitch::after {
+  content: attr(data-text); position: absolute; left: 0; top: 0; right: 0;
+  opacity: 0; pointer-events: none; white-space: nowrap;
+}
+.brand-glitch::before { color: #22d3ee; animation: brandGlitchA 6s infinite steps(1); }
+.brand-glitch::after { color: #ff2d95; animation: brandGlitchB 6s infinite steps(1); }
+@keyframes brandGlitchA {
+  0%, 84%, 96%, 100% { opacity: 0; transform: none; clip-path: none; }
+  85% { opacity: .85; transform: translate(-3px, 1px); clip-path: inset(8% 0 58% 0); }
+  88% { opacity: .85; transform: translate(3px, -1px); clip-path: inset(62% 0 12% 0); }
+  91% { opacity: .85; transform: translate(-2px, 2px); clip-path: inset(34% 0 46% 0); }
+  94% { opacity: .85; transform: translate(2px, -2px); clip-path: inset(76% 0 4% 0); }
+}
+@keyframes brandGlitchB {
+  0%, 85.5%, 96%, 100% { opacity: 0; transform: none; clip-path: none; }
+  86.5% { opacity: .85; transform: translate(2px, -1px); clip-path: inset(22% 0 54% 0); }
+  89.5% { opacity: .85; transform: translate(-2px, 1px); clip-path: inset(58% 0 22% 0); }
+  92.5% { opacity: .85; transform: translate(1px, -2px); clip-path: inset(40% 0 40% 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-glitch::before, .brand-glitch::after { animation: none; opacity: 0; }
+}
+a.brand { display: inline-flex; align-items: center; gap: .6rem; }
+a.brand .brand-mark { width: auto; height: 30px; display: block; }
+.brand span.brand-name { color: inherit; }
+.brand .brand-name span { color: var(--cyan, #22d3ee); }

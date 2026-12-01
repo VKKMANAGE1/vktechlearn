@@ -166,3 +166,36 @@ a:hover { text-decoration: underline; }
 .quiz-result.is-warn { border-color: rgba(255, 209, 102, .55); color: var(--warm); }
 .answer-key-box { margin: 2rem 0 1.5rem; padding: .8rem 1rem; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
 .answer-key-box summary { cursor: pointer; color: var(--neon); font-weight: 600; }
+
+/* Glitch logo: homepage brand treatment for course pages */
+.c-head .brand-glitch { position: relative; display: inline-block; }
+.c-head .brand-glitch::before,
+.c-head .brand-glitch::after {
+  content: attr(data-text); position: absolute; left: 0; top: 0; right: 0;
+  opacity: 0; pointer-events: none; white-space: nowrap;
+}
+.c-head .brand-glitch::before { color: #22d3ee; animation: brandGlitchA 6s infinite steps(1); }
+.c-head .brand-glitch::after { color: #ff2d95; animation: brandGlitchB 6s infinite steps(1); }
+@keyframes brandGlitchA {
+  0%, 84%, 96%, 100% { opacity: 0; transform: none; clip-path: none; }
+  85% { opacity: .85; transform: translate(-3px, 1px); clip-path: inset(8% 0 58% 0); }
+  88% { opacity: .85; transform: translate(3px, -1px); clip-path: inset(62% 0 12% 0); }
+  91% { opacity: .85; transform: translate(-2px, 2px); clip-path: inset(34% 0 46% 0); }
+  94% { opacity: .85; transform: translate(2px, -2px); clip-path: inset(76% 0 4% 0); }
+}
+@keyframes brandGlitchB {
+  0%, 85.5%, 96%, 100% { opacity: 0; transform: none; clip-path: none; }
+  86.5% { opacity: .85; transform: translate(2px, -1px); clip-path: inset(22% 0 54% 0); }
+  89.5% { opacity: .85; transform: translate(-2px, 1px); clip-path: inset(58% 0 22% 0); }
+  92.5% { opacity: .85; transform: translate(1px, -2px); clip-path: inset(40% 0 40% 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .c-head .brand-glitch::before, .c-head .brand-glitch::after { animation: none; opacity: 0; }
+}
+.c-head .brand span.brand-name { color: inherit; }
+.c-head .brand .brand-name span { color: var(--neon); }
+
+/* course header brand: homepage logo mark */
+.c-head .brand { display: inline-flex; align-items: center; gap: .45rem; white-space: nowrap; font-size: .86rem; letter-spacing: .03em; }
+.c-head .brand-glitch { white-space: nowrap; }
+.c-head .brand .brand-mark { width: auto; height: 22px; display: block; }
