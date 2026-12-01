@@ -1,7 +1,7 @@
 {
   "slug": "llm-hallucination-hindi",
-  "title": "LLM Hallucination: Kyun Hoti Hai aur Ise Kaise Kam Karein?",
-  "description": "LLM hallucination kyun hoti hai, kaun se paanch pattern me dikhti hai, RAG aur citations se kaise kam karein — business ke liye practical Hinglish guide.",
+  "title": "LLM Hallucination: क्यों होती है और इसे कैसे कम करें? पूरी गाइड",
+  "description": "LLM hallucination क्यों होती है, किन पाँच patterns में दिखती है, और RAG, citations और verification से इसे कैसे कम करें — practical हिंदी गाइड, असली तजुर्बा।",
   "published": "2026-11-27T21:30:00+05:30",
   "labels": [
     "AI",
@@ -11,5 +11,5 @@
   "hero": "img/posts/hallucination-hero-hindi.jpg",
   "hero_width": 1392,
   "hero_height": 752,
-  "hero_caption": "Hallucination ka sabse khatarnak hissa — galat jawab bhi utna hi confident lagta hai"
+  "hero_caption": "Hallucination का सबसे खतरनाक हिस्सा — गलत जवाब भी उतना ही confident लगता है"
 }

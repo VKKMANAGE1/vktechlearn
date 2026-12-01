@@ -1,125 +1,125 @@
-<p>“Bank” ka matlab kya hai? Agar sentence ho “paise bank me jama karo” to woh financial institution hai; agar ho “river bank par baitho” to woh kinara hai. Insaan yeh turant samajh leta hai kyunki woh aas-paas ke shabdon ko dekhta hai. 2017 tak machine translation aur language model isi kaam me bahut ladkhadate the — kyunki purane model shabd ko ek-ek karke padhte the, aur door ka context bhool jate the. Transformer ne yahi badla: usne model ko poora sentence ek saath dekhne aur yeh tay karne diya ki kaun sa shabd kis par dhyan de.</p>
+<p>"Bank" का मतलब क्या है? अगर sentence हो "पैसे bank में जमा करो" तो वो financial institution है; अगर हो "river bank पर बैठो" तो वो किनारा है। इंसान यह तुरंत समझ लेता है क्योंकि वो आस-पास के शब्दों को देखता है। 2017 तक machine translation और language model इसी काम में बहुत लड़खड़ाते थे — क्योंकि पुराने models शब्द को एक-एक करके पढ़ते थे, और दूर का context भूल जाते थे। Transformer ने यही बदला: उसने model को पूरा sentence एक साथ देखने और यह तय करने दिया कि कौन सा शब्द किस पर ध्यान दे।</p>
 
-<p>Is guide me main attention ko bilkul seedhe example se kholunga, query-key-value ka matlab bina math ke samjhaunga, multi-head attention kyun chahiye, positional encoding ka role, aur ek poora transformer block andar se kya karta hai. Aakhir me batunga ki is architecture ke do bade nuksan kya hain — kyunki har interview me yahi poocha jata hai.</p>
+<p>इस guide में मैं attention को बिल्कुल सीधे example से खोलूँगा, query-key-value का मतलब बिना math के समझाऊँगा, multi-head attention क्यों चाहिए, positional encoding का role, और एक पूरा transformer block अंदर से क्या करता है। आख़िर में बताऊँगा कि इस architecture के दो बड़े नुकसान क्या हैं — क्योंकि हर interview में यही पूछा जाता है।</p>
 
-<p><strong>Chhota jawab:</strong> Transformer ek neural network architecture hai jo poore sequence ko ek saath process karti hai. Iska core <em>self-attention</em> hai: har token ke liye model query, key aur value banata hai, query ko sab keys se match karke weights nikalti hai, aur un weights se values ka mix banata hai. Isse har shabd apne aas-paas aur door ke relevant shabdon se context leta hai — parallel me, ek saath.</p>
+<p><strong>छोटा जवाब:</strong> Transformer एक neural network architecture है जो पूरे sequence को एक साथ process करती है। इसका core <em>self-attention</em> है: हर token के लिए model query, key और value बनाता है, query को सब keys से match करके weights निकालता है, और उन weights से values का mix बनाता है। इससे हर शब्द अपने आस-पास और दूर के relevant शब्दों से context लेता है — parallel में, एक साथ।</p>
 
-<h2>Transformer se pehle kya tha</h2>
+<h2>Transformer से पहले क्या था</h2>
 
-<p>2017 se pehle sequence ke liye RNN aur LSTM chalte the. Woh shabd ko ek-ek karke padhte the aur apne andar ek “memory” le chalte the. Isme do dikkat thi. Pehli — raftaar: sequence lamba ho to step-by-step chalna slow hota hai, GPU ka parallel power waste jata hai. Doosri — lambi nirbharta: 50 shabd pehle ka context dheere-dheere dhundhla ho jata tha.</p>
+<p>2017 से पहले sequence के लिए RNN और LSTM चलते थे। वो शब्द को एक-एक करके पढ़ते थे और अपने अंदर एक "memory" ले चलते थे। इसमें दो दिक्कतें थीं। पहली — रफ़्तार: sequence लंबा हो तो step-by-step चलना slow होता है, GPU का parallel power बर्बाद जाता है। दूसरी — लंबी निर्भरता: 50 शब्द पहले का context धीरे-धीरे धुँधला हो जाता था।</p>
 
-<p>2017 ke paper “Attention Is All You Need” ne seedha attention par poora model khada kar diya, recurrence hata di. Fayda turant dikha — training parallel ho gayi, isliye bada data aur bada model possible hua. Aaj ke GPT, Claude, Gemini, sab isi family ke hain. Naam “transformer” isliye pada ki model input ko ek representation se doosri me transform karta hai.</p>
+<p>2017 के paper "Attention Is All You Need" ने सीधा attention पर पूरा model खड़ा कर दिया, recurrence हटा दी। फ़ायदा तुरंत दिखा — training parallel हो गई, इसलिए बड़ा data और बड़ा model possible हुआ। आज के GPT, Claude, Gemini, सब इसी family के हैं। नाम "transformer" इसलिए पड़ा कि model input को एक representation से दूसरी में transform करता है।</p>
 
-<p>Ek baat note karein: transformer sirf text ke liye nahi hai. Image ko patches me kaat kar, audio ko frames me todkar, yahan tak ki protein sequence par bhi yahi architecture chalti hai. Isliye ise samajhna aaj ek general skill hai.</p>
+<p>एक बात note करें: transformer सिर्फ़ text के लिए नहीं है। Image को patches में काट कर, audio को frames में तोड़कर, यहाँ तक कि protein sequence पर भी यही architecture चलती है। इसलिए इसे समझना आज एक general skill है।</p>
 
-<h2>Attention ka matlab — ek seedha example</h2>
+<h2>Attention का मतलब — एक सीधा example</h2>
 
-<p>Sentence lein: “Ravi ne apni cycle isliye bech di kyunki usme brake kharab tha.” Ab “usme” ka matlab kya hai? Insaan ka dimaag turant “cycle” par jata hai, “Ravi” par nahi. Attention model ko yahi karna sikhata hai — har token ke liye baaki tokens me se relevant wale chunna aur unse information lena.</p>
+<p>Sentence लें: "रवि ने अपनी cycle इसलिए बेच दी क्योंकि उसमें brake खराब था।" अब "उसमें" का मतलब क्या है? इंसान का दिमाग़ तुरंत "cycle" पर जाता है, "रवि" पर नहीं। Attention model को यही करना सिखाता है — हर token के लिए बाकी tokens में से relevant वाले चुनना और उनसे information लेना।</p>
 
-<p>Iska matlab yeh nahi ki model “samajhta” hai. Woh numbers ke through correlation seekhta hai: training me aise lakhon examples dekhe ki “usme” ke baad jo kaam ka shabd aata hai, woh aksar pehle aaye noun se juda hota hai. Attention woh raasta hai jisse yeh jodi banti hai.</p>
+<p>इसका मतलब यह नहीं कि model "समझता" है। वो numbers के through correlation सीखता है: training में ऐसे लाखों examples देखे कि "उसमें" के बाद जो काम का शब्द आता है, वो अक्सर पहले आए noun से जुड़ा होता है। Attention वो रास्ता है जिससे यह जोड़ी बनती है।</p>
 
 <figure>
-<img src="../img/posts/attention-qkv-hindi.jpg" alt="Transformer attention me query, key aur value ka role" width="1392" height="752" loading="lazy" decoding="async">
-<figcaption>Query sawaal hai, key pehchan hai, value asli information — teenon milkar attention banate hain</figcaption>
+<img src="../img/posts/attention-qkv-hindi.jpg" alt="Transformer attention में query, key और value का role" width="1392" height="752" loading="lazy" decoding="async">
+<figcaption>Query सवाल है, key पहचान है, value असली जानकारी — तीनों मिलकर attention बनाते हैं</figcaption>
 </figure>
 
-<h2>Query, key, value — bina math ke</h2>
+<h2>Query, key, value — बिना math के</h2>
 
-<p>Library ka example lein. Aap counter par jaate hain aur kehte hain “mujhe 1984 ki novel chahiye” — yeh aapka <strong>query</strong> hai. Counter ke peeche har book par ek label chipka hai — title, author, year. Woh labels <strong>keys</strong> hain. Aap apni query ko labels se match karte hain, aur jo book sabse achhi match karti hai, uski poori information aap le aate hain — woh <strong>value</strong> hai.</p>
+<p>Library का example लें। आप counter पर जाते हैं और कहते हैं "मुझे 1984 की novel चाहिए" — यह आपका <strong>query</strong> है। Counter के पीछे हर किताब पर एक label चिपका है — title, author, year। वो labels <strong>keys</strong> हैं। आप अपनी query को labels से match करते हैं, और जो किताब सबसे अच्छी match करती है, उसकी पूरी information आप ले आते हैं — वो <strong>value</strong> है।</p>
 
-<p>Transformer me har token teen alag vectors banata hai: query (main kya dhoondh raha hoon), key (main kya hoon, kis cheez se match karunga), aur value (mere paas kya information hai). Phir har query ka har key ke saath dot product liya jata hai — zyada match, zyada score. Scores ko softmax se 0–1 ke weights me badla jata hai, aur un weights se values ka weighted average banta hai.</p>
+<p>Transformer में हर token तीन अलग vectors बनाता है: query (मैं क्या ढूँढ रहा हूँ), key (मैं क्या हूँ, किस चीज़ से match करूँगा), और value (मेरे पास क्या information है)। फिर हर query का हर key के साथ dot product लिया जाता है — ज़्यादा match, ज़्यादा score। Scores को softmax से 0–1 के weights में बदला जाता है, और उन weights से values का weighted average बनता है।</p>
 
-<p>Isi ko formula me likhte hain:</p>
+<p>इसी को formula में लिखते हैं:</p>
 
 <pre><code>Attention(Q, K, V) = softmax(Q · Kᵀ / √d) · V</code></pre>
 
-<p>Yahan <code>√d</code> se divide karna sirf isliye hai ki values bahut bade na ho jayein aur softmax ek hi jagah par 1 na de de. Bas itna hi hai — koi jaadu nahi. Poora attention ek weighted average hai jisme weights query aur key ki similarity se aate hain.</p>
+<p>यहाँ <code>√d</code> से divide करना सिर्फ़ इसलिए है कि values बहुत बड़े न हो जाएँ और softmax एक ही जगह पर 1 न दे दे। बस इतना ही है — कोई जादू नहीं। पूरा attention एक weighted average है जिसमें weights query और key की similarity से आते हैं।</p>
 
-<h3>Masking: future dekhna mana hai</h3>
+<h3>Masking: future देखना मना है</h3>
 
-<p>Text generate karte waqt model ko aage ka shabd nahi dikhna chahiye, warna woh bas copy kar lega. Isliye decoder me <em>causal mask</em> lagta hai — har position sirf apne se pehle wale tokens ko dekh sakti hai. Yehi wajah hai ki GPT jaisa model ek-ek token aage badhta hai, poora paragraph ek saath nahi likhta.</p>
+<p>Text generate करते वक़्त model को आगे का शब्द नहीं दिखना चाहिए, वरना वो बस copy कर लेगा। इसलिए decoder में <em>causal mask</em> लगता है — हर position सिर्फ़ अपने से पहले वाले tokens को देख सकती है। यही वजह है कि GPT जैसा model एक-एक token आगे बढ़ता है, पूरा paragraph एक साथ नहीं लिखता।</p>
 
-<h2>Multi-head attention kyun</h2>
+<h2>Multi-head attention क्यों</h2>
 
-<p>Ek attention “head” ek hi tarah ka rishta pakadta hai. Par bhasha me kai rishte ek saath hote hain — grammar (subject-verb), meaning (pronoun ka referent), aur position (paas ka shabd). Isliye transformer 8, 16 ya 32 heads chalata hai, har head ke apne query-key-value projections hote hain, aur aakhir me sab heads ke outputs jod diye jate hain.</p>
+<p>एक attention "head" एक ही तरह का रिश्ता पकड़ता है। पर भाषा में कई रिश्ते एक साथ होते हैं — grammar (subject-verb), meaning (pronoun का referent), और position (पास का शब्द)। इसलिए transformer 8, 16 या 32 heads चलाता है, हर head के अपने query-key-value projections होते हैं, और आख़िर में सब heads के outputs जोड़ दिए जाते हैं।</p>
 
-<p>Sochne ka tarika: ek head “kis shabd ka kis se rishta hai” dekhta hai, doosra “kaun sa adjective kis noun par lag raha hai”, teesra “sentence ka tone kya hai”. Sab heads ek saath parallel chalte hain, isliye kharch bahut nahi badhta. Research me dikha hai ki kai heads redundant hote hain — isliye model compression me unhe prune kiya jata hai.</p>
+<p>सोचने का तरीका: एक head "किस शब्द का किस से रिश्ता है" देखता है, दूसरा "कौन सा adjective किस noun पर लग रहा है", तीसरा "sentence का tone क्या है"। सब heads एक साथ parallel चलते हैं, इसलिए खर्च बहुत नहीं बढ़ता। Research में दिखा है कि कई heads redundant होते हैं — इसलिए model compression में उन्हें prune किया जाता है।</p>
 
-<h2>Positional encoding: shabd ka kram kaise pata chale</h2>
+<h2>Positional encoding: शब्द का क्रम कैसे पता चले</h2>
 
-<p>Attention ko kram ka koi natural ehsaas nahi hota — woh sab tokens ko ek set ki tarah dekhta hai. “Ram ne Shyam ko maara” aur “Shyam ne Ram ko maara” me shabd same hain, par matlab ulta hai. Isliye har token ke saath ek position signal joda jata hai.</p>
+<p>Attention को क्रम का कोई natural एहसास नहीं होता — वो सब tokens को एक set की तरह देखता है। "राम ने श्याम को मारा" और "श्याम ने राम को मारा" में शब्द same हैं, पर मतलब उल्टा है। इसलिए हर token के साथ एक position signal जोड़ा जाता है।</p>
 
-<p>Do tareeke aam hain. Purana — sine-cosine waves se bane fixed patterns jo har position par alag hote hain. Naya — <em>RoPE</em> (rotary position embedding), jisme query aur key ko position ke hisaab se ghuma diya jata hai; aaj ke zyadatar open model isi ka istemal karte hain kyunki yeh lambe context me behtar generalise karta hai. Position ka signal chhota sa lagta hai, par iske bina model shabd ka order hi kho deta hai.</p>
+<p>दो तरीके आम हैं। पुराना — sine-cosine waves से बने fixed patterns जो हर position पर अलग होते हैं। नया — <em>RoPE</em> (rotary position embedding), जिसमें query और key को position के हिसाब से घुमा दिया जाता है; आज के ज़्यादातर open models इसी का इस्तेमाल करते हैं क्योंकि यह लंबे context में बेहतर generalise करता है। Position का signal छोटा सा लगता है, पर इसके बिना model शब्द का order ही खो देता है।</p>
 
 <figure>
-<img src="../img/posts/transformer-block-hindi.jpg" alt="Transformer block ka flow — tokenize, embed, attention, feed-forward aur next token" width="1392" height="752" loading="lazy" decoding="async">
-<figcaption>Ek block me attention aur feed-forward — aur yeh block 30 se 100 baar dohraya jata hai</figcaption>
+<img src="../img/posts/transformer-block-hindi.jpg" alt="Transformer block का flow — tokenize, embed, attention, feed-forward और next token" width="1392" height="752" loading="lazy" decoding="async">
+<figcaption>एक block में attention और feed-forward — और यह block 30 से 100 बार दोहराया जाता है</figcaption>
 </figure>
 
-<h2>Ek transformer block ke andar</h2>
+<h2>एक transformer block के अंदर</h2>
 
-<p>Ek block me do hisse hote hain. Pehla — multi-head self-attention, jo tokens ke beech information exchange karta hai. Doosra — feed-forward network, jo har token par alag-alag (position-wise) ek chhota 2-layer MLP chalata hai; yahin model ki zyada parameters rehti hain aur yahin “knowledge” store hone ki baat hoti hai.</p>
+<p>एक block में दो हिस्से होते हैं। पहला — multi-head self-attention, जो tokens के बीच information exchange करता है। दूसरा — feed-forward network, जो हर token पर अलग-अलग (position-wise) एक छोटा 2-layer MLP चलाता है; यहीं model के ज़्यादा parameters रहते हैं और यहीं "knowledge" store होने की बात होती है।</p>
 
-<p>Dono hisson ke around <em>residual connection</em> aur <em>layer normalization</em> hoti hai. Residual connection ka matlab — input ko output me jod dena, taaki gehri training me gradient ghoomkar wapas aa sake. Normalization se values ka scale theek rehta hai. Ye do chhoti cheezein na ho to 50-layer model train hi nahi hota.</p>
+<p>दोनों हिस्सों के around <em>residual connection</em> और <em>layer normalization</em> होती है। Residual connection का मतलब — input को output में जोड़ देना, ताकि गहरी training में gradient घूमकर वापस आ सके। Normalization से values का scale ठीक रहता है। ये दो छोटी चीज़ें न हों तो 50-layer model train ही नहीं होता।</p>
 
 <ol>
-<li><strong>Tokenize.</strong> Text ko tokens me todo — “learning” shayad “learn” + “ing” bane.</li>
-<li><strong>Embed.</strong> Har token ko vector banao, aur position signal jodo.</li>
-<li><strong>Attention.</strong> Tokens aapas me information exchange karte hain, kai heads me.</li>
-<li><strong>Feed-forward.</strong> Har token apne vector par MLP chalata hai.</li>
-<li><strong>Repeat.</strong> Yeh block 30–100 baar dohraya jata hai.</li>
-<li><strong>Output.</strong> Aakhri vector se next token ki probability nikalti hai।</li>
+<li><strong>Tokenize.</strong> Text को tokens में तोड़ो — "learning" शायद "learn" + "ing" बने।</li>
+<li><strong>Embed.</strong> हर token को vector बनाओ, और position signal जोड़ो।</li>
+<li><strong>Attention.</strong> Tokens आपस में information exchange करते हैं, कई heads में।</li>
+<li><strong>Feed-forward.</strong> हर token अपने vector पर MLP चलाता है।</li>
+<li><strong>Repeat.</strong> यह block 30–100 बार दोहराया जाता है।</li>
+<li><strong>Output.</strong> आख़िरी vector से next token की probability निकलती है।</li>
 </ol>
 
-<h2>Training aur inference me farq</h2>
+<h2>Training और inference में फ़र्क़</h2>
 
-<p>Training me poora sequence ek saath diya jata hai aur model har position par “agla token kya hoga” predict karta hai — ek hi forward pass me hazaaron predictions. Isliye training bahut efficient hai. Inference (jab aap chat karte hain) me model ko ek-ek token generate karna padta hai, aur har naye token par poora context dobara process hota hai — isliye chat me har shabd par thoda samay lagta hai.</p>
+<p>Training में पूरा sequence एक साथ दिया जाता है और model हर position पर "अगला token क्या होगा" predict करता है — एक ही forward pass में हज़ारों predictions। इसलिए training बहुत efficient है। Inference (जब आप chat करते हैं) में model को एक-एक token generate करना पड़ता है, और हर नए token पर पूरा context दोबारा process होता है — इसलिए chat में हर शब्द पर थोड़ा समय लगता है।</p>
 
-<p>Isi wajah se <em>KV cache</em> ka concept aaya: pehle se compute kiye gaye keys aur values memory me rakh lo, taaki har baar dobara na banao. Isse generation tez hoti hai, par lamba context zyada memory khaata hai. Aapke API bill aur latency ka bada hissa isi cache ke size se juda hai — isliye context window ka hosh se istemal karna zaroori hai.</p>
+<p>इसी वजह से <em>KV cache</em> का concept आया: पहले से compute किए गए keys और values memory में रख लो, ताकि हर बार दोबारा न बनाओ। इससे generation तेज़ होती है, पर लंबा context ज़्यादा memory खाता है। आपके API bill और latency का बड़ा हिस्सा इसी cache के size से जुड़ा है — इसलिए context window का होश से इस्तेमाल करना ज़रूरी है।</p>
 
-<p>Ek practical observation: bahut se log sochte hain ki model “poora jawab soch kar” likhta hai. Nahi — woh har step par sirf agla token chunta hai. Isliye ek galat shuruaat aage ke poore paragraph ko galat disha me le ja sakti hai, aur isi se hallucination jaisi cheezein nikalti hain.</p>
+<p>एक practical observation: बहुत से लोग सोचते हैं कि model "पूरा जवाब सोच कर" लिखता है। नहीं — वो हर step पर सिर्फ़ अगला token चुनता है। इसलिए एक गलत शुरुआत आगे के पूरे paragraph को गलत दिशा में ले जा सकती है, और इसी से hallucination जैसी चीज़ें निकलती हैं।</p>
 
-<h2>Do bade nuksan</h2>
+<h2>दो बड़े नुकसान</h2>
 
-<p><strong>1. Quadratic cost.</strong> Attention har token ko har token se compare karta hai, isliye sequence double karne par kaam chaar guna hota hai. 100,000 token ka context isliye mehnga hai. Iske jawab me sliding window, sparse attention, linear attention aur state-space model (Mamba jaise) aaye hain — par aaj bhi zyadatar production model vanilla attention hi istemal karte hain, kyunki quality sabse achhi wahin milti hai.</p>
+<p><strong>1. Quadratic cost.</strong> Attention हर token को हर token से compare करता है, इसलिए sequence double करने पर काम चार गुना होता है। 100,000 token का context इसलिए महँगा है। इसके जवाब में sliding window, sparse attention, linear attention और state-space model (Mamba जैसे) आए हैं — पर आज भी ज़्यादातर production models vanilla attention ही इस्तेमाल करते हैं, क्योंकि quality सबसे अच्छी वहीं मिलती है।</p>
 
-<p><strong>2. Bina position ke order nahi.</strong> Upar dekha — positional encoding ke bina model ko kram ka pata nahi. Iske alawa attention ko “kaun pehle aaya” ka natural ehsaas nahi hota, isliye lambe document me door ki cheezein jodne me galti hoti hai. Yeh limitation aaj bhi research ka garam topic hai.</p>
+<p><strong>2. बिना position के order नहीं।</strong> ऊपर देखा — positional encoding के बिना model को क्रम का पता नहीं। इसके अलावा attention को "कौन पहले आया" का natural एहसास नहीं होता, इसलिए लंबे document में दूर की चीज़ें जोड़ने में गलती होती है। यह limitation आज भी research का गरम topic है।</p>
 
-<h2>Mera anubhav</h2>
+<h2>मेरा अनुभव</h2>
 
-<p>Jab maine pehli baar attention ka code likha, mujhe laga kuch galat hai — itna simple? Teen matrix multiply, ek softmax, aur bas. Maine ek chhota sentence le kar attention weights print kiye aur dekha ki “it” ka sabse zyada weight “dog” par ja raha hai. Us din samajh aaya ki architecture ka jaadu complexity me nahi, <em>scale</em> me hai: yahi simple block 96 baar, 100,000 GPU ghante, aur arabon tokens par chalta hai.</p>
+<p>जब मैंने पहली बार attention का code लिखा, मुझे लगा कुछ गलत है — इतना simple? तीन matrix multiply, एक softmax, और बस। मैंने एक छोटा sentence लेकर attention weights print किए और देखा कि "it" का सबसे ज़्यादा weight "dog" पर जा रहा है। उस दिन समझ आया कि architecture का जादू complexity में नहीं, <em>scale</em> में है: यही simple block 96 बार, 100,000 GPU घंटे, और अरबों tokens पर चलता है।</p>
 
-<p>Doosri sikh practical thi. Hum ek internal search tool bana rahe the aur model ko 30 page ka manual de rahe the. Jawab galat aa rahe the. Maine socha context window badha dein, par asli dikkat alag thi — document me numbering aur tables the, aur tokenizer unhe bahut chhote tukdon me tod raha tha, jisse structure hi kho gaya. Jab humne document ko saaf headings me badla, wahi model kaafi behtar jawab dene laga. Aaj bhi jab koi kahe “model kamzor hai”, main pehle input ka format dekhta hoon.</p>
+<p>दूसरी सीख practical थी। हम एक internal search tool बना रहे थे और model को 30 page का manual दे रहे थे। जवाब गलत आ रहे थे। मैंने सोचा context window बढ़ा दें, पर असली दिक्कत अलग थी — document में numbering और tables थे, और tokenizer उन्हें बहुत छोटे टुकड़ों में तोड़ रहा था, जिससे structure ही खो गया। जब हमने document को साफ़ headings में बदला, वही model काफ़ी बेहतर जवाब देने लगा। आज भी जब कोई कहे "model कमज़ोर है", मैं पहले input का format देखता हूँ।</p>
 
-<h2>Nateeja</h2>
+<h2>नतीजा</h2>
 
-<p>Transformer ka core self-attention hai — har token query, key aur value banata hai, query ko keys se match karta hai, aur values ka weighted mix leta hai. Multi-head attention kai tarah ke rishte ek saath pakadta hai, positional encoding kram batata hai, aur attention + feed-forward ka block kai baar dohraya jata hai. Iska fayda parallel training hai; nuksan quadratic cost aur position ki kamzori.</p>
+<p>Transformer का core self-attention है — हर token query, key और value बनाता है, query को keys से match करता है, और values का weighted mix लेता है। Multi-head attention कई तरह के रिश्ते एक साथ पकड़ता है, positional encoding क्रम बताता है, और attention + feed-forward का block कई बार दोहराया जाता है। इसका फ़ायदा parallel training है; नुकसान quadratic cost और position की कमज़ोरी।</p>
 
-<p>Ise samajhne ka sabse achha tarika hai code. Kisi bhi chhote transformer implementation me attention ke 10 line likhkar ek sentence par chalao aur weights dekho — theory se zyada woh 10 line sikhayengi. Aur jab aap LLM ka bill ya latency dekhein, to yaad rakhein ki har token par yahi attention dobara chal raha hai.</p>
+<p>इसे समझने का सबसे अच्छा तरीका है code। किसी भी छोटे transformer implementation में attention के 10 line लिखकर एक sentence पर चलाओ और weights देखो — theory से ज़्यादा वो 10 line सिखाएँगी। और जब आप LLM का bill या latency देखें, तो याद रखें कि हर token पर यही attention दोबारा चल रहा है।</p>
 
-<p>Aage padhein: <a href="/posts/llm-tokens-context-window-hindi-guide.html">LLM tokens aur context window</a> — attention ka kharch yahin samajh aata hai; <a href="/posts/embeddings-vector-search-hindi.html">embeddings aur vector search</a> — jo transformer ke andar bane vectors par chalti hai; aur <a href="/posts/rag-vs-fine-tuning-kaunsa-chune-hindi.html">RAG vs fine-tuning</a> — kab naya gyaan dena hai aur kab model badalna.</p>
+<p>आगे पढ़ें: <a href="/posts/llm-tokens-context-window-hindi-guide.html">LLM tokens और context window</a> — attention का खर्च यहीं समझ आता है; <a href="/posts/embeddings-vector-search-hindi.html">embeddings और vector search</a> — जो transformer के अंदर बने vectors पर चलती है; और <a href="/posts/rag-vs-fine-tuning-kaunsa-chune-hindi.html">RAG vs fine-tuning</a> — कब नया ज्ञान देना है और कब model बदलना।</p>
 
 <h2>अक्सर पूछे जाने वाले सवाल</h2>
 
-<h3>Transformer aur LLM ek hi cheez hai?</h3>
+<h3>Transformer और LLM एक ही चीज़ है?</h3>
 
-<p>Nahi. Transformer architecture hai; LLM us architecture par train kiya gaya bada language model hai. Har transformer LLM nahi hota — vision aur audio model bhi transformer hote hain.</p>
+<p>नहीं। Transformer architecture है; LLM उस architecture पर train किया गया बड़ा language model है। हर transformer LLM नहीं होता — vision और audio models भी transformer होते हैं।</p>
 
-<h3>Attention ko simple shabdon me kaise samjhayein?</h3>
+<h3>Attention को simple शब्दों में कैसे समझाएँ?</h3>
 
-<p>Har shabd poochta hai “mere baaki shabdon me se kis par dhyan dena chahiye”, aur jawab ke hisaab se unse information leta hai.</p>
+<p>हर शब्द पूछता है "मेरे बाकी शब्दों में से किस पर ध्यान देना चाहिए", और जवाब के हिसाब से उनसे information लेता है।</p>
 
-<h3>Multi-head attention me 8 head kyun, 1 kyun nahi?</h3>
+<h3>Multi-head attention में 8 head क्यों, 1 क्यों नहीं?</h3>
 
-<p>Ek head ek tarah ka rishta pakadta hai. Kai heads alag-alag rishte (grammar, meaning, position) ek saath dekh sakte hain.</p>
+<p>एक head एक तरह का रिश्ता पकड़ता है। कई heads अलग-अलग रिश्ते (grammar, meaning, position) एक साथ देख सकते हैं।</p>
 
-<h3>Transformer ko position kaise pata chalta hai?</h3>
+<h3>Transformer को position कैसे पता चलता है?</h3>
 
-<p>Positional encoding se — purane model sine-cosine patterns use karte the, aaj ke zyadatar model RoPE istemal karte hain.</p>
+<p>Positional encoding से — पुराने models sine-cosine patterns use करते थे, आज के ज़्यादातर models RoPE इस्तेमाल करते हैं।</p>
 
-<h3>Kya transformer bahut mehnga hai?</h3>
+<h3>क्या transformer बहुत महँगा है?</h3>
 
-<p>Attention ka kharch sequence length ke saath quadratic badhta hai. Isliye lamba context mehnga hota hai aur KV cache memory khaata hai.</p>
+<p>Attention का खर्च sequence length के साथ quadratic बढ़ता है। इसलिए लंबा context महँगा होता है और KV cache memory खाता है।</p>
 
 <h2>स्रोत</h2>
 

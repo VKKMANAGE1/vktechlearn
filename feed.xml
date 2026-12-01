@@ -78,25 +78,25 @@
       <description>AI model evaluation kaise karein — precision, recall, F1, latency, cost, human review aur golden dataset ka practical Hinglish guide, example ke saath.</description>
     </item>
     <item>
-      <title>LLM Hallucination: Kyun Hoti Hai aur Ise Kaise Kam Karein?</title>
+      <title>LLM Hallucination: क्यों होती है और इसे कैसे कम करें? पूरी गाइड</title>
       <link>https://vktechlearn.site/posts/llm-hallucination-hindi.html</link>
       <guid isPermaLink="true">https://vktechlearn.site/posts/llm-hallucination-hindi.html</guid>
       <pubDate>Fri, 27 Nov 2026 21:30:00 +0530</pubDate>
-      <description>LLM hallucination kyun hoti hai, kaun se paanch pattern me dikhti hai, RAG aur citations se kaise kam karein — business ke liye practical Hinglish guide.</description>
+      <description>LLM hallucination क्यों होती है, किन पाँच patterns में दिखती है, और RAG, citations और verification से इसे कैसे कम करें — practical हिंदी गाइड, असली तजुर्बा।</description>
     </item>
     <item>
-      <title>Embeddings Kya Hain? Vector Search Aasan Bhasha Me Guide</title>
+      <title>Embeddings क्या हैं? वेक्टर सर्च आसान भाषा में पूरी गाइड</title>
       <link>https://vktechlearn.site/posts/embeddings-vector-search-hindi.html</link>
       <guid isPermaLink="true">https://vktechlearn.site/posts/embeddings-vector-search-hindi.html</guid>
       <pubDate>Fri, 27 Nov 2026 21:20:00 +0530</pubDate>
-      <description>Embeddings kya hain, text se vector kaise banta hai, similarity, vector database aur RAG me iska role — ek practical Hinglish guide, example ke saath.</description>
+      <description>Embeddings क्या हैं, text से vector कैसे बनता है, similarity और vector database का पूरा हिसाब, और RAG में इसका role — code example के साथ आसान practical गाइड।</description>
     </item>
     <item>
-      <title>Transformer Architecture: Attention Kaise Kaam Karta Hai</title>
+      <title>Transformer आर्किटेक्चर: Attention कैसे काम करता है, आसान गाइड</title>
       <link>https://vktechlearn.site/posts/transformer-attention-hindi.html</link>
       <guid isPermaLink="true">https://vktechlearn.site/posts/transformer-attention-hindi.html</guid>
       <pubDate>Fri, 27 Nov 2026 21:10:00 +0530</pubDate>
-      <description>Transformer architecture kaise kaam karti hai — attention, query-key-value, multi-head aur positional encoding, aasan Hinglish example ke saath samjhaya.</description>
+      <description>Transformer architecture कैसे काम करती है — attention, query-key-value, multi-head और positional encoding, आसान उदाहरण के साथ हिंदी में समझाया गया है।</description>
     </item>
     <item>
       <title>Neural Network Kya Hai? Layer, Weight aur Training Guide</title>

@@ -1,68 +1,68 @@
-<p>Ek customer support portal sochiye jahan 40,000 purane tickets hain. Koi likhta hai “payment cut ho gaya par order confirm nahi hua”. Keyword search “payment” par hazaar tickets dikha dega, jinme se aadhe refund ke hain, aadhe gateway error ke. Insaan turant samajh jata hai ki is sawaal ka matlab “paisa kata aur order nahi bana” hai. Computer ko yeh “matlab” samjhana hi embeddings ka kaam hai — shabd ko aise numbers me badalna ki milte-julte matlab wale text paas aa jayein.</p>
+<p>एक customer support portal सोचिए जहाँ 40,000 पुराने tickets हैं। कोई लिखता है "payment cut हो गया पर order confirm नहीं हुआ"। Keyword search "payment" पर हज़ार tickets दिखा देगा, जिनमें से आधे refund के हैं, आधे gateway error के। इंसान तुरंत समझ जाता है कि इस सवाल का मतलब "पैसा कटा और order नहीं बना" है। Computer को यह "मतलब" समझाना ही embeddings का काम है — शब्द को ऐसे numbers में बदलना कि मिलते-जुलते मतलब वाले text पास आ जाएँ।</p>
 
-<p>Is guide me main bilkul shuru se chalunga: embedding kya hoti hai, text se vector kaise banta hai, similarity kaise napte hain, vector database kab zaroori hai aur kab nahi, chunking aur hybrid search ke practical faisle, aur woh teen galtiyan jo har naye RAG project me hoti hain. Aakhir me ek chhota sa code example bhi hai.</p>
+<p>इस guide में मैं बिल्कुल शुरू से चलूँगा: embedding क्या होती है, text से vector कैसे बनता है, similarity कैसे नापते हैं, vector database कब ज़रूरी है और कब नहीं, chunking और hybrid search के practical फ़ैसले, और वो तीन गलतियाँ जो हर नए RAG project में होती हैं। आख़िर में एक छोटा सा code example भी है।</p>
 
-<p><strong>Chhota jawab:</strong> Embedding ek numbers ki list (vector) hai jo kisi text, image ya audio ka matlab represent karti hai. Milte-julte matlab wale text ke vectors ek doosre ke paas hote hain, isliye “sabse milta-julta” content dhoondhna distance naapne ka kaam ban jata hai. Vector search yahi karta hai — query ka vector banata hai aur sabse paas wale vectors laata hai.</p>
+<p><strong>छोटा जवाब:</strong> Embedding numbers की एक list (vector) है जो किसी text, image या audio का मतलब represent करती है। मिलते-जुलते मतलब वाले text के vectors एक दूसरे के पास होते हैं, इसलिए "सबसे मिलता-जुलता" content ढूँढना distance नापने का काम बन जाता है। Vector search यही करता है — query का vector बनाता है और सबसे पास वाले vectors लाता है।</p>
 
-<h2>Embedding kya hoti hai</h2>
+<h2>Embedding क्या होती है</h2>
 
-<p>Embedding ek fixed-length list hai — 384, 768, 1536 ya 3072 numbers. Har number kisi “dimension” ka value hai. Insaan ke liye in numbers ka koi seedha matlab nahi hota; “teesra number 0.42 hai” ka koi arth nahi. Matlab poore vector ke <em>position</em> me hota hai — jaise nakshatra mandal me sitara ka naam nahi, uski jagah matlab rakhti hai.</p>
+<p>Embedding एक fixed-length list है — 384, 768, 1536 या 3072 numbers। हर number किसी "dimension" का value है। इंसान के लिए इन numbers का कोई सीधा मतलब नहीं होता; "तीसरा number 0.42 है" का कोई अर्थ नहीं। मतलब पूरे vector के <em>position</em> में होता है — जैसे नक्षत्र मंडल में सितारे का नाम नहीं, उसकी जगह मतलब रखती है।</p>
 
-<p>Sabse mazedaar baat — in spaces me direction ka matlab hota hai. Mashhoor example: <code>king - man + woman ≈ queen</code>. Yeh perfect nahi hota, par dikhata hai ki model ne sirf shabd yaad nahi kiye, rishte bhi pakde. Aaj ke embedding model isse kaafi behtar hain aur poore sentence ka matlab pakadte hain, sirf ek shabd ka nahi.</p>
+<p>सबसे मज़ेदार बात — इन spaces में direction का मतलब होता है। मशहूर example: <code>king - man + woman ≈ queen</code>। यह perfect नहीं होता, पर दिखाता है कि model ने सिर्फ़ शब्द याद नहीं किए, रिश्ते भी पकड़े। आज के embedding models इससे काफ़ी बेहतर हैं और पूरे sentence का मतलब पकड़ते हैं, सिर्फ़ एक शब्द का नहीं।</p>
 
-<p>Ek zaroori baat: embedding “sach” nahi batati, sirf similarity batati hai. “Best laptop under 50k” aur “worst laptop under 50k” ke vectors kaafi paas ho sakte hain, kyunki words same hain. Isliye sensitive kaam me sirf vector search par bharosa nahi karte — aage reranking ya LLM se check karate hain.</p>
-
-<figure>
-<img src="../img/posts/embedding-space-hindi.jpg" alt="Embedding space me milte-julte matlab wale text paas aur alag matlab wale door hote hain" width="1392" height="752" loading="lazy" decoding="async">
-<figcaption>Embedding space ek naksha hai — matlab ka rishta doori ban jata hai</figcaption>
-</figure>
-
-<h2>Text se vector kaise banta hai</h2>
-
-<p>Pehle text ko tokenizer tokens me todta hai, phir ek trained model (BERT family, E5, BGE, OpenAI ke embedding model, ya koi open model) har token ka vector banata hai, aur aakhir me sabko milakar ek vector deta hai. “Milane” ka tarika model ke design par depend karta hai — average, CLS token, ya attention pooling.</p>
-
-<p>Yahan ek cheez samajhna zaroori hai: <strong>embedding model aur chat model alag hote hain.</strong> GPT ya Claude se embedding nahi nikalte; uske liye alag, sasta model hota hai. Embedding model ka kaam sirf represent karna hai, generate karna nahi. Isliye woh chhota, tez aur bahut sasta hota hai — crore documents embed karna economically possible ho jata hai.</p>
-
-<p>Ek aur baat — model ke saath uska dimension fixed hota hai. 768-dimension model se 1536-dimension vector nahi mil sakta, aur do alag model ke vectors aapas me compare nahi kiye ja sakte. Yeh chhoti si baat production me bahut baar galti banati hai: purane index ko naye model se mix kar diya jata hai aur similarity bekaar ho jati hai.</p>
-
-<h2>Similarity kaise napte hain</h2>
-
-<p>Teen tarike aam hain. <strong>Cosine similarity</strong> do vectors ke beech ka angle naapti hai — direction dekhti hai, length nahi. Yeh text ke liye sabse common hai, kyunki lamba text automatically bada vector nahi banata. <strong>Dot product</strong> angle aur length dono dekhta hai; kai model isi par train hote hain, isliye wahi use karna chahiye. <strong>Euclidean distance</strong> seedhi doori naapti hai — normalized vectors par yeh cosine ke barabar hota hai.</p>
-
-<p>Practical niyam: jo metric model card par likha ho, wahi use karo. Aksar log cosine lagate hain jab model dot product ke liye train hua tha, aur quality thodi gir jati hai — itni ki pata bhi nahi chalta, bas results “thode ajeeb” lagte hain.</p>
-
-<p>Similarity score ko percentage ki tarah mat samjho. 0.82 ka matlab “82% match” nahi hota. Score ka matlab sirf relative hota hai — is query ke liye 0.82 sabse achha hai, par doosri query par 0.72 bhi sabse achha ho sakta hai. Isliye ek fixed threshold lagana khatarnak hai; better hai top-k laana aur aage rerank karna.</p>
+<p>एक ज़रूरी बात: embedding "सच" नहीं बताती, सिर्फ़ similarity बताती है। "Best laptop under 50k" और "worst laptop under 50k" के vectors काफ़ी पास हो सकते हैं, क्योंकि words same हैं। इसलिए sensitive काम में सिर्फ़ vector search पर भरोसा नहीं करते — आगे reranking या LLM से check कराते हैं।</p>
 
 <figure>
-<img src="../img/posts/vector-search-flow-hindi.jpg" alt="Vector search ka flow — query embed, similarity search, top-k results aur rerank" width="1392" height="752" loading="lazy" decoding="async">
-<figcaption>Query se jawab tak — embed, search, top-k, aur phir rerank</figcaption>
+<img src="../img/posts/embedding-space-hindi.jpg" alt="Embedding space में मिलते-जुलते मतलब वाले text पास और अलग मतलब वाले दूर होते हैं" width="1392" height="752" loading="lazy" decoding="async">
+<figcaption>Embedding space एक नक्शा है — मतलब का रिश्ता दूरी बन जाता है</figcaption>
 </figure>
 
-<h2>Vector search kaise chalti hai</h2>
+<h2>Text से vector कैसे बनता है</h2>
 
-<p>Sabse simple tarika brute force hai: query ka vector banao, aur har stored vector se similarity naapo. 10,000 documents par yeh milliseconds me ho jata hai aur koi database nahi chahiye — bas ek numpy array. 10 lakh par yeh slow ho jata hai, aur yahin approximate nearest neighbour (ANN) algorithms aate hain.</p>
+<p>पहले text को tokenizer tokens में तोड़ता है, फिर एक trained model (BERT family, E5, BGE, OpenAI का embedding model, या कोई open model) हर token का vector बनाता है, और आख़िर में सबको मिलाकर एक vector देता है। "मिलाने" का तरीका model के design पर depend करता है — average, CLS token, या attention pooling।</p>
 
-<p>Sabse popular hai <strong>HNSW</strong> — ek graph jisme har vector apne nazdeeki padosiyon se juda hota hai. Search thodi “kudne” wali hoti hai: graph me aage badhte hue paas-paas jate hain, isliye har vector check nahi karna padta. Iske badle thodi si accuracy chhodni padti hai — isliye ise <em>approximate</em> kaha jata hai. Iske alawa IVF (clusters me baantna) aur product quantization (vectors ko compress karna) aam hain.</p>
+<p>यहाँ एक चीज़ समझना ज़रूरी है: <strong>embedding model और chat model अलग होते हैं।</strong> GPT या Claude से embedding नहीं निकालते; उसके लिए अलग, सस्ता model होता है। Embedding model का काम सिर्फ़ represent करना है, generate करना नहीं। इसलिए वो छोटा, तेज़ और बहुत सस्ता होता है — करोड़ documents embed करना economically possible हो जाता है।</p>
 
-<p>Ek practical trade-off: HNSW ka index memory me rehta hai, isliye 10 lakh 1536-dimension vectors par kuch GB RAM lag sakti hai. Product quantization se memory 4–8 guna kam ho jati hai, par recall thoda girta hai. Shuruaat me simple rakhein — 1 lakh se kam documents par brute force hi kaafi hai.</p>
+<p>एक और बात — model के साथ उसका dimension fixed होता है। 768-dimension model से 1536-dimension vector नहीं मिल सकता, और दो अलग models के vectors आपस में compare नहीं किए जा सकते। यह छोटी सी बात production में बहुत बार गलती बनती है: पुराने index को नए model से mix कर दिया जाता है और similarity बेकार हो जाती है।</p>
 
-<h2>Vector database kab chahiye</h2>
+<h2>Similarity कैसे नापते हैं</h2>
 
-<p>Yeh sawaal bahut paisa bachata hai. Agar aapke paas 5,000 chunks hain aur woh ek script me load ho jate hain, to aapko vector database ki zaroorat nahi — numpy file ya SQLite extension kaafi hai. Vector database tab chahiye jab: data lakhon me ho, multi-user filtering chahiye, updates roz ho rahe hon, ya uptime aur backup ki zaroorat ho.</p>
+<p>तीन तरीके आम हैं। <strong>Cosine similarity</strong> दो vectors के बीच का angle नापती है — direction देखती है, length नहीं। यह text के लिए सबसे common है, क्योंकि लंबा text अपने आप बड़ा vector नहीं बनाता। <strong>Dot product</strong> angle और length दोनों देखता है; कई models इसी पर train होते हैं, इसलिए वही use करना चाहिए। <strong>Euclidean distance</strong> सीधी दूरी नापती है — normalized vectors पर यह cosine के बराबर होता है।</p>
 
-<p>Do raste hain. Dedicated vector database (Pinecone, Weaviate, Qdrant, Milvus) — filtering aur scale ke liye bane hue. Ya phir jo database aap already chalate hain usme vector support (Postgres ka pgvector, Mongo Atlas, Redis) — kam naya infrastructure, aur aapke existing backup, permission aur monitoring ka fayda. Chhoti team ke liye doosra raasta aksar behtar hota hai.</p>
+<p>Practical नियम: जो metric model card पर लिखा हो, वही use करो। अक्सर लोग cosine लगाते हैं जब model dot product के लिए train हुआ था, और quality थोड़ी गिर जाती है — इतनी कि पता भी नहीं चलता, बस results "थोड़े अजीब" लगते हैं।</p>
 
-<p>Ek cheez zaroor dekhein — <strong>metadata filtering</strong>. Real duniya me “sirf is customer ke documents” ya “sirf 2025 ke baad ke” chahiye hota hai. Bahut se log vector search ko filter ke saath jodna bhool jate hain aur baad me poora index dobara banate hain. Shuru se hi metadata (source, date, owner, category) ke saath store karein.</p>
+<p>Similarity score को percentage की तरह मत समझो। 0.82 का मतलब "82% match" नहीं होता। Score का मतलब सिर्फ़ relative होता है — इस query के लिए 0.82 सबसे अच्छा है, पर दूसरी query पर 0.72 भी सबसे अच्छा हो सकता है। इसलिए एक fixed threshold लगाना खतरनाक है; better है top-k लाना और आगे rerank करना।</p>
 
-<h3>Chunking: sabse zyada asar dalne wala faisla</h3>
+<figure>
+<img src="../img/posts/vector-search-flow-hindi.jpg" alt="Vector search का flow — query embed, similarity search, top-k results और rerank" width="1392" height="752" loading="lazy" decoding="async">
+<figcaption>Query से जवाब तक — embed, search, top-k, और फिर rerank</figcaption>
+</figure>
 
-<p>Embedding poore document ki nahi, chunk ki banti hai. Chunk bahut bada ho to embedding “dhundhla” ho jata hai — ek 3,000 shabd ke chunk me kai topic hote hain aur similarity kam ho jati hai. Bahut chhota ho to context toot jata hai — “usne kaha ki woh aayega” me “woh” kaun, pata nahi chalta.</p>
+<h2>Vector search कैसे चलती है</h2>
 
-<p>Practical shuruaat: 300–800 tokens ka chunk, 10–20% overlap, aur heading ke saath. Overlap se sentence beech me nahi tootta. Aur har chunk me document ka title ya section heading zaroor rakhein — isse embedding ko context milta hai aur retrieval kaafi behtar hota hai. Table aur list ko todna mat; unhe alag chunk rakhein.</p>
+<p>सबसे simple तरीका brute force है: query का vector बनाओ, और हर stored vector से similarity नापो। 10,000 documents पर यह milliseconds में हो जाता है और कोई database नहीं चाहिए — बस एक numpy array। 10 लाख पर यह slow हो जाता है, और यहीं approximate nearest neighbour (ANN) algorithms आते हैं।</p>
 
-<h2>Ek chhota code example</h2>
+<p>सबसे popular है <strong>HNSW</strong> — एक graph जिसमें हर vector अपने नज़दीकी पड़ोसियों से जुड़ा होता है। Search थोड़ी "कूदने" वाली होती है: graph में आगे बढ़ते हुए पास-पास जाते हैं, इसलिए हर vector check नहीं करना पड़ता। इसके बदले थोड़ी सी accuracy छोड़नी पड़ती है — इसलिए इसे <em>approximate</em> कहा जाता है। इसके अलावा IVF (clusters में बाँटना) और product quantization (vectors को compress करना) आम हैं।</p>
 
-<p>Yeh example dikhata hai ki concept kitna simple hai — asli production me model, storage aur error handling alag honge.</p>
+<p>एक practical trade-off: HNSW का index memory में रहता है, इसलिए 10 लाख 1536-dimension vectors पर कुछ GB RAM लग सकती है। Product quantization से memory 4–8 गुना कम हो जाती है, पर recall थोड़ा गिरता है। शुरुआत में simple रखें — 1 लाख से कम documents पर brute force ही काफ़ी है।</p>
+
+<h2>Vector database कब चाहिए</h2>
+
+<p>यह सवाल बहुत पैसा बचाता है। अगर आपके पास 5,000 chunks हैं और वो एक script में load हो जाते हैं, तो आपको vector database की ज़रूरत नहीं — numpy file या SQLite extension काफ़ी है। Vector database तब चाहिए जब: data लाखों में हो, multi-user filtering चाहिए, updates रोज़ हो रहे हों, या uptime और backup की ज़रूरत हो।</p>
+
+<p>दो रास्ते हैं। Dedicated vector database (Pinecone, Weaviate, Qdrant, Milvus) — filtering और scale के लिए बने हुए। या फिर जो database आप already चलाते हैं उसमें vector support (Postgres का pgvector, Mongo Atlas, Redis) — कम नया infrastructure, और आपके existing backup, permission और monitoring का फ़ायदा। छोटी team के लिए दूसरा रास्ता अक्सर बेहतर होता है।</p>
+
+<p>एक चीज़ ज़रूर देखें — <strong>metadata filtering</strong>। Real दुनिया में "सिर्फ़ इस customer के documents" या "सिर्फ़ 2025 के बाद के" चाहिए होता है। बहुत से लोग vector search को filter के साथ जोड़ना भूल जाते हैं और बाद में पूरा index दोबारा बनाते हैं। शुरू से ही metadata (source, date, owner, category) के साथ store करें।</p>
+
+<h3>Chunking: सबसे ज़्यादा असर डालने वाला फ़ैसला</h3>
+
+<p>Embedding पूरे document की नहीं, chunk की बनती है। Chunk बहुत बड़ा हो तो embedding "धुँधला" हो जाता है — एक 3,000 शब्द के chunk में कई topic होते हैं और similarity कम हो जाती है। बहुत छोटा हो तो context टूट जाता है — "उसने कहा कि वो आएगा" में "वो" कौन, पता नहीं चलता।</p>
+
+<p>Practical शुरुआत: 300–800 tokens का chunk, 10–20% overlap, और heading के साथ। Overlap से sentence बीच में नहीं टूटता। और हर chunk में document का title या section heading ज़रूर रखें — इससे embedding को context मिलता है और retrieval काफ़ी बेहतर होता है। Table और list को तोड़ना मत; उन्हें अलग chunk रखें।</p>
+
+<h2>एक छोटा code example</h2>
+
+<p>यह example दिखाता है कि concept कितना simple है — असली production में model, storage और error handling अलग होंगे।</p>
 
 <pre><code>from sentence_transformers import SentenceTransformer
 import numpy as np
@@ -77,55 +77,55 @@ scores = doc_vecs @ q          # normalized hai, isliye dot = cosine
 best = np.argsort(scores)[::-1][:2]
 print([(docs[i], round(float(scores[i]), 3)) for i in best])</code></pre>
 
-<p>Yahan teen cheezein note karein. <em>Normalize</em> kiya, isliye dot product cosine ke barabar hai. <em>Multilingual</em> model liya, kyunki Hinglish aur English dono query aayengi — yeh India ke liye bahut practical point hai. Aur <em>top-2</em> liya, kyunki ek hi result par bharosa karna risky hai.</p>
+<p>यहाँ तीन चीज़ें note करें। <em>Normalize</em> किया, इसलिए dot product cosine के बराबर है। <em>Multilingual</em> model लिया, क्योंकि Hinglish और English दोनों query आएँगी — यह भारत के लिए बहुत practical point है। और <em>top-2</em> लिया, क्योंकि एक ही result पर भरोसा करना risky है।</p>
 
-<h2>Teen galtiyan jo har project me hoti hain</h2>
+<h2>तीन गलतियाँ जो हर project में होती हैं</h2>
 
-<p><strong>1. Sirf vector search par bharosa.</strong> Exact match wale sawaal — order ID, error code, product SKU — par vector search kamzor hoti hai. “Error E1024” ka embedding “E1025” ke paas hoga. Isliye hybrid search karein: keyword (BM25) + vector, phir scores mila kar rerank.</p>
+<p><strong>1. सिर्फ़ vector search पर भरोसा।</strong> Exact match वाले सवाल — order ID, error code, product SKU — पर vector search कमज़ोर होती है। "Error E1024" का embedding "E1025" के पास होगा। इसलिए hybrid search करें: keyword (BM25) + vector, फिर scores मिला कर rerank।</p>
 
-<p><strong>2. Query aur document ka farq na samajhna.</strong> Kai model (jaise E5) expect karte hain ki query par “query:” aur document par “passage:” prefix lage. Bina prefix ke quality gir jati hai. Model card padhna zaroori hai, yeh guess karne ki cheez nahi.</p>
+<p><strong>2. Query और document का फ़र्क़ न समझना।</strong> कई models (जैसे E5) expect करते हैं कि query पर "query:" और document पर "passage:" prefix लगे। बिना prefix के quality गिर जाती है। Model card पढ़ना ज़रूरी है, यह guess करने की चीज़ नहीं।</p>
 
-<p><strong>3. Sirf accuracy dekhna.</strong> Retrieval ka asli sawaal hai — “jo chunk chahiye tha, woh top-5 me aaya ya nahi” (recall@k). Iske liye 30–50 sawaalon ka ek chhota test set banayein, jisme pata ho kaun sa chunk sahi jawab deta hai. Bina iske aap andhere me tuning karte rahenge.</p>
+<p><strong>3. सिर्फ़ accuracy देखना।</strong> Retrieval का असली सवाल है — "जो chunk चाहिए था, वो top-5 में आया या नहीं" (recall@k)। इसके लिए 30–50 सवालों का एक छोटा test set बनाएँ, जिसमें पता हो कौन सा chunk सही जवाब देता है। बिना इसके आप अंधेरे में tuning करते रहेंगे।</p>
 
-<p>Ek chauthi cheez bhi — purana index. Jab document update ho, uska chunk aur embedding dobara banao, warna search purana jawab dega. Version number metadata me rakhein taaki pata chale kaun sa index kab bana.</p>
+<p>एक चौथी चीज़ भी — पुराना index। जब document update हो, उसका chunk और embedding दोबारा बनाओ, वरना search पुराना जवाब देगा। Version number metadata में रखें ताकि पता चले कौन सा index कब बना।</p>
 
-<h2>Mera anubhav</h2>
+<h2>मेरा अनुभव</h2>
 
-<p>Ek internal HR policy bot par kaam karte waqt humne 1,200 page ka policy document 500-token chunks me toda. Bot theek jawab de raha tha, par “kitne din ka maternity leave” par galat answer aa raha tha — do states ke alag rules ek hi chunk me the. Maine chunk size badhaya, phir aur kharab hua.</p>
+<p>एक internal HR policy bot पर काम करते वक़्त हमने 1,200 page का policy document 500-token chunks में तोड़ा। Bot ठीक जवाब दे रहा था, पर "कितने दिन का maternity leave" पर गलत answer आ रहा था — दो states के अलग rules एक ही chunk में थे। मैंने chunk size बढ़ाया, फिर और खराब हुआ।</p>
 
-<p>Asli samadhan chunk size nahi tha — <em>structure</em> tha. Humne har section ko uske heading ke saath chunk kiya aur table ko alag rakha, aur har chunk me state ka naam metadata me daala. Uske baad wahi model, wahi index, jawab sahi aane lage. Seekh: embedding se pehle document ka structure saaf karo; chunking ka faisla content ke shape se hota hai, kisi fixed number se nahi.</p>
+<p>असली समाधान chunk size नहीं था — <em>structure</em> था। हमने हर section को उसके heading के साथ chunk किया और table को अलग रखा, और हर chunk में state का नाम metadata में डाला। उसके बाद वही model, वही index, जवाब सही आने लगे। सीख: embedding से पहले document का structure साफ़ करो; chunking का फ़ैसला content के shape से होता है, किसी fixed number से नहीं।</p>
 
-<p>Doosri sikh — multilingual model ka farq. Jab humne English-only model se Hinglish queries test ki, recall 40% gir gaya. Chhota multilingual model 3 guna sasta tha aur behtar kaam kar raha tha. Apni asli queries par test karein, benchmark par nahi.</p>
+<p>दूसरी सीख — multilingual model का फ़र्क़। जब हमने English-only model से Hinglish queries test कीं, recall 40% गिर गया। छोटा multilingual model 3 गुना सस्ता था और बेहतर काम कर रहा था। अपनी असली queries पर test करें, benchmark पर नहीं।</p>
 
-<h2>Nateeja</h2>
+<h2>नतीजा</h2>
 
-<p>Embedding text ka matlab numbers me badal deti hai, aur milte matlab wale text paas aa jate hain. Similarity cosine, dot product ya Euclidean se napte hain — model card ke hisaab se. Vector search ANN se tez hoti hai, vector database lakhon documents aur filtering par zaroori hota hai, aur chunking ka faisla quality par sabse zyada asar dalta hai.</p>
+<p>Embedding text का मतलब numbers में बदल देती है, और मिलते मतलब वाले text पास आ जाते हैं। Similarity cosine, dot product या Euclidean से नापते हैं — model card के हिसाब से। Vector search ANN से तेज़ होती है, vector database लाखों documents और filtering पर ज़रूरी होता है, और chunking का फ़ैसला quality पर सबसे ज़्यादा असर डालता है।</p>
 
-<p>Shuruat ka seedha raasta: ek multilingual embedding model, normalized vectors, ek numpy file ya pgvector, 300–800 token chunks heading ke saath, aur 40 sawaalon ka test set. Isse aap 80% quality paa lenge bina naya infrastructure khade kiye.</p>
+<p>शुरुआत का सीधा रास्ता: एक multilingual embedding model, normalized vectors, एक numpy file या pgvector, 300–800 token chunks heading के साथ, और 40 सवालों का test set। इससे आप 80% quality पा लेंगे बिना नया infrastructure खड़े किए।</p>
 
-<p>Aage padhein: <a href="/posts/transformer-attention-hindi.html">transformer aur attention</a> — jahan yeh vectors bante hain; <a href="/posts/rag-vs-fine-tuning-kaunsa-chune-hindi.html">RAG vs fine-tuning</a> — retrieval kab kaafi hai aur kab nahi; aur <a href="/posts/llm-hallucination-hindi.html">LLM hallucination</a> — retrieval ke baad bhi jawab galat kyun ho jata hai.</p>
+<p>आगे पढ़ें: <a href="/posts/transformer-attention-hindi.html">transformer और attention</a> — जहाँ ये vectors बनते हैं; <a href="/posts/rag-vs-fine-tuning-kaunsa-chune-hindi.html">RAG vs fine-tuning</a> — retrieval कब काफ़ी है और कब नहीं; और <a href="/posts/llm-hallucination-hindi.html">LLM hallucination</a> — retrieval के बाद भी जवाब गलत क्यों हो जाता है।</p>
 
 <h2>अक्सर पूछे जाने वाले सवाल</h2>
 
-<h3>Embedding aur one-hot encoding me farq kya hai?</h3>
+<h3>Embedding और one-hot encoding में फ़र्क़ क्या है?</h3>
 
-<p>One-hot har shabd ko alag, bada aur sparse vector deta hai — koi similarity nahi. Embedding chhota, dense vector deta hai jisme matlab ka rishta hota hai.</p>
+<p>One-hot हर शब्द को अलग, बड़ा और sparse vector देता है — कोई similarity नहीं। Embedding छोटा, dense vector देता है जिसमें मतलब का रिश्ता होता है।</p>
 
-<h3>Kya embeddings images ke liye bhi hote hain?</h3>
+<h3>क्या embeddings images के लिए भी होते हैं?</h3>
 
-<p>Haan. CLIP jaisے model image aur text ko ek hi space me le aate hain, isliye text se image search ho jati hai.</p>
+<p>हाँ। CLIP जैसे models image और text को एक ही space में ले आते हैं, इसलिए text से image search हो जाती है।</p>
 
-<h3>Kitne dimension behtar hain?</h3>
+<h3>कितने dimension बेहतर हैं?</h3>
 
-<p>Bada dimension zyada detail par mehnga aur slow. 384–1024 chhoti team ke liye kaafi hai; benchmark apne data par karein.</p>
+<p>बड़ा dimension ज़्यादा detail पर महँगा और slow। 384–1024 छोटी team के लिए काफ़ी है; benchmark अपने data पर करें।</p>
 
-<h3>Kya vector database zaroori hai?</h3>
+<h3>क्या vector database ज़रूरी है?</h3>
 
-<p>Nahi. Ek lakh se kam documents par numpy, FAISS ya pgvector kaafi hai. Lakhon aur multi-user filtering par dedicated database socho.</p>
+<p>नहीं। एक लाख से कम documents पर numpy, FAISS या pgvector काफ़ी है। लाखों और multi-user filtering पर dedicated database सोचें।</p>
 
-<h3>Similarity score 0.9 ka matlab kya hai?</h3>
+<h3>Similarity score 0.9 का मतलब क्या है?</h3>
 
-<p>Sirf “is query ke liye kaafi paas” — percentage nahi. Score ko threshold ki tarah mat use karein, top-k aur rerank behtar hai.</p>
+<p>सिर्फ़ "इस query के लिए काफ़ी पास" — percentage नहीं। Score को threshold की तरह मत use करें, top-k और rerank बेहतर है।</p>
 
 <h2>स्रोत</h2>
 

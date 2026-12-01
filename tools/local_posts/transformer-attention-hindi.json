@@ -1,7 +1,7 @@
 {
   "slug": "transformer-attention-hindi",
-  "title": "Transformer Architecture: Attention Kaise Kaam Karta Hai",
-  "description": "Transformer architecture kaise kaam karti hai — attention, query-key-value, multi-head aur positional encoding, aasan Hinglish example ke saath samjhaya.",
+  "title": "Transformer आर्किटेक्चर: Attention कैसे काम करता है, आसान गाइड",
+  "description": "Transformer architecture कैसे काम करती है — attention, query-key-value, multi-head और positional encoding, आसान उदाहरण के साथ हिंदी में समझाया गया है।",
   "published": "2026-11-27T21:10:00+05:30",
   "labels": [
     "AI",
@@ -11,5 +11,5 @@
   "hero": "img/posts/transformer-hero-hindi.jpg",
   "hero_width": 1392,
   "hero_height": 752,
-  "hero_caption": "Attention ka matlab — har shabd yeh tay karta hai ki baaki shabdon me se kis par dhyan dena hai"
+  "hero_caption": "Attention का मतलब — हर शब्द यह तय करता है कि बाकी शब्दों में से किस पर ध्यान देना है"
 }

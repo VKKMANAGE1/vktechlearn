@@ -1,7 +1,7 @@
 {
   "slug": "embeddings-vector-search-hindi",
-  "title": "Embeddings Kya Hain? Vector Search Aasan Bhasha Me Guide",
-  "description": "Embeddings kya hain, text se vector kaise banta hai, similarity, vector database aur RAG me iska role — ek practical Hinglish guide, example ke saath.",
+  "title": "Embeddings क्या हैं? वेक्टर सर्च आसान भाषा में पूरी गाइड",
+  "description": "Embeddings क्या हैं, text से vector कैसे बनता है, similarity और vector database का पूरा हिसाब, और RAG में इसका role — code example के साथ आसान practical गाइड।",
   "published": "2026-11-27T21:20:00+05:30",
   "labels": [
     "AI",
@@ -11,5 +11,5 @@
   "hero": "img/posts/embeddings-hero-hindi.jpg",
   "hero_width": 1392,
   "hero_height": 752,
-  "hero_caption": "Embeddings me matlab numbers ban jata hai — aur paas-paas wale numbers ka matlab bhi paas-paas hota hai"
+  "hero_caption": "Embeddings में मतलब numbers बन जाता है — और पास-पास वाले numbers का मतलब भी पास-पास होता है"
 }

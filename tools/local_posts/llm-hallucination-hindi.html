@@ -1,136 +1,136 @@
-<p>Ek vakil ne chat model se poocha, “is case me kaun se judgments cite karun?” Model ne teen citations diye — case names, court, year, sab kuch perfect format me. Teenon mein se do aise judgments the jo kabhi likhe hi nahi gaye. Vakil ko court me pata chala. Yeh kahani coffee par sunane me mazedaar lagti hai, par asli sabak yeh hai: model ne jhooth nahi bola, usne <em>plausible</em> jawab banaya — aur uske liye koi “jhooth bolne ka irada” nahi tha.</p>
+<p>एक वकील ने chat model से पूछा, "इस case में कौन से judgments cite करूँ?" Model ने तीन citations दिए — case names, court, year, सब कुछ perfect format में। तीनों में से दो ऐसे judgments थे जो कभी लिखे ही नहीं गए। वकील को court में पता चला। यह कहानी coffee पर सुनाने में मज़ेदार लगती है, पर असली सबक यह है: model ने झूठ नहीं बोला, उसने <em>plausible</em> जवाब बनाया — और उसके लिए कोई "झूठ बोलने का इरादा" नहीं था।</p>
 
-<p>Is guide me main hallucination ko seedhe technical angle se kholunga — kyun hoti hai, kis-kis shape me dikhti hai, generation settings ka asli role kya hai, aur production me ise kam karne ke chhe practical tarike. Saath me yeh bhi batunga ki hallucination <em>rate</em> kaise naapni chahiye, kyunki “model kabhi galat nahi hota” jaisa claim koi bhi serious team nahi karti.</p>
+<p>इस guide में मैं hallucination को सीधे technical angle से खोलूँगा — क्यों होती है, किस-किस shape में दिखती है, generation settings का असली role क्या है, और production में इसे कम करने के छह practical तरीके। साथ में यह भी बताऊँगा कि hallucination <em>rate</em> कैसे नापनी चाहिए, क्योंकि "model कभी गलत नहीं होता" जैसा claim कोई भी serious team नहीं करती।</p>
 
-<p><strong>Chhota jawab:</strong> Hallucination tab hoti hai jab model confident tarike se aisa jawab deta hai jo facts se match nahi karta. Iska mool karan hai model ka training objective — woh “sach likhna” nahi, “agla token kya aayega” seekhta hai. Jab knowledge missing, ambiguous ya contradictory ho, to woh sabse plausible-sounding continuation chun leta hai. Isse RAG, citations, constrained output, verification aur human review se kaafi kam kiya ja sakta hai — par zero nahi.</p>
+<p><strong>छोटा जवाब:</strong> Hallucination तब होती है जब model confident तरीके से ऐसा जवाब देता है जो facts से match नहीं करता। इसका मूल कारण है model का training objective — वो "सच लिखना" नहीं, "अगला token क्या आएगा" सीखता है। जब knowledge missing, ambiguous या contradictory हो, तो वो सबसे plausible-sounding continuation चुन लेता है। इसे RAG, citations, constrained output, verification और human review से काफ़ी कम किया जा सकता है — पर शून्य नहीं।</p>
 
-<h2>Hallucination kya hai — definition se aage</h2>
+<h2>Hallucination क्या है — definition से आगे</h2>
 
-<p>Sabse kaam ki definition: <strong>output jo user ke liye galat hai, aur model ke paas uske liye koi valid basis nahi tha.</strong> Isme do hisse hain — output galat hai, aur model ko iska pata nahi. Agar model ne kaha “mujhe nahi pata” to woh hallucination nahi, woh ek imandar jawab hai. Agar model ne purane data se sahi jawab diya jo aaj galat ho gaya, to woh bhi thoda alag category hai (staleness), par user ke liye nuksan wahi hai.</p>
+<p>सबसे काम की definition: <strong>ऐसा output जो user के लिए गलत है, और model के पास उसके लिए कोई valid आधार नहीं था।</strong> इसमें दो हिस्से हैं — output गलत है, और model को इसका पता नहीं। अगर model ने कहा "मुझे नहीं पता" तो वो hallucination नहीं, वो एक ईमानदार जवाब है। अगर model ने पुराने data से सही जवाब दिया जो आज गलत हो गया, तो वो भी थोड़ी अलग category है (staleness), पर user के लिए नुकसान वही है।</p>
 
-<p>Isliye hallucination ko “bug” ki tarah nahi, “expected behaviour” ki tarah treat karna padta hai. Jaise car me brake zaroori hai, waise AI product me verification zaroori hai. Jo team ise edge case samajhti hai, woh production me sabse zyada fasati hai.</p>
+<p>इसलिए hallucination को "bug" की तरह नहीं, "expected behaviour" की तरह treat करना पड़ता है। जैसे car में brake ज़रूरी है, वैसे AI product में verification ज़रूरी है। जो team इसे edge case समझती है, वो production में सबसे ज़्यादा फँसती है।</p>
 
-<h2>Kyun hoti hai — paanch asli karan</h2>
+<h2>क्यों होती है — पाँच असली कारण</h2>
 
-<p><strong>1. Training ka objective.</strong> Model ko “agla token predict karo” sikhaya jata hai. Is objective me “mujhe nahi pata” kehna kabhi sabse “likely” continuation nahi hota — kyunki training data me sawaalon ke baad jawab hote hain, “pata nahi” nahi. Isliye model ko helpful, complete aur confident dikhna sikhaya jata hai. Yeh hallucination ka structural karan hai, koi occasional glitch nahi.</p>
+<p><strong>1. Training का objective.</strong> Model को "अगला token predict करो" सिखाया जाता है। इस objective में "मुझे नहीं पता" कहना कभी सबसे "likely" continuation नहीं होता — क्योंकि training data में सवालों के बाद जवाब होते हैं, "पता नहीं" नहीं। इसलिए model को helpful, complete और confident दिखना सिखाया जाता है। यह hallucination का structural कारण है, कोई occasional glitch नहीं।</p>
 
-<p><strong>2. Compression.</strong> Model ne arabon tokens ko kuch billion parameters me sikha hai. Yeh lossy compression hai — jaise kisi ne 1,000 kitabein padhkar 20 page ka summary likha ho. Summary me details missing hongi, aur jo missing hai woh model bharke ga, kyunki usse pata hoga ki jagah khaali hai.</p>
+<p><strong>2. Compression.</strong> Model ने अरबों tokens को कुछ billion parameters में सीखा है। यह lossy compression है — जैसे किसी ने 1,000 किताबें पढ़कर 20 page का summary लिखा हो। Summary में details missing होंगी, और जो missing है वो model भरेगा, क्योंकि उसे पता होगा कि जगह खाली है।</p>
 
-<p><strong>3. Missing ya purana knowledge.</strong> Jo cheez training data me nahi thi — aapki company ki internal policy, kal ka news, aaj ka price — us par model ke paas kuch nahi hota. Par sawaal ka jawab aana chahiye, isliye woh sabse milta-julta pattern use karta hai.</p>
+<p><strong>3. Missing या पुराना knowledge.</strong> जो चीज़ training data में नहीं थी — आपकी company की internal policy, कल का news, आज का price — उस पर model के पास कुछ नहीं होता। पर सवाल का जवाब आना चाहिए, इसलिए वो सबसे मिलता-जुलता pattern use करता है।</p>
 
-<p><strong>4. Ambiguity aur contradictory data.</strong> Agar internet par kisi cheez ke do alag numbers hain, to model dono seekh leta hai aur sawaal par dono ke beech kuch bana deta hai. Isliye “India me X kitne hain” jaise sawaalon par numbers aksar milte-julte par galat aate hain.</p>
+<p><strong>4. Ambiguity और contradictory data.</strong> अगर internet पर किसी चीज़ के दो अलग numbers हैं, तो model दोनों सीख लेता है और सवाल पर दोनों के बीच कुछ बना देता है। इसलिए "भारत में X कितने हैं" जैसे सवालों पर numbers अक्सर मिलते-जुलते पर गलत आते हैं।</p>
 
-<p><strong>5. Sycophancy.</strong> Model ko human feedback se aise train kiya jata hai ki user khush ho. Isliye jab user apne sawaal me hi galat assumption daal deta hai — “jab se yeh feature 2024 me aaya hai…” — model aksar us assumption ko sudhare bina aage badh jata hai. Yeh hallucination ka woh roop hai jo sabse kam pakda jata hai, kyunki jawab theek lagta hai.</p>
-
-<figure>
-<img src="../img/posts/hallucination-causes-hindi.jpg" alt="LLM hallucination ke paanch karan — training objective, compression, missing data, ambiguity aur sycophancy" width="1392" height="752" loading="lazy" decoding="async">
-<figcaption>Paanch alag karan, ek hi nateeja — confident par galat jawab</figcaption>
-</figure>
-
-<h2>Paanch pattern jinme hallucination dikhti hai</h2>
-
-<p><strong>1. Fake citation.</strong> Sabse mashhoor. Paper, judgment, book, article — naam aur format sahi, cheez maujood nahi. Isliye research me har citation khud verify karein, chahe woh kitni hi asli lage.</p>
-
-<p><strong>2. Galat number.</strong> Statistic, date, price, version number. Model “approximately” keh sakta hai, par aksar exact number de deta hai. Numbers par koi bhi AI output bina source ke mat maanein.</p>
-
-<p><strong>3. Invented API ya feature.</strong> Code likhte waqt model aisa function bana deta hai jo library me hai hi nahi — naam bilkul plausible. Isliye AI-generated code chalakar dekhein, padhkar nahi.</p>
-
-<p><strong>4. Summary me apni baat.</strong> Lambe document ka summary karte waqt model woh point add kar deta hai jo document me nahi tha, par us topic par hona chahiye tha. Yeh sabse khatarnak hai kyunki summary padhne wala original nahi padhta.</p>
-
-<p><strong>5. User ki assumption ko sach banana.</strong> “Mere pichhle message me jo file thi…” — jab koi file thi hi nahi, aur model us file ka content “yaad” kar deta hai. Yeh multiturn chat me aam hai.</p>
-
-<h2>Temperature ka asli role</h2>
-
-<p>Bahut jagah likha milta hai “temperature 0 kar do, hallucination chali jayegi”. Yeh aadha sach hai. Temperature se output ki randomness kam hoti hai, isliye <em>alag-alag galat jawab</em> kam aate hain — par jo ek galat jawab aata hai, woh sthir ho jata hai. Problem ka source architecture aur missing knowledge hai, sampling setting nahi.</p>
-
-<p>Isliye temperature ko deterministic behaviour ke liye use karein — extraction, classification, structured output — par ise hallucination ka ilaaj mat samjhein. Aur ek baat: temperature 0 par bhi model galat ho sakta hai, kyunki woh sabse probable token chun raha hai, sach wala nahi.</p>
-
-<p>Iske ulta, kuch cases me thoda temperature zaroori hota hai — brainstorming, creative writing. Yahan “hallucination” ka concept hi lagu nahi hota, kyunki koi factual claim nahi hai. Farq yeh hai ki aap model se kya maang rahe hain.</p>
-
-<h2>Kam karne ke chhe practical tarike</h2>
-
-<p>Yeh list importance ke kram me hai, aur pehle teen sabse zyada asar dalte hain. Sab ek saath lagane ki zaroorat nahi — apne use case ke hisaab se chuno.</p>
+<p><strong>5. Sycophancy.</strong> Model को human feedback से ऐसे train किया जाता है कि user खुश हो। इसलिए जब user अपने सवाल में ही गलत assumption डाल देता है — "जब से यह feature 2024 में आया है…" — model अक्सर उस assumption को सुधारे बिना आगे बढ़ जाता है। यह hallucination का वो रूप है जो सबसे कम पकड़ा जाता है, क्योंकि जवाब ठीक लगता है।</p>
 
 <figure>
-<img src="../img/posts/hallucination-guardrails-hindi.jpg" alt="Hallucination kam karne ke guardrails — retrieval, citation, structured output aur human review" width="1392" height="752" loading="lazy" decoding="async">
-<figcaption>Chaar parat ka bachav — har parat alag tarah ki galti pakadti hai</figcaption>
+<img src="../img/posts/hallucination-causes-hindi.jpg" alt="LLM hallucination के पाँच कारण — training objective, compression, missing data, ambiguity और sycophancy" width="1392" height="752" loading="lazy" decoding="async">
+<figcaption>पाँच अलग कारण, एक ही नतीजा — confident पर गलत जवाब</figcaption>
 </figure>
 
-<p><strong>1. Retrieval (RAG)।</strong> Jawab model ki yaad se nahi, aapke documents se banao. Query se relevant chunks lao, unhe context me do, aur saaf likho: “sirf diye gaye context se jawab do, warna ‘pata nahi’ likho”. Yeh sabse bada single improvement hai. Details <a href="/posts/rag-vs-fine-tuning-kaunsa-chune-hindi.html">RAG vs fine-tuning</a> wale post me hain.</p>
+<h2>पाँच pattern जिनमें hallucination दिखती है</h2>
 
-<p><strong>2. Citation.</strong> Model ko har claim ke saath source ka naam ya chunk ID likhne do, aur aap code me check karo ki woh ID asli hai. Citation ka fayda yeh hai ki galat claim pakadna aasan ho jata hai — user bhi khud verify kar sakta hai.</p>
+<p><strong>1. Fake citation.</strong> सबसे मशहूर। Paper, judgment, book, article — नाम और format सही, चीज़ मौजूद नहीं। इसलिए research में हर citation खुद verify करें, चाहे वो कितनी ही असली लगे।</p>
 
-<p><strong>3. Structured output.</strong> Jahan possible ho, free text ke bajaye JSON schema do — field, type, allowed values. Schema se bahut si “creative” galtiyan ruk jati hain, kyunki model ko exactly wohi shape bharni hoti hai.</p>
+<p><strong>2. गलत number.</strong> Statistic, date, price, version number। Model "approximately" कह सकता है, पर अक्सर exact number दे देता है। Numbers पर कोई भी AI output बिना source के मत मानें।</p>
 
-<p><strong>4. “Pata nahi” ko allowed banao.</strong> Prompt me saaf likho ki agar context me jawab nahi hai to exactly “NOT_FOUND” likho. Aur product me us state ka UI banao — “is document me yeh information nahi mili” ek achha jawab hai, kamzori nahi.</p>
+<p><strong>3. बना हुआ API या feature.</strong> Code लिखते वक़्त model ऐसा function बना देता है जो library में है ही नहीं — नाम बिल्कुल plausible। इसलिए AI-generated code चलाकर देखें, पढ़कर नहीं।</p>
 
-<p><strong>5. Verification layer.</strong> Jawab generate hone ke baad ek sasta check chalao — kya numbers context me hain, kya citation valid hai, kya JSON schema pass hua. Yeh 100–200 ms ka step bahut si galtiyan production tak pahunchne se rok deta hai.</p>
+<p><strong>4. Summary में अपनी बात।</strong> लंबे document का summary करते वक़्त model वो point जोड़ देता है जो document में नहीं था, पर उस topic पर होना चाहिए था। यह सबसे खतरनाक है क्योंकि summary पढ़ने वाला original नहीं पढ़ता।</p>
 
-<p><strong>6. Human review.</strong> High-stakes kaam me (legal, medical, financial advice) insaan ka review rakhein. Model ko draft banane do, faisla insaan kare. Yeh slow lagta hai, par ek galat advice ka kharch usse kai guna hota hai.</p>
+<p><strong>5. User की assumption को सच बनाना।</strong> "मेरे पिछले message में जो file थी…" — जब कोई file थी ही नहीं, और model उस file का content "याद" कर देता है। यह multiturn chat में आम है।</p>
 
-<h3>Prompt me kya likhna asar karta hai</h3>
+<h2>Temperature का असली role</h2>
 
-<p>Teen chhoti lines bahut farq karti hain: “Sirf diye gaye context ka istemal karo”, “Har factual claim ke baad source likho”, aur “Agar jawab nahi milta to saaf likho ki nahi milta”. Iske ulta, “bilkul sahi jawab do” ya “guess mat karo” jaise general nirdesh kam kaam karte hain, kyunki model ke paas follow karne ka koi concrete rule nahi hota.</p>
+<p>बहुत जगह लिखा मिलता है "temperature 0 कर दो, hallucination चली जाएगी"। यह आधा सच है। Temperature से output की randomness कम होती है, इसलिए <em>अलग-अलग गलत जवाब</em> कम आते हैं — पर जो एक गलत जवाब आता है, वो स्थिर हो जाता है। Problem का source architecture और missing knowledge है, sampling setting नहीं।</p>
 
-<p>Ek aur practical baat — sawaal ko chhota karein. “Company ki policy kya hai” bahut bada sawaal hai; “maternity leave kitne din ki hai, 2026 policy ke hisaab se” chhota aur specific hai. Chhote sawaal par retrieval aur jawab dono behtar hote hain.</p>
+<p>इसलिए temperature को deterministic behaviour के लिए use करें — extraction, classification, structured output — पर इसे hallucination का इलाज मत समझें। और एक बात: temperature 0 पर भी model गलत हो सकता है, क्योंकि वो सबसे probable token चुन रहा है, सच वाला नहीं।</p>
 
-<h2>Hallucination rate kaise naapein</h2>
+<p>इसके उल्टा, कुछ cases में थोड़ा temperature ज़रूरी होता है — brainstorming, creative writing। यहाँ "hallucination" का concept ही लागू नहीं होता, क्योंकि कोई factual claim नहीं है। फ़र्क़ यह है कि आप model से क्या माँग रहे हैं।</p>
 
-<p>Agar aap ise naap nahi rahe, to aap sudhar bhi nahi rahe. Sabse simple tareeka: 50–100 asli sawaalon ka set banao, har sawaal ka verified jawab ya source rakho, aur hafte me ek baar model ka output usse compare karo. Teen number note karo.</p>
+<h2>कम करने के छह practical तरीके</h2>
+
+<p>यह list importance के क्रम में है, और पहले तीन सबसे ज़्यादा असर डालते हैं। सब एक साथ लगाने की ज़रूरत नहीं — अपने use case के हिसाब से चुनो।</p>
+
+<figure>
+<img src="../img/posts/hallucination-guardrails-hindi.jpg" alt="Hallucination कम करने के guardrails — retrieval, citation, structured output और human review" width="1392" height="752" loading="lazy" decoding="async">
+<figcaption>चार परत का बचाव — हर परत अलग तरह की गलती पकड़ती है</figcaption>
+</figure>
+
+<p><strong>1. Retrieval (RAG)।</strong> जवाब model की याद से नहीं, आपके documents से बनाओ। Query से relevant chunks लाओ, उन्हें context में दो, और साफ़ लिखो: "सिर्फ़ दिए गए context से जवाब दो, वरना 'पता नहीं' लिखो"। यह सबसे बड़ा single improvement है। Details <a href="/posts/rag-vs-fine-tuning-kaunsa-chune-hindi.html">RAG vs fine-tuning</a> वाले post में हैं।</p>
+
+<p><strong>2. Citation.</strong> Model को हर claim के साथ source का नाम या chunk ID लिखने दो, और आप code में check करो कि वो ID असली है। Citation का फ़ायदा यह है कि गलत claim पकड़ना आसान हो जाता है — user भी खुद verify कर सकता है।</p>
+
+<p><strong>3. Structured output.</strong> जहाँ possible हो, free text के बजाय JSON schema दो — field, type, allowed values। Schema से बहुत सी "creative" गलतियाँ रुक जाती हैं, क्योंकि model को exactly वही shape भरनी होती है।</p>
+
+<p><strong>4. "पता नहीं" को allowed बनाओ।</strong> Prompt में साफ़ लिखो कि अगर context में जवाब नहीं है तो exactly "NOT_FOUND" लिखो। और product में उस state का UI बनाओ — "इस document में यह information नहीं मिली" एक अच्छा जवाब है, कमज़ोरी नहीं।</p>
+
+<p><strong>5. Verification layer.</strong> जवाब generate होने के बाद एक सस्ता check चलाओ — क्या numbers context में हैं, क्या citation valid है, क्या JSON schema pass हुआ। यह 100–200 ms का step बहुत सी गलतियाँ production तक पहुँचने से रोक देता है।</p>
+
+<p><strong>6. Human review.</strong> High-stakes काम में (legal, medical, financial advice) इंसान का review रखें। Model को draft बनाने दो, फ़ैसला इंसान करे। यह slow लगता है, पर एक गलत advice का खर्च उससे कई गुना होता है।</p>
+
+<h3>Prompt में क्या लिखना असर करता है</h3>
+
+<p>तीन छोटी lines बहुत फ़र्क़ करती हैं: "सिर्फ़ दिए गए context का इस्तेमाल करो", "हर factual claim के बाद source लिखो", और "अगर जवाब नहीं मिलता तो साफ़ लिखो कि नहीं मिलता"। इसके उल्टा, "बिल्कुल सही जवाब दो" या "guess मत करो" जैसे general निर्देश कम काम करते हैं, क्योंकि model के पास follow करने का कोई concrete rule नहीं होता।</p>
+
+<p>एक और practical बात — सवाल को छोटा करें। "Company की policy क्या है" बहुत बड़ा सवाल है; "maternity leave कितने दिन की है, 2026 policy के हिसाब से" छोटा और specific है। छोटे सवाल पर retrieval और जवाब दोनों बेहतर होते हैं।</p>
+
+<h2>Hallucination rate कैसे नापें</h2>
+
+<p>अगर आप इसे नाप नहीं रहे, तो आप सुधार भी नहीं रहे। सबसे simple तरीका: 50–100 असली सवालों का set बनाओ, हर सवाल का verified जवाब या source रखो, और हफ़्ते में एक बार model का output उससे compare करो। तीन number note करो।</p>
 
 <ul>
-<li><strong>Factual error rate:</strong> kitne jawabon me koi galat claim tha.</li>
-<li><strong>Unsupported claim rate:</strong> kitne claims ka source nahi mila (citation check se).</li>
-<li><strong>Abstention rate:</strong> kitni baar model ne “pata nahi” kaha. Yeh bahut kam ho to model zaroorat se zyada confident hai; bahut zyada ho to retrieval kamzor hai.</li>
+<li><strong>Factual error rate:</strong> कितने जवाबों में कोई गलत claim था।</li>
+<li><strong>Unsupported claim rate:</strong> कितने claims का source नहीं मिला (citation check से)।</li>
+<li><strong>Abstention rate:</strong> कितनी बार model ने "पता नहीं" कहा। यह बहुत कम हो तो model ज़रूरत से ज़्यादा confident है; बहुत ज़्यादा हो तो retrieval कमज़ोर है।</li>
 </ul>
 
-<p>In teenon ko saath dekhein. Sirf error rate girakar abstention badha dena sudhar nahi hai — model ne jawab dena hi chhod diya. Aur sirf abstention girakar error rate badha dena sabse kharab trade hai, kyunki product confident tarike se galat hone lagega.</p>
+<p>इन तीनों को साथ देखें। सिर्फ़ error rate गिराकर abstention बढ़ा देना सुधार नहीं है — model ने जवाब देना ही छोड़ दिया। और सिर्फ़ abstention गिराकर error rate बढ़ा देना सबसे खराब trade है, क्योंकि product confident तरीके से गलत होने लगेगा।</p>
 
-<p>Ek chhoti si baat: apne sawaal asli users se lo, team ke banaye hue “test cases” se nahi. Team ke sawaal saaf aur complete hote hain; users ke sawaal adhoore, Hinglish me, typo ke saath, aur context ke bina hote hain — aur wahin hallucination sabse zyada dikhti hai.</p>
+<p>एक छोटी सी बात: अपने सवाल असली users से लो, team के बनाए हुए "test cases" से नहीं। Team के सवाल साफ़ और complete होते हैं; users के सवाल अधूरे, Hinglish में, typo के साथ, और context के बिना होते हैं — और वहीं hallucination सबसे ज़्यादा दिखती है।</p>
 
-<h2>Business me kitni allowed hai</h2>
+<h2>Business में कितनी allowed है</h2>
 
-<p>Iska jawab use case se aata hai. Marketing copy me ek galat adjective ka nuksan kam hai. Legal citation, medical dosage, ya customer ke paise ka hisaab — yahan ek bhi galat jawab mehnga hai. Isliye pehle yeh likhein ki aapke use case me “acceptable error rate” kya hai, aur usi ke hisaab se guardrails chunein.</p>
+<p>इसका जवाब use case से आता है। Marketing copy में एक गलत adjective का नुकसान कम है। Legal citation, medical dosage, या customer के पैसे का हिसाब — यहाँ एक भी गलत जवाब महँगा है। इसलिए पहले यह लिखें कि आपके use case में "acceptable error rate" क्या है, और उसी के हिसाब से guardrails चुनें।</p>
 
-<p>Ek practical framework: teen category banao. <em>Low risk</em> — draft, idea, summary (human review ke saath). <em>Medium</em> — customer support answer (retrieval + citation + escalation). <em>High</em> — legal, medical, financial, HR decisions (insaan ka final review, model sirf research). Har category ke liye alag guardrail aur alag owner rakhein.</p>
+<p>एक practical framework: तीन category बनाओ। <em>Low risk</em> — draft, idea, summary (human review के साथ)। <em>Medium</em> — customer support answer (retrieval + citation + escalation)। <em>High</em> — legal, medical, financial, HR decisions (इंसान का final review, model सिर्फ़ research)। हर category के लिए अलग guardrail और अलग owner रखें।</p>
 
-<h2>Mera anubhav</h2>
+<h2>मेरा अनुभव</h2>
 
-<p>Ek client ke liye humne product documentation par chatbot banaya. Launch ke pehle demo perfect tha. Do hafte baad ek customer ne poocha, “kya yeh tool X ko support karta hai?” Model ne haan kaha, detail ke saath. Tool X support hi nahi karta tha — model ne product ke naam se milta-julta feature bana diya.</p>
+<p>एक client के लिए हमने product documentation पर chatbot बनाया। Launch से पहले demo perfect था। दो हफ़्ते बाद एक customer ने पूछा, "क्या यह tool X को support करता है?" Model ने हाँ कहा, detail के साथ। Tool X support ही नहीं करता था — model ने product के नाम से मिलता-जुलता feature बना दिया।</p>
 
-<p>Us din humne do cheezein badli. Pehli — retrieval ka threshold: agar top chunk ka score kam ho to jawab “nahi mila”. Doosri — har jawab ke saath source link dikhane lage. Dono chhote badlav the, par support tickets 60% gir gaye, kyunki log khud source dekh kar bharosa kar sakte the.</p>
+<p>उस दिन हमने दो चीज़ें बदलीं। पहली — retrieval का threshold: अगर top chunk का score कम हो तो जवाब "नहीं मिला"। दूसरी — हर जवाब के साथ source link दिखाने लगे। दोनों छोटे बदलाव थे, पर support tickets 60% गिर गए, क्योंकि लोग खुद source देखकर भरोसा कर सकते थे।</p>
 
-<p>Doosri sikh — “pata nahi” bolna model ko sikhana padta hai. Pehle humne prompt me likha tha “agar sure nahi ho to mat batao”. Model ne usse ignore kiya. Jab humne exact string “NOT_FOUND” define ki aur code me usse handle kiya, tab behaviour badla. Model ko concrete rule chahiye, general salah nahi.</p>
+<p>दूसरी सीख — "पता नहीं" बोलना model को सिखाना पड़ता है। पहले हमने prompt में लिखा था "अगर sure नहीं हो तो मत बताओ"। Model ने उसे ignore किया। जब हमने exact string "NOT_FOUND" define की और code में उसे handle किया, तब behaviour बदला। Model को concrete rule चाहिए, general सलाह नहीं।</p>
 
-<h2>Nateeja</h2>
+<h2>नतीजा</h2>
 
-<p>Hallucination model ka structural behaviour hai, bug nahi — kyunki woh plausible text generate karta hai, sach verify nahi. Iske paanch karan hain: next-token objective, compression, missing data, ambiguity aur sycophancy. Temperature se symptoms chhupte hain, problem nahi jaati. RAG, citation, structured output, “pata nahi” ka option, verification layer aur human review — in chhe se ise kaafi kam kiya ja sakta hai.</p>
+<p>Hallucination model का structural behaviour है, bug नहीं — क्योंकि वो plausible text generate करता है, सच verify नहीं। इसके पाँच कारण हैं: next-token objective, compression, missing data, ambiguity और sycophancy। Temperature से symptoms छुपते हैं, problem नहीं जाती। RAG, citation, structured output, "पता नहीं" का option, verification layer और human review — इन छह से इसे काफ़ी कम किया जा सकता है।</p>
 
-<p>Aur sabse zaroori — ise naapo. 50 sawaalon ka set, teen numbers (error, unsupported, abstention), aur hafte me ek baar review. Bina naape aap sirf andaaze par product bana rahe hain, aur AI product me andaaza sabse mehnga hota hai.</p>
+<p>और सबसे ज़रूरी — इसे नापो। 50 सवालों का set, तीन numbers (error, unsupported, abstention), और हफ़्ते में एक बार review। बिना नापे आप सिर्फ़ अंदाज़े पर product बना रहे हैं, और AI product में अंदाज़ा सबसे महँगा होता है।</p>
 
-<p>Aage padhein: <a href="/posts/embeddings-vector-search-hindi.html">embeddings aur vector search</a> — RAG ka pehla hissa; <a href="/posts/ai-model-evaluation-hindi.html">AI model evaluation</a> — hallucination ke saath baaki metrics kaise naapein; aur <a href="/posts/prompt-engineering-hindi-guide.html">prompt engineering</a> — concrete instructions kaise likhein.</p>
+<p>आगे पढ़ें: <a href="/posts/embeddings-vector-search-hindi.html">embeddings और vector search</a> — RAG का पहला हिस्सा; <a href="/posts/ai-model-evaluation-hindi.html">AI model evaluation</a> — hallucination के साथ बाकी metrics कैसे नापें; और <a href="/posts/prompt-engineering-hindi-guide.html">prompt engineering</a> — concrete instructions कैसे लिखें।</p>
 
 <h2>अक्सर पूछे जाने वाले सवाल</h2>
 
-<h3>Kya bade model me hallucination kam hoti hai?</h3>
+<h3>क्या बड़े model में hallucination कम होती है?</h3>
 
-<p>Aam taur par haan, par khatam nahi hoti. Bade model kam galtiyan karte hain, par galat hone par zyada confident lagte hain.</p>
+<p>आम तौर पर हाँ, पर ख़त्म नहीं होती। बड़े models कम गलतियाँ करते हैं, पर गलत होने पर ज़्यादा confident लगते हैं।</p>
 
-<h3>Temperature 0 karne se hallucination rukti hai?</h3>
+<h3>Temperature 0 करने से hallucination रुकती है?</h3>
 
-<p>Nahi. Woh output ko sthir karta hai — ek hi galat jawab baar-baar aata hai. Asli ilaaj retrieval aur verification hai.</p>
+<p>नहीं। वो output को स्थिर करता है — एक ही गलत जवाब बार-बार आता है। असली इलाज retrieval और verification है।</p>
 
-<h3>Kya RAG se hallucination zero ho jati hai?</h3>
+<h3>क्या RAG से hallucination zero हो जाती है?</h3>
 
-<p>Nahi, par bahut kam ho jati hai. Model context ko galat padh sakta hai ya context me na ho to bana sakta hai — isliye citation check zaroori hai.</p>
+<p>नहीं, पर बहुत कम हो जाती है। Model context को गलत पढ़ सकता है या context में न हो तो बना सकता है — इसलिए citation check ज़रूरी है।</p>
 
-<h3>Model ko “sach bolo” likhne se farq padta hai?</h3>
+<h3>Model को "सच बोलो" लिखने से फ़र्क़ पड़ता है?</h3>
 
-<p>Bahut kam. Concrete rule likhein — “sirf context se”, “source do”, “nahi mile to NOT_FOUND likho”.</p>
+<p>बहुत कम। Concrete rule लिखें — "सिर्फ़ context से", "source दो", "नहीं मिले तो NOT_FOUND लिखो"।</p>
 
-<h3>Hallucination detect karne ka sasta tarika kya hai?</h3>
+<h3>Hallucination detect करने का सस्ता तरीका क्या है?</h3>
 
-<p>Har claim ke liye citation maango aur code se check karo ki source asli hai. Jo claim cited nahi, use unflagged maano.</p>
+<p>हर claim के लिए citation माँगो और code से check करो कि source असली है। जो claim cited नहीं, उसे unflagged मानो।</p>
 
 <h2>स्रोत</h2>
 
