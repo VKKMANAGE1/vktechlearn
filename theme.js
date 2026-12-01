@@ -44,7 +44,7 @@
         try { localStorage.setItem(KEY, next); } catch (e) { /* storage blocked */ }
         apply(next);
       });
-      var host = document.querySelector(".post-head .wrap") || document.querySelector("header .wrap") || document.body;
+      var host = document.querySelector(".post-head .wrap") || document.querySelector(".topbar") || document.querySelector("header .wrap") || document.body;
       host.appendChild(button);
     }
     apply(root.getAttribute("data-theme") === "day" ? "day" : theme());
