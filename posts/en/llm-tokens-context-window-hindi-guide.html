@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM Tokens and Context Window: A Complete Practical Guide — VK Tech Learn</title>
+<meta name="description" content="Tokens and context window explained: how text splits into tokens, why Hindi costs more, when a big window hurts, and six ways to cut cost and mistakes.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="LLM Tokens and Context Window: A Complete Practical Guide">
+<meta property="og:description" content="Tokens and context window explained: how text splits into tokens, why Hindi costs more, when a big window hurts, and six ways to cut cost and mistakes.">
+<meta property="og:url" content="https://vktechlearn.site/posts/en/llm-tokens-context-window-hindi-guide.html">
+<meta property="og:locale" content="en_IN">
+<link rel="canonical" href="https://vktechlearn.site/posts/en/llm-tokens-context-window-hindi-guide.html">
+<link rel="alternate" hreflang="hi" href="https://vktechlearn.site/posts/llm-tokens-context-window-hindi-guide.html">
+<meta property="og:locale:alternate" content="hi_IN">
+<!--seo:start-->
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#05070d">
+<meta name="keywords" content="LLM, AI, Prompt Engineering">
+<meta property="og:site_name" content="VK Tech Learn">
+<meta property="og:locale" content="hi_IN">
+<meta property="og:image" content="https://vktechlearn.site/img/posts/llm-tokens-context-window-hindi.jpg">
+<meta property="og:image:alt" content="LLM Tokens and Context Window: A Complete Practical Guide">
+<meta property="article:published_time" content="2026-11-25T12:40:00+05:30">
+<meta property="article:modified_time" content="2026-11-25T12:40:00+05:30">
+<meta property="article:author" content="Vïnâý Kúshwâhå">
+<meta property="article:section" content="LLM">
+<meta property="article:tag" content="LLM">
+<meta property="article:tag" content="AI">
+<meta property="article:tag" content="Prompt Engineering">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LLM Tokens and Context Window: A Complete Practical Guide">
+<meta name="twitter:description" content="Tokens and context window explained: how text splits into tokens, why Hindi costs more, when a big window hurts, and six ways to cut cost and mistakes.">
+<meta name="twitter:image" content="https://vktechlearn.site/img/posts/llm-tokens-context-window-hindi.jpg">
+<meta name="twitter:image:alt" content="LLM Tokens and Context Window: A Complete Practical Guide">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"LLM Tokens and Context Window: A Complete Practical Guide","description":"Tokens and context window explained: how text splits into tokens, why Hindi costs more, when a big window hurts, and six ways to cut cost and mistakes.","inLanguage":"hi","mainEntityOfPage":{"@type":"WebPage","@id":"https://vktechlearn.site/posts/en/llm-tokens-context-window-hindi-guide.html"},"author":{"@type":"Person","name":"Vïnâý Kúshwâhå","url":"https://vktechlearn.site/about.html"},"publisher":{"@type":"Organization","name":"VK Tech Learn","url":"https://vktechlearn.site/","logo":{"@type":"ImageObject","url":"https://vktechlearn.site/img/posts/publisher-logo.png"}},"url":"https://vktechlearn.site/posts/en/llm-tokens-context-window-hindi-guide.html","image":[{"@type":"ImageObject","url":"https://vktechlearn.site/img/posts/llm-tokens-context-window-hindi.jpg"}],"thumbnailUrl":"https://vktechlearn.site/img/posts/llm-tokens-context-window-hindi.jpg","datePublished":"2026-11-25T12:40:00+05:30","dateModified":"2026-11-25T12:40:00+05:30","articleSection":"LLM","keywords":"LLM, AI, Prompt Engineering"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://vktechlearn.site/"},{"@type":"ListItem","position":2,"name":"LLM Tokens and Context Window: A Complete Practical Guide","item":"https://vktechlearn.site/posts/en/llm-tokens-context-window-hindi-guide.html"}]}]}</script>
+<!--seo:end-->
+<link rel="icon" type="image/png" href="../../img/favicon.png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Mukta:wght@400;500;600;700&family=Sora:wght@600;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../post.min.css">
+<link rel="stylesheet" href="../../theme.css">
+<script src="../../theme.js"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6586397768938605"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="post-head">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><img class="brand-mark" src="../../img/logo.png" alt="" width="116" height="40" aria-hidden="true" decoding="async" /><span class="brand-name brand-glitch" data-text="VK TECH LEARN">VK <span>TECH</span> LEARN</span></a>
+    <div class="post-actions">
+      <a class="lang-switch" href="../llm-tokens-context-window-hindi-guide.html" hreflang="hi" lang="hi">हिंदी में पढ़ें</a>
+      <a class="back" href="../../index.html#latest">&larr; All posts</a>
+    </div>
+  </div>
+</header>
+<main class="post">
+  <div class="wrap">
+    <div class="meta">
+      <span class="tag">LLM</span><span class="tag">AI</span>
+      <time datetime="2026-11-25T12:40:00+05:30">25 November 2026</time>
+      <span class="author" style="color: var(--muted); font-size: .78rem;">by Vïnâý Kúshwâhå</span>
+    </div>
+    <h1 class="post-title">LLM Tokens and Context Window: A Complete Practical Guide</h1>
+        <figure class="post-hero">
+      <img src="../../img/posts/llm-tokens-context-window-hindi.jpg" alt="LLM Tokens and Context Window: A Complete Practical Guide" width="1392" height="752" loading="eager" decoding="async" fetchpriority="high">
+      <figcaption>The model reads tokens, not words — and its desk has limited room</figcaption>
+    </figure>
+    <article class="post-body">
+      <p>Of all the things that shape how ChatGPT, Claude or Gemini behaves, the two that matter most and get understood least are <strong>tokens</strong> and the <strong>context window</strong>. Paste a long document and the answer stops halfway. Keep a long chat history and the bill climbs. Send the same prompt twice and the result shifts. All three problems have one root: the model reads text as tokens, not words, and it has a hard ceiling.</p>
+
+      <p>This guide explains how a token is built, what a context window really means, why Hindi and other non-Latin scripts cost more tokens, the hidden downside of huge windows, and the concrete habits that cut both cost and mistakes. Once this is clear, your prompt design, document sizing and model choice all get smarter.</p>
+
+      <p><strong>Short answer:</strong> a token is a small piece of text — on average about three quarters of an English word. The context window is the total number of tokens the model can look at in one go: your prompt, the earlier conversation, any attached documents, and its own reply, all counted together. When the window fills, older material gets dropped, which is why a bigger window is not automatically better for every job.</p>
+
+      <h2>What a token is and how text splits</h2>
+
+      <p>The model does not read letters or words. It breaks text into subword pieces called tokens. Each token has a number, and the model predicts the next token from the sequence of numbers it was given. "playing" might become "play" + "ing"; "unbelievable" might become "un" + "believ" + "able". In ordinary English, one token is roughly four characters, or about 0.75 of a word.</p>
+
+      <p>That small fact matters in three places. Cost: every API call is billed in tokens. Limits: the window is measured in tokens, not words. Quality: text chopped into very small pieces is harder for the model to follow, because the meaning gets fragmented.</p>
+
+      <h3>Why tokens cost more in Hindi and other Indic scripts</h3>
+
+      <p>Most tokenizers were trained mostly on English and Latin script. Devanagari letters often do not form whole tokens — one word can split into three to six pieces. The direct consequence: the same information written in Hindi can take 1.5 to 2.5 times as many tokens. A 2,000-word article might be 2,700 tokens in English and around 5,000 in Hindi.</p>
+
+      <p>You see the effect in two places — the API bill rises, and the context window fills sooner. If you process long Hindi documents, do not rely on an English estimate when sizing the window; count for real. This is also why a Hindi user sometimes gets a shorter answer than an English user on the same plan: the reply budget is being eaten by the input.</p>
+
+      <h2>What a context window is</h2>
+
+      <p>The context window is the maximum number of tokens the model can "see" at once. Everything counts: the system prompt, your question, previous messages, any attached document, tool results, and the model's own answer. It is not memory — it is a desk with limited space. Paper that is not on the desk cannot be read.</p>
+
+      <p>Today's models range from about 8,000 tokens to over a million. Do not be impressed by the number alone. Using the whole window and using the window <em>well</em> are different skills, and the second one is what actually improves answers.</p>
+
+      <h3>Input and output tokens are priced separately</h3>
+
+      <p>Every API counts two kinds of tokens: input (what you send) and output (what the model writes). They are priced differently, and output is typically three to five times more expensive. So "keep the answer short" is not just a style instruction, it is a budget instruction. And when you send a long document, that same document goes back into the input with every new question — unless you use caching.</p>
+
+      <h3>What actually happens when the window fills</h3>
+
+      <p>Two different situations get confused, and mixing them causes bad debugging. <strong>First</strong> — if your input alone is larger than the window, the API returns a clear error; some tools quietly trim the start or the end, which is why an answer can look truncated with no error at all. <strong>Second</strong> — in a long conversation, when space runs short, the app drops older messages. That is why after thirty messages the model forgets what you said at the beginning. It is not a model fault; it is the budget.</p>
+
+      <h2>Counting tokens: where the budget goes</h2>
+
+      <table>
+        <thead>
+          <tr><th>Item</th><th>Approximate tokens</th><th>Note</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>One page of English text</td><td>500–600</td><td>About 400 words</td></tr>
+          <tr><td>One page of Hindi text</td><td>900–1,300</td><td>Devanagari splits into smaller pieces</td></tr>
+          <tr><td>Ten-page PDF with tables</td><td>8,000–15,000</td><td>Tables and headers eat a lot of tokens</td></tr>
+          <tr><td>One hour of transcript</td><td>10,000–14,000</td><td>Speech repeats itself</td></tr>
+          <tr><td>A 500-line code file</td><td>6,000–10,000</td><td>Indentation and symbols are costly</td></tr>
+        </tbody>
+      </table>
+
+      <p>These are estimates, not rules. For real numbers use the provider's own counter — OpenAI's tokenizer page, Anthropic's token counting endpoint, or Gemini's countTokens call. Two minutes of checking can save months of billing surprises.</p>
+
+      <h2>A bigger context window is not always better</h2>
+
+      <p>This is the part worth remembering. A large window does not mean the model holds every corner of it equally well. Research keeps finding the same pattern: information placed in the middle of a long context is recalled less reliably than what sits at the start or the end. The effect is known as "lost in the middle".</p>
+
+      <p>The practical version: putting in ten of the most relevant pages beats putting in a hundred. That is exactly why retrieval methods are still used even though windows are huge — they find the right material and hand it over, instead of dumping the pile.</p>
+
+      <p>The second angle is cost and speed. Twice the tokens means roughly twice the bill and a slower reply. When you send fifty pages with every question, you are buying the same fifty pages again each time, and paying for the latency too.</p>
+
+      <h2>Six concrete ways to save tokens</h2>
+
+      <h3>1. Write a clean, short prompt</h3>
+
+      <p>The real instructions usually fit in five lines. A twenty-line preamble about how experienced and diligent the assistant is does not improve output, it only raises the bill. Keep the role, the task, the constraints and the format, and delete the flattery.</p>
+
+      <h3>2. Use prompt caching</h3>
+
+      <p>If you send the same long document or system prompt repeatedly, caching means that part is not billed at full price again. For question-answering over a big document, this is the single cheapest optimisation available.</p>
+
+      <h3>3. Fix the answer length</h3>
+
+      <p>"Three bullets, twenty words each" can halve output tokens. Long answers hurt most because output is the expensive side, and they also invite padding that nobody reads.</p>
+
+      <h3>4. Chunk your documents</h3>
+
+      <p>Do not send the whole eighty-page manual with every question. Retrieve the two or three sections that match and send those. Cost falls and accuracy usually rises, because the model is not hunting through irrelevant text.</p>
+
+      <h3>5. Summarise the history</h3>
+
+      <p>Instead of twenty messages, send a five-line summary of them. The facts that matter survive and the window keeps its room. Do this on a schedule — every ten turns, for example — rather than only when the window is about to overflow.</p>
+
+      <h3>6. Match the model to the job</h3>
+
+      <p>Not every task needs the largest model. Classification, extraction and short answers run faster and cheaper on a small model. Keep the big model for complex planning and long reasoning chains, where the extra capability actually shows.</p>
+
+      <h2>How much window for which job</h2>
+
+      <p>A rough rule I use: short question-answering and classification fit comfortably in 8K. A support bot that must read policy and order history wants 32K to 64K. Whole codebases and long research need 128K and above, and there retrieval should still do the selecting. And if the job is literally "read all three hundred pages", ask first whether all of them are needed, or whether fifteen would answer the question.</p>
+
+      <h2>Five common mistakes</h2>
+
+      <h3>1. Treating words as tokens</h3>
+
+      <p>"1,000 words" and "1,000 tokens" are not the same thing. In Hindi the gap can double, and in code it can go the other way.</p>
+
+      <h3>2. Resending the whole chat history</h3>
+
+      <p>Every new question carries all the earlier text again. After fifty messages you are effectively paying fifty times for the same opening. Summarise or trim.</p>
+
+      <h3>3. Filling the window because it is there</h3>
+
+      <p>Space does not have to be used. More context often produces a reply that pays less attention to the part that mattered.</p>
+
+      <h3>4. Using English estimates on Hindi documents</h3>
+
+      <p>Applying an English token estimate to Devanagari fills the window halfway through and the answer gets cut. Count the actual text.</p>
+
+      <h3>5. Forgetting the output limit</h3>
+
+      <p>Many models have a large input window but a separate, smaller output cap. Long articles can stop mid-sentence — that is a token limit, not a mood swing. Plan long writing as several passes.</p>
+
+      <h2>Counting tokens in your own workflow</h2>
+
+      <p>If you are building a tool, the right way to handle token budgets is to measure, not estimate. This is the process I repeat on every project:</p>
+
+      <ol>
+        <li><strong>Collect real input:</strong> twenty to thirty actual questions and the documents users really paste. Made-up examples give the wrong arithmetic.</li>
+        <li><strong>Run the provider's counter:</strong> OpenAI's tokenizer, Anthropic's count_tokens or Gemini's countTokens — whichever matches your model. Measure both input and output for each request.</li>
+        <li><strong>Build a table:</strong> smallest, average and largest case, with token counts and the cost in rupees for each.</li>
+        <li><strong>Set hard limits:</strong> for example "input never above 6,000 tokens" and "output 500 tokens". When the limit is crossed, the code should chunk or summarise, never silently cut.</li>
+        <li><strong>Reconcile with the bill weekly:</strong> compare what you predicted with what was charged. This check catches mistakes faster than anything else.</li>
+      </ol>
+
+      <p>One small habit pays for itself: log the token count with every request. When a user reports a half-finished answer, the log tells you immediately whether the input was near the window or the output hit its cap. Without that log you are guessing.</p>
+
+      <p>Second thing — do not run Hindi and English on the same limit. If your product serves both, keep two budgets, or Hindi users will get shorter answers and cut documents. This shows up in support tickets more than anywhere else, and it looks like a model problem when it is really a counting problem.</p>
+
+      <h2>My experience</h2>
+
+      <p>When I first started counting tokens, the biggest shock was that my "small" system prompt was already 700 tokens — 700 tokens of scene-setting on every single question. Cutting it to about 180 did not hurt quality at all, and it took the bill down by more than half. The second discovery: working on Hindi notes took roughly 1.8 times the space my English estimate suggested. Since then every pipeline I build counts for real.</p>
+
+      <p>If you are building a RAG system or an agent, this understanding shapes the design directly. How many chunks to send, how much history to keep, when to summarise — these are all token questions. The <a href="/posts/rag-vs-fine-tuning-kaunsa-chune-hindi.html">RAG vs fine-tuning guide</a> and the <a href="/posts/ai-agents-kya-hain-hindi-guide.html">guide to AI agents</a> go into those choices in more detail.</p>
+
+      <h2>Conclusion</h2>
+
+      <p>Tokens are the model's language and the context window is its desk. Without understanding both, long documents, long conversations and large bills all arrive as surprises. A short clean prompt, chunks chosen by need, summaries instead of full history, and caching — those four habits cut most people's spend in half, and the answers get better at the same time.</p>
+
+      <h2>Frequently asked questions</h2>
+
+      <h3>How many words are in one token?</h3>
+
+      <p>About 0.75 words in English. In Hindi it can be less than half that, so always count the actual text.</p>
+
+      <h3>Do bigger context windows give better answers?</h3>
+
+      <p>Not always. Information in the middle of a very long context is recalled less reliably, and both cost and latency get worse.</p>
+
+      <h3>How much chat history should I keep?</h3>
+
+      <p>For ordinary conversation, ten to fifteen messages plus a summary is plenty. Keep the rest in a database and bring it back when needed.</p>
+
+      <h3>What is the easiest way to cut tokens?</h3>
+
+      <p>Shorten the system prompt and stop resending the whole document with every question — use caching or retrieval instead.</p>
+
+      <h3>Is the tokenizer the same across models?</h3>
+
+      <p>No. Every provider splits text differently, so counts from one model do not transfer directly to another.</p>
+
+      <h2>Sources</h2>
+
+      <ul>
+        <li><a href="https://platform.openai.com/tokenizer" rel="nofollow noopener" target="_blank">OpenAI — Tokenizer tool</a></li>
+        <li><a href="https://docs.anthropic.com/en/docs/build-with-claude/token-counting" rel="nofollow noopener" target="_blank">Anthropic — Token counting</a></li>
+      </ul>
+    </article>
+    <div class="post-foot">
+      <a href="../../index.html#latest">&larr; Back to all posts</a>
+    </div>
+  </div>
+</main>
+<footer class="site-foot">
+  <div class="wrap">&copy; 2026 VK Tech Learn &middot; All rights reserved &middot; <a href="../../index.html">vktechlearn</a></div>
+</footer>
+</body>
+</html>

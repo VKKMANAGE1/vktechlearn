@@ -1,0 +1,11 @@
+{
+  "slug": "llm-tokens-context-window-hindi-guide",
+  "title": "LLM Tokens and Context Window: A Complete Practical Guide",
+  "description": "Tokens and context window explained: how text splits into tokens, why Hindi costs more, when a big window hurts, and six ways to cut cost and mistakes.",
+  "published": "2026-11-25T12:40:00+05:30",
+  "labels": ["LLM", "AI", "Prompt Engineering"],
+  "hero": "img/posts/llm-tokens-context-window-hindi.jpg",
+  "hero_width": 1392,
+  "hero_height": 752,
+  "hero_caption": "The model reads tokens, not words — and its desk has limited room"
+}

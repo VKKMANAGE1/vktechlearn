@@ -1,0 +1,184 @@
+<p>Every company that wants its own AI assistant eventually lands on the same question: should we <strong>fine-tune</strong> the model on our data, or build a <strong>RAG</strong> system that looks documents up before answering? Neither answer is wrong. The decision depends on whether you need to teach the model a new <em>skill</em> or hand it new <em>information</em>. Getting that one distinction right saves months, because most teams start with the wrong tool and discover three months later that the problem was different.</p>
+
+<p>In this guide I will open up both approaches the way they behave on real work — the pipeline, the cost, the data preparation, the team you need, and the situations where one clearly beats the other. I will also show how the two run together, and the five mistakes I have watched teams repeat.</p>
+
+<p><strong>Short answer:</strong> if the answer lives in your documents, policies, price list or any information that changes, choose RAG, because you never have to push new data back into the model. If you need a particular style, format, tone or kind of output that the base model will not produce on its own, choose fine-tuning. Most production systems end up running both: fine-tuning fixes the behaviour, RAG supplies the current facts.</p>
+
+<h2>What RAG is and how it works</h2>
+
+<p>RAG stands for Retrieval-Augmented Generation. Plain meaning: before the model writes an answer, the relevant pieces of your own data are looked up and handed to it. The model does not memorise new facts; it only writes from the information it was given at that moment. This is why a RAG assistant tends to quote the exact paragraph from your policy instead of saying "I don't know".</p>
+
+<p>The biggest advantage is that the model weights never change. A new price list arrives? Add the document to the vector store. An old policy is retired? Delete its entry. The model stays the same; the knowledge moves around it.</p>
+
+<h3>The four steps of a RAG pipeline</h3>
+
+<p>Every RAG system, whether it is a weekend prototype or an enterprise search layer, passes through the same four stages:</p>
+
+<ol>
+  <li><strong>Ingest:</strong> text is pulled out of each source — PDF, DOCX, web page, database row. Most of the mess lives here: scanned PDFs, broken tables, header and footer noise.</li>
+  <li><strong>Chunk:</strong> long text is cut into pieces of roughly 300–800 tokens. Too small and the context falls apart; too large and the search becomes blurry.</li>
+  <li><strong>Embed and index:</strong> each chunk is turned into a list of numbers by an embedding model and stored in a vector database such as pgvector, Qdrant, Pinecone or Weaviate.</li>
+  <li><strong>Retrieve and generate:</strong> the question is embedded, the five to ten closest chunks come back, and they go into the prompt with an instruction to answer only from them and cite the source.</li>
+</ol>
+
+<p>One detail worth internalising early: the quality of the answer is decided in step two more often than in step four. When a RAG bot gives a wrong answer, the model was usually working correctly and the retrieval brought the wrong page.</p>
+
+<h3>When RAG is the best fit</h3>
+
+<p>When the information keeps changing — support articles, product catalogues, HR policy, legal clauses, internal wiki, pricing that moves every month. When every answer must show its source, because an audit will ask "where is this written?". And when you have very little data: a few hundred documents are enough to build a useful assistant, while fine-tuning wants thousands of clean examples.</p>
+
+<h2>What fine-tuning is and when you need it</h2>
+
+<p>Fine-tuning trains the model a little further on your own examples, adjusting its weights. The general knowledge stays; the behaviour shifts. It starts writing in your format, picks up your vocabulary, and gives shorter, tighter answers. This is not a way to teach new knowledge — it is a way to change <em>how</em> the model writes.</p>
+
+<p>An example: an insurance company wants every claim note to come out in one fixed template — incident, loss, documents, recommendation — and in formal language. Written into the prompt, that structure comes out slightly different every time. After fine-tuning on 2,000 good examples, the model repeats the shape on its own, and the prompt shrinks.</p>
+
+<h3>The three real forms of fine-tuning</h3>
+
+<p>The market uses "fine-tuning" for three different things, and mixing them up gets expensive:</p>
+
+<ul>
+  <li><strong>Full fine-tuning:</strong> every weight in the model is updated. Maximum control, maximum GPU cost and maximum risk. Only practical for small models, up to about 7B parameters.</li>
+  <li><strong>LoRA / QLoRA:</strong> small adapter layers are trained alongside the frozen model. It fits on a single consumer GPU, and adapters can be kept separately, so one base model can serve several behaviours.</li>
+  <li><strong>Instruction / preference tuning:</strong> the model learns from question-and-answer pairs what a good reply looks like. Support bots, copywriters and code assistants all use this shape.</li>
+</ul>
+
+<p>The second form is the right starting point for most teams. A full fine-tune of a large model is a research project; a LoRA run on a few thousand examples is a week of work and reversible if it does not help.</p>
+
+<h2>RAG vs fine-tuning: the real difference at a glance</h2>
+
+<p>This is the table I show any team at the start. Read it and you can make about 80% of the decision.</p>
+
+<table>
+  <thead>
+    <tr><th>Aspect</th><th>RAG</th><th>Fine-tuning</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>What it solves</td><td>Information and freshness</td><td>Behaviour, style, format</td></tr>
+    <tr><td>Data required</td><td>A few hundred documents will do</td><td>1,000–10,000 clean examples</td></tr>
+    <tr><td>Speed of updates</td><td>Minutes — just re-index</td><td>Hours to days — a new training run</td></tr>
+    <tr><td>Cost</td><td>Embeddings + vector DB + larger prompts</td><td>GPU or API training + a new model version</td></tr>
+    <tr><td>Showing sources</td><td>Easy, on every answer</td><td>Hard — the model speaks from memory</td></tr>
+    <tr><td>Risk of wrong facts</td><td>Lower, but rises with bad retrieval</td><td>Higher, because the model fills gaps itself</td></tr>
+    <tr><td>Rollback</td><td>Instant — swap the index</td><td>Needs a new model version</td></tr>
+  </tbody>
+</table>
+
+<p>Notice that the table separates "information" from "behaviour". That is the whole game. When someone says "teach the model about our company", the real question is whether they want facts or a writing style.</p>
+
+<h2>When to choose RAG: four clear situations</h2>
+
+<h3>1. The information changes every week</h3>
+
+<p>Pricing, offers, stock, delivery windows, new policy — fine-tuning is useless for these. Train today and tomorrow the price moves, while the model keeps quoting the old number. In RAG, indexing the new document updates the answer immediately.</p>
+
+<h3>2. Every answer needs proof</h3>
+
+<p>Legal, finance, medical and customer support all need "which document did this come from". RAG can return the chunk and the page number with each answer. A fine-tuned model cannot say where it read something, because it never read it — it remembered it.</p>
+
+<h3>3. The data is sensitive and training is expensive</h3>
+
+<p>If you have 50,000 documents but no budget to write a clean question-and-answer pair for each one, RAG is the practical route. Preparing fine-tuning data usually costs about three times more than the training run itself, because someone has to read, clean and label.</p>
+
+<h3>4. You need to go live quickly</h3>
+
+<p>A decent RAG prototype can stand up in a week: documents, chunking, embeddings, a search endpoint and a prompt. Fine-tuning needs data collection, cleaning, an evaluation set, training and regression testing — easily a month or two before anyone sees value.</p>
+
+<h2>When to choose fine-tuning</h2>
+
+<p>Three situations where RAG will not get you there, however hard you try. <strong>First</strong> — the output shape is strict: every answer must be exactly that JSON schema or exactly that six-line format, with no extra sentence. A prompt hits it nine times out of ten, not ten. <strong>Second</strong> — the domain language is specialised: medical coding, legal drafting, or an industry vocabulary where a general model keeps slipping into an outside tone. <strong>Third</strong> — you need lower latency and lower cost: a small fine-tuned model can be cheaper and faster than a general model carrying a huge prompt, because it no longer has to read long context every time.</p>
+
+<p>There is a fourth reason that gets mentioned less: consistency. When a thousand answers to the same kind of question must look alike — product descriptions, for instance — fine-tuning fixes the style. RAG keeps the information stable, not the voice.</p>
+
+<h2>How to run both together</h2>
+
+<p>This is what production actually looks like. One example: an e-commerce support bot that was first fine-tuned so every reply is short, polite and in a fixed format, and that also uses RAG to fetch order status, the return policy and current offers. Behaviour from the model, facts from retrieval.</p>
+
+<p>Build it in this order:</p>
+
+<ol>
+  <li>Start with RAG, because it tells you which information the model needs and what users actually ask.</li>
+  <li>Log the real questions and answers. That log becomes your fine-tuning dataset later.</li>
+  <li>Where the answer is right but the format is wrong, that is a fine-tuning case — not an information case.</li>
+  <li>Run a small LoRA experiment on 500–1,000 examples. Do the full run only when it shows a clear gain.</li>
+  <li>Keep two separate evaluations: retrieval accuracy and answer quality. Measure them apart, or a fix in one will hide a break in the other.</li>
+</ol>
+
+<h2>Cost and team: where the money goes</h2>
+
+<table>
+  <thead>
+    <tr><th>Cost bucket</th><th>RAG</th><th>Fine-tuning</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Initial setup</td><td>1–2 weeks, one developer</td><td>4–12 weeks, data plus ML</td></tr>
+    <tr><td>Running cost</td><td>Embeddings plus a larger prompt per question</td><td>One-off training plus smaller prompts</td></tr>
+    <tr><td>Maintenance</td><td>Index updates, chunk quality</td><td>Model versions, drift, retraining</td></tr>
+    <tr><td>Main risk</td><td>A wrong chunk produces a wrong answer</td><td>Stale knowledge, confident hallucination</td></tr>
+  </tbody>
+</table>
+
+<p>For a small team the RAG arithmetic is simple: fewer people, less money, faster results. Where GPUs and an ML engineer already exist, the fine-tuning road is open. Where they do not, hiring for it before you have proven the use case is how projects stall.</p>
+
+<h2>Five common mistakes</h2>
+
+<h3>1. Treating fine-tuning as a knowledge store</h3>
+
+<p>This is the expensive one. A team assumes that training on 5,000 documents will make the model remember them. What actually happens is that the model grasps the facts vaguely and then states them with total confidence. Retrieval for information, training for behaviour — keep the line clear.</p>
+
+<h3>2. Ignoring chunking</h3>
+
+<p>About 70% of RAG quality sits in chunking. Cutting every 500 characters is the most common error, because the relationship between a heading, its table and its paragraph breaks. Split by structure instead: keep the heading with its text, keep tables whole.</p>
+
+<h3>3. Never building an evaluation set</h3>
+
+<p>Without 50–100 real questions with known answers, you will never know whether a change improved or damaged the system. Run that same set before every tweak; it is the only thing standing between you and tuning by vibes.</p>
+
+<h3>4. Rewriting the prompt before checking retrieval</h3>
+
+<p>When an answer is wrong, first look at whether the right chunk was retrieved. In most cases the model is doing its job and the search brought back the wrong document. Fixing that is cheaper than another month of prompt work.</p>
+
+<h3>5. Freezing a fine-tuned model</h3>
+
+<p>The world moves and the model goes stale. The day a new policy lands, a fine-tuned model starts saying the wrong thing. Always keep a retrieval layer next to the behaviour model, so facts can be corrected without a training run.</p>
+
+<h2>My experience: RAG first, then think</h2>
+
+<p>When someone asks me to "train a model on our data", I ask two questions first: which facts should the answers contain, and do those facts change? If the answer to the second is yes, the conversation ends at RAG. The next question is whether the output format must be identical every time; if yes, behaviour comes into it and fine-tuning earns a place.</p>
+
+<p>One small lesson I keep relearning: the biggest benefit of a RAG system is not cost, it is <em>trust</em>. When the user can see the source, they catch a wrong answer themselves and do not lose faith in the product. A fine-tuned model often writes more smoothly, but when it is wrong it is much harder to catch.</p>
+
+<p>If you are planning to run the model on your own servers, read the <a href="/posts/private-llm-enterprise-self-host-guide.html">private LLM self-hosting guide</a> first — GPU, security and cost are worked through there in detail. And before starting at all, use the <a href="/posts/ai-readiness-assessment-checklist-25-points.html">25-point AI readiness checklist</a> to see whether your data and team are actually ready. For the retrieval half, the <a href="/posts/embeddings-vector-search-hindi.html">embeddings and vector search guide</a> explains how the lookup layer is built.</p>
+
+<h2>Conclusion</h2>
+
+<p>RAG and fine-tuning are not competitors; they are different tools. RAG gives the model your information, fine-tuning teaches it your voice. The first can ship in a week and updates the moment knowledge changes; the second takes months but locks in format and behaviour. Unless there is a clear reason to change behaviour, start with RAG — it is the cheaper, lower-risk and more trustworthy road.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Can RAG teach a model a new language?</h3>
+
+<p>No. RAG only supplies information. A new language or a new writing style is behaviour, and that needs fine-tuning.</p>
+
+<h3>Does fine-tuning reduce hallucination?</h3>
+
+<p>Often not, and sometimes it makes it worse. A fine-tuned model speaks with more confidence, so a wrong answer sounds settled. Retrieval plus source citation is the reliable fix.</p>
+
+<h3>How many documents does RAG need?</h3>
+
+<p>A few hundred good ones are enough to start. What matters is that they are clean and cover the questions, not that there are many.</p>
+
+<h3>What is the difference between LoRA and fine-tuning?</h3>
+
+<p>LoRA is a cheaper form of fine-tuning: small adapter layers are trained instead of the whole model. Results are close, while cost and GPU requirements are far lower.</p>
+
+<h3>Can I use both at the same time?</h3>
+
+<p>Yes, and large systems usually do. Fine-tune to fix the answer format, then use RAG to fill it with current information.</p>
+
+<h2>Sources</h2>
+
+<ul>
+  <li><a href="https://arxiv.org/abs/2005.11401" rel="nofollow noopener" target="_blank">arXiv — Retrieval-Augmented Generation (original paper)</a></li>
+  <li><a href="https://platform.openai.com/docs/guides/fine-tuning" rel="nofollow noopener" target="_blank">OpenAI — Fine-tuning guide</a></li>
+</ul>

@@ -1,0 +1,11 @@
+{
+  "slug": "rag-vs-fine-tuning-kaunsa-chune-hindi",
+  "title": "RAG vs Fine-Tuning: Which One Should Your AI Use in 2026?",
+  "description": "RAG or fine-tuning for your own AI assistant? Compare data needs, cost, update speed and risk, see when each wins, and how to combine both in production.",
+  "published": "2026-11-25T11:30:00+05:30",
+  "labels": ["AI", "LLM", "RAG"],
+  "hero": "img/posts/rag-vs-fine-tuning-kaunsa-chune-hindi.jpg",
+  "hero_width": 1392,
+  "hero_height": 752,
+  "hero_caption": "RAG supplies information, fine-tuning teaches behaviour — they belong in different places"
+}
