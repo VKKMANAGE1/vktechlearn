@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Embeddings and Vector Search: A Practical Guide for RAG — VK Tech Learn</title>
+<meta name="description" content="Embeddings and vector search from scratch: how meaning becomes vectors, cosine versus dot product, HNSW, chunking, hybrid search and the mistakes to avoid.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Embeddings and Vector Search: A Practical Guide for RAG">
+<meta property="og:description" content="Embeddings and vector search from scratch: how meaning becomes vectors, cosine versus dot product, HNSW, chunking, hybrid search and the mistakes to avoid.">
+<meta property="og:url" content="https://vktechlearn.site/posts/en/embeddings-vector-search-hindi.html">
+<meta property="og:locale" content="en_IN">
+<link rel="canonical" href="https://vktechlearn.site/posts/en/embeddings-vector-search-hindi.html">
+<link rel="alternate" hreflang="hi" href="https://vktechlearn.site/posts/embeddings-vector-search-hindi.html">
+<meta property="og:locale:alternate" content="hi_IN">
+<!--seo:start-->
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#05070d">
+<meta name="keywords" content="AI, Embeddings, RAG">
+<meta property="og:site_name" content="VK Tech Learn">
+<meta property="og:locale" content="hi_IN">
+<meta property="og:image" content="https://vktechlearn.site/img/posts/embedding-hero-hindi.jpg">
+<meta property="og:image:alt" content="Embeddings and Vector Search: A Practical Guide for RAG">
+<meta property="article:published_time" content="2026-11-27T21:20:00+05:30">
+<meta property="article:modified_time" content="2026-11-27T21:20:00+05:30">
+<meta property="article:author" content="Vïnâý Kúshwâhå">
+<meta property="article:section" content="AI">
+<meta property="article:tag" content="AI">
+<meta property="article:tag" content="Embeddings">
+<meta property="article:tag" content="RAG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Embeddings and Vector Search: A Practical Guide for RAG">
+<meta name="twitter:description" content="Embeddings and vector search from scratch: how meaning becomes vectors, cosine versus dot product, HNSW, chunking, hybrid search and the mistakes to avoid.">
+<meta name="twitter:image" content="https://vktechlearn.site/img/posts/embedding-hero-hindi.jpg">
+<meta name="twitter:image:alt" content="Embeddings and Vector Search: A Practical Guide for RAG">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Embeddings and Vector Search: A Practical Guide for RAG","description":"Embeddings and vector search from scratch: how meaning becomes vectors, cosine versus dot product, HNSW, chunking, hybrid search and the mistakes to avoid.","inLanguage":"hi","mainEntityOfPage":{"@type":"WebPage","@id":"https://vktechlearn.site/posts/en/embeddings-vector-search-hindi.html"},"author":{"@type":"Person","name":"Vïnâý Kúshwâhå","url":"https://vktechlearn.site/about.html"},"publisher":{"@type":"Organization","name":"VK Tech Learn","url":"https://vktechlearn.site/","logo":{"@type":"ImageObject","url":"https://vktechlearn.site/img/posts/publisher-logo.png"}},"url":"https://vktechlearn.site/posts/en/embeddings-vector-search-hindi.html","image":[{"@type":"ImageObject","url":"https://vktechlearn.site/img/posts/embedding-hero-hindi.jpg"}],"thumbnailUrl":"https://vktechlearn.site/img/posts/embedding-hero-hindi.jpg","datePublished":"2026-11-27T21:20:00+05:30","dateModified":"2026-11-27T21:20:00+05:30","articleSection":"AI","keywords":"AI, Embeddings, RAG"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://vktechlearn.site/"},{"@type":"ListItem","position":2,"name":"Embeddings and Vector Search: A Practical Guide for RAG","item":"https://vktechlearn.site/posts/en/embeddings-vector-search-hindi.html"}]}]}</script>
+<!--seo:end-->
+<link rel="icon" type="image/png" href="../../img/favicon.png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Mukta:wght@400;500;600;700&family=Sora:wght@600;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../post.min.css">
+<link rel="stylesheet" href="../../theme.css">
+<script src="../../theme.js"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6586397768938605"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="post-head">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><img class="brand-mark" src="../../img/logo.png" alt="" width="116" height="40" aria-hidden="true" decoding="async" /><span class="brand-name brand-glitch" data-text="VK TECH LEARN">VK <span>TECH</span> LEARN</span></a>
+    <div class="post-actions">
+      <a class="lang-switch" href="../embeddings-vector-search-hindi.html" hreflang="hi" lang="hi">हिंदी में पढ़ें</a>
+      <a class="back" href="../../index.html#latest">&larr; All posts</a>
+    </div>
+  </div>
+</header>
+<main class="post">
+  <div class="wrap">
+    <div class="meta">
+      <span class="tag">AI</span><span class="tag">Embeddings</span>
+      <time datetime="2026-11-27T21:20:00+05:30">27 November 2026</time>
+      <span class="author" style="color: var(--muted); font-size: .78rem;">by Vïnâý Kúshwâhå</span>
+    </div>
+    <h1 class="post-title">Embeddings and Vector Search: A Practical Guide for RAG</h1>
+    
+    <article class="post-body">
+      <p>Picture a customer support portal with 40,000 old tickets. Someone writes, "payment was cut but the order was not confirmed". Keyword search on "payment" throws up thousands of tickets, half about refunds, half about gateway errors. A human instantly knows the question means "money left my account and no order was created". Teaching a computer that "meaning" is the job of embeddings — turning words into numbers so that texts with similar meaning land close together.</p>
+
+      <p>In this guide I will start from zero: what an embedding is, how text becomes a vector, how similarity is measured, when a vector database is necessary and when it is not, the practical decisions around chunking and hybrid search, and the three mistakes every new RAG project makes. There is a short code example at the end too.</p>
+
+      <p><strong>Short answer:</strong> an embedding is a list of numbers (a vector) that represents the meaning of a piece of text, an image or audio. Texts with similar meaning have vectors close to each other, so "find the most similar content" becomes a distance calculation. Vector search does exactly that — it embeds the query and brings back the nearest vectors.</p>
+
+      <h2>What an embedding is</h2>
+
+      <p>An embedding is a fixed-length list — 384, 768, 1536 or 3072 numbers. Each number is the value of a "dimension". These numbers mean nothing to a human directly; "the third number is 0.42" has no interpretation. The meaning lives in the <em>position</em> of the whole vector — like a star in a constellation, where its place matters, not its name.</p>
+
+      <p>The most fun part — direction has meaning in these spaces. The famous example: <code>king - man + woman ≈ queen</code>. It is not perfect, but it shows the model learned relationships, not just words. Today's embedding models are far better and capture the meaning of a whole sentence, not just one word.</p>
+
+      <p>One important thing: an embedding does not tell you what is "true", only what is similar. "Best laptop under 50k" and "worst laptop under 50k" can sit very close, because the words are the same. So do not rely on vector search alone for sensitive work — add reranking or an LLM check after it.</p>
+
+      <h2>How text becomes a vector</h2>
+
+      <p>First the text is split into tokens by a tokenizer, then a trained model (BERT family, E5, BGE, OpenAI's embedding model, or an open model) builds a vector for each token, and finally combines them into one vector. How it "combines" depends on the design — average, CLS token, or attention pooling.</p>
+
+      <p>One thing to understand here: <strong>embedding models and chat models are different.</strong> You do not pull embeddings out of GPT or Claude; there is a separate, cheaper model for that. An embedding model only represents, it does not generate. So it is small, fast and very cheap — which makes embedding crores of documents economically possible.</p>
+
+      <p>Another point — a model's dimension is fixed. A 768-dimension model cannot give a 1536-dimension vector, and vectors from two different models cannot be compared. This small fact becomes a production bug often: an old index gets mixed with a new model and similarity turns useless.</p>
+
+      <h2>How similarity is measured</h2>
+
+      <p>Three methods are common. <strong>Cosine similarity</strong> measures the angle between two vectors — it looks at direction, not length. It is the most common for text, because a longer text does not automatically become a bigger vector. <strong>Dot product</strong> looks at both angle and length; many models are trained for it, so use it. <strong>Euclidean distance</strong> measures straight-line distance — on normalized vectors it equals cosine.</p>
+
+      <p>The practical rule: use whatever metric the model card states. People often apply cosine when the model was trained for dot product, and quality drops slightly — so slightly that nobody notices, the results just feel "a bit odd".</p>
+
+      <h2>How vector search runs</h2>
+
+      <p>The simplest method is brute force: embed the query, compare it with every stored vector. At 10,000 documents that takes milliseconds and needs no database — just a numpy array. At a million it gets slow, and that is where approximate nearest neighbour (ANN) algorithms come in.</p>
+
+      <p>The most popular is <strong>HNSW</strong> — a graph where every vector is connected to its nearest neighbours. Search "hops" through the graph, moving closer each time, so it does not have to check every vector. In exchange you give up a little accuracy — which is why it is called <em>approximate</em>. IVF (splitting into clusters) and product quantization (compressing vectors) are also common.</p>
+
+      <p>One practical trade-off: the HNSW index lives in memory, so a million 1536-dimension vectors can need a few GB of RAM. Product quantization cuts memory 4–8 times, at a small cost in recall. Keep it simple at the start — below 100,000 documents, brute force is enough.</p>
+
+      <h2>When you need a vector database</h2>
+
+      <p>This question saves a lot of money. If you have 5,000 chunks that load into a script, you do not need a vector database — a numpy file or a SQLite extension is enough. You need one when: data is in the millions, multi-user filtering is needed, updates happen daily, or you need uptime and backups.</p>
+
+      <p>There are two routes. A dedicated vector database (Pinecone, Weaviate, Qdrant, Milvus) — built for filtering and scale. Or vector support in the database you already run (Postgres with pgvector, Mongo Atlas, Redis) — less new infrastructure, and you keep your existing backups, permissions and monitoring. For a small team the second route is often better.</p>
+
+      <p>Do check one thing — <strong>metadata filtering</strong>. The real world needs "only this customer's documents" or "only after 2025". Many people forget to combine vector search with filters and end up rebuilding the whole index. Store metadata (source, date, owner, category) from the beginning.</p>
+
+      <h3>Chunking: the decision with the most impact</h3>
+
+      <p>Embeddings are made of chunks, not whole documents. Too large a chunk makes the embedding "blurry" — a 3,000-word chunk holds several topics and similarity drops. Too small and the context breaks — "he said he would come" does not tell you who "he" is.</p>
+
+      <p>A practical start: chunks of 300–800 tokens, 10–20% overlap, and with the heading. Overlap stops sentences being cut in the middle. And always keep the document title or section heading in each chunk — it gives the embedding context and improves retrieval a lot. Do not split tables and lists; keep them as separate chunks.</p>
+
+      <h3>Hybrid search in practice</h3>
+
+      <p>Hybrid search sounds complicated and is mostly bookkeeping. Run two searches in parallel — one BM25 keyword query, one vector query — and merge the ranked lists. The simplest merge is reciprocal rank fusion: give each document a score of 1 / (60 + rank) in each list and add them. It needs no tuning, handles lists of different lengths, and beats either method alone on most support and documentation data.</p>
+
+      <p>Then rerank the top twenty with a cross-encoder, which reads the query and the chunk together instead of comparing two separate vectors. That step is slower — tens of milliseconds per pair — so never run it over the whole index, only over the shortlist. In our ticket search this three-stage setup lifted top-3 accuracy from 61% to 84%, and the biggest single jump came from adding BM25, not from a bigger embedding model.</p>
+
+      <h2>A short code example</h2>
+
+      <p>This example shows how simple the concept is — real production will have different models, storage and error handling.</p>
+
+      <pre><code>from sentence_transformers import SentenceTransformer
+      import numpy as np
+
+      model = SentenceTransformer("intfloat/multilingual-e5-small")
+      docs = ["Refund arrives in 7 days", "Retry if the payment fails", "Delivery in 3-5 days"]
+
+      doc_vecs = model.encode(docs, normalize_embeddings=True)
+      q = model.encode("when will my money come back", normalize_embeddings=True)
+
+      scores = doc_vecs @ q          # normalized, so dot = cosine
+      best = np.argsort(scores)[::-1][:2]
+      print([(docs[i], round(float(scores[i]), 3)) for i in best])</code></pre>
+
+      <p>Note three things. We <em>normalized</em>, so dot product equals cosine. We chose a <em>multilingual</em> model, because both Hinglish and English queries will arrive — a very practical point in India. And we took <em>top-2</em>, because trusting a single result is risky.</p>
+
+      <h2>Three mistakes every project makes</h2>
+
+      <p><strong>1. Trusting vector search alone.</strong> On exact-match questions — order ID, error code, product SKU — vector search is weak. The embedding of "Error E1024" sits near "E1025". So do hybrid search: keyword (BM25) plus vector, then combine scores and rerank.</p>
+
+      <p><strong>2. Not understanding the query-document difference.</strong> Many models (like E5) expect a "query:" prefix on questions and "passage:" on documents. Without the prefix quality drops. Reading the model card is necessary; this is not a guessing matter.</p>
+
+      <p><strong>3. Looking only at accuracy.</strong> The real retrieval question is "did the chunk we needed make it into the top 5" (recall@k). Build a small test set of 30–50 questions where you know which chunk holds the answer. Without it you keep tuning in the dark.</p>
+
+      <p>A fourth thing too — a stale index. When a document updates, rebuild its chunk and embedding, or search will return the old answer. Keep a version number in metadata so you know when each index was built.</p>
+
+      <h2>My experience</h2>
+
+      <p>While working on an internal HR policy bot we split a 1,200-page policy document into 500-token chunks. The bot answered well, but "how many days of maternity leave" came out wrong — two states' different rules were sitting in the same chunk. I increased the chunk size, and it got worse.</p>
+
+      <p>The real solution was not chunk size — it was <em>structure</em>. We chunked every section with its heading, kept tables separate, and put the state name in the metadata of each chunk. After that the same model and the same index started answering correctly. Lesson: clean the document's structure before embedding; the chunking decision follows the shape of the content, not a fixed number.</p>
+
+      <p>The second lesson — the difference a multilingual model makes. When we tested Hinglish queries on an English-only model, recall fell 40%. A small multilingual model was three times cheaper and did a better job. Test on your real queries, not on a benchmark.</p>
+
+      <h2>Takeaway</h2>
+
+      <p>An embedding turns the meaning of text into numbers, and texts with similar meaning end up close. Similarity is measured with cosine, dot product or Euclidean — according to the model card. Vector search gets fast with ANN, a vector database matters at millions of documents and with filtering, and chunking has the biggest effect on quality.</p>
+
+      <p>The direct starting path: one multilingual embedding model, normalized vectors, a numpy file or pgvector, 300–800 token chunks with headings, and a test set of forty questions. That gets you 80% of the quality without standing up new infrastructure.</p>
+
+      <p>One last warning about benchmarks: a model that wins on MTEB can lose on your data, because your queries are shorter, messier and often bilingual. The forty-question test set is worth more than any leaderboard, and it takes an afternoon to build.</p>
+
+      <p>Read next: <a href="/posts/transformer-attention-hindi.html">transformer and attention</a> — where these vectors are made; <a href="/posts/rag-vs-fine-tuning-kaunsa-chune-hindi.html">RAG vs fine-tuning</a> — when retrieval is enough and when it is not; and <a href="/posts/llm-hallucination-hindi.html">LLM hallucination</a> — why answers still go wrong after retrieval.</p>
+
+      <h2>Frequently asked questions</h2>
+
+      <h3>What is the difference between an embedding and one-hot encoding?</h3>
+
+      <p>One-hot gives every word a separate, large, sparse vector — no similarity. An embedding gives a small, dense vector where meaning becomes a relationship.</p>
+
+      <h3>Do embeddings work for images too?</h3>
+
+      <p>Yes. Models like CLIP bring images and text into one space, so text-to-image search works.</p>
+
+      <h3>How many dimensions are better?</h3>
+
+      <p>A larger dimension captures more detail but costs more and is slower. 384–1024 is enough for a small team; benchmark on your own data.</p>
+
+      <h3>Is a vector database necessary?</h3>
+
+      <p>No. Below 100,000 documents numpy, FAISS or pgvector is enough. Think about a dedicated database at millions of documents with multi-user filtering.</p>
+
+      <h3>What does a similarity score of 0.9 mean?</h3>
+
+      <p>Only "fairly close for this query" — not a percentage. Do not use the score as a threshold; top-k plus rerank works better.</p>
+
+      <h2>Sources</h2>
+
+      <ul>
+        <li><a href="https://www.sbert.net/" rel="nofollow noopener" target="_blank">Sentence Transformers — official documentation</a></li>
+        <li><a href="https://github.com/pgvector/pgvector" rel="nofollow noopener" target="_blank">pgvector — Postgres vector search (official repo)</a></li>
+      </ul>
+    </article>
+    <div class="post-foot">
+      <a href="../../index.html#latest">&larr; Back to all posts</a>
+    </div>
+  </div>
+</main>
+<footer class="site-foot">
+  <div class="wrap">&copy; 2026 VK Tech Learn &middot; All rights reserved &middot; <a href="../../index.html">vktechlearn</a></div>
+</footer>
+</body>
+</html>

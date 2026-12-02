@@ -1,0 +1,15 @@
+{
+  "slug": "llm-hallucination-hindi",
+  "title": "LLM Hallucination: Why AI Makes Things Up and How to Fix It",
+  "description": "LLM hallucination explained: five real causes, the shapes it takes, why temperature 0 does not fix it, six practical fixes and how to measure the rate.",
+  "published": "2026-11-27T21:30:00+05:30",
+  "labels": [
+    "AI",
+    "LLM",
+    "Reliability"
+  ],
+  "hero": "img/posts/hallucination-hero-hindi.jpg",
+  "hero_caption": "Five different causes, one result — an answer that sounds certain and is wrong",
+  "hero_width": 1392,
+  "hero_height": 752
+}

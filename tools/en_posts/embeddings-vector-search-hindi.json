@@ -1,0 +1,15 @@
+{
+  "slug": "embeddings-vector-search-hindi",
+  "title": "Embeddings and Vector Search: A Practical Guide for RAG",
+  "description": "Embeddings and vector search from scratch: how meaning becomes vectors, cosine versus dot product, HNSW, chunking, hybrid search and the mistakes to avoid.",
+  "published": "2026-11-27T21:20:00+05:30",
+  "labels": [
+    "AI",
+    "Embeddings",
+    "RAG"
+  ],
+  "hero": "img/posts/embedding-hero-hindi.jpg",
+  "hero_caption": "An embedding space is a map — the relationship of meaning becomes distance",
+  "hero_width": 1392,
+  "hero_height": 752
+}

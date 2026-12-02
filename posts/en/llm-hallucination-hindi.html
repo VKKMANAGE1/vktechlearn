@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM Hallucination: Why AI Makes Things Up and How to Fix It — VK Tech Learn</title>
+<meta name="description" content="LLM hallucination explained: five real causes, the shapes it takes, why temperature 0 does not fix it, six practical fixes and how to measure the rate.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="LLM Hallucination: Why AI Makes Things Up and How to Fix It">
+<meta property="og:description" content="LLM hallucination explained: five real causes, the shapes it takes, why temperature 0 does not fix it, six practical fixes and how to measure the rate.">
+<meta property="og:url" content="https://vktechlearn.site/posts/en/llm-hallucination-hindi.html">
+<meta property="og:locale" content="en_IN">
+<link rel="canonical" href="https://vktechlearn.site/posts/en/llm-hallucination-hindi.html">
+<link rel="alternate" hreflang="hi" href="https://vktechlearn.site/posts/llm-hallucination-hindi.html">
+<meta property="og:locale:alternate" content="hi_IN">
+<!--seo:start-->
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#05070d">
+<meta name="keywords" content="AI, LLM, Reliability">
+<meta property="og:site_name" content="VK Tech Learn">
+<meta property="og:locale" content="hi_IN">
+<meta property="og:image" content="https://vktechlearn.site/img/posts/hallucination-hero-hindi.jpg">
+<meta property="og:image:alt" content="LLM Hallucination: Why AI Makes Things Up and How to Fix It">
+<meta property="article:published_time" content="2026-11-27T21:30:00+05:30">
+<meta property="article:modified_time" content="2026-11-27T21:30:00+05:30">
+<meta property="article:author" content="Vïnâý Kúshwâhå">
+<meta property="article:section" content="AI">
+<meta property="article:tag" content="AI">
+<meta property="article:tag" content="LLM">
+<meta property="article:tag" content="Reliability">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LLM Hallucination: Why AI Makes Things Up and How to Fix It">
+<meta name="twitter:description" content="LLM hallucination explained: five real causes, the shapes it takes, why temperature 0 does not fix it, six practical fixes and how to measure the rate.">
+<meta name="twitter:image" content="https://vktechlearn.site/img/posts/hallucination-hero-hindi.jpg">
+<meta name="twitter:image:alt" content="LLM Hallucination: Why AI Makes Things Up and How to Fix It">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"LLM Hallucination: Why AI Makes Things Up and How to Fix It","description":"LLM hallucination explained: five real causes, the shapes it takes, why temperature 0 does not fix it, six practical fixes and how to measure the rate.","inLanguage":"hi","mainEntityOfPage":{"@type":"WebPage","@id":"https://vktechlearn.site/posts/en/llm-hallucination-hindi.html"},"author":{"@type":"Person","name":"Vïnâý Kúshwâhå","url":"https://vktechlearn.site/about.html"},"publisher":{"@type":"Organization","name":"VK Tech Learn","url":"https://vktechlearn.site/","logo":{"@type":"ImageObject","url":"https://vktechlearn.site/img/posts/publisher-logo.png"}},"url":"https://vktechlearn.site/posts/en/llm-hallucination-hindi.html","image":[{"@type":"ImageObject","url":"https://vktechlearn.site/img/posts/hallucination-hero-hindi.jpg"}],"thumbnailUrl":"https://vktechlearn.site/img/posts/hallucination-hero-hindi.jpg","datePublished":"2026-11-27T21:30:00+05:30","dateModified":"2026-11-27T21:30:00+05:30","articleSection":"AI","keywords":"AI, LLM, Reliability"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://vktechlearn.site/"},{"@type":"ListItem","position":2,"name":"LLM Hallucination: Why AI Makes Things Up and How to Fix It","item":"https://vktechlearn.site/posts/en/llm-hallucination-hindi.html"}]}]}</script>
+<!--seo:end-->
+<link rel="icon" type="image/png" href="../../img/favicon.png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Mukta:wght@400;500;600;700&family=Sora:wght@600;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../post.min.css">
+<link rel="stylesheet" href="../../theme.css">
+<script src="../../theme.js"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6586397768938605"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="post-head">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><img class="brand-mark" src="../../img/logo.png" alt="" width="116" height="40" aria-hidden="true" decoding="async" /><span class="brand-name brand-glitch" data-text="VK TECH LEARN">VK <span>TECH</span> LEARN</span></a>
+    <div class="post-actions">
+      <a class="lang-switch" href="../llm-hallucination-hindi.html" hreflang="hi" lang="hi">हिंदी में पढ़ें</a>
+      <a class="back" href="../../index.html#latest">&larr; All posts</a>
+    </div>
+  </div>
+</header>
+<main class="post">
+  <div class="wrap">
+    <div class="meta">
+      <span class="tag">AI</span><span class="tag">LLM</span>
+      <time datetime="2026-11-27T21:30:00+05:30">27 November 2026</time>
+      <span class="author" style="color: var(--muted); font-size: .78rem;">by Vïnâý Kúshwâhå</span>
+    </div>
+    <h1 class="post-title">LLM Hallucination: Why AI Makes Things Up and How to Fix It</h1>
+        <figure class="post-hero">
+      <img src="../../img/posts/hallucination-hero-hindi.jpg" alt="LLM Hallucination: Why AI Makes Things Up and How to Fix It" width="1392" height="752" loading="eager" decoding="async" fetchpriority="high">
+      <figcaption>Five different causes, one result — an answer that sounds certain and is wrong</figcaption>
+    </figure>
+    <article class="post-body">
+      <p>A lawyer asked a chat model, "which judgments should I cite in this case?" The model gave three citations — case names, court, year, everything in perfect format. Two of the three judgments had never been written. The lawyer found out in court. The story is funny over coffee, but the real lesson is this: the model did not lie, it produced a <em>plausible</em> answer — and there was no "intent to lie" behind it.</p>
+
+      <p>In this guide I will open hallucination from a directly technical angle — why it happens, the shapes it takes, what generation settings actually do, and six practical ways to reduce it in production. I will also show how to measure the hallucination <em>rate</em>, because no serious team claims "the model is never wrong".</p>
+
+      <p><strong>Short answer:</strong> hallucination happens when a model confidently gives an answer that does not match the facts. The root cause is its training objective — it learns "what token comes next", not "what is true". When knowledge is missing, ambiguous or contradictory, it picks the most plausible-sounding continuation. RAG, citations, constrained output, verification and human review can reduce it a lot — but not to zero.</p>
+
+      <h2>What hallucination is — beyond the definition</h2>
+
+      <p>The most useful definition: <strong>output that is wrong for the user, where the model had no valid basis for it.</strong> Two parts — the output is wrong, and the model does not know. If the model says "I don't know", that is not hallucination, that is an honest answer. If the model gives a correct answer from old data that is wrong today, that is a slightly different category (staleness), but the damage to the user is the same.</p>
+
+      <p>So hallucination has to be treated like expected behaviour, not like a bug. A car needs brakes; an AI product needs verification. Teams that treat it as an edge case get stuck the hardest in production.</p>
+
+      <h2>Why it happens — five real causes</h2>
+
+      <p><strong>1. The training objective.</strong> The model is taught to "predict the next token". In that objective, saying "I don't know" is never the most likely continuation — training data contains answers after questions, not "no idea". So the model is taught to look helpful, complete and confident. This is the structural cause, not an occasional glitch.</p>
+
+      <p><strong>2. Compression.</strong> The model learned billions of tokens into a few billion parameters. That is lossy compression — like someone reading a thousand books and writing a twenty-page summary. Details will be missing, and the model fills the gaps, because it knows the space is empty.</p>
+
+      <p><strong>3. Missing or stale knowledge.</strong> Anything that was not in the training data — your company's internal policy, yesterday's news, today's price — the model has nothing on. But an answer has to come, so it uses the closest pattern.</p>
+
+      <p><strong>4. Ambiguity and contradictory data.</strong> If the internet has two different numbers for something, the model learns both and produces something in between. That is why numbers to "how many X are there in India" questions are often roughly right and still wrong.</p>
+
+      <p><strong>5. Sycophancy.</strong> The model is trained on human feedback to please the user. So when the user puts a wrong assumption into the question — "since this feature came in 2024…" — the model often carries on without correcting it. This is the least caught form of hallucination, because the answer looks fine.</p>
+
+      <h2>Five shapes hallucination takes</h2>
+
+      <p><strong>1. Fake citation.</strong> The most famous. Paper, judgment, book, article — name and format correct, thing does not exist. So in research, verify every citation yourself, however real it looks.</p>
+
+      <p><strong>2. Wrong number.</strong> Statistic, date, price, version number. The model may say "approximately", but often gives an exact number. Never accept any AI number without a source.</p>
+
+      <p><strong>3. Invented API or feature.</strong> While writing code the model makes up a function that does not exist in the library — with a completely plausible name. So run AI-generated code, do not just read it.</p>
+
+      <p><strong>4. Its own point inside a summary.</strong> Summarising a long document, the model adds a point that was not there but should have been. This is the most dangerous, because whoever reads the summary does not read the original.</p>
+
+      <p><strong>5. Making the user's assumption true.</strong> "The file in my last message…" — when there was no file, and the model "remembers" its contents. Common in multi-turn chat.</p>
+
+      <h2>What temperature actually does</h2>
+
+      <p>You will read in many places that "set temperature to 0 and hallucination goes away". That is half true. Temperature reduces the randomness of output, so <em>different wrong answers</em> appear less — but the one wrong answer that remains becomes stable. The source of the problem is architecture and missing knowledge, not the sampling setting.</p>
+
+      <p>So use temperature for deterministic behaviour — extraction, classification, structured output — but do not treat it as a cure for hallucination. And remember: even at temperature 0 the model can be wrong, because it is picking the most probable token, not the true one.</p>
+
+      <p>Conversely, some cases need a little temperature — brainstorming, creative writing. There the concept of "hallucination" does not even apply, because there is no factual claim. The difference is what you are asking the model for.</p>
+
+      <h2>Six practical ways to reduce it</h2>
+
+      <p>This list is in order of importance, and the first three make the most difference. You do not need all six — choose by use case.</p>
+
+      <p><strong>1. Retrieval (RAG).</strong> Build the answer from your documents, not the model's memory. Pull relevant chunks for the query, put them in context, and state clearly: "answer only from the given context, otherwise write 'don't know'". This is the single biggest improvement. Details are in the <a href="/posts/rag-vs-fine-tuning-kaunsa-chune-hindi.html">RAG vs fine-tuning</a> post.</p>
+
+      <p><strong>2. Citations.</strong> Let the model write a source name or chunk ID with every claim, and check in code that the ID is real. Citations make a wrong claim easier to catch — the user can verify it too.</p>
+
+      <p><strong>3. Structured output.</strong> Where possible, give a JSON schema instead of free text — fields, types, allowed values. A schema stops a lot of "creative" mistakes, because the model has to fill exactly that shape.</p>
+
+      <p><strong>4. Make "I don't know" allowed.</strong> State in the prompt that if the answer is not in the context, write exactly "NOT_FOUND". And build UI for that state — "this information was not found in the document" is a good answer, not a weakness.</p>
+
+      <p><strong>5. Verification layer.</strong> After the answer is generated, run a cheap check — are the numbers in the context, is the citation valid, did the JSON schema pass. This 100–200ms step stops a lot of mistakes from reaching production.</p>
+
+      <p><strong>6. Human review.</strong> Keep a human review for high-stakes work (legal, medical, financial advice). Let the model draft; let the human decide. It feels slow, but one wrong piece of advice costs many times more.</p>
+
+      <p>Guardrails work best in layers, not alone. Retrieval helps when knowledge is missing, citations help when the model drifts from the context, a schema helps when the shape goes wrong, and the verification step catches what the first three missed. In practice we found that the combination cut factual errors by roughly two thirds on the same model — no fine-tuning, no model change. The order matters too: fix retrieval before touching the prompt, because a perfect prompt cannot rescue a wrong chunk. And measure after each layer separately, otherwise you will never know which one earned its keep.</p>
+
+      <h3>What actually works in the prompt</h3>
+
+      <p>Three short lines make a big difference: "use only the given context", "write the source after every factual claim", and "if you cannot find the answer, say clearly that you cannot". In contrast, general instructions like "give a completely correct answer" or "don't guess" do little, because the model has no concrete rule to follow.</p>
+
+      <p>One more practical thing — make the question smaller. "What is the company policy" is a huge question; "how many days of maternity leave under the 2026 policy" is small and specific. Smaller questions improve both retrieval and the answer.</p>
+
+      <h2>How to measure the hallucination rate</h2>
+
+      <p>If you are not measuring it, you are not improving it either. The simplest method: build a set of 50–100 real questions, keep a verified answer or source for each, and once a week compare the model's output against it. Note three numbers.</p>
+
+      <ul>
+      <li><strong>Factual error rate:</strong> how many answers contained a wrong claim.</li>
+      <li><strong>Unsupported claim rate:</strong> how many claims had no source (from the citation check).</li>
+      <li><strong>Abstention rate:</strong> how often the model said "I don't know". Too low means the model is over-confident; too high means retrieval is weak.</li>
+      </ul>
+
+      <p>Look at all three together. Cutting only the error rate while raising abstention is not an improvement — the model simply stopped answering. And cutting abstention while raising the error rate is the worst trade, because the product starts being confidently wrong.</p>
+
+      <p>One small thing: take your questions from real users, not from "test cases" the team wrote. Team questions are clean and complete; user questions are partial, in Hinglish, with typos and no context — and that is where hallucination shows up most.</p>
+
+      <h2>How much is allowed in business</h2>
+
+      <p>The answer comes from the use case. In marketing copy one wrong adjective costs little. Legal citations, medical dosage, or a customer's money — there even one wrong answer is expensive. So first write down what the "acceptable error rate" is for your use case, then choose guardrails to match.</p>
+
+      <p>A practical framework: three categories. <em>Low risk</em> — draft, idea, summary (with human review). <em>Medium</em> — customer support answers (retrieval + citation + escalation). <em>High</em> — legal, medical, financial, HR decisions (a human gives the final review, the model only researches). Keep a separate guardrail and a separate owner for each category.</p>
+
+      <h2>My experience</h2>
+
+      <p>For a client we built a chatbot over product documentation. Before launch the demo was perfect. Two weeks later a customer asked, "does this tool support X?" The model said yes, with details. The tool did not support X at all — the model had invented a feature similar to the product's name.</p>
+
+      <p>That day we changed two things. First, the retrieval threshold: if the top chunk's score is low, the answer is "not found". Second, we started showing a source link with every answer. Both were small changes, but support tickets fell 60%, because people could check the source and trust it themselves.</p>
+
+      <p>The second lesson — the model has to be taught to say "I don't know". At first we wrote "if you are not sure, don't say it" in the prompt. The model ignored it. Behaviour changed when we defined the exact string "NOT_FOUND" and handled it in code. The model needs a concrete rule, not general advice.</p>
+
+      <h2>Takeaway</h2>
+
+      <p>Hallucination is structural behaviour, not a bug — because the model generates plausible text, it does not verify truth. Five causes: the next-token objective, compression, missing data, ambiguity and sycophancy. Temperature hides symptoms, it does not remove the problem. RAG, citations, structured output, an "I don't know" option, a verification layer and human review can reduce it a lot.</p>
+
+      <p>And most importantly — measure it. A set of fifty questions, three numbers (error, unsupported, abstention), and a weekly review. Without measurement you are building a product on guesses, and in AI products guesses are the most expensive thing there is.</p>
+
+      <p>Read next: <a href="/posts/embeddings-vector-search-hindi.html">embeddings and vector search</a> — the first part of RAG; <a href="/posts/ai-model-evaluation-hindi.html">AI model evaluation</a> — how to measure the rest of the metrics alongside hallucination; and <a href="/posts/prompt-engineering-hindi-guide.html">prompt engineering</a> — how to write concrete instructions.</p>
+
+      <h2>Frequently asked questions</h2>
+
+      <h3>Does a bigger model hallucinate less?</h3>
+
+      <p>Usually yes, but it never disappears. Bigger models make fewer mistakes, but when they are wrong they sound more confident.</p>
+
+      <h3>Does temperature 0 stop hallucination?</h3>
+
+      <p>No. It stabilises output — the same wrong answer comes again and again. The real fixes are retrieval and verification.</p>
+
+      <h3>Does RAG make hallucination zero?</h3>
+
+      <p>No, but it drops a lot. The model can misread the context or invent when the context lacks the answer — so a citation check is necessary.</p>
+
+      <h3>Does telling the model "tell the truth" help?</h3>
+
+      <p>Very little. Write concrete rules — "only from context", "give the source", "write NOT_FOUND when missing".</p>
+
+      <h3>What is the cheapest way to detect hallucination?</h3>
+
+      <p>Ask for a citation with every claim and check in code that the source exists. Treat any uncited claim as unverified.</p>
+
+      <h2>Sources</h2>
+
+      <ul>
+        <li><a href="https://arxiv.org/abs/2311.05232" rel="nofollow noopener" target="_blank">Huang et al. — A Survey on Hallucination in Large Language Models</a></li>
+        <li><a href="https://docs.anthropic.com/en/docs/test-and-evaluate/strengthen-guardrails/reduce-hallucinations" rel="nofollow noopener" target="_blank">Anthropic — Reduce hallucinations (official docs)</a></li>
+      </ul>
+    </article>
+    <div class="post-foot">
+      <a href="../../index.html#latest">&larr; Back to all posts</a>
+    </div>
+  </div>
+</main>
+<footer class="site-foot">
+  <div class="wrap">&copy; 2026 VK Tech Learn &middot; All rights reserved &middot; <a href="../../index.html">vktechlearn</a></div>
+</footer>
+</body>
+</html>

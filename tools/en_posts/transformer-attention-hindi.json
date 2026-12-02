@@ -1,0 +1,15 @@
+{
+  "slug": "transformer-attention-hindi",
+  "title": "Transformer Attention Explained Without the Maths Headache",
+  "description": "Transformer attention explained in plain language: query, key and value, multi-head attention, positional encoding, and the architecture's two biggest costs.",
+  "published": "2026-11-27T21:10:00+05:30",
+  "labels": [
+    "AI",
+    "Transformers",
+    "Deep Learning"
+  ],
+  "hero": "img/posts/attention-hero-hindi.jpg",
+  "hero_caption": "Query is the question, key is the label, value is the real information",
+  "hero_width": 1392,
+  "hero_height": 752
+}

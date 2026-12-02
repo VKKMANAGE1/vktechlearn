@@ -1,0 +1,123 @@
+<p>What does "bank" mean? In "deposit the money in the bank" it is a financial institution; in "sit on the river bank" it is the edge of a river. A human understands instantly because they look at the surrounding words. Until 2017, machine translation and language models stumbled on exactly this — because old models read words one at a time and forgot distant context. The transformer changed that: it let the model look at the whole sentence at once and decide which word should attend to which.</p>
+
+<p>In this guide I will open attention with a very direct example, explain query, key and value without maths, why multi-head attention is needed, the role of positional encoding, and what a whole transformer block does inside. At the end I will cover the architecture's two big weaknesses — because that is what every interview asks.</p>
+
+<p><strong>Short answer:</strong> a transformer is a neural network architecture that processes a whole sequence at once. Its core is <em>self-attention</em>: for every token the model builds a query, key and value, matches the query against all keys to get weights, and mixes the values with those weights. This lets every word take context from nearby and distant relevant words — in parallel, all at once.</p>
+
+<h2>What came before transformers</h2>
+
+<p>Before 2017, sequences ran on RNNs and LSTMs. They read words one at a time and carried a "memory" inside. That had two problems. First, speed: a long sequence means many sequential steps, and the GPU's parallel power goes to waste. Second, long dependencies: context from fifty words back faded slowly.</p>
+
+<p>The 2017 paper "Attention Is All You Need" built the whole model on attention and removed recurrence. The benefit showed immediately — training became parallel, so bigger data and bigger models became possible. Today's GPT, Claude and Gemini are all of this family. The name "transformer" comes from the model transforming input from one representation to another.</p>
+
+<p>Note one thing: the transformer is not only for text. Cut an image into patches, split audio into frames, even protein sequences — the same architecture runs. Understanding it is a general skill now.</p>
+
+<h2>Attention in one direct example</h2>
+
+<p>Take the sentence: "Ravi sold his cycle because its brakes were bad." Now what does "its" mean? A human mind goes straight to "cycle", not "Ravi". Attention teaches the model to do this — for every token, pick the relevant tokens out of the rest and take information from them.</p>
+
+<p>This does not mean the model "understands". It learns correlations through numbers: in training it saw millions of examples where the useful word after "its" usually attached to a noun that came earlier. Attention is the path by which that link is made.</p>
+
+<h2>Query, key, value — without the maths</h2>
+
+<p>Take a library. You walk to the counter and say, "I want the 1984 novel" — that is your <strong>query</strong>. Every book behind the counter has a label — title, author, year. Those labels are <strong>keys</strong>. You match your query against the labels, and the book that matches best, you take its full information — that is the <strong>value</strong>.</p>
+
+<p>In a transformer every token builds three different vectors: query (what am I looking for), key (what am I, what will I match against), and value (what information do I hold). Then every query is dotted with every key — more match, higher score. The scores go through softmax into weights between 0 and 1, and those weights make a weighted average of the values.</p>
+
+<p>That is the formula:</p>
+
+<pre><code>Attention(Q, K, V) = softmax(Q · Kᵀ / √d) · V</code></pre>
+
+<p>Dividing by <code>√d</code> is only so the values do not get too large and softmax does not put all weight in one place. That is all — no magic. The whole of attention is a weighted average whose weights come from query-key similarity.</p>
+
+<h3>Masking: looking ahead is forbidden</h3>
+
+<p>When generating text, the model must not see the next word, or it would simply copy it. So the decoder applies a <em>causal mask</em> — each position can only see tokens before it. That is why a GPT-style model moves one token at a time instead of writing a whole paragraph at once.</p>
+
+<h2>Why multi-head attention</h2>
+
+<p>One attention "head" captures one kind of relationship. But language holds several at once — grammar (subject-verb), meaning (what a pronoun refers to), and position (the nearby word). So a transformer runs 8, 16 or 32 heads, each with its own query-key-value projections, and joins all the heads' outputs at the end.</p>
+
+<p>A way to think about it: one head looks at "which word relates to which", another at "which adjective applies to which noun", a third at "what is the tone of the sentence". All heads run in parallel, so the cost barely rises. Research has shown many heads are redundant — which is why model compression prunes them.</p>
+
+<h2>Positional encoding: how order is known</h2>
+
+<p>Attention has no natural sense of order — it sees all tokens as a set. "Ram hit Shyam" and "Shyam hit Ram" use the same words but mean the opposite. So a position signal is added to every token.</p>
+
+<p>Two methods are common. The older one — fixed patterns built from sine and cosine waves that differ at every position. The newer one — <em>RoPE</em> (rotary position embedding), which rotates queries and keys according to position; most of today's open models use it because it generalises better over long context. The position signal looks small, but without it the model loses word order entirely.</p>
+
+<h2>Inside one transformer block</h2>
+
+<p>A block has two halves. First — multi-head self-attention, which exchanges information between tokens. Second — a feed-forward network, a small two-layer MLP run separately on each token; this is where most of the model's parameters live and where "knowledge" is said to be stored.</p>
+
+<p>Both halves are wrapped in <em>residual connections</em> and <em>layer normalization</em>. A residual connection means adding the input to the output, so gradients can travel back through a deep network. Normalization keeps the scale of values right. Without these two small things, a 50-layer model would not train at all.</p>
+
+<ol>
+<li><strong>Tokenize.</strong> Split text into tokens — "learning" might become "learn" + "ing".</li>
+<li><strong>Embed.</strong> Turn every token into a vector and add the position signal.</li>
+<li><strong>Attention.</strong> Tokens exchange information, across several heads.</li>
+<li><strong>Feed-forward.</strong> Every token runs an MLP on its vector.</li>
+<li><strong>Repeat.</strong> The block is repeated 30–100 times.</li>
+<li><strong>Output.</strong> The final vector produces a probability for the next token.</li>
+</ol>
+
+<h2>The difference between training and inference</h2>
+
+<p>In training the whole sequence is fed at once and the model predicts "what is the next token" at every position — thousands of predictions in one forward pass. That makes training very efficient. In inference (when you chat) the model has to generate one token at a time, and each new token processes the whole context again — which is why every word takes a moment.</p>
+
+<p>That is where the <em>KV cache</em> idea comes from: keep already-computed keys and values in memory so they are not rebuilt every time. It speeds up generation, but a long context eats more memory. A big part of your API bill and latency is tied to the size of that cache — which is why using the context window carefully matters.</p>
+
+<p>One practical observation: many people think the model "thinks through the whole answer" before writing. It does not — at every step it picks only the next token. So one wrong start can push a whole paragraph in the wrong direction, and that is where things like hallucination come from.</p>
+
+<h2>Two big weaknesses</h2>
+
+<p><strong>1. Quadratic cost.</strong> Attention compares every token with every token, so doubling the sequence quadruples the work. A 100,000-token context is therefore expensive. The answers have been sliding windows, sparse attention, linear attention and state-space models (like Mamba) — but most production models still use vanilla attention, because that is where quality is best.</p>
+
+<p><strong>2. No order without position.</strong> As above — without positional encoding the model has no sense of sequence. Beyond that, attention has no natural sense of "what came first", so joining distant things in a long document goes wrong. That limitation is still a hot research topic.</p>
+
+<p>In practice teams do not remove attention, they budget it. Three habits show up again and again: keep the prompt short and put the important instructions at the end, cache what does not change (system prompt, retrieved documents) so the same keys and values are reused, and summarise long conversations instead of resending every turn. None of these changes the architecture, but together they cut cost by half on a typical chat product. The quadratic cost is real; the bill is usually paid by careless context management rather than by the model itself.</p>
+
+<h2>My experience</h2>
+
+<p>When I first wrote attention code I thought something was wrong — that simple? Three matrix multiplications, one softmax, done. I took a small sentence, printed the attention weights, and saw that "it" put its highest weight on "dog". That day I understood the architecture's magic is not in complexity but in <em>scale</em>: the same simple block, run 96 times, for 100,000 GPU hours, over billions of tokens.</p>
+
+<p>The second lesson was practical. We were building an internal search tool and handing the model a 30-page manual. The answers kept coming out wrong. I thought of increasing the context window, but the real problem was different — the document had numbering and tables, and the tokenizer was breaking them into tiny pieces, losing the structure. When we rewrote the document into clean headings, the same model answered much better. Even today, when someone says "the model is weak", I look at the input format first.</p>
+
+<h2>Takeaway</h2>
+
+<p>The core of the transformer is self-attention — every token builds a query, key and value, matches the query against the keys, and takes a weighted mix of the values. Multi-head attention captures several kinds of relationships at once, positional encoding conveys order, and the attention plus feed-forward block is repeated many times. The benefit is parallel training; the costs are quadratic compute and a weakness around position.</p>
+
+<p>The best way to understand it is code. Write the ten lines of attention from any small transformer implementation, run it on a sentence, and look at the weights — those ten lines teach more than theory. And when you look at an LLM bill or its latency, remember that this same attention is running again for every token.</p>
+
+<p>If you take one thing from this piece, take the shape of the calculation: match every token against every token, turn the matches into weights, and mix. Everything else in a modern LLM — dozens of layers, many heads, long context tricks — is an elaboration of that one idea.</p>
+
+<p>Read next: <a href="/posts/llm-tokens-context-window-hindi-guide.html">LLM tokens and context window</a> — where attention's cost becomes clear; <a href="/posts/embeddings-vector-search-hindi.html">embeddings and vector search</a> — which runs on the vectors built inside the transformer; and <a href="/posts/rag-vs-fine-tuning-kaunsa-chune-hindi.html">RAG vs fine-tuning</a> — when to give new knowledge and when to change the model.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Are a transformer and an LLM the same thing?</h3>
+
+<p>No. A transformer is an architecture; an LLM is a large language model trained on that architecture. Not every transformer is an LLM — vision and audio models are transformers too.</p>
+
+<h3>How do I explain attention in simple words?</h3>
+
+<p>Every word asks, "which of the other words should I pay attention to", and takes information from them according to the answer.</p>
+
+<h3>Why 8 heads in multi-head attention and not 1?</h3>
+
+<p>One head captures one kind of relationship. Several heads can look at different relationships (grammar, meaning, position) at the same time.</p>
+
+<h3>How does a transformer know position?</h3>
+
+<p>Through positional encoding — older models used sine-cosine patterns, most current models use RoPE.</p>
+
+<h3>Is a transformer very expensive?</h3>
+
+<p>Attention's cost grows quadratically with sequence length. So a long context is expensive and the KV cache eats memory.</p>
+
+<h2>Sources</h2>
+
+<ul>
+  <li><a href="https://arxiv.org/abs/1706.03762" rel="nofollow noopener" target="_blank">Vaswani et al. — Attention Is All You Need (original paper)</a></li>
+  <li><a href="https://huggingface.co/docs/transformers/index" rel="nofollow noopener" target="_blank">Hugging Face — Transformers documentation (official)</a></li>
+</ul>
