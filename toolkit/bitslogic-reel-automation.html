@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BitsLogic Reel Automation — AI Shorts Pipeline (Self-Hosted) | VK Tech Learn</title>
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<meta name="description" content="BitsLogic Reel Automation: an open pipeline that researches viral Shorts, writes and fact-checks a script, builds the video, gets Telegram approval and schedules uploads.">
+<link rel="canonical" href="https://vktechlearn.site/toolkit/bitslogic-reel-automation.html">
+<link rel="stylesheet" href="/pdf/style.min.css">
+<style>
+  .lead{color:var(--muted);max-width:70ch}
+  .steps{counter-reset:s;display:grid;gap:.9rem;margin:1rem 0 0;padding:0;list-style:none}
+  .steps li{counter-increment:s;position:relative;padding-left:2.4rem;color:var(--muted)}
+  .steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:1.7rem;height:1.7rem;border-radius:50%;display:grid;place-items:center;font-size:.82rem;color:#c7d2fe;background:#6366f126;border:1px solid #6366f152}
+  .steps b{color:var(--ink,#e5e7eb)}
+  pre{overflow:auto;background:#0b1020;border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;font-size:.82rem;line-height:1.7;color:#cbd5e1}
+  pre code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  .feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.9rem;margin-top:1rem}
+  .feat div{border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;background:#ffffff06}
+  .feat h3{margin:0 0 .25rem;font-size:.98rem}
+  .feat p{margin:0;color:var(--muted);font-size:.87rem;line-height:1.6}
+  .cta{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.1rem}
+  .cta a{text-decoration:none;border-radius:999px;padding:.6rem 1.1rem;font-size:.9rem;border:1px solid var(--line)}
+  .cta .primary{background:#6366f1;border-color:#6366f1;color:#fff}
+  .cta .ghost{color:var(--ink,#e5e7eb)}
+  .note{border-left:3px solid #f59e0b;background:#f59e0b12;padding:.8rem 1rem;border-radius:0 10px 10px 0;color:var(--muted);font-size:.9rem;margin:1.2rem 0}
+  .note b{color:#fbbf24}
+  table{width:100%;border-collapse:collapse;font-size:.88rem}
+  th,td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--line);vertical-align:top;color:var(--muted)}
+  th{color:var(--ink,#e5e7eb);font-weight:600}
+  td code{color:#cbd5e1}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6586397768938605"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/toolkit/"><span class="brand-badge">🧰</span><span>Toolkit<small>VK TECH LEARN</small></span></a>
+  <nav><a href="/toolkit/">All tools</a><a href="/img/">Image tools</a><a href="/pdf/">PDF tools</a><a href="https://vktechlearn.site/">Main site</a></nav>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>BitsLogic Reel Automation — the AI Shorts pipeline</h1>
+    <p class="lead">An autonomous YouTube Shorts / Reel pipeline. It finds viral outliers in your niche, extracts
+      the hooks that worked, writes a short loop script, fact-checks every claim, builds the video through a
+      companion engine, sends it to your phone for one-tap approval and schedules the upload. Then it drafts
+      replies and checks analytics three days later.</p>
+    <div class="chips">
+      <span class="chip">Self-hosted</span>
+      <span class="chip">Node.js 18+</span>
+      <span class="chip">Claude Code CLI</span>
+      <span class="chip">Telegram approval</span>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2><span>→</span>What it does</h2>
+    <div class="feat">
+      <div><h3>Finds the outliers</h3><p>Opens YouTube in Chrome through Playwright MCP, or uses the YouTube Data API, and keeps Shorts with views at least 3× the channel median.</p></div>
+      <div><h3>Writes from proven hooks</h3><p>Saves the opening lines that worked into <code>data/hook-bank.json</code>, then builds a 12–16 line script of 170–210 words around one of them.</p></div>
+      <div><h3>Fact-checks before render</h3><p>Web-searches every claim and sends the script back for up to two rewrites when something major is wrong.</p></div>
+      <div><h3>Builds and inspects the video</h3><p>Hands the episode to the companion <code>tech-shorts</code> engine for voice, music and scenes, then a fresh session inspects the contact sheet and repairs broken frames.</p></div>
+      <div><h3>One-tap approval</h3><p>The clip and cover land on Telegram with Approve / Edit buttons; without Telegram the approval is written to <code>data/approvals/</code>.</p></div>
+      <div><h3>Learns from results</h3><p>Hits above 3× generate three remix hooks; flops below 0.5× save a rule to <code>data/lessons.json</code> for future runs.</p></div>
+    </div>
+  </section>
+
+  <section class="panel" style="margin-top:1.6rem">
+    <h2><span>→</span>How to run it</h2>
+    <p class="lead">This is a command-line pipeline, not a browser tool, so it cannot run inside a static page like
+      the rest of this toolkit. You install it once on your own computer or a small server. The steps below are the
+      project's own instructions, and the code here is the upstream repository copied unchanged.</p>
+    <ol class="steps">
+      <li><b>Install the prerequisites.</b> Node.js 18 or newer (22 recommended), the Claude Code CLI signed in to your Claude plan, and Google Chrome for the browser research.</li>
+      <li><b>Get the code and install packages.</b> The toolkit copy sits in this site's repository; the upstream repository is the canonical source.</li>
+      <li><b>Create your environment file.</b> Copy <code>.env.example</code> to <code>.env</code>. Every key is optional — a missing key simply switches that agent to its offline fallback.</li>
+      <li><b>Connect what you need.</b> YouTube keys for uploading, comments and analytics; a Telegram bot for phone approvals. Then check the setup with <code>node agent.mjs status</code>.</li>
+      <li><b>Point it at the video engine.</b> <code>video.project</code> in <code>config.json</code> defaults to <code>../tech-shorts</code>; set it to wherever that engine lives.</li>
+    </ol>
+    <pre><code>git clone https://github.com/Amanshakya-code/BitsLogicReelAutomation.git
+cd BitsLogicReelAutomation
+npm install
+cp .env.example .env
+
+node agent.mjs status      # what is connected, what is missing
+node agent.mjs dashboard   # node-graph UI at http://127.0.0.1:4777
+node agent.mjs plan        # research + style only, no render
+node agent.mjs run         # the full pipeline, resumes if interrupted</code></pre>
+    <div class="note"><b>Keys stay local:</b> <code>.env</code> and <code>data/</code> are git-ignored. Never commit
+      them. Uploads from a Google Cloud project that has not passed YouTube's API audit stay private until you flip
+      them in YouTube Studio.</div>
+    <div class="cta">
+      <a class="primary" href="https://github.com/Amanshakya-code/BitsLogicReelAutomation#quick-start" target="_blank" rel="noopener noreferrer">Read the setup guide on GitHub →</a>
+      <a class="ghost" href="/toolkit/">Back to all tools</a>
+    </div>
+  </section>
+
+  <section class="panel" style="margin-top:1.6rem">
+    <h2><span>→</span>Commands you will actually use</h2>
+    <table>
+      <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>run</code></td><td>Full pipeline: research, hooks, strategy, script, fact-check, video, frame check, cover, approval, publish.</td></tr>
+        <tr><td><code>plan</code></td><td>Only research and style — the cheap way to see what topic it would pick.</td></tr>
+        <tr><td><code>step &lt;name&gt;</code></td><td>Re-run a single stage such as <code>script</code>, <code>video</code> or <code>cover</code>.</td></tr>
+        <tr><td><code>approve &lt;eNN&gt;</code></td><td>Approve an episode locally when you are not using Telegram.</td></tr>
+        <tr><td><code>tick</code></td><td>Publish approved videos, process comment replies and run the three-day analytics check.</td></tr>
+        <tr><td><code>schedule</code></td><td>Register the daily run and the 30-minute tick with Windows Task Scheduler.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="panel" style="margin-top:1.6rem">
+    <h2><span>→</span>Good to know</h2>
+    <p class="lead">YouTube Shorts is the only supported platform — Instagram Reels and TikTok publishing are not
+      implemented yet. Replies are drafted into <code>data/reply-drafts.json</code> by default
+      (<code>reply.autoPost</code> is <code>false</code>), so nothing is posted in your name until you turn that on.
+      The niche, audience, posting time and style rotation all live in <code>config.json</code>.</p>
+    <div class="related">
+      <a href="/toolkit/openshorts.html">OpenShorts clipper</a>
+      <a href="/toolkit/instagram-toolkit.html">Instagram toolkit</a>
+      <a href="/posts/ai-video-editing-shorts-hindi.html">AI video editing guide</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot"><div class="wrap">© 2026 VK Tech Learn · <a href="https://vktechlearn.site/">Main site</a></div></footer>
+</body>
+</html>
