@@ -72,7 +72,8 @@
     <h2><span>→</span>How to run it</h2>
     <p class="lead">This is a command-line pipeline, not a browser tool, so it cannot run inside a static page like
       the rest of this toolkit. You install it once on your own computer or a small server. The steps below are the
-      project's own instructions, and the code here is the upstream repository copied unchanged.</p>
+      project's own instructions; the code here is the upstream repository, plus a direct-upload command added
+      locally (see below).</p>
     <ol class="steps">
       <li><b>Install the prerequisites.</b> Node.js 18 or newer (22 recommended), the Claude Code CLI signed in to your Claude plan, and Google Chrome for the browser research.</li>
       <li><b>Get the code and install packages.</b> The toolkit copy sits in this site's repository; the upstream repository is the canonical source.</li>
@@ -99,6 +100,39 @@ node agent.mjs run         # the full pipeline, resumes if interrupted</code></p
   </section>
 
   <section class="panel" style="margin-top:1.6rem">
+    <h2><span>→</span>Upload your own video (no full pipeline)</h2>
+    <p class="lead">Don't want the AI to build anything? Point the same YouTube login at any video file you already
+      have and it uploads to your channel — Shorts or normal landscape video. First sign in once with
+      <code>node agent.mjs login</code> (browser opens, tokens are saved to <code>data/youtube-token.json</code>).</p>
+    <pre><code># upload a finished vertical short, private first
+node agent.mjs upload "D:\videos\my-short.mp4" --title "5 hidden phone settings" \
+  --description-file description.txt --tags "tech, android, shorts" --privacy unlisted
+
+# schedule it: goes public at that local time, no cron job needed
+node agent.mjs upload my-short.mp4 --title "5 hidden phone settings" --at "2026-12-05 18:00"
+
+# check the metadata without uploading anything
+node agent.mjs upload my-short.mp4 --title "Test" --dry-run</code></pre>
+    <table style="margin-top:1rem">
+      <thead><tr><th>Option</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>--title</code></td><td>Video title, up to 100 characters. Defaults to the file name.</td></tr>
+        <tr><td><code>--description</code> / <code>--description-file</code></td><td>Caption text, or a text file for multiline descriptions with <code>#shorts</code> and links.</td></tr>
+        <tr><td><code>--tags</code></td><td>Comma separated tags, 500 characters in total.</td></tr>
+        <tr><td><code>--privacy</code></td><td><code>private</code> (default), <code>unlisted</code> or <code>public</code>.</td></tr>
+        <tr><td><code>--at</code></td><td>Schedule it, e.g. <code>"2026-12-05 18:00"</code>. Uploads private and YouTube publishes at that time.</td></tr>
+        <tr><td><code>--thumbnail</code></td><td>Custom thumbnail JPG/PNG (channel must be verified).</td></tr>
+        <tr><td><code>--kids</code>, <code>--category</code></td><td>Made-for-kids flag and YouTube category id (default 28, Science &amp; Technology).</td></tr>
+        <tr><td><code>--dry-run</code></td><td>Validates the file and prints the upload payload; uploads nothing.</td></tr>
+      </tbody>
+    </table>
+    <div class="note"><b>How the upload works:</b> it uses YouTube's resumable API in 8 MB chunks, so a long video
+      uploads without loading into memory, and a dropped connection retries instead of starting over. The command
+      prints the <code>youtu.be</code> link when it finishes. Files stay on your machine — this page cannot upload
+      anything for you, because a browser needs your Google login and the API secret.</div>
+  </section>
+
+  <section class="panel" style="margin-top:1.6rem">
     <h2><span>→</span>Commands you will actually use</h2>
     <table>
       <thead><tr><th>Command</th><th>What it does</th></tr></thead>
@@ -107,6 +141,7 @@ node agent.mjs run         # the full pipeline, resumes if interrupted</code></p
         <tr><td><code>plan</code></td><td>Only research and style — the cheap way to see what topic it would pick.</td></tr>
         <tr><td><code>step &lt;name&gt;</code></td><td>Re-run a single stage such as <code>script</code>, <code>video</code> or <code>cover</code>.</td></tr>
         <tr><td><code>approve &lt;eNN&gt;</code></td><td>Approve an episode locally when you are not using Telegram.</td></tr>
+        <tr><td><code>upload &lt;file&gt;</code></td><td>Upload one video file of your own with title, description, tags, privacy, schedule and thumbnail.</td></tr>
         <tr><td><code>tick</code></td><td>Publish approved videos, process comment replies and run the three-day analytics check.</td></tr>
         <tr><td><code>schedule</code></td><td>Register the daily run and the 30-minute tick with Windows Task Scheduler.</td></tr>
       </tbody>

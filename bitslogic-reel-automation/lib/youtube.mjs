@@ -1,7 +1,7 @@
 // YouTube Data API v3 (public data, needs YT_API_KEY) + OAuth (your channel: upload, comments, analytics).
 import { createServer } from "node:http";
-import { readFileSync, statSync } from "node:fs";
-import { exec } from "node:child_process";
+import { readFileSync, statSync, openSync, readSync, closeSync } from "node:fs";
+import { execFile } from "node:child_process";
 import { join } from "node:path";
 import { DATA, readJSON, writeJSON } from "./store.mjs";
 
@@ -69,7 +69,7 @@ export async function login() {
       if (c) { srv.close(); resolve(c); }
     }).listen(port);
     console.log("Opening Google sign-in in your browser...\n" + url);
-    exec(`start "" "${url}"`);
+    openBrowser(url);
   });
   const r = await fetch("https://oauth2.googleapis.com/token", { method: "POST", body: new URLSearchParams({ code, client_id: id,
     client_secret: secret, redirect_uri: redirect, grant_type: "authorization_code" }) });
@@ -97,19 +97,70 @@ export async function myChannel() {
   return { id: c.id, title: c.snippet.title, uploads: c.contentDetails.relatedPlaylists.uploads };
 }
 
-// Resumable upload. publishAt (ISO) schedules it; YouTube flips it public at that time.
-export async function upload(file, { title, description, tags, publishAt, madeForKids = false }) {
-  const meta = { snippet: { title, description, tags, categoryId: "28" },
-    status: { privacyStatus: "private", publishAt, selfDeclaredMadeForKids: madeForKids } };
+// Open a URL in the user's own browser on Windows, macOS or Linux.
+function openBrowser(url) {
+  const [cmd, args] = process.platform === "win32" ? ["cmd", ["/c", "start", "", url]]
+    : process.platform === "darwin" ? ["open", [url]] : ["xdg-open", [url]];
+  execFile(cmd, args, () => {}); // headless machine: the printed URL still works
+}
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const CHUNK = 8 * 1024 * 1024; // 8 MB per request, so a big file never sits in memory
+const RETRY_ON = new Set([500, 502, 503, 504]);
+
+// Resumable, chunked upload. Works for Shorts and normal landscape videos.
+// publishAt (ISO) schedules it (YouTube keeps it private until then); otherwise privacyStatus applies.
+export async function upload(file, { title, description = "", tags = [], publishAt, madeForKids = false,
+  privacyStatus = "private", categoryId = "28", onProgress } = {}) {
   const size = statSync(file).size;
+  if (!size) throw new Error("Video file is empty: " + file);
+  const status = { selfDeclaredMadeForKids: !!madeForKids };
+  if (publishAt) { status.privacyStatus = "private"; status.publishAt = publishAt; }
+  else status.privacyStatus = privacyStatus;
+  const meta = { snippet: { title, description, tags, categoryId }, status };
+
   const init = await fetch("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status", {
     method: "POST", headers: { Authorization: "Bearer " + (await accessToken()), "Content-Type": "application/json",
-      "X-Upload-Content-Type": "video/mp4", "X-Upload-Content-Length": size }, body: JSON.stringify(meta) });
+      "X-Upload-Content-Type": "video/*", "X-Upload-Content-Length": size }, body: JSON.stringify(meta) });
   if (!init.ok) throw new Error("upload init: " + (await init.text()));
-  const r = await fetch(init.headers.get("location"), { method: "PUT", headers: { "Content-Type": "video/mp4" }, body: readFileSync(file) });
-  const j = await r.json();
-  if (!r.ok) throw new Error("upload: " + JSON.stringify(j.error || j));
-  return j.id;
+  const session = init.headers.get("location");
+  if (!session) throw new Error("upload init: no resumable session URL returned");
+
+  const fd = openSync(file, "r");
+  try {
+    let offset = 0;
+    while (offset < size) {
+      const len = Math.min(CHUNK, size - offset);
+      const buf = Buffer.allocUnsafe(len);
+      readSync(fd, buf, 0, len, offset);
+
+      let res = null, tries = 0;
+      for (;;) {
+        try {
+          res = await fetch(session, { method: "PUT",
+            headers: { "Content-Type": "video/*", "Content-Range": `bytes ${offset}-${offset + len - 1}/${size}` }, body: buf });
+        } catch { res = null; }
+        if (res && !RETRY_ON.has(res.status)) break;
+        if (++tries >= 4) throw new Error(`upload: chunk ${offset}-${offset + len - 1} failed after ${tries} tries`
+          + (res ? ` (HTTP ${res.status})` : " (network error)"));
+        await sleep(1000 * 2 ** tries);
+      }
+
+      if (res.status === 308) { // session alive, more bytes needed
+        const range = res.headers.get("range"); // e.g. "bytes=0-8388607"
+        offset = range ? Number(range.split("-").pop()) + 1 : offset + len;
+        onProgress?.(offset, size);
+        continue;
+      }
+      const j = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error("upload: " + JSON.stringify(j.error || j));
+      onProgress?.(size, size);
+      return j.id;
+    }
+    throw new Error("upload: session finished without a video id");
+  } finally {
+    closeSync(fd);
+  }
 }
 
 export async function setThumbnail(videoId, jpgFile) {
