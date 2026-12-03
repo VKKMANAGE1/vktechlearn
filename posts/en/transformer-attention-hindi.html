@@ -67,6 +67,8 @@
     
     <article class="post-body">
       <p>What does "bank" mean? In "deposit the money in the bank" it is a financial institution; in "sit on the river bank" it is the edge of a river. A human understands instantly because they look at the surrounding words. Until 2017, machine translation and language models stumbled on exactly this — because old models read words one at a time and forgot distant context. The transformer changed that: it let the model look at the whole sentence at once and decide which word should attend to which.</p>
+      <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
 
       <p>In this guide I will open attention with a very direct example, explain query, key and value without maths, why multi-head attention is needed, the role of positional encoding, and what a whole transformer block does inside. At the end I will cover the architecture's two big weaknesses — because that is what every interview asks.</p>
 
@@ -119,6 +121,8 @@
       <p>A block has two halves. First — multi-head self-attention, which exchanges information between tokens. Second — a feed-forward network, a small two-layer MLP run separately on each token; this is where most of the model's parameters live and where "knowledge" is said to be stored.</p>
 
       <p>Both halves are wrapped in <em>residual connections</em> and <em>layer normalization</em>. A residual connection means adding the input to the output, so gradients can travel back through a deep network. Normalization keeps the scale of values right. Without these two small things, a 50-layer model would not train at all.</p>
+      <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
 
       <ol>
       <li><strong>Tokenize.</strong> Split text into tokens — "learning" might become "learn" + "ing".</li>
@@ -189,6 +193,7 @@
         <li><a href="https://arxiv.org/abs/1706.03762" rel="nofollow noopener" target="_blank">Vaswani et al. — Attention Is All You Need (original paper)</a></li>
         <li><a href="https://huggingface.co/docs/transformers/index" rel="nofollow noopener" target="_blank">Hugging Face — Transformers documentation (official)</a></li>
       </ul>
+      <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
     </article>
     <div class="post-foot">
       <a href="../../index.html#latest">&larr; Back to all posts</a>

@@ -65,6 +65,8 @@
     </figure>
     <article class="post-body">
       <p>जब production में कुछ टूटता है, तो सबसे पहला सवाल होता है — "कब से?" और दूसरा — "किसको असर पड़ा?" अगर इन दोनों का जवाब आपको users से पहले नहीं पता, तो आपके पास monitoring नहीं है। ज़्यादातर teams monitoring तब लगाती हैं जब एक बड़ा incident हो चुका होता है — और तब तक बहुत देर हो चुकी होती है।</p>
+      <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
 
       <p>इस guide में मैं monitoring, logging और tracing का फर्क खोलूँगा, चार golden signals, alerts को सही तरीके से सेट करने का तरीका, logs लिखने के नियम, dashboards, एक छोटा practical setup, और वे सात गलतियाँ जो monitoring को शोर में बदल देती हैं।</p>
 
@@ -150,6 +152,8 @@
       <p>Dashboard का मकसद किसी को प्रभावित करना नहीं, सवाल का जवाब देना है। इसलिए हर dashboard के ऊपर एक सवाल लिखें — "क्या site ठीक चल रही है?", "कौन सा endpoint सबसे धीमा है?", "क्या payment fail हो रहे हैं?"</p>
 
       <p>एक अच्छे dashboard में चार हिस्से होते हैं: सबसे ऊपर एक बड़ा संकेत (सब ठीक है या नहीं), फिर चार golden signals, फिर service-wise breakdown, और अंत में हाल के deploys और incidents का marker. वह आख़िरी हिस्सा बहुत काम आता है — जब graph में अचानक बदलाव दिखे, तो पता चल जाता है कि उसी समय कोई deploy हुआ था।</p>
+      <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
 
       <p>Dashboard बहुत ज़्यादा न बनाएँ। तीन-चार अच्छे dashboards पचास से बेहतर हैं, क्योंकि पचास में कोई नहीं जानता कि कहाँ देखना है।</p>
 
@@ -247,6 +251,7 @@
         <li><a href="https://sre.google/sre-book/monitoring-distributed-systems/" rel="nofollow noopener" target="_blank">Google SRE Book — Monitoring Distributed Systems</a></li>
         <li><a href="https://opentelemetry.io/docs/" rel="nofollow noopener" target="_blank">OpenTelemetry — official documentation</a></li>
       </ul>
+      <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
     </article>
     <div class="post-foot">
       <a href="../index.html#latest">&larr; Back to all posts</a>

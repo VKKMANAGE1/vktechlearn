@@ -65,6 +65,8 @@
     </figure>
     <article class="post-body">
       <p>"Machine learning" और "deep learning" दोनों एक ही जगह से आते हैं, और इसीलिए लोग इन्हें एक ही चीज़ समझ लेते हैं। पर असल में ये दो अलग स्तर हैं। Machine learning में आप model को data देते हैं और उम्मीद करते हैं कि वह pattern सीख लेगा; deep learning में model खुद उन patterns को खोजता है जिन्हें इंसान को हाथ से बताना पड़ता था। यही फर्क तय करता है कि आपको कितना data चाहिए, कितना GPU खर्च होगा, और नतीजे को समझाना कितना मुश्किल होगा।</p>
+      <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
 
       <p>इस guide में मैं दोनों को उनके काम के हिसाब से खोलूँगा — machine learning का training loop, neural network की layers, दोनों की तुलना एक table में, learning के तीन तरीके, एक छोटा practical उदाहरण, और वे पाँच संकेत जिनसे पता चलता है कि आपको deep learning की ज़रूरत है ही नहीं। अगर आप अपने पहले model की सोच रहे हैं, तो यह पोस्ट आपको बहुत पैसा और समय बचा सकती है।</p>
 
@@ -133,6 +135,8 @@
       <p>पाँच संकेत हैं जिन पर मैं deep learning की तरफ़ जाता हूँ। पहला — input कच्चा और unstructured है: image, आवाज़, video, लंबा text. दूसरा — इंसान के बनाए features काम नहीं कर रहे और आपको समझ नहीं आ रहा कि क्या जोड़ें। तीसरा — data बहुत बड़ा है और बढ़ता रहेगा। चौथा — accuracy का हर 1% बहुत पैसा बचाता या कमाता है। पाँचवाँ — आपको पहले से trained model से शुरुआत करनी है (transfer learning), जिससे data की ज़रूरत बहुत कम हो जाती है।</p>
 
       <p>पाँचवाँ संकेत सबसे ज़्यादा अनदेखा किया जाता है। अगर आपके पास 2,000 product photos हैं और आपको defect पकड़ना है, तो शून्य से model train करने के बजाय किसी pretrained vision model को fine-tune करना बेहतर है। यही तरीका <a href="/posts/rag-vs-fine-tuning-kaunsa-chune-hindi.html">fine-tuning वाली गाइड</a> में भी समझाया गया है — पहले ready model, फिर अपना training.</p>
+      <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
 
       <h2>Learning के तीन तरीके</h2>
 
@@ -217,6 +221,7 @@
         <li><a href="https://developers.google.com/machine-learning/crash-course" rel="nofollow noopener" target="_blank">Google — Machine Learning Crash Course</a></li>
         <li><a href="https://scikit-learn.org/stable/user_guide.html" rel="nofollow noopener" target="_blank">scikit-learn — User guide (models aur evaluation)</a></li>
       </ul>
+      <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
     </article>
     <div class="post-foot">
       <a href="../index.html#latest">&larr; Back to all posts</a>

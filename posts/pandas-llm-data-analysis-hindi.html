@@ -68,6 +68,8 @@
     </figure>
     <article class="post-body">
       <p>Excel से आगे बढ़ने के बाद हर analyst के पास एक ही शिकायत होती है: “pandas में सब कुछ लिखना पड़ता है, याद नहीं रहता।” और अब AI आने के बाद उलटी शिकायत भी सुनने को मिलती है: “AI से तो सब हो जाता है, फिर pandas क्यों सीखें?” दोनों बातें आधी सच हैं। LLM आपको code लिख कर देता है, पर वो code चलाता नहीं, data का shape नहीं जानता, और numbers का ज़िम्मेदार नहीं होता। Pandas numbers का ज़िम्मेदार है। इसलिए दोनों का काम अलग है — और यही इस guide का पूरा point है।</p>
+      <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
 
       <p>मैं दिखाऊँगा कि एक असली CSV से काम का analysis कैसे निकलता है: पहले data को समझना, फिर pandas से सवालों के जवाब निकालना, LLM को सिर्फ़ code लिखने और summary बनाने में लगाना, हर number को verify करना, और आख़िर में एक report बनाना जो किसी meeting में दिखाई जा सके। बीच में वो गलतियाँ भी बताऊँगा जो मैंने खुद कीं, क्योंकि वही सबसे ज़्यादा याद रहती हैं।</p>
 
@@ -165,6 +167,8 @@
       <h2>Numbers का verification — सबसे ज़रूरी step</h2>
 
       <p>ये section पूरे post का सबसे important है। AI से analysis करते वक़्त सबसे बड़ा ख़तरा गलत code नहीं होता — वो होता है <em>ठीक दिखने वाला गलत number</em>। एक chart सुंदर दिखता है, summary convincing लगती है, और meeting में कोई पूछता नहीं कि ये 18% कहाँ से आया।</p>
+      <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
 
       <p>मेरा verification routine तीन level का है। पहला — <strong>row count match</strong>: filter के पहले और बाद का count देखें, और समझें कि कितनी rows क्यों गईं। दूसरा — <strong>total match</strong>: एक independent source (raw CSV का Excel total, या SQL query) से gross total मिलाएँ। तीसरा — <strong>spot check</strong>: एक city या एक महीने का number हाथ से निकालें और compare करें।</p>
 
@@ -255,6 +259,7 @@
         <li><a href="https://pandas.pydata.org/docs/user_guide/10min.html" rel="nofollow noopener" target="_blank">pandas — 10 minutes to pandas (official guide)</a></li>
         <li><a href="https://platform.openai.com/docs/guides/text" rel="nofollow noopener" target="_blank">OpenAI — Text generation guide (official)</a></li>
       </ul>
+      <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
     </article>
     <div class="post-foot">
       <a href="../index.html#latest">&larr; Back to all posts</a>

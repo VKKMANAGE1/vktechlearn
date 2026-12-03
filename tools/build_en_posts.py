@@ -65,6 +65,7 @@ def render(meta):
     canonical = f"{bp.SITE_URL}/posts/en/{slug}.html"
     labels = meta.get("labels", [])
     body = meta["content"].strip()
+    body = bp.adsense.insert_units(body)
     hero = hero_figure(meta, title)
     image = post_seo.absolute(meta.get("hero", "")) or post_seo.first_usable_image(body)
     label_html = "".join(f'<span class="tag">{html.escape(l)}</span>' for l in labels[:2])

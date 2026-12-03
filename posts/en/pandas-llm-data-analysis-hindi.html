@@ -70,6 +70,8 @@
     </figure>
     <article class="post-body">
       <p>Every analyst who moves past Excel has the same complaint: "in pandas you have to write everything, and I can't remember it." And now, with AI around, the opposite complaint shows up too: "AI does all of it, so why learn pandas?" Both are half true. An LLM hands you code, but it does not run that code, does not know your data's shape, and is not accountable for the numbers. Pandas is accountable for the numbers. So the two have different jobs — and that is the whole point of this guide.</p>
+      <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
 
       <p>I will show how a useful analysis comes out of a real CSV: understand the data first, then ask questions with pandas, use the LLM only for writing code and drafting the summary, verify every number, and finish with a report you can show in a meeting. Along the way I will describe mistakes I made myself, because those are the ones that stick.</p>
 
@@ -154,6 +156,8 @@
       <h2>Verifying the numbers: the most important step</h2>
 
       <p>This section matters more than the rest of the post. The biggest risk in AI-assisted analysis is not wrong code — it is <em>a wrong number that looks right</em>. A chart looks nice, the summary sounds convincing, and nobody in the meeting asks where the 18% came from.</p>
+      <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
 
       <p>My verification routine has three levels. First, <strong>row count match</strong>: compare the count before and after the filter, and understand why rows went away. Second, <strong>total match</strong>: compare the gross total against an independent source (the raw CSV in Excel, or a SQL query). Third, <strong>spot check</strong>: compute one city or one month by hand and compare.</p>
 
@@ -239,6 +243,7 @@
         <li><a href="https://pandas.pydata.org/docs/user_guide/10min.html" rel="nofollow noopener" target="_blank">pandas — 10 minutes to pandas (official guide)</a></li>
         <li><a href="https://platform.openai.com/docs/guides/text" rel="nofollow noopener" target="_blank">OpenAI — text generation guide (official)</a></li>
       </ul>
+      <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
     </article>
     <div class="post-foot">
       <a href="../../index.html#latest">&larr; Back to all posts</a>

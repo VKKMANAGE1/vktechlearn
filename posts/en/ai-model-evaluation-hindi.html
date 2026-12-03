@@ -70,6 +70,8 @@
     </figure>
     <article class="post-body">
       <p>A team built a fraud detection model and reported 99.2% accuracy. Leadership was pleased. Then production showed the model had caught not a single fraud — it called everything genuine, and since only one transaction in a hundred is fraud, 99% accuracy arrived on its own. The model was useless, but the number looked beautiful. That is why AI model evaluation does not start with accuracy — it goes <em>beyond</em> accuracy.</p>
+      <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
 
       <p>In this guide I will open up everything you should look at before a model reaches production: what the confusion matrix really means, the precision-recall trade-off, when F1 misleads, regression metrics, how to evaluate generative AI (LLMs) where there is no single right answer, how to build a golden dataset, and the production numbers that never appear in an offline benchmark.</p>
 
@@ -130,6 +132,8 @@
       <p>When thirty of a hundred answers are wrong, counting them is pointless — <em>split</em> them. In my experience four to six buckets usually appear: retrieval miss, wrong number, tone issue, broken format, refusal in the wrong place, and claims beyond the context. Once the buckets exist, you discover that eighteen of the thirty mistakes share one cause.</p>
 
       <p>It feels manual, but it takes two hours and sets the direction for a month of tuning. Without bucketing, a team keeps fixing different things and the metric does not move.</p>
+      <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
 
       <h2>Production metrics that benchmarks never show</h2>
 
@@ -212,6 +216,7 @@
         <li><a href="https://scikit-learn.org/stable/modules/model_evaluation.html" rel="nofollow noopener" target="_blank">scikit-learn — model evaluation metrics (official docs)</a></li>
         <li><a href="https://developers.google.com/machine-learning/guides/rules-of-ml" rel="nofollow noopener" target="_blank">Google — Rules of Machine Learning (official guide)</a></li>
       </ul>
+      <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
     </article>
     <div class="post-foot">
       <a href="../../index.html#latest">&larr; Back to all posts</a>

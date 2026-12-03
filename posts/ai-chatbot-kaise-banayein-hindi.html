@@ -68,6 +68,8 @@
     </figure>
     <article class="post-body">
       <p>“Chatbot बनवाना है” — ये लाइन सुनते ही ज़्यादातर लोग दो चीज़ों में से एक सोचते हैं: या तो कोई बड़ा development project, या कोई fancy AI tool जो अपने आप सब कर देगा। असलियत इसके बीच में है। आज एक काम का chatbot एक शाम में no-code tool पर खड़ा हो सकता है, और उसी chatbot को अपनी website के अंदर API से जोड़ने में दो दिन लगते हैं। फ़र्क सिर्फ़ tool का नहीं — फ़र्क इस बात का है कि आपने पहले तय किया था कि chatbot को क्या करना है और क्या नहीं करना।</p>
+      <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
 
       <p>इस guide में मैं पूरा रास्ता दिखाऊँगा: chatbot के तीन हिस्से, scope कैसे तय करें, no-code से पहला version, system prompt कैसे लिखें, अपने documents पर जवाब देने के लिए RAG, API से छोटा सा custom bot, website और WhatsApp पर integration, cost और speed का हिसाब, और testing के वो checks जो release से पहले ज़रूरी हैं। साथ में अपना अनुभव भी — जहाँ मैंने गलतियाँ कीं और क्या सीखा।</p>
 
@@ -156,6 +158,8 @@
       <p>RAG का मतलब है retrieval-augmented generation: पहले आपके documents में से सवाल से मिलता-जुलता हिस्सा ढूँढा जाता है, फिर वही हिस्सा model को दे कर जवाब बनवाया जाता है। इससे दो फ़ायदे हैं — जवाब आपके data से आता है, और document बदलने पर bot का जवाब भी बदल जाता है बिना model दोबारा train किए।</p>
 
       <p>RAG की quality तीन चीज़ों पर टिकती है: chunk size, metadata और retrieval का तरीका। Chunk बहुत बड़ा हो तो उसमें से ज़रूरी line खो जाती है; बहुत छोटा हो तो sentence का मतलब टूट जाता है। 300–600 words का chunk, थोड़े overlap के साथ, ज़्यादातर business documents के लिए ठीक चलता है। Metadata (page का title, section, updated date) इसलिए ज़रूरी है कि पुराने document का जवाब नए document से आगे न निकल जाए।</p>
+      <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
 
       <ol>
       <li><strong>Documents साफ़ करें।</strong> Duplicate pages हटाएँ, पुरानी price list archive में डालें। गंदा data साफ़ करने का process हमने <a href="/posts/data-cleaning-hindi-guide.html">data cleaning guide</a> में लिखा है — वही सोच यहाँ भी लगती है।</li>
@@ -265,6 +269,7 @@
         <li><a href="https://platform.openai.com/docs/guides/retrieval" rel="nofollow noopener" target="_blank">OpenAI — Retrieval और file search guide (official)</a></li>
         <li><a href="https://developers.facebook.com/docs/whatsapp/cloud-api" rel="nofollow noopener" target="_blank">Meta — WhatsApp Cloud API documentation (official)</a></li>
       </ul>
+      <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
     </article>
     <div class="post-foot">
       <a href="../index.html#latest">&larr; Back to all posts</a>

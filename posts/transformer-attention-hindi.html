@@ -68,6 +68,8 @@
     </figure>
     <article class="post-body">
       <p>"Bank" का मतलब क्या है? अगर sentence हो "पैसे bank में जमा करो" तो वो financial institution है; अगर हो "river bank पर बैठो" तो वो किनारा है। इंसान यह तुरंत समझ लेता है क्योंकि वो आस-पास के शब्दों को देखता है। 2017 तक machine translation और language model इसी काम में बहुत लड़खड़ाते थे — क्योंकि पुराने models शब्द को एक-एक करके पढ़ते थे, और दूर का context भूल जाते थे। Transformer ने यही बदला: उसने model को पूरा sentence एक साथ देखने और यह तय करने दिया कि कौन सा शब्द किस पर ध्यान दे।</p>
+      <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
 
       <p>इस guide में मैं attention को बिल्कुल सीधे example से खोलूँगा, query-key-value का मतलब बिना math के समझाऊँगा, multi-head attention क्यों चाहिए, positional encoding का role, और एक पूरा transformer block अंदर से क्या करता है। आख़िर में बताऊँगा कि इस architecture के दो बड़े नुकसान क्या हैं — क्योंकि हर interview में यही पूछा जाता है।</p>
 
@@ -129,6 +131,8 @@
       <p>Attention को क्रम का कोई natural एहसास नहीं होता — वो सब tokens को एक set की तरह देखता है। "राम ने श्याम को मारा" और "श्याम ने राम को मारा" में शब्द same हैं, पर मतलब उल्टा है। इसलिए हर token के साथ एक position signal जोड़ा जाता है।</p>
 
       <p>दो तरीके आम हैं। पुराना — sine-cosine waves से बने fixed patterns जो हर position पर अलग होते हैं। नया — <em>RoPE</em> (rotary position embedding), जिसमें query और key को position के हिसाब से घुमा दिया जाता है; आज के ज़्यादातर open models इसी का इस्तेमाल करते हैं क्योंकि यह लंबे context में बेहतर generalise करता है। Position का signal छोटा सा लगता है, पर इसके बिना model शब्द का order ही खो देता है।</p>
+      <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
 
       <figure>
       <img src="../img/posts/transformer-block-hindi.jpg" alt="Transformer block का flow — tokenize, embed, attention, feed-forward और next token" loading="lazy" decoding="async">
@@ -206,6 +210,7 @@
         <li><a href="https://arxiv.org/abs/1706.03762" rel="nofollow noopener" target="_blank">Vaswani et al. — Attention Is All You Need (original paper)</a></li>
         <li><a href="https://huggingface.co/docs/transformers" rel="nofollow noopener" target="_blank">Hugging Face — Transformers documentation (official)</a></li>
       </ul>
+      <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
     </article>
     <div class="post-foot">
       <a href="../index.html#latest">&larr; Back to all posts</a>

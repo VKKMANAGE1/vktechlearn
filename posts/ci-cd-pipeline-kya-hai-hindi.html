@@ -65,6 +65,8 @@
     </figure>
     <article class="post-body">
       <p>कल तक deploy एक event था — शुक्रवार शाम, सब चुप, एक व्यक्ति SSH करके files copy करता था, और अगर कुछ टूटा तो सोमवार तक इंतज़ार। आज deploy एक आदत बन सकती है — दिन में दस बार, बिना डर के। यह बदलाव तकनीक से कम, process से ज़्यादा है: जो काम हाथ से होता था, उसे एक pipeline को सौंप देना।</p>
+      <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
 
       <p>इस guide में मैं CI और CD का फर्क खोलूँगा, pipeline के stages, एक छोटा GitHub Actions example, tests की सही मात्रा, secrets और environments का हिसाब, rollback का तरीका, और वे सात गलतियाँ जो pipeline को धीमा और बेकार बना देती हैं।</p>
 
@@ -159,6 +161,8 @@
       <p>अच्छी pipeline में कम से कम दो environments होते हैं — staging और production। Staging production जैसा होना चाहिए, वरना वहाँ मिली समस्या वहाँ नहीं दिखेगी। Production deploy के लिए manual approval रखें, कम से कम शुरुआत में।</p>
 
       <p>Secrets कभी code में नहीं। उन्हें platform के secret store में रखें — GitHub Actions में repository या environment secrets. ध्यान रखें कि pull request किसी दूसरे repo से आए तो secrets न दें; यह एक आम सुरक्षा गलती है।</p>
+      <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
 
       <p>Permissions भी कम से कम दें। Deploy token को सिर्फ़ उतना ही access चाहिए जितना deploy के लिए ज़रूरी है — पूरे cloud account का admin नहीं।</p>
 
@@ -254,6 +258,7 @@
         <li><a href="https://docs.github.com/en/actions" rel="nofollow noopener" target="_blank">GitHub Docs — Actions (official documentation)</a></li>
         <li><a href="https://12factor.net/" rel="nofollow noopener" target="_blank">The Twelve-Factor App — build, release, run</a></li>
       </ul>
+      <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
     </article>
     <div class="post-foot">
       <a href="../index.html#latest">&larr; Back to all posts</a>

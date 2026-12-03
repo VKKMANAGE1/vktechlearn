@@ -65,6 +65,8 @@
     </figure>
     <article class="post-body">
       <p>System design वह काम है जिसमें तय होता है कि आपकी app एक हज़ार users पर भी चले और एक लाख पर भी — बिना हर हफ़्ते server बदलने के। यह कोई एक tool या framework नहीं है; यह सवाल पूछने का तरीका है: कितने users, कितनी request, कितना data, कितनी देरी चलेगी, और क्या चीज़ खराब हो सकती है।</p>
+      <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
 
       <p>इस guide में मैं वही बुनियादी चीज़ें खोलूँगा जो हर interview और हर असली project में काम आती हैं — चार शुरुआती सवाल, vertical और horizontal scaling, load balancer, cache, database के बुनियादी फैसले, और एक छोटा photo-sharing app का design step-by-step. अंत में वे पाँच गलतियाँ हैं जो शुरुआती engineers सबसे ज़्यादा करते हैं।</p>
 
@@ -129,6 +131,8 @@
       <p>Cache का सबसे बड़ा सवाल "कब हटाना है" होता है। तीन आम तरीके हैं: <em>TTL</em> (कुछ मिनट बाद अपने आप हट जाए), <em>write-through</em> (जब data बदले तो cache भी बदले), और <em>cache-aside</em> (पहले cache देखो, न मिले तो database से लाओ और cache में डाल दो)। सबसे आम cache-aside है, क्योंकि इसमें cache बंद भी हो जाए तो app चलती रहती है।</p>
 
       <p>एक चेतावनी: cache में वह data मत रखें जिसे हर बार ताज़ा चाहिए — जैसे bank balance या stock count. और cache को "source of truth" मत बनाएँ; असली data database में रहे, cache सिर्फ़ तेज़ रास्ता हो।</p>
+      <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
 
       <h2>Database: तीन फैसले</h2>
 
@@ -219,6 +223,7 @@
         <li><a href="https://aws.amazon.com/architecture/well-architected/" rel="nofollow noopener" target="_blank">AWS — Well-Architected Framework</a></li>
         <li><a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside" rel="nofollow noopener" target="_blank">Microsoft Learn — Cache-Aside pattern</a></li>
       </ul>
+      <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
 
     <p class="post-related">Aage padhein: <a href="/posts/build-your-own-x-hindi-guide.html">Build Your Own X: Apna Database, Browser aur AI Khud Banayein</a> aur <a href="/posts/database-indexing-hindi.html">Database Indexing Kya Hai? Slow Query ka Asli Karan aur Fix</a>.</p>
     </article>

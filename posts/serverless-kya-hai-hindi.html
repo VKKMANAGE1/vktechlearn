@@ -65,6 +65,8 @@
     </figure>
     <article class="post-body">
       <p>"Serverless" नाम सुनकर लगता है कि server ही नहीं होता। सच यह है कि server होता है — बस उसे आप नहीं सँभालते। आप एक function लिखते हैं, बताते हैं कि उसे कब चलाना है, और platform बाकी सब करता है: machine उठाना, code चलाना, load के हिसाब से बढ़ाना और बंद करना। आपको बिल सिर्फ़ उस समय का लगता है जब code असल में चला।</p>
+      <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
 
       <p>इस guide में मैं serverless का basic model खोलूँगा, AWS Lambda के limits, cold start की सच्चाई, खर्च का गणित, वे design patterns जो अच्छे चलते हैं, testing और debugging, और वे हालात जिनमें serverless गलत चुनाव है। साथ में छह गलतियाँ भी, जो पहली बार में सब करते हैं।</p>
 
@@ -147,6 +149,8 @@
       <p>पर यही function अगर हर request पर 3 सेकंड ले और 1 GB memory माँगे, तो वही 10 लाख requests 30,00,000 GB-seconds बन जाती हैं — लगभग $50. और अगर traffic 10 गुना हो जाए, तो $500. इसीलिए serverless में performance सीधे पैसे से जुड़ी होती है; एक धीमा function महंगा function है।</p>
 
       <p>एक practical आदत — हर function का समय और memory नापें, और महीने में एक बार सबसे महंगे तीन functions देखें। अक्सर वहाँ एक ऐसा function मिलता है जो बहुत बार चलता है पर उसका काम किसी और step में हो सकता था।</p>
+      <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
 
       <p>एक और बात जो बिल को चुपचाप बढ़ाती है — concurrency. अगर आपका function किसी बाहरी API को बुलाता है जो धीमा है, तो हर request के लिए एक instance चलेगा और हज़ारों instances बन सकते हैं। इसे reserved concurrency से सीमित करें, और बाहरी calls के लिए timeout रखें। वरना एक धीमा third-party service आपका बिल और आपकी latency दोनों बढ़ा देगा।</p>
 
@@ -238,6 +242,7 @@
         <li><a href="https://docs.aws.amazon.com/lambda/latest/dg/welcome.html" rel="nofollow noopener" target="_blank">AWS — Lambda developer guide (official)</a></li>
         <li><a href="https://developers.cloudflare.com/workers/" rel="nofollow noopener" target="_blank">Cloudflare — Workers documentation (official)</a></li>
       </ul>
+      <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
     </article>
     <div class="post-foot">
       <a href="../index.html#latest">&larr; Back to all posts</a>

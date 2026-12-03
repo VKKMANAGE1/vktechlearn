@@ -70,6 +70,8 @@
     </figure>
     <article class="post-body">
       <p>Every morning, twenty minutes go into the same routine: copy a form response, paste it into a sheet, email the client, and drop a note into the CRM. Nobody calls that work, but those twenty minutes are seven hours a month. The whole point of automation is this — set a small, boring, repeating task up once and forget it.</p>
+      <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
 
       <p>In this guide I will cover the practical side of AI automation: the difference between Zapier and n8n, how to think in triggers and actions, five workflows you can build today, where an AI step belongs and where it absolutely does not, error handling, cost and safety. I will also share my own experience — one workflow that saved six hours a month, and one that accidentally emailed 300 customers by mistake.</p>
 
@@ -126,6 +128,8 @@
       <h2>Error handling: this is where the real difference is made</h2>
 
       <p>Every workflow works in a demo. In production it fails: the API is down, a rate limit is hit, the file is too large, a field is missing. A workflow that silently stops when it fails is not automation, it is a new problem — because you will not even know.</p>
+      <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
 
       <p>Add three things to every workflow. First, <strong>error notifications</strong>: both Zapier and n8n have an "email/Slack on error" option — turn it on. Second, <strong>retry with backoff</strong>: three retries on a temporary failure, with growing delays. n8n has this built in; Zapier offers autoreplay on paid plans. Third, a <strong>dead letter</strong>: put the item that failed into a sheet or folder so it can be processed by hand later.</p>
 
@@ -191,6 +195,7 @@
         <li><a href="https://docs.n8n.io/" rel="nofollow noopener" target="_blank">n8n — official documentation and self-hosting guide</a></li>
         <li><a href="https://help.zapier.com/hc/en-us/articles/8496291148685" rel="nofollow noopener" target="_blank">Zapier Help — the official guide to Zaps and task limits</a></li>
       </ul>
+      <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
     </article>
     <div class="post-foot">
       <a href="../../index.html#latest">&larr; Back to all posts</a>

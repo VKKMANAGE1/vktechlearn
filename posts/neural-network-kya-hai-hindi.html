@@ -65,6 +65,8 @@
     </figure>
     <article class="post-body">
       <p>“Neural network” नाम सुन कर लगता है अंदर कोई दिमाग़ बैठा है जो सोच रहा है। असलियत इससे ज़्यादा boring और इससे ज़्यादा सुंदर दोनों है — अंदर सिर्फ़ numbers का एक लंबा सिलसिला है, जिसमें हर number को थोड़ा-थोड़ा adjust किया जाता है जब तक output ठीक न आने लगे। जो चीज़ इसे ख़ास बनाती है, वो है <strong>गलती से सीखने का तरीका</strong>: हर prediction के बाद model को बताया जाता है कि वो कितना गलत था, और वो अपने अंदर के numbers को उस गलती के हिसाब से बदलता है।</p>
+      <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
 
       <p>इस guide में मैं neural network को बिलकुल शुरू से खोलूँगा — एक neuron के अंदर क्या होता है, layer का मतलब, weight और bias का role, training loop के चार step, overfitting क्यों होती है और उसके practical इलाज, और सबसे ज़रूरी बात: कब आपको neural network की ज़रूरत ही नहीं है। ये समझना इसलिए ज़रूरी है कि आज हर “AI” product के पीछे लगभग यही चीज़ होती है, चाहे वो chat model हो या photo में चेहरा पहचानने वाला filter।</p>
 
@@ -137,6 +139,8 @@
       <h2>एक छोटा example — churn prediction</h2>
 
       <p>मान लीजिए एक छोटी SaaS company जानना चाहती है कौन सा customer अगले महीने cancel करेगा। Input: महीने का usage, support tickets, plan का type, account की age। Output: cancel होने की probability। ये tabular problem है, और यहाँ एक 3-layer network काफ़ी है — 2,000 से 20,000 rows में।</p>
+      <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
 
       <p>Data को train, validation और test में बाँटें — 70/15/15। Numeric columns को scale करें, categories को one-hot या embedding में बदलें। फिर model train करें और <em>precision</em> देखें, accuracy नहीं: अगर 5% customers ही churn करते हैं, तो “सब बचे रहेंगे” कहने वाला model 95% accurate होगा और बिलकुल बेकार। ऐसी गलतियों से बचने का पूरा तरीका model evaluation वाले post में खुला है।</p>
 
@@ -214,6 +218,7 @@
         <li><a href="https://developers.google.com/machine-learning/crash-course" rel="nofollow noopener" target="_blank">Google — Machine Learning Crash Course (official)</a></li>
         <li><a href="https://pytorch.org/tutorials/beginner/basics/intro.html" rel="nofollow noopener" target="_blank">PyTorch — Learn the Basics (official tutorial)</a></li>
       </ul>
+      <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
 
     <p class="post-related">Aage padhein: <a href="/posts/build-your-own-x-hindi-guide.html">Build Your Own X: Apna Database, Browser aur AI Khud Banayein</a> aur <a href="/posts/machine-learning-vs-deep-learning-hindi.html">Machine Learning vs Deep Learning: Farq aur Kab Kya Chunein</a>.</p>
     </article>

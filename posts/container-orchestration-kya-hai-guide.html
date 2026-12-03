@@ -65,6 +65,8 @@
     </figure>
     <article class="post-body">
       <p>एक container चलाना आसान है। दस containers चलाना भी संभव है। पर जब आपके पास बीस services हों, तीन environment हों, और रात में कोई container बंद हो जाए — तब सवाल यह आता है कि उसे दोबारा कौन चालू करेगा, traffic कैसे बँटेगा, और नया version बिना downtime कैसे जाएगा। इसी ज़िम्मेदारी का नाम container orchestration है।</p>
+      <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
 
       <p>इस आर्टिकल में मैं बताऊँगा कि orchestration क्या करता है, यह अंदर से कैसे काम करता है, Kubernetes, Docker Swarm, Nomad और ECS में क्या फर्क है, छोटी टीम के लिए कब यह ज़रूरत से ज़्यादा हो जाता है, और शुरुआत करते समय किन पाँच गलतियों से बचना चाहिए।</p>
 
@@ -165,6 +167,8 @@
       <p><strong>कदम 4 — health check जोड़ें।</strong> एक endpoint जो बताए कि app तैयार है। इसके बिना orchestrator को पता नहीं चलेगा कि traffic भेजना कब शुरू करे।</p>
 
       <p><strong>कदम 5 — logs और metrics बाहर भेजें।</strong> Container के साथ logs खत्म हो जाते हैं। उन्हें किसी केंद्रीय जगह भेजें।</p>
+      <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
 
       <p><strong>कदम 6 — rollout नियम तय करें।</strong> एक बार में कितने containers बदलेंगे, कितने चलते रहेंगे, और गड़बड़ होने पर कैसे वापस जाएँगे।</p>
 
@@ -249,6 +253,7 @@
       <p>अगर आप Kubernetes के अंदर के हिस्सों को समझना चाहते हैं, तो <a href="kubernetes-architecture-explained-hindi.html">Kubernetes architecture वाला आर्टिकल</a> पढ़ें। Services के बीच बातचीत के लिए <a href="event-driven-architecture-real-time-decisions-hindi.html">event-driven architecture</a> और पुराने system को cluster पर ले जाने के क्रम के लिए <a href="legacy-system-modernization-roadmap-guide.html">legacy modernization की गाइड</a> देखें।</p>
 
       <p><strong>आगे पढ़ें:</strong> आधिकारिक दस्तावेज़ <a href="https://kubernetes.io/docs/concepts/overview/" target="_blank" rel="noopener nofollow">Kubernetes overview</a> पर और हल्के विकल्प के लिए <a href="https://developer.hashicorp.com/nomad" target="_blank" rel="noopener nofollow">HashiCorp Nomad documentation</a> देखें।</p>
+      <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
 
     <h2 id="post-sources">स्रोत</h2>
     <ul class="post-sources">

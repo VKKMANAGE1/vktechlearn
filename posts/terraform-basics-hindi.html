@@ -65,6 +65,8 @@
     </figure>
     <article class="post-body">
       <p>एक server बनाना आसान है — console में दो click और हो गया। पर छह महीने बाद जब वही setup दोबारा बनाना पड़े, तो याद नहीं रहता कि कौन सा security group कहाँ लगाया था, कौन सा subnet किससे जुड़ा था, और किसने क्या बदला। Infrastructure as Code इसी समस्या का जवाब है — server को हाथ से बनाने के बजाय उसकी परिभाषा एक file में लिखना, जिसे Git में रखा जा सके, review किया जा सके और दोबारा चलाया जा सके।</p>
+      <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
 
       <p>इस guide में मैं IaC का basic विचार खोलूँगा, Terraform कैसे काम करता है, उसका workflow, state का सबसे ज़रूरी concept, modules और variables, और सात गलतियाँ जो शुरुआत में सब करते हैं। अंत में दूसरे tools से तुलना भी है — ताकि पता हो कि Terraform कब सही है और कब नहीं।</p>
 
@@ -165,6 +167,8 @@
       <h2>Modules aur variables</h2>
 
       <p>जब एक ही तरह का setup दो बार बनाना हो — जैसे staging और production — तो उसे module में रखें। Module एक folder है जिसमें resources हैं और variables से उसे अलग-अलग मान दिए जा सकते हैं।</p>
+      <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
 
       <pre><code>variable "env" { type = string }
       variable "instance_type" { default = "t3.micro" }
@@ -261,6 +265,7 @@
         <li><a href="https://developer.hashicorp.com/terraform/docs" rel="nofollow noopener" target="_blank">HashiCorp — Terraform documentation (official)</a></li>
         <li><a href="https://developer.hashicorp.com/terraform/language/state" rel="nofollow noopener" target="_blank">Terraform — State documentation (official)</a></li>
       </ul>
+      <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
     </article>
     <div class="post-foot">
       <a href="../index.html#latest">&larr; Back to all posts</a>

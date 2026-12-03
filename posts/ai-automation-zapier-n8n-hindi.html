@@ -68,6 +68,8 @@
     </figure>
     <article class="post-body">
       <p>रोज़ सुबह 20 मिनट एक ही काम में जाते हैं: form का response copy करना, sheet में paste करना, client को email भेजना, और CRM में note लगाना। कोई भी इसे “काम” नहीं कहता, पर ये 20 मिनट महीने के 7 घंटे हैं। Automation का पूरा point यही है — छोटे, boring, दोहराने वाले काम को एक बार set करके भूल जाना।</p>
+      <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
 
       <p>इस guide में मैं AI automation का practical side दिखाऊँगा: Zapier और n8n में फ़र्क, trigger-action कैसे सोचें, पाँच workflows जो आज ही बना सकते हैं, AI step कहाँ लगाना चाहिए और कहाँ बिलकुल नहीं, error handling, cost और safety। साथ में अपना अनुभव — एक workflow जिसने महीने में 6 घंटे बचाए, और एक जिसने गलती से 300 customers को गलत email भेज दिया।</p>
 
@@ -140,6 +142,8 @@
       <p>AI step के बाद हमेशा एक <strong>validation step</strong> रखें। JSON parse हुआ? amount number है? date valid है? अगर नहीं, तो workflow को रुकना चाहिए और आपको message जाना चाहिए — गलत data के साथ आगे बढ़ना सबसे ख़तरनाक है। मैंने एक बार amount null के साथ invoice Drive में save कर दिया था, और accounts team को हफ़्ते बाद पता चला।</p>
 
       <p>एक और बात: AI का output <em>deterministic</em> नहीं होता। Same email दो बार भेजें तो category कभी बदल सकती है। इसलिए जहाँ exact match चाहिए (जैसे GST number, invoice number), वहाँ regex या lookup table use करें, AI नहीं। AI को सिर्फ़ वहाँ लगाएँ जहाँ “लगभग सही” काफ़ी हो, और इंसान review कर ले।</p>
+      <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
 
       <h2>Error handling — असली फ़र्क यहाँ बनता है</h2>
 
@@ -209,6 +213,7 @@
         <li><a href="https://docs.n8n.io/" rel="nofollow noopener" target="_blank">n8n — Official documentation और self-hosting guide</a></li>
         <li><a href="https://help.zapier.com/hc/en-us/articles/8496291148685" rel="nofollow noopener" target="_blank">Zapier Help — Zaps और task limits की official guide</a></li>
       </ul>
+      <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
     </article>
     <div class="post-foot">
       <a href="../index.html#latest">&larr; Back to all posts</a>

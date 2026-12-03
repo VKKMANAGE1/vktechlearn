@@ -65,6 +65,8 @@
     </figure>
     <article class="post-body">
       <p>आपने कभी सोचा है कि browser में वह छोटा ताला क्या बताता है? ज़्यादातर लोग समझते हैं कि "site सुरक्षित है" — पर ताला यह नहीं कहता कि site ईमानदार है, यह सिर्फ़ इतना कहता है कि आपके और server के बीच की बातचीत encrypted है और server ने अपनी पहचान साबित की है। यह फर्क समझना ज़रूरी है, क्योंकि phishing sites भी HTTPS इस्तेमाल करती हैं।</p>
+      <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
 
       <p>इस guide में मैं HTTP से HTTPS तक का पूरा सफ़र खोलूँगा — encryption में symmetric और asymmetric keys का काम, TLS handshake के steps, certificate कौन बनाता है और browser उसे कैसे जाँचता है, ताला क्या नहीं बताता, और अपनी site पर HTTPS लगाने के practical steps. अंत में वे गलतियाँ भी, जिनकी वजह से ताला आ जाने के बाद भी browser warning देता है।</p>
 
@@ -140,6 +142,8 @@
       <p>Certificates तीन तरह के होते हैं। <strong>Domain Validated (DV)</strong> सिर्फ़ यह जाँचता है कि आपका domain पर control है — यह मुफ़्त और सबसे आम है। <strong>Organization Validated (OV)</strong> में कंपनी के दस्तावेज़ भी जाँचे जाते हैं। <strong>Extended Validation (EV)</strong> सबसे कड़ी जाँच है, पर आज browsers उसे अलग से नहीं दिखाते — पुराने हरे address bar वाला फर्क अब नहीं रहा।</p>
 
       <p>ज़्यादातर sites के लिए DV पर्याप्त है। ज़रूरी बात यह है कि certificate में लिखा domain आपके URL से मेल खाए। <code>www.example.com</code> और <code>example.com</code> दोनों के लिए एक ही certificate चल सकता है, अगर उसमें दोनों नाम (SAN) हों। वरना browser "certificate name mismatch" देगा — और यह सबसे आम गलती है जो hosting बदलने के बाद होती है।</p>
+      <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
 
       <p>एक और चीज़ — chain. Server सिर्फ़ अपना certificate नहीं भेजता, बल्कि बीच के certificates भी भेजता है जो उसे root CA तक जोड़ते हैं। अगर बीच का certificate गायब हो, तो कुछ browsers चुपचाप काम कर लेंगे (क्योंकि उनके पास cache है) और कुछ error देंगे। यही वजह है कि "मेरे laptop पर तो ठीक खुलता है" वाली समस्या होती है।</p>
 
@@ -225,6 +229,7 @@
         <li><a href="https://www.rfc-editor.org/rfc/rfc8446.html" rel="nofollow noopener" target="_blank">IETF RFC 8446 — The Transport Layer Security (TLS) Protocol 1.3</a></li>
         <li><a href="https://letsencrypt.org/docs/" rel="nofollow noopener" target="_blank">Let's Encrypt — official documentation</a></li>
       </ul>
+      <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
     </article>
     <div class="post-foot">
       <a href="../index.html#latest">&larr; Back to all posts</a>

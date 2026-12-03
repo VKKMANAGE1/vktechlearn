@@ -65,6 +65,8 @@
     </figure>
     <article class="post-body">
       <p>आपकी query कल 200 मिलीसेकंड में चल रही थी, आज 8 सेकंड ले रही है। Code नहीं बदला, server भी वही है — तो फर्क कहाँ आया? ज़्यादातर मामलों में जवाब एक ही होता है: table बड़ी हो गई और database अब हर row पढ़कर देख रहा है। जिस चीज़ की कमी है, वह है index.</p>
+      <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
 
       <p>इस guide में मैं index को बिल्कुल शुरुआत से खोलूँगा — वह अंदर से कैसा होता है, query को तेज़ कैसे करता है, किस column पर लगाना चाहिए और किस पर नहीं, composite index में column का क्रम क्यों मायने रखता है, EXPLAIN से समस्या कैसे पकड़ें, और वे छह गलतियाँ जो index लगाने के बाद भी query धीमी रखती हैं।</p>
 
@@ -152,6 +154,8 @@
       <p><strong>1. Date range वाली queries।</strong> Dashboard हर बार "पिछले 30 दिन" का data माँगता है। <code>created_at</code> पर index न हो, तो हर बार पूरी table पढ़नी पड़ेगी। Date columns पर index लगभग हमेशा फायदेमंद है, क्योंकि उन पर range और sorting दोनों होती हैं।</p>
 
       <p><strong>2. JOIN का foreign key।</strong> जब orders को customers से जोड़ते हैं, तो database को हर order के लिए customer ढूँढना पड़ता है। <code>orders.customer_id</code> पर index न हो, तो यह खोज हर row पर पूरी customers table पढ़ सकती है — यही सबसे आम छिपी हुई धीमी जगह है।</p>
+      <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
 
       <p><strong>3. Sorting और pagination।</strong> "नए orders पहले" वाला page ORDER BY माँगता है। अगर उसी column पर index है, तो database सीधे क्रम में पढ़ता है और LIMIT पर रुक जाता है। बिना index के वह पूरी table sort करता है, फिर 20 rows देता है।</p>
 
@@ -239,6 +243,7 @@
         <li><a href="https://www.postgresql.org/docs/current/indexes.html" rel="nofollow noopener" target="_blank">PostgreSQL — Indexes (official docs)</a></li>
         <li><a href="https://dev.mysql.com/doc/refman/8.4/en/optimization-indexes.html" rel="nofollow noopener" target="_blank">MySQL — Optimization and indexes</a></li>
       </ul>
+      <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
 
     <p class="post-related">Aage padhein: <a href="/posts/build-your-own-x-hindi-guide.html">Build Your Own X: Apna Database, Browser aur AI Khud Banayein</a> aur <a href="/posts/sql-kya-hai-hindi.html">SQL Kya Hai? SELECT, JOIN aur GROUP BY Aasan Bhasha Me</a>.</p>
     </article>

@@ -66,6 +66,8 @@
     </figure>
     <article class="post-body">
       <p>Claude Code को आम तौर पर लैपटॉप या डेस्कटॉप पर चलाया जाता है — एक टर्मिनल, Node.js और इंटरनेट, बस इतना ही चाहिए। लेकिन बहुत से लोगों के पास हर समय लैपटॉप नहीं होता। कॉलेज में फोन ही साथ रहता है, ट्रेन में यात्रा के दौरान फोन ही खुलता है, और घर पर भी लैपटॉप अक्सर किसी और काम में लगा रहता है। ऐसे में सवाल आता है — क्या यही चीज़ फोन पर चल सकती है?</p>
+      <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
 
       <p>जवाब है हाँ, और उसके लिए कोई रूटिंग, कस्टम ROM या पेड ऐप नहीं चाहिए। एक Android फोन, F-Droid से Termux (टर्मिनल ऐप), दो GitHub repo और एक-दो free AI provider की API key — इतने में पूरा setup हो जाता है। इस आर्टिकल में मैं शुरू से आखिर तक वही क्रम लिख रहा हूँ जिस क्रम में मैंने खुद यह चीज़ एक पुराने Android फोन पर चलाई थी। साथ में वे जगहें भी बताऊँगा जहाँ लोग अटकते हैं, क्योंकि यह setup community projects पर टिका है और हर फोन का व्यवहार थोड़ा अलग होता है।</p>
 
@@ -224,6 +226,8 @@
       claude</code></pre>
 
       <p>एक बारीक बात जो बहुत लोग गलत करते हैं — base URL के आगे <code>/v1</code> मत लगाइए। Claude Code खुद उसे जोड़ता है। अगर आपने <code>/v1</code> लगा दिया, तो requests गलत रास्ते पर जाएँगी और error आएगा, जबकि gateway बिल्कुल ठीक चल रहा होगा।</p>
+      <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
 
       <p>अब Claude Code आपके free models पर चल रहा है। पहली बार में यह थोड़ा धीमा लग सकता है, क्योंकि model provider के सर्वर पर चल रहा है और जवाब आने में कुछ सेकंड लगते हैं। साथ में यह भी देखें कि आपकी provider key की सीमा कितनी है — बहुत लंबा काम एक ही बार में देने से free tier जल्दी खत्म हो सकता है।</p>
 
@@ -347,6 +351,7 @@
       <p><strong>स्रोत:</strong> <a href="https://github.com/ferrumclaudepilgrim/claude-code-android" target="_blank" rel="noopener nofollow">claude-code-android</a>, <a href="https://github.com/tashfeenahmed/freellmapi" target="_blank" rel="noopener nofollow">FreeLLMAPI</a>, और Termux की official साइट <a href="https://termux.dev" target="_blank" rel="noopener nofollow">termux.dev</a>. यह गाइड @snnubbo के community नोट्स पर आधारित है; यह Anthropic का official mobile setup नहीं है।</p>
 
       <p><em>Repo, packages और free tier की शर्तें बदलती रहती हैं। Commands चलाने से पहले एक बार repo का README देख लें और स्क्रिप्ट पढ़कर ही चलाएँ।</em></p>
+      <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
 
     <h2 id="post-sources">स्रोत</h2>
     <ul class="post-sources">

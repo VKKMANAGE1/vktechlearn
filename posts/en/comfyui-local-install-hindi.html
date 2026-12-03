@@ -69,6 +69,8 @@
     </figure>
     <article class="post-body">
       <p>The first time I opened ComfyUI, I spent fifteen minutes just staring at the canvas. No "Generate" button, no prompt box — only an empty grid and a small default graph made of seven nodes. That was the moment I understood this tool does not work the way Midjourney or the image feature inside ChatGPT works. Here you have to say, up front, which model will draw the image, how many steps it should take, and where the output should go.</p>
+      <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
 
       <p><strong>ComfyUI</strong> is a local AI image generation tool that runs on your own computer. Its interface is a node graph: every task is a box (a node), and you connect those boxes with lines. In this guide I will walk the whole path — GPU maths, three ways to install it, where models belong, a ready workflow JSON that runs as-is, and the six steps that take you from prompt to your first PNG. I will also cover the mistakes that make new users quit halfway.</p>
 
@@ -209,6 +211,8 @@
       <h2>A ready workflow: one JSON that just runs</h2>
 
       <p>ComfyUI understands two formats. The UI format is what you see on the canvas (nodes, positions, links) and can be saved to a file and dragged back in. The API format is smaller: node id, class and inputs only. Below is an API-format JSON you can post straight to the server. It is the standard SDXL text-to-image graph — load model, prompt, negative prompt, empty canvas, sampler, decode, save.</p>
+      <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
 
       <pre><code>{
         "prompt": {
@@ -456,6 +460,7 @@
         <li><a href="https://github.com/Comfy-Org/ComfyUI" rel="nofollow noopener" target="_blank">Comfy-Org/ComfyUI — features, system requirements and install commands</a></li>
         <li><a href="https://docs.comfy.org/installation" rel="nofollow noopener" target="_blank">ComfyUI docs — installation and supported hardware</a></li>
       </ul>
+      <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
     </article>
     <div class="post-foot">
       <a href="../../index.html#latest">&larr; Back to all posts</a>

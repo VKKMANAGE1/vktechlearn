@@ -70,6 +70,8 @@
     </figure>
     <article class="post-body">
       <p>A lawyer asked a chat model, "which judgments should I cite in this case?" The model gave three citations — case names, court, year, everything in perfect format. Two of the three judgments had never been written. The lawyer found out in court. The story is funny over coffee, but the real lesson is this: the model did not lie, it produced a <em>plausible</em> answer — and there was no "intent to lie" behind it.</p>
+      <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
 
       <p>In this guide I will open hallucination from a directly technical angle — why it happens, the shapes it takes, what generation settings actually do, and six practical ways to reduce it in production. I will also show how to measure the hallucination <em>rate</em>, because no serious team claims "the model is never wrong".</p>
 
@@ -124,6 +126,8 @@
       <p><strong>3. Structured output.</strong> Where possible, give a JSON schema instead of free text — fields, types, allowed values. A schema stops a lot of "creative" mistakes, because the model has to fill exactly that shape.</p>
 
       <p><strong>4. Make "I don't know" allowed.</strong> State in the prompt that if the answer is not in the context, write exactly "NOT_FOUND". And build UI for that state — "this information was not found in the document" is a good answer, not a weakness.</p>
+      <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
 
       <p><strong>5. Verification layer.</strong> After the answer is generated, run a cheap check — are the numbers in the context, is the citation valid, did the JSON schema pass. This 100–200ms step stops a lot of mistakes from reaching production.</p>
 
@@ -201,6 +205,7 @@
         <li><a href="https://arxiv.org/abs/2311.05232" rel="nofollow noopener" target="_blank">Huang et al. — A Survey on Hallucination in Large Language Models</a></li>
         <li><a href="https://docs.anthropic.com/en/docs/test-and-evaluate/strengthen-guardrails/reduce-hallucinations" rel="nofollow noopener" target="_blank">Anthropic — Reduce hallucinations (official docs)</a></li>
       </ul>
+      <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
     </article>
     <div class="post-foot">
       <a href="../../index.html#latest">&larr; Back to all posts</a>

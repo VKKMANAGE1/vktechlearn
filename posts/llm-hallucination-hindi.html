@@ -68,6 +68,8 @@
     </figure>
     <article class="post-body">
       <p>एक वकील ने chat model से पूछा, "इस case में कौन से judgments cite करूँ?" Model ने तीन citations दिए — case names, court, year, सब कुछ perfect format में। तीनों में से दो ऐसे judgments थे जो कभी लिखे ही नहीं गए। वकील को court में पता चला। यह कहानी coffee पर सुनाने में मज़ेदार लगती है, पर असली सबक यह है: model ने झूठ नहीं बोला, उसने <em>plausible</em> जवाब बनाया — और उसके लिए कोई "झूठ बोलने का इरादा" नहीं था।</p>
+      <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
 
       <p>इस guide में मैं hallucination को सीधे technical angle से खोलूँगा — क्यों होती है, किस-किस shape में दिखती है, generation settings का असली role क्या है, और production में इसे कम करने के छह practical तरीके। साथ में यह भी बताऊँगा कि hallucination <em>rate</em> कैसे नापनी चाहिए, क्योंकि "model कभी गलत नहीं होता" जैसा claim कोई भी serious team नहीं करती।</p>
 
@@ -136,6 +138,8 @@
       </figure>
 
       <p><strong>1. Retrieval (RAG)।</strong> जवाब model की याद से नहीं, आपके documents से बनाओ। Query से relevant chunks लाओ, उन्हें context में दो, और साफ़ लिखो: "सिर्फ़ दिए गए context से जवाब दो, वरना 'पता नहीं' लिखो"। यह सबसे बड़ा single improvement है। Details <a href="/posts/rag-vs-fine-tuning-kaunsa-chune-hindi.html">RAG vs fine-tuning</a> वाले post में हैं।</p>
+      <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
 
       <p><strong>2. Citation.</strong> Model को हर claim के साथ source का नाम या chunk ID लिखने दो, और आप code में check करो कि वो ID असली है। Citation का फ़ायदा यह है कि गलत claim पकड़ना आसान हो जाता है — user भी खुद verify कर सकता है।</p>
 
@@ -217,6 +221,7 @@
         <li><a href="https://arxiv.org/abs/2311.05232" rel="nofollow noopener" target="_blank">Huang et al. — A Survey on Hallucination in Large Language Models</a></li>
         <li><a href="https://docs.anthropic.com/en/docs/test-and-evaluate/strengthen-guardrails/reduce-hallucinations" rel="nofollow noopener" target="_blank">Anthropic — Reduce hallucinations (official docs)</a></li>
       </ul>
+      <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
     </article>
     <div class="post-foot">
       <a href="../index.html#latest">&larr; Back to all posts</a>

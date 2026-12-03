@@ -65,6 +65,8 @@
     </figure>
     <article class="post-body">
       <p>Domain खरीद लिया, hosting भी ले ली, files भी upload कर दीं — फिर भी site नहीं खुल रही। यह कहानी हर उस व्यक्ति के साथ होती है जो पहली बार site live करता है, और कारण लगभग हमेशा एक ही होता है: DNS records सही से नहीं जुड़े। Domain और server के बीच की वह कड़ी DNS है, और उस कड़ी में जो entries होती हैं, उन्हें records कहते हैं।</p>
+      <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
 
       <p>इस guide में मैं records को एक-एक करके खोलूँगा — A, AAAA, CNAME, MX, TXT, NS और CAA — और बताऊँगा कि कौन सा record कब लगता है, कौन सा कहाँ नहीं लग सकता, और क्यों। साथ में एक practical setup, TTL और propagation की सच्चाई, और वे गलतियाँ जो सबसे ज़्यादा देर करवाती हैं।</p>
 
@@ -146,6 +148,8 @@
       <p><strong>2. SPF.</strong> SPF बताता है कि कौन से servers आपके domain से email भेज सकते हैं। इसका format simple है — <code>v=spf1 include:_spf.google.com ~all</code>। एक domain पर सिर्फ़ एक SPF record होना चाहिए; दो होने पर दोनों बेकार हो जाते हैं।</p>
 
       <p><strong>3. DMARC.</strong> DMARC बताता है कि अगर SPF या DKIM fail हो तो क्या करना है — <code>p=none</code> सिर्फ़ report, <code>p=quarantine</code> spam में डालो, <code>p=reject</code> पूरी तरह रोक दो। इसे <code>_dmarc.example.com</code> पर TXT के रूप में डाला जाता है।</p>
+      <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
 
       <p>DKIM अलग record है — यह <code>selector._domainkey.example.com</code> जैसे नाम पर रहता है और email के signature जाँचने का public key रखता है। तीनों मिलकर तय करते हैं कि आपका email inbox में पहुँचे या spam में।</p>
 
@@ -249,6 +253,7 @@
         <li><a href="https://www.rfc-editor.org/rfc/rfc1035.html" rel="nofollow noopener" target="_blank">IETF RFC 1035 — Domain names: implementation and specification</a></li>
         <li><a href="https://www.icann.org/resources/pages/what-2012-02-25-en" rel="nofollow noopener" target="_blank">ICANN — What is a domain name?</a></li>
       </ul>
+      <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
     </article>
     <div class="post-foot">
       <a href="../index.html#latest">&larr; Back to all posts</a>

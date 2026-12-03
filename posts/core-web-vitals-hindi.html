@@ -65,6 +65,8 @@
     </figure>
     <article class="post-body">
       <p>आपकी site तेज़ लगती है क्योंकि आपके laptop पर और आपके office के WiFi पर तेज़ है। पर जब कोई user पुराने Android फ़ोन और 4G पर खोलता है, तो वही page छह सेकंड लेता है — और वह चला जाता है। Google ने इसी अनुभव को नापने के लिए तीन metrics तय किए, जिन्हें Core Web Vitals कहते हैं। ये सिर्फ़ ranking factor नहीं हैं; ये सीधे बताते हैं कि user को site कैसी लगी।</p>
+      <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
 
       <p>इस guide में मैं तीनों metrics को अलग-अलग खोलूँगा — LCP क्या नापता है और 2.5 सेकंड की सीमा कहाँ से आई, INP किस चीज़ को पकड़ता है, CLS में layout क्यों हिलता है — और हर एक को सुधारने के practical steps. साथ में field और lab data का फर्क, tools, और भारत जैसे market में mobile-first सोच क्यों ज़रूरी है।</p>
 
@@ -139,6 +141,8 @@
       <p>यहाँ एक बात समझना ज़रूरी है जो कई लोग मिला देते हैं। <strong>Lab data</strong> एक controlled test है — Lighthouse आपके laptop पर page खोलकर नापता है। <strong>Field data</strong> असली users का data है, जो Chrome अपने पास anonymously भेजता है और जिसे CrUX (Chrome UX Report) कहते हैं।</p>
 
       <p>दोनों अलग हो सकते हैं, और होते हैं। Lab में 1.5 सेकंड LCP आ सकता है, जबकि field में 3.5 — क्योंकि असली users के फ़ोन धीमे हैं, network कमज़ोर है और वे दूसरे देशों से आ रहे हैं। Google ranking में field data देखता है, इसलिए सिर्फ़ Lighthouse का हरा score काफ़ी नहीं है।</p>
+      <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
 
       <p>Field data देखने के लिए Search Console का Core Web Vitals report या PageSpeed Insights का top section देखें। वहाँ यह भी दिखता है कि कितने URLs प्रभावित हैं और किस metric में। 28 दिन का यह data धीरे बदलता है, इसलिए सुधार के बाद कुछ हफ़्ते इंतज़ार करना पड़ता है।</p>
 
@@ -232,6 +236,7 @@
         <li><a href="https://web.dev/articles/vitals" rel="nofollow noopener" target="_blank">web.dev — Web Vitals (Google official guide)</a></li>
         <li><a href="https://developer.chrome.com/docs/crux" rel="nofollow noopener" target="_blank">Chrome UX Report — official documentation</a></li>
       </ul>
+      <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
     </article>
     <div class="post-foot">
       <a href="../index.html#latest">&larr; Back to all posts</a>

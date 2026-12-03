@@ -65,6 +65,8 @@
     </figure>
     <article class="post-body">
       <p>"मेरी machine पर तो चल रहा था" — यह वाक्य software history की सबसे महंगी line है। एक developer के laptop पर app चलती है, server पर वही code fail हो जाता है, क्योंकि वहाँ Node का version अलग है, कोई library missing है, या path कुछ और है। Docker इसी समस्या का जवाब है: app को उसके पूरे माहौल के साथ एक box में बंद कर दो, और वह box जहाँ भी खुले, वहीं वैसे ही चले।</p>
+      <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
 
       <p>इस guide में मैं Docker को शुरुआत से खोलूँगा — container क्या है, virtual machine से कैसे अलग है, image और container में फर्क, Dockerfile कैसे लिखें, आपका पहला container, आठ commands जो रोज़ काम आते हैं, Compose कब चाहिए, और वे चार जगहें जहाँ नए लोग गलती करते हैं।</p>
 
@@ -172,6 +174,8 @@
       docker run -p 8000:8000 my-app</code></pre>
 
       <p>एक ज़रूरी आदत: <code>.dockerignore</code> file बनाएँ और उसमें <code>.git</code>, <code>node_modules</code>, <code>.venv</code>, <code>.env</code> डालें। वरना ये सब image में चले जाएँगे — image भारी होगी और secret भी अंदर आ सकता है।</p>
+      <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
 
       <h2>आठ commands जो रोज़ काम आते हैं</h2>
 
@@ -279,6 +283,7 @@
         <li><a href="https://docs.docker.com/get-started/" rel="nofollow noopener" target="_blank">Docker — Get started (official)</a></li>
         <li><a href="https://docs.docker.com/engine/storage/volumes/" rel="nofollow noopener" target="_blank">Docker — Volumes documentation</a></li>
       </ul>
+      <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
 
     <p class="post-related">Aage padhein: <a href="/posts/build-your-own-x-hindi-guide.html">Build Your Own X: Apna Database, Browser aur AI Khud Banayein</a>, <a href="/posts/web-hosting-kya-hai-hindi.html">Web Hosting Kya Hai? Shared, VPS aur Cloud ka Farq</a>, <a href="/posts/container-orchestration-kya-hai-guide.html">Container Orchestration Kya Hai? Kubernetes, Swarm aur Nomad</a> aur <a href="/posts/cloud-computing-kya-hai-hindi.html">Cloud Computing Kya Hai? IaaS, PaaS aur SaaS ka Farq</a>.</p>
     </article>

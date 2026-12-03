@@ -68,6 +68,8 @@
     </figure>
     <article class="post-body">
       <p>एक customer support portal सोचिए जहाँ 40,000 पुराने tickets हैं। कोई लिखता है "payment cut हो गया पर order confirm नहीं हुआ"। Keyword search "payment" पर हज़ार tickets दिखा देगा, जिनमें से आधे refund के हैं, आधे gateway error के। इंसान तुरंत समझ जाता है कि इस सवाल का मतलब "पैसा कटा और order नहीं बना" है। Computer को यह "मतलब" समझाना ही embeddings का काम है — शब्द को ऐसे numbers में बदलना कि मिलते-जुलते मतलब वाले text पास आ जाएँ।</p>
+      <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
 
       <p>इस guide में मैं बिल्कुल शुरू से चलूँगा: embedding क्या होती है, text से vector कैसे बनता है, similarity कैसे नापते हैं, vector database कब ज़रूरी है और कब नहीं, chunking और hybrid search के practical फ़ैसले, और वो तीन गलतियाँ जो हर नए RAG project में होती हैं। आख़िर में एक छोटा सा code example भी है।</p>
 
@@ -130,6 +132,8 @@
       <p>यह सवाल बहुत पैसा बचाता है। अगर आपके पास 5,000 chunks हैं और वो एक script में load हो जाते हैं, तो आपको vector database की ज़रूरत नहीं — numpy file या SQLite extension काफ़ी है। Vector database तब चाहिए जब: data लाखों में हो, multi-user filtering चाहिए, updates रोज़ हो रहे हों, या uptime और backup की ज़रूरत हो।</p>
 
       <p>दो रास्ते हैं। Dedicated vector database (Pinecone, Weaviate, Qdrant, Milvus) — filtering और scale के लिए बने हुए। या फिर जो database आप already चलाते हैं उसमें vector support (Postgres का pgvector, Mongo Atlas, Redis) — कम नया infrastructure, और आपके existing backup, permission और monitoring का फ़ायदा। छोटी team के लिए दूसरा रास्ता अक्सर बेहतर होता है।</p>
+      <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
 
       <p>एक चीज़ ज़रूर देखें — <strong>metadata filtering</strong>। Real दुनिया में "सिर्फ़ इस customer के documents" या "सिर्फ़ 2025 के बाद के" चाहिए होता है। बहुत से लोग vector search को filter के साथ जोड़ना भूल जाते हैं और बाद में पूरा index दोबारा बनाते हैं। शुरू से ही metadata (source, date, owner, category) के साथ store करें।</p>
 
@@ -212,6 +216,7 @@
         <li><a href="https://www.sbert.net/" rel="nofollow noopener" target="_blank">Sentence Transformers — official documentation</a></li>
         <li><a href="https://github.com/pgvector/pgvector" rel="nofollow noopener" target="_blank">pgvector — Postgres vector search (official repo)</a></li>
       </ul>
+      <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
     </article>
     <div class="post-foot">
       <a href="../index.html#latest">&larr; Back to all posts</a>
