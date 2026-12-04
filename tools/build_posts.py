@@ -18,6 +18,7 @@ from datetime import datetime
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import adsense  # noqa: E402  (site-wide ads.txt loader)
+import analytics  # noqa: E402  (GA4 page views per post/tool)
 import post_seo  # noqa: E402  (shared SEO head + hero images)
 
 FEED_URL = os.environ.get("FEED_URL", "https://www.blogger.com/feeds/994118461602418597/posts/default?alt=json&max-results=500")
@@ -198,6 +199,7 @@ PAGE = """<!doctype html>
 <link rel="stylesheet" href="../theme.css">
 <script src="../theme.js"></script>
 {adsense}
+{analytics}
 </head>
 <body>
 <header class="post-head">
@@ -305,6 +307,7 @@ PAGE_EN = """<!doctype html>
 <link rel="stylesheet" href="../../theme.css">
 <script src="../../theme.js"></script>
 {adsense}
+{analytics}
 </head>
 <body>
 <header class="post-head">
@@ -1032,6 +1035,7 @@ def main():
             hero_html=hero,
             seo_html=seo_html,
             adsense=adsense.SNIPPET,
+            analytics=analytics.SNIPPET,
             body="\n".join(("      " + line) if line.strip() else "" for line in body.splitlines()),
         )
         with open(os.path.join(OUT_DIR, f"{post['slug']}.html"), "w", encoding="utf-8") as handle:

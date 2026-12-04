@@ -96,6 +96,7 @@ def render(meta):
         hero_html=hero,
         seo_html=seo_html,
         adsense=bp.adsense.SNIPPET,
+        analytics=bp.analytics.SNIPPET,
         body="\n".join(("      " + line) if line.strip() else "" for line in body.splitlines()),
     )
     tool_keys, relevant = bp.pick_tools(slug, title, labels)

@@ -97,6 +97,7 @@ def render(meta):
         date=f"{dt.day} {dt.strftime('%B %Y')}",
         hero_html=hero,
         adsense=bp.adsense.SNIPPET,
+        analytics=bp.analytics.SNIPPET,
         body="\n".join(("      " + line) if line.strip() else "" for line in body.splitlines()),
     )
 

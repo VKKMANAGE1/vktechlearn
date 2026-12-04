@@ -14,6 +14,7 @@ import json
 import os
 
 import adsense
+import analytics
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://vktechlearn.site"
@@ -52,6 +53,7 @@ def head(title, description, canonical, og_image, extra=""):
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Mukta:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/course.css">{extra}
 {adsense.SNIPPET}
+{analytics.SNIPPET}
 </head>
 <body>
 <header class="c-head">

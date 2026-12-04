@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bloom — AI-Powered Plant &amp; Floral Design</title>
+<meta name="description" content="Bloom is an AI-powered plant and floral design platform for sculpting living forms, generating arrangements and archiving every growth.">
+<link rel="icon" href="logo.png" type="image/png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Source+Serif+4:ital,opsz,wght@1,8..60,400;1,8..60,500&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['Poppins', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+          display: ['Poppins', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+          serif: ['"Source Serif 4"', 'Georgia', 'serif'],
+        },
+        colors: {
+          background: 'hsl(var(--background))',
+          foreground: 'hsl(var(--foreground))',
+          muted: 'hsl(var(--muted))',
+          glass: 'hsl(var(--glass))',
+        },
+        borderRadius: {
+          DEFAULT: 'var(--radius)',
+        },
+      },
+    },
+  };
+</script>
+
+<style type="text/tailwindcss">
+  :root {
+    --background: 0 0% 3%;
+    --foreground: 0 0% 100%;
+    --muted: 0 0% 62%;
+    --glass: 0 0% 100%;
+    --radius: 1rem;
+  }
+
+  @layer base {
+    html {
+      background-color: hsl(var(--background));
+    }
+
+    body {
+      background-color: hsl(var(--background));
+      color: hsl(var(--foreground));
+      font-family: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3 {
+      font-weight: 500;
+    }
+
+    ::selection {
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+    }
+  }
+
+  @layer components {
+    /* Light liquid glass — pills, chips, small cards */
+    .liquid-glass {
+      position: relative;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.01);
+      background-blend-mode: luminosity;
+      -webkit-backdrop-filter: blur(4px);
+      backdrop-filter: blur(4px);
+      border: none;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
+    }
+
+    .liquid-glass::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1.4px;
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.45) 0%,
+        rgba(255, 255, 255, 0.15) 20%,
+        transparent 40%,
+        transparent 60%,
+        rgba(255, 255, 255, 0.15) 80%,
+        rgba(255, 255, 255, 0.45) 100%
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    /* Heavy liquid glass — hero panel, CTA, feature container */
+    .liquid-glass-strong {
+      position: relative;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.01);
+      background-blend-mode: luminosity;
+      -webkit-backdrop-filter: blur(50px);
+      backdrop-filter: blur(50px);
+      border: none;
+      box-shadow: 4px 4px 4px rgba(0, 0, 0, 0.05), inset 0 1px 1px rgba(255, 255, 255, 0.15);
+    }
+
+    .liquid-glass-strong::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1.4px;
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.5) 0%,
+        rgba(255, 255, 255, 0.2) 20%,
+        transparent 40%,
+        transparent 60%,
+        rgba(255, 255, 255, 0.2) 80%,
+        rgba(255, 255, 255, 0.5) 100%
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+  }
+</style>
+</head>
+
+<body class="min-h-screen overflow-x-hidden font-sans text-white antialiased">
+
+  <!-- Background video -->
+  <video
+    class="fixed inset-0 z-0 h-full w-full object-cover"
+    src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260315_073750_51473149-4350-4920-ae24-c8214286f323.mp4"
+    autoplay
+    loop
+    muted
+    playsinline
+    disablepictureinpicture
+    preload="auto"
+    aria-hidden="true"
+  ></video>
+  <div class="fixed inset-0 z-0 bg-black/20" aria-hidden="true"></div>
+
+  <!-- Content -->
+  <div class="relative z-10 flex min-h-screen flex-col lg:flex-row">
+
+    <!-- ================= LEFT PANEL ================= -->
+    <section class="relative flex w-full flex-col lg:w-[52%]">
+      <div class="liquid-glass-strong pointer-events-none absolute inset-4 rounded-3xl lg:inset-6" aria-hidden="true"></div>
+
+      <div class="relative flex min-h-screen flex-col px-8 py-9 lg:px-14 lg:py-14">
+
+        <!-- Nav -->
+        <nav class="flex items-center justify-between">
+          <a href="#" class="flex items-center gap-2.5">
+            <img src="logo.png" alt="Bloom" width="32" height="32" class="h-8 w-8">
+            <span class="text-2xl font-semibold tracking-tighter text-white">bloom</span>
+          </a>
+
+          <button type="button" class="liquid-glass flex items-center gap-2 rounded-full px-4 py-2 text-sm text-white/80 transition-transform hover:scale-105 active:scale-95">
+            <i data-lucide="menu" class="h-4 w-4"></i>
+            <span>Menu</span>
+          </button>
+        </nav>
+
+        <!-- Hero -->
+        <div class="flex flex-1 flex-col items-center justify-center text-center">
+          <img src="logo.png" alt="" width="80" height="80" class="mb-7 h-20 w-20">
+
+          <h1 class="max-w-xl text-6xl font-medium leading-[0.95] tracking-[-0.05em] text-white lg:text-7xl">
+            Innovating the<br>
+            <em class="font-serif italic text-white/80">spirit of bloom</em> AI
+          </h1>
+
+          <button type="button" class="liquid-glass-strong group mt-9 flex items-center gap-3 rounded-full py-2 pl-6 pr-2 text-sm text-white transition-transform hover:scale-105 active:scale-95">
+            <span class="tracking-tight">Explore Now</span>
+            <span class="flex h-7 w-7 items-center justify-center rounded-full bg-white/15">
+              <i data-lucide="download" class="h-3.5 w-3.5"></i>
+            </span>
+          </button>
+
+          <div class="mt-7 flex flex-wrap items-center justify-center gap-2">
+            <span class="liquid-glass rounded-full px-4 py-2 text-xs text-white/80">Artistic Gallery</span>
+            <span class="liquid-glass rounded-full px-4 py-2 text-xs text-white/80">AI Generation</span>
+            <span class="liquid-glass rounded-full px-4 py-2 text-xs text-white/80">3D Structures</span>
+          </div>
+        </div>
+
+        <!-- Quote -->
+        <div class="mt-12 space-y-3 text-center">
+          <p class="text-xs uppercase tracking-widest text-white/50">Visionary Design</p>
+
+          <p class="mx-auto max-w-sm text-lg leading-snug text-white/80">
+            <span class="font-display">We imagined a realm </span><span class="font-serif italic">with no ending.</span>
+          </p>
+
+          <div class="flex items-center justify-center gap-3 pt-1">
+            <span class="h-px w-10 bg-white/20"></span>
+            <span class="text-[10px] uppercase tracking-[0.3em] text-white/50">Marcus Aurelio</span>
+            <span class="h-px w-10 bg-white/20"></span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= RIGHT PANEL ================= -->
+    <aside class="hidden w-[48%] flex-col px-10 py-14 lg:flex">
+
+      <!-- Top bar -->
+      <div class="flex items-center justify-between">
+        <div class="liquid-glass flex items-center gap-1 rounded-full p-1.5">
+          <a href="#" aria-label="Twitter" class="flex h-8 w-8 items-center justify-center rounded-full text-white transition-colors hover:text-white/80">
+            <i data-lucide="twitter" class="h-4 w-4"></i>
+          </a>
+          <a href="#" aria-label="LinkedIn" class="flex h-8 w-8 items-center justify-center rounded-full text-white transition-colors hover:text-white/80">
+            <i data-lucide="linkedin" class="h-4 w-4"></i>
+          </a>
+          <a href="#" aria-label="Instagram" class="flex h-8 w-8 items-center justify-center rounded-full text-white transition-colors hover:text-white/80">
+            <i data-lucide="instagram" class="h-4 w-4"></i>
+          </a>
+          <a href="#" aria-label="Follow Bloom" class="ml-1 flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-white transition-transform hover:scale-105">
+            <i data-lucide="arrow-right" class="h-4 w-4"></i>
+          </a>
+        </div>
+
+        <button type="button" class="liquid-glass flex items-center gap-2 rounded-full px-4 py-2.5 text-sm text-white/80 transition-transform hover:scale-105 active:scale-95">
+          <i data-lucide="sparkles" class="h-4 w-4"></i>
+          <span>Account</span>
+        </button>
+      </div>
+
+      <!-- Community card -->
+      <div class="liquid-glass mt-8 ml-auto w-56 rounded-3xl p-4">
+        <p class="text-sm font-medium text-white">Enter our ecosystem</p>
+        <p class="mt-1.5 text-xs leading-relaxed text-white/50">
+          Share sculpts, remix arrangements and grow alongside 12,000 floral designers.
+        </p>
+        <a href="#" class="mt-3 inline-flex items-center gap-1.5 text-xs text-white/80 transition-colors hover:text-white">
+          Join the studio
+          <i data-lucide="arrow-right" class="h-3 w-3"></i>
+        </a>
+      </div>
+
+      <!-- Bottom feature section -->
+      <div class="liquid-glass mt-auto rounded-[2.5rem] p-4">
+
+        <div class="grid grid-cols-2 gap-4">
+          <button type="button" class="liquid-glass rounded-3xl p-4 text-left transition-transform hover:scale-105 active:scale-95">
+            <span class="mb-4 flex h-8 w-8 items-center justify-center rounded-full bg-white/10">
+              <i data-lucide="wand-2" class="h-4 w-4"></i>
+            </span>
+            <p class="text-sm font-medium text-white">Processing</p>
+            <p class="mt-1.5 text-xs leading-relaxed text-white/50">
+              Real-time generative passes shape stems, bloom density and light.
+            </p>
+          </button>
+
+          <button type="button" class="liquid-glass rounded-3xl p-4 text-left transition-transform hover:scale-105 active:scale-95">
+            <span class="mb-4 flex h-8 w-8 items-center justify-center rounded-full bg-white/10">
+              <i data-lucide="book-open" class="h-4 w-4"></i>
+            </span>
+            <p class="text-sm font-medium text-white">Growth Archive</p>
+            <p class="mt-1.5 text-xs leading-relaxed text-white/50">
+              Every iteration is kept, versioned and ready to bloom again.
+            </p>
+          </button>
+        </div>
+
+        <div class="liquid-glass mt-4 flex items-center gap-4 rounded-3xl p-3">
+          <img src="hero-flowers.png" width="96" height="64" alt="Sculpted white blooms on a dark backdrop"
+               class="h-16 w-24 shrink-0 rounded-xl object-cover">
+          <div class="min-w-0">
+            <p class="text-sm font-medium text-white">Advanced Plant Sculpting</p>
+            <p class="mt-1 text-xs leading-relaxed text-white/50">
+              Model petals in three dimensions with AI-guided controls.
+            </p>
+          </div>
+          <button type="button" aria-label="Open plant sculpting"
+                  class="ml-auto flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/10 text-white transition-transform hover:scale-105 active:scale-95">
+            <i data-lucide="plus" class="h-4 w-4"></i>
+          </button>
+        </div>
+
+      </div>
+    </aside>
+
+  </div>
+
+  <script src="https://unpkg.com/lucide@0.454.0/dist/umd/lucide.min.js"></script>
+  <script>
+    if (window.lucide) {
+      window.lucide.createIcons({ attrs: { 'stroke-width': 1.5 } });
+    }
+  </script>
+</body>
+</html>
