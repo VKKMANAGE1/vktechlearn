@@ -6,6 +6,7 @@
   <url><loc>https://vktechlearn.site/courses/basic-computer/</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://vktechlearn.site/pdf/</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://vktechlearn.site/img/</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://vktechlearn.site/toolkit/</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://vktechlearn.site/shavi-ai/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://vktechlearn.site/about.html</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
   <url><loc>https://vktechlearn.site/profile.html</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
@@ -70,6 +71,22 @@
   <url><loc>https://vktechlearn.site/courses/ethical-hacking/vulnerability-assessment.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://vktechlearn.site/courses/ethical-hacking/web-exploits-python.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://vktechlearn.site/courses/ethical-hacking/wifi-hacking-basics.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://vktechlearn.site/posts/en/comfyui-local-install-hindi.html</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://vktechlearn.site/posts/en/build-your-own-x-hindi-guide.html</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://vktechlearn.site/posts/en/ai-automation-zapier-n8n-hindi.html</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://vktechlearn.site/posts/en/ai-video-editing-shorts-hindi.html</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://vktechlearn.site/posts/en/ai-voice-transcription-tools-hindi.html</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://vktechlearn.site/posts/en/ai-image-generation-hindi-guide.html</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://vktechlearn.site/posts/en/pandas-llm-data-analysis-hindi.html</loc><lastmod>2026-11-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://vktechlearn.site/posts/en/ai-chatbot-kaise-banayein-hindi.html</loc><lastmod>2026-11-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://vktechlearn.site/posts/en/ai-ethics-bias-hindi.html</loc><lastmod>2026-11-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://vktechlearn.site/posts/en/ai-model-evaluation-hindi.html</loc><lastmod>2026-11-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://vktechlearn.site/posts/en/llm-hallucination-hindi.html</loc><lastmod>2026-11-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://vktechlearn.site/posts/en/embeddings-vector-search-hindi.html</loc><lastmod>2026-11-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://vktechlearn.site/posts/en/transformer-attention-hindi.html</loc><lastmod>2026-11-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://vktechlearn.site/posts/en/prompt-engineering-hindi-guide.html</loc><lastmod>2026-11-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://vktechlearn.site/posts/en/llm-tokens-context-window-hindi-guide.html</loc><lastmod>2026-11-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://vktechlearn.site/posts/en/rag-vs-fine-tuning-kaunsa-chune-hindi.html</loc><lastmod>2026-11-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://vktechlearn.site/posts/comfyui-local-install-hindi.html</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://vktechlearn.site/posts/build-your-own-x-hindi-guide.html</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://vktechlearn.site/posts/ai-automation-zapier-n8n-hindi.html</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -167,4 +184,27 @@
   <url><loc>https://vktechlearn.site/posts/new-blog-ko-rank-kaise-kare-15.html</loc><lastmod>2025-09-05</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://vktechlearn.site/posts/bsod.html</loc><lastmod>2025-07-31</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://vktechlearn.site/posts/seo.html</loc><lastmod>2025-07-31</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://vktechlearn.site/toolkit/typing-master.html</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://vktechlearn.site/toolkit/story-writer.html</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://vktechlearn.site/toolkit/photos-to-pdf.html</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://vktechlearn.site/toolkit/pdf-editing-toolbox.html</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://vktechlearn.site/toolkit/meme-generator.html</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://vktechlearn.site/toolkit/ip-lookup.html</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://vktechlearn.site/toolkit/instagram-toolkit.html</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://vktechlearn.site/toolkit/image-resizer.html</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://vktechlearn.site/toolkit/image-pdf-export.html</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://vktechlearn.site/toolkit/image-compressor.html</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://vktechlearn.site/toolkit/grammar-checker.html</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://vktechlearn.site/toolkit/file-upload.html</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://vktechlearn.site/toolkit/drawing.html</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://vktechlearn.site/toolkit/currency-converter.html</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://vktechlearn.site/toolkit/case-converter.html</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://vktechlearn.site/toolkit/aura-ai.html</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://vktechlearn.site/toolkit/ascii-art.html</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://vktechlearn.site/toolkit/article-rewriter.html</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://vktechlearn.site/toolkit/age-calculator.html</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://vktechlearn.site/toolkit/worksheet.html</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://vktechlearn.site/toolkit/openshorts.html</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://vktechlearn.site/toolkit/bitslogic-reel-automation.html</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://vktechlearn.site/toolkit/gemini-cheat-code.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>

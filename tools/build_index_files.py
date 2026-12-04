@@ -19,6 +19,8 @@ from xml.sax.saxutils import escape
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://vktechlearn.site"
 POSTS = os.path.join(ROOT, "posts")
+POSTS_EN = os.path.join(POSTS, "en")
+TOOLKIT = os.path.join(ROOT, "toolkit")
 FLAGS = os.path.join(ROOT, "tools", "content_flags.json")
 
 
@@ -37,6 +39,7 @@ STATIC_PAGES = [
     ("/courses/basic-computer/", 0.9, "monthly"),
     ("/pdf/", 0.9, "monthly"),
     ("/img/", 0.9, "monthly"),
+    ("/toolkit/", 0.9, "monthly"),
     ("/shavi-ai/", 0.8, "monthly"),
     ("/about.html", 0.6, "yearly"),
     ("/profile.html", 0.6, "yearly"),
@@ -55,6 +58,37 @@ def read(path):
 def first(pattern, text, default=""):
     match = re.search(pattern, text, re.S)
     return html.unescape(match.group(1)).strip() if match else default
+
+
+def is_noindex(path):
+    """A page that asks not to be indexed must never appear in the sitemap."""
+    return "name=\"robots\" content=\"noindex" in read(path)
+
+
+def page_when(path):
+    stamp = first(r'<time datetime="([^"]+)"', read(path))
+    try:
+        when = datetime.fromisoformat(stamp.replace("Z", "+00:00"))
+    except ValueError:
+        when = datetime.fromtimestamp(os.path.getmtime(path), tz=timezone.utc)
+    return when if when.tzinfo else when.replace(tzinfo=timezone.utc)
+
+
+def html_pages(folder, skip_names=()):
+    """Every indexable page in a folder, e.g. toolkit tools and English mirrors."""
+    if not os.path.isdir(folder):
+        return []
+    pages = []
+    for name in sorted(os.listdir(folder)):
+        path = os.path.join(folder, name)
+        if not name.endswith(".html") or name in skip_names or not os.path.isfile(path):
+            continue
+        if is_noindex(path):
+            continue
+        rel = os.path.relpath(path, ROOT).replace(os.sep, "/")
+        pages.append({"url": f"{SITE}/{rel}", "when": page_when(path)})
+    pages.sort(key=lambda item: item["when"], reverse=True)
+    return pages
 
 
 def collect_posts():
@@ -101,7 +135,7 @@ def course_lessons():
     return urls
 
 
-def write_sitemap(posts):
+def write_sitemap(posts, toolkit, en_posts):
     lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
@@ -118,10 +152,20 @@ def write_sitemap(posts):
                 escape(url)
             )
         )
+    for page in en_posts:
+        lines.append(
+            "  <url><loc>{}</loc><lastmod>{}</lastmod><changefreq>monthly</changefreq>"
+            "<priority>0.7</priority></url>".format(escape(page["url"]), page["when"].date().isoformat())
+        )
     for post in posts:
         lines.append(
             "  <url><loc>{}</loc><lastmod>{}</lastmod><changefreq>monthly</changefreq>"
             "<priority>0.7</priority></url>".format(escape(post["url"]), post["when"].date().isoformat())
+        )
+    for tool in toolkit:
+        lines.append(
+            "  <url><loc>{}</loc><lastmod>{}</lastmod><changefreq>monthly</changefreq>"
+            "<priority>0.8</priority></url>".format(escape(tool["url"]), tool["when"].date().isoformat())
         )
     lines.append("</urlset>")
     with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as handle:
@@ -171,10 +215,16 @@ def write_robots():
 
 def main():
     posts = collect_posts()
-    write_sitemap(posts)
+    # /toolkit/ is already a static entry, so its index.html must not appear twice.
+    toolkit = html_pages(TOOLKIT, skip_names=("index.html",))
+    en_posts = html_pages(POSTS_EN)
+    write_sitemap(posts, toolkit, en_posts)
     write_feed(posts)
     write_robots()
-    print(f"sitemap.xml, feed.xml and robots.txt written ({len(posts)} posts)")
+    print(
+        f"sitemap.xml, feed.xml and robots.txt written "
+        f"({len(posts)} posts, {len(en_posts)} English pages, {len(toolkit)} toolkit pages)"
+    )
 
 
 if __name__ == "__main__":

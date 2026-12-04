@@ -5,7 +5,7 @@
     <link>https://vktechlearn.site/</link>
     <description>Tech News, Computer सीखें और Free Tools — आसान हिंदी में।</description>
     <language>hi</language>
-    <lastBuildDate>Mon, 30 Nov 2026 06:07:55 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 15:32:24 +0000</lastBuildDate>
     <atom:link href="https://vktechlearn.site/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>ComfyUI क्या है? लोकल इंस्टॉल और पहली AI इमेज बनाने की गाइड</title>
@@ -36,11 +36,11 @@
       <description>AI से video editing और shorts बनाने का free workflow: script, footage, auto-captions, b-roll, thumbnail और retention के practical steps, बिना paid tool के.</description>
     </item>
     <item>
-      <title>AI Voice aur Transcription Tools: Practical Hindi Guide</title>
+      <title>AI Voice और Transcription Tools: पूरी Practical हिंदी Guide</title>
       <link>https://vktechlearn.site/posts/ai-voice-transcription-tools-hindi.html</link>
       <guid isPermaLink="true">https://vktechlearn.site/posts/ai-voice-transcription-tools-hindi.html</guid>
       <pubDate>Sat, 28 Nov 2026 09:30:00 +0530</pubDate>
-      <description>AI voice aur transcription tools ka practical guide: Whisper, meeting notes, subtitles, dubbing, Hinglish accuracy, privacy, cost aur safety ka poora hisaab.</description>
+      <description>AI voice और transcription tools का practical guide: Whisper, meeting notes, subtitles, dubbing, Hinglish accuracy और privacy के practical rules हिंदी में।</description>
     </item>
     <item>
       <title>AI इमेज जनरेशन: प्रॉम्प्ट से पोस्टर तक की पूरी प्रैक्टिकल गाइड</title>
@@ -181,13 +181,6 @@
       <guid isPermaLink="true">https://vktechlearn.site/posts/http-vs-https-ssl-tls-hindi.html</guid>
       <pubDate>Thu, 26 Nov 2026 10:30:00 +0530</pubDate>
       <description>HTTP aur HTTPS me farq kya hai, TLS handshake kaise hota hai, certificate kaun deta hai aur padlock ka kya matlab hai — step by step Hinglish guide me.</description>
-    </item>
-    <item>
-      <title>Internet Kaise Kaam Karta Hai: DNS, IP aur HTTP Aasan Bhasha Me</title>
-      <link>https://vktechlearn.site/posts/internet-kaise-kaam-karta-hai-hindi.html</link>
-      <guid isPermaLink="true">https://vktechlearn.site/posts/internet-kaise-kaam-karta-hai-hindi.html</guid>
-      <pubDate>Thu, 26 Nov 2026 09:00:00 +0530</pubDate>
-      <description>Internet kaise kaam karta hai — IP address, DNS lookup, HTTP request aur packet switching, ek page load ke poore safar ke saath, aasan Hinglish me samjhein.</description>
     </item>
   </channel>
 </rss>
