@@ -1,0 +1,194 @@
+<p>C drive full हो जाना Windows की सबसे आम और सबसे चिढ़ाने वाली समस्या है — Windows 10 हो या Windows 11, कुछ महीनों बाद 256 GB की C drive में अचानक लाल निशान दिखने लगता है। Windows update fail होता है, नया software install नहीं होता, और system धीरे-धीरे सुस्त पड़ जाता है। ज़्यादातर लोग सीधे कोई partition tool खोलकर C drive बढ़ाने की सोचते हैं, जबकि असल में पहले यह देखना ज़रूरी है कि जगह गई कहाँ है।</p>
+
+<p>इस गाइड में मैं वही क्रम दूँगा जो मैं अपने और दोस्तों के लैपटॉप पर फॉलो करता हूँ: पहले space का हिसाब निकालें, फिर बिल्कुल मुफ़्त तरीकों से 10–30 GB वापस पाएँ, उसके बाद apps और files दूसरी drive पर शिफ्ट करें, और आखिर में — सिर्फ ज़रूरत पड़ने पर — partition extend करें। साथ में वे गलतियाँ भी बताऊँगा जिनसे डेटा जा सकता है, क्योंकि Disk Management और Recovery partition के आसपास गलती महँगी पड़ती है।</p>
+
+<blockquote>
+<p><strong>छोटा जवाब:</strong> Windows 10/11 में C drive की जगह बढ़ाने से पहले <strong>Settings → System → Storage</strong> से देखें कि space किस चीज़ ने खाई है। सबसे बड़ा फायदा तीन चीज़ों से मिलता है — <strong>Storage Sense</strong> से temp files, <strong>Disk Cleanup → Clean up system files</strong> से Windows.old और update leftovers, और apps/OneDrive/downloads को D drive पर शिफ्ट करके। अगर C के ठीक बाद unallocated space है तो Disk Management का Extend Volume काम करेगा; वरना partition tool से पहले full backup लेना ज़रूरी है।</p>
+</blockquote>
+
+<h2>पहला कदम: space गई कहाँ — नापें</h2>
+
+<p>बिना नापे सफाई शुरू करना समय की बर्बादी है। Windows में पहले से एक अच्छा tool मौजूद है।</p>
+
+<ol>
+<li><strong>Settings → System → Storage</strong> खोलें।</li>
+<li>"Local disk (C:)" पर क्लिक करें।</li>
+<li>अब आपको category-wise हिसाब दिखेगा — Apps, Temporary files, Documents, Pictures, System &amp; reserved।</li>
+<li>"Other" या "System &amp; reserved" के अंदर जाकर देखें कि Windows.old, hibernation file या update files कितनी जगह ले रही हैं।</li>
+</ol>
+
+<p>यह screen आपको अंदाज़ा दे देती है कि समस्या किस तरह की है। अगर Apps का हिस्सा 60 GB है, तो सफाई से ज़्यादा फायदा apps को दूसरी drive पर शिफ्ट करने से होगा। अगर "System &amp; reserved" 30 GB दिख रहा है, तो Windows.old और update cache मुख्य कारण हैं।</p>
+
+<p>एक बात याद रखें: Windows की Storage screen हर build में थोड़ी अलग दिखती है, पर categories और उनका मतलब लगभग एक जैसा रहता है।</p>
+
+<h2>C drive full होने के असली कारण</h2>
+
+<p>मेरे अनुभव में लोग यह मान लेते हैं कि "Windows ही जगह खा रहा है"। कुछ हद तक सच है, पर कारण कुछ खास होते हैं:</p>
+
+<ul>
+<li><strong>Windows.old:</strong> upgrade के बाद पुरानी Windows की पूरी copy रखी जाती है, ताकि आप rollback कर सकें। यह 10–25 GB तक हो सकती है और 10 दिन बाद Windows खुद हटा देता है।</li>
+<li><strong>hiberfil.sys:</strong> Hibernate चालू होने पर यह फाइल RAM का लगभग 40 प्रतिशत हिस्सा लेती है। 16 GB RAM वाले लैपटॉप में यह 6–7 GB तक हो सकती है।</li>
+<li><strong>pagefile.sys:</strong> Virtual memory के लिए Windows जगह reserve करता है; यह system-managed होने पर काफी बड़ी हो सकती है।</li>
+<li><strong>Windows Update cache और Delivery Optimization:</strong> अपडेट के installer और दूसरे devices के लिए shared files।</li>
+<li><strong>Restore points (System Protection):</strong> हर restore point पुरानी system files की copy रखता है।</li>
+<li><strong>App caches:</strong> Browser, Teams, Slack, games और editing software अपनी cache बढ़ाते रहते हैं।</li>
+<li><strong>OneDrive और Downloads:</strong> Desktop, Documents और Pictures OneDrive से sync होते हैं, इसलिए वे सीधे C drive में गिने जाते हैं।</li>
+</ul>
+
+<p>इनमें से कई चीज़ें "कचरा" नहीं हैं — वे Windows की सुरक्षा और रिकवरी का हिस्सा हैं। इसलिए सफाई का मतलब सब कुछ हटा देना नहीं, बल्कि सही चीज़ों को सही जगह भेजना है।</p>
+
+<h2>तरीका 1: Storage Sense चालू करें (2 मिनट)</h2>
+
+<p>Storage Sense Windows का अपना सफाई वाला हिस्सा है और यह सबसे सुरक्षित शुरुआत है, क्योंकि यह सिर्फ अस्थायी फाइलों को छूता है।</p>
+
+<ol>
+<li><strong>Settings → System → Storage</strong> में जाएँ।</li>
+<li><strong>Storage Sense</strong> खोलें और उसे <strong>On</strong> करें।</li>
+<li>"Run Storage Sense" को <strong>Every week</strong> पर रखें।</li>
+<li>नीचे "Delete files in my recycle bin" और "Delete files in my Downloads folder" के दिन तय करें — Downloads पर सावधानी रखें, वहाँ ज़रूरी फाइलें भी हो सकती हैं।</li>
+<li><strong>Run now</strong> दबाएँ।</li>
+</ol>
+
+<p>आम तौर पर इससे 2–8 GB जगह वापस मिलती है, कभी-कभी ज़्यादा। यह स्थायी समाधान नहीं है, पर तुरंत राहत देता है और आगे खुद-ब-खुद चलता रहता है।</p>
+
+<h2>तरीका 2: Disk Cleanup से system files साफ करें</h2>
+
+<p>यहाँ असली फायदा छिपा है, क्योंकि सामान्य Disk Cleanup सिर्फ आपकी फाइलें दिखाता है — Windows की पुरानी copies नहीं।</p>
+
+<ol>
+<li>Start में <code>cleanmgr</code> टाइप करें और <strong>Disk Cleanup</strong> खोलें।</li>
+<li>C: drive चुनें।</li>
+<li>विंडो खुलने पर नीचे बटन <strong>Clean up system files</strong> दबाएँ।</li>
+<li>फिर से C: चुनें और wait करें — अब list में <strong>Previous Windows installation(s)</strong>, <strong>Windows Update Cleanup</strong> और <strong>Delivery Optimization Files</strong> जैसे options दिखेंगे।</li>
+<li>जो भी आपको ठीक लगे, tick करें और OK दबाएँ।</li>
+</ol>
+
+<p><strong>सावधानी:</strong> "Previous Windows installation(s)" हटाने का मतलब है कि आप पुरानी Windows पर rollback नहीं कर पाएँगे। अगर आपने अभी-अभी upgrade किया है और system ठीक चल रहा है, तो इसे हटाना सुरक्षित है। अगर upgrade के बाद कोई दिक्कत आ रही है, तो पहले उसे ठीक करें, फिर हटाएँ।</p>
+
+<h2>तरीका 3: Hibernation file छोटा या बंद करें</h2>
+
+<p>अगर आप laptop पर hibernate का इस्तेमाल नहीं करते, तो यह फाइल सिर्फ जगह ले रही है। Command Prompt को administrator के रूप में खोलें और चलाएँ:</p>
+
+<p><code>powercfg /hibernate off</code></p>
+
+<p>इससे hiberfil.sys हट जाती है और आम तौर पर RAM का 40 प्रतिशत हिस्सा वापस मिलता है। बदलने का मन हो तो वही command <code>on</code> के साथ चला दें। ध्यान रखें — hibernate बंद करने पर "Fast Startup" भी बंद हो जाता है, जिससे कुछ पुराने laptops में boot थोड़ा धीमा लग सकता है। अगर आपको इन दोनों की ज़रूरत नहीं, तो यह सबसे आसान और सुरक्षित बचत है।</p>
+
+<h2>तरीका 4: Apps और files दूसरी drive पर शिफ्ट करें</h2>
+
+<p>यह वह कदम है जो स्थायी फर्क डालता है। C drive बढ़ाने से बेहतर है कि आप C drive पर बोझ ही कम कर दें।</p>
+
+<h3>Apps को move करें</h3>
+
+<ol>
+<li><strong>Settings → Apps → Installed apps</strong> खोलें।</li>
+<li>किसी बड़े app (game, editing software) पर क्लिक करें।</li>
+<li>अगर उसमें <strong>Move</strong> बटन दिखे, तो D drive चुनकर move करें।</li>
+</ol>
+
+<p>हर app move नहीं होता — Windows Store apps आसानी से shift होते हैं, पर कई desktop programs (जैसे कुछ Adobe या development tools) सिर्फ uninstall करके दोबारा दूसरी drive पर install किए जा सकते हैं।</p>
+
+<h3>OneDrive वाली folders shift करें</h3>
+
+<p>Desktop, Documents और Pictures अगर OneDrive से जुड़ी हैं, तो वे C drive में ही रहती हैं। OneDrive settings में <strong>Manage backup</strong> से backup बंद करके folders को D drive पर ले जाया जा सकता है, फिर दोबारा backup चालू करें। यह थोड़ा technical काम है, इसलिए पहले OneDrive का sync पूरा होने दें और फाइलों की एक copy अलग रखें।</p>
+
+<h3>Downloads और media की आदत बदलें</h3>
+
+<p>Browser की default download location D drive पर सेट कर दें। Video editing या gaming वाले लोगों के लिए यह सबसे बड़ी बचत होती है, क्योंकि raw footage और game installs अक्सर दसियों GB के होते हैं।</p>
+
+<h2>तरीका 5: Disk Management से C drive extend करना</h2>
+
+<p>अब उस स्थिति की बात, जहाँ आपको सच में C drive की size बढ़ानी है। Windows का अपना tool इसके लिए है, पर उसकी एक सख्त शर्त है।</p>
+
+<ol>
+<li><code>Windows + X</code> दबाएँ और <strong>Disk Management</strong> चुनें।</li>
+<li>C: partition ढूँढें और देखें कि उसके <strong>ठीक दाईं ओर</strong> unallocated space है या नहीं।</li>
+<li>अगर है, तो C: पर right-click करें और <strong>Extend Volume</strong> चुनें।</li>
+<li>Wizard में जितनी जगह जोड़नी है वह चुनें और Finish दबाएँ।</li>
+</ol>
+
+<p>दिक्कत यह है कि Windows का Disk Management unallocated space को सिर्फ तभी जोड़ पाता है जब वह C के बिल्कुल बाद हो। अगर बीच में D drive, Recovery partition या EFI partition है, तो <strong>Extend Volume greyed out</strong> दिखेगा। यह Windows की कमी नहीं, बल्कि partition table की सीमा है — partition के अंदर की जगह बाहर वाली जगह से जोड़ी नहीं जा सकती।</p>
+
+<h3>जगह कैसे बनाएँ</h3>
+
+<p>अगर D drive में खाली जगह है तो उसे shrink करें — पर याद रखें, shrink करने से जो unallocated space बनेगी, वह D के <em>दाईं</em> ओर बनेगी, C के पास नहीं। इसलिए सीधा Extend फिर भी काम नहीं करेगा। यहीं पर लोग third-party partition tools की तरफ जाते हैं, जो partitions को move कर सकते हैं।</p>
+
+<h2>Partition tool इस्तेमाल करने से पहले</h2>
+
+<p>Third-party tools काम करते हैं, पर यह सबसे जोखिम भरा कदम है। Partition move करते समय बिजली जाना या process बीच में रुकना डेटा खोने का सीधा रास्ता है। मेरी सलाह:</p>
+
+<ul>
+<li>पहले पूरा ज़रूरी डेटा बाहरी drive या cloud पर backup करें।</li>
+<li>Laptop को charging पर रखें और power cut की गुंजाइश खत्म करें।</li>
+<li>Recovery और EFI partitions को delete न करें — उनके बिना Windows boot नहीं होगा।</li>
+<li>एक बार में एक ही operation करें और हर operation के बाद reboot करके जाँचें।</li>
+<li>कोई भी "free" tool जो अनजान साइट से आ रहा है, उसे install न करें।</li>
+</ul>
+
+<p>अगर आपका सवाल सिर्फ "थोड़ी जगह चाहिए" है, तो partition का रास्ता आखिरी विकल्प रखें। ऊपर के चार तरीकों से आम तौर पर 15–40 GB तक जगह निकल आती है, जो ज़्यादातर लोगों के लिए काफी होती है।</p>
+
+<h2>C drive में क्या कितनी जगह लेता है — अंदाज़ा</h2>
+
+<table>
+<thead>
+<tr><th>चीज़</th><th>आम आकार</th><th>क्या करें</th></tr>
+</thead>
+<tbody>
+<tr><td>Windows.old</td><td>10–25 GB</td><td>Disk Cleanup → system files से हटाएँ</td></tr>
+<tr><td>hiberfil.sys</td><td>RAM का ~40%</td><td>ज़रूरत न हो तो hibernate बंद करें</td></tr>
+<tr><td>Windows Update cache</td><td>3–10 GB</td><td>Disk Cleanup से साफ करें</td></tr>
+<tr><td>Restore points</td><td>कुछ GB से ज़्यादा</td><td>पुराने points हटाएँ, नया रखें</td></tr>
+<tr><td>Apps (games, editing)</td><td>20–100 GB</td><td>दूसरी drive पर move/reinstall</td></tr>
+<tr><td>Downloads और media</td><td>बहुत बदलता है</td><td>default location D drive करें</td></tr>
+<tr><td>Browser/app cache</td><td>1–5 GB</td><td>Settings से clear करें</td></tr>
+</tbody>
+</table>
+
+<p>ये आकार build, app और usage पर निर्भर करते हैं — यहाँ दिया गया हर आंकड़ा सिर्फ अंदाज़ा है, तय नियम नहीं। अपने system में असली आकार Settings → Storage में देखें।</p>
+
+<h2>वे गलतियाँ जिनसे डेटा जा सकता है</h2>
+
+<p>सबसे बड़ी गलती है Recovery partition को delete करना, यह सोचकर कि वह "बेकार" है। वह Windows की repair environment रखती है; उसके बिना startup repair और reset के कई विकल्प काम नहीं करते। दूसरी गलती — EFI System Partition को छेड़ना, जिससे system boot ही बंद हो जाता है।</p>
+
+<p>तीसरी गलती है System Protection को पूरी तरह बंद करके सारे restore points हटा देना, और चौथी — pagefile को किसी दूसरी drive पर बिना सोचे shift करना। अगर आपकी दूसरी drive धीमी है या हटाई जा सकने वाली है, तो crash dump और debugging बाधित हो सकते हैं।</p>
+
+<p>एक और आम गलती: "space बढ़ाने" के नाम पर कोई registry cleaner या optimizer चलाना। ये tools असली जगह नहीं देते और कभी-कभी system files को नुकसान पहुँचाते हैं।</p>
+
+<h2>आखिरी विकल्प: Windows reset या clean install</h2>
+
+<p>अगर C drive छोटी है (जैसे 64 GB या 128 GB) और सारे तरीकों के बाद भी जगह कम पड़ रही है, तो सबसे साफ समाधान है Windows को नए सिरे से install करना — या बड़ी SSD लगवाना। Reset करने से पहले:</p>
+
+<ol>
+<li>सारा personal data बाहरी drive पर copy करें।</li>
+<li>App list और license keys नोट करें।</li>
+<li>Windows reset में "Keep my files" चुनें तभी जब आपको apps दोबारा install करने में दिक्कत न हो।</li>
+<li>Reset के बाद Storage Sense पहले दिन से चालू रखें।</li>
+</ol>
+
+<p>अगर लैपटॉप में SSD बदलने का option है, तो 512 GB SSD में निवेश लंबे समय में सबसे बड़ी राहत देता है — हर महीने सफाई करने की ज़रूरत ही नहीं पड़ती।</p>
+
+<h2>मैंने इन सबसे क्या सीखा</h2>
+
+<p>मेरे पुराने लैपटॉप में 128 GB की C drive थी और हर दो महीने में जगह खत्म हो जाती थी। शुरू में मैं भी partition tool से C drive बढ़ाने की सोचता था, पर एक बार backup ठीक से न होने की वजह से लगभग डेटा गँवा दिया था। उसके बाद मैंने क्रम बदल दिया — पहले Storage से हिसाब, फिर Disk Cleanup के system files, फिर apps की D drive पर shift। सिर्फ इन तीन आदतों से C drive में हमेशा 20 GB से ज़्यादा जगह बची रहने लगी।</p>
+
+<p>सबसे ज़्यादा फर्क "Downloads" वाली आदत ने डाला। पहले हर installer और हर video C drive में जमा होता था; default location बदलने के बाद वही बोझ दूसरी drive पर चला गया। अगर आप एक ही काम करें, तो महीने भर में फर्क साफ दिखेगा।</p>
+
+<p>Windows से जुड़ी और भी छोटी-छोटी समस्याएँ अक्सर आती हैं — जैसे डॉक्यूमेंट में अनचाहा खाली पेज। उसका हल <a href="ms-word-how-to-delete-page-in-word.html">MS Word में पेज डिलीट कैसे करें</a> वाली गाइड में step-by-step दिया है, और अगर आप सिस्टम ही दोबारा सेट करना चाह रहे हैं तो <a href="windows-mac.html">कंप्यूटर को फॉर्मेट कैसे करें</a> वाला आर्टिकल पढ़ें।</p>
+
+<h2>अक्सर पूछे जाने वाले सवाल</h2>
+
+<h3>क्या Disk Cleanup से मेरी personal files हट जाएँगी?</h3>
+<p>नहीं। Disk Cleanup सिर्फ temp files, cache, update leftovers और वे चीज़ें हटाता है जिन्हें आप tick करते हैं। Personal files तभी जाती हैं जब आप खुद Recycle Bin खाली करने का option चुनें।</p>
+
+<h3>Extend Volume greyed out है, क्या करूँ?</h3>
+<p>पहले देखें कि C के ठीक बाद unallocated space है या कोई partition बैठा है। अगर बीच में D या Recovery partition है, तो Windows का tool काम नहीं करेगा। तब या तो उस partition का data हटाकर उसे delete करें, या partition tool से उसे move करें — पर पहले full backup लें।</p>
+
+<h3>Windows.old हटाने से Windows खराब होगा?</h3>
+<p>नहीं, बशर्ते नई Windows ठीक चल रही हो। Windows.old सिर्फ पुरानी installation पर rollback के लिए रखी जाती है। उसे हटाने के बाद आप upgrade undo नहीं कर पाएँगे।</p>
+
+<h3>क्या C drive को बिना backup बढ़ाया जा सकता है?</h3>
+<p>Disk Management के Extend Volume में जोखिम कम होता है, क्योंकि वह सिर्फ partition table बदलता है। Partition move करने वाले tools में जोखिम ज़्यादा है — बिजली जाने पर partition table खराब हो सकता है। इसलिए किसी भी move operation से पहले backup ज़रूरी मानें।</p>
+
+<h3>कितनी जगह खाली रखनी चाहिए?</h3>
+<p>कम से कम 10–15 प्रतिशत जगह खाली रखें। Windows updates, pagefile और temp files के लिए जगह चाहिए होती है; बिल्कुल भरी C drive पर update fail होना आम बात है।</p>
+
+<p>अगर आप ऊपर के क्रम में चलें — नापें, Storage Sense, system files साफ करें, apps shift करें — तो ज़्यादातर लैपटॉप में partition छेड़ने की ज़रूरत ही नहीं पड़ेगी। और जब पड़े, तब backup पहले और tool बाद में।</p>

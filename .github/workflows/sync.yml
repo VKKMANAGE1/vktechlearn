@@ -27,6 +27,9 @@ jobs:
       - name: Rebuild post pages from the Blogger feed
         run: python3 tools/build_posts.py --update-index
 
+      - name: Rebuild repo-owned posts (tools/local_posts)
+        run: python3 tools/build_local_posts.py
+
       - name: Rebuild sitemap and RSS feed
         run: python3 tools/build_index_files.py
 

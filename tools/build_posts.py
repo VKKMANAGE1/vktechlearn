@@ -346,6 +346,19 @@ PAGE_EN = """<!doctype html>
 
 FLAGS_PATH = os.path.join(ROOT, "tools", "content_flags.json")
 COVERS_PATH = os.path.join(ROOT, "tools", "cover_specs.json")
+LOCAL_SRC = os.path.join(ROOT, "tools", "local_posts")
+
+# Text fixes for feed posts whose Blogger copy carries an editing artifact.
+# Applied to the title and body before the page is rendered.
+TEXT_FIXES = {
+    "wi-fi-speed": (("MERE NIYAMO PAR ", ""), ("MERE NIYAMO PAR", "")),
+}
+
+
+def fix_known_leaks(text, slug):
+    for old, new in TEXT_FIXES.get(slug, ()):
+        text = text.replace(old, new)
+    return text
 
 
 def _read_json(path, default):
@@ -968,12 +981,14 @@ def main():
         used[raw_slug] = count
         slug = raw_slug if count == 1 else f"{raw_slug}-{count}"
         labels = [c["term"] for c in entry.get("category", []) if c.get("term")]
-        content = entry.get("content", {}).get("$t", "")
+        content = fix_known_leaks(entry.get("content", {}).get("$t", ""), slug)
         image_match = re.search(r'<img[^>]+src="([^"]+)"', content)
         prepared.append({
             "slug": slug,
             "url": link,
-            "title": html.unescape(entry.get("title", {}).get("$t", "")).strip(),
+            "title": fix_known_leaks(
+                html.unescape(entry.get("title", {}).get("$t", "")).strip(), slug
+            ),
             "published": entry.get("published", {}).get("$t", ""),
             "labels": labels,
             "content": content,
@@ -1038,6 +1053,9 @@ def main():
             analytics=analytics.SNIPPET,
             body="\n".join(("      " + line) if line.strip() else "" for line in body.splitlines()),
         )
+        if os.path.exists(os.path.join(LOCAL_SRC, f"{post['slug']}.json")):
+            # Repo-owned post: tools/build_local_posts.py renders this slug.
+            continue
         with open(os.path.join(OUT_DIR, f"{post['slug']}.html"), "w", encoding="utf-8") as handle:
             handle.write(page)
 
