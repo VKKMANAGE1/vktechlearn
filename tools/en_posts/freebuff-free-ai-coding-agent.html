@@ -1,0 +1,145 @@
+<p><strong>Short answer:</strong> Freebuff is a <strong>free AI coding agent</strong> that needs no subscription, no credit card and no API key of your own. It runs as a desktop app, in the browser, from a terminal or on your phone, and it works inside your project: it reads files, edits code, runs commands and tells you what broke. The bill is covered by ads shown inside the app, which is why the free plan still gives you 30 hours a day and unlimited messages in every session.</p>
+
+<p>I have been using coding agents for a while now, and the pattern is always the same. The first question people ask is not "how good is it?" but "what does it cost, and what do I have to sign up for?" Freebuff answers both with almost nothing: download it, sign in, start working. This guide is what I would have wanted on day one — what the tool actually does, the three things it genuinely does better than the alternatives, how to set it up, what to put in your first prompt, and the limits nobody mentions until you hit them.</p>
+
+<p><em>Disclosure:</em> this post contains my Freebuff referral links. If you sign up through them I may earn a commission, and it costs you nothing extra. Every claim below comes from Freebuff's official plans page and blog, and both are linked where they appear.</p>
+
+<h2>What Freebuff is, beyond one line</h2>
+
+<p>The easiest way to understand Freebuff is to think of it as a chat window that can work on your computer instead of just talking about it. A normal AI chatbot hands you a block of code that you copy, paste, adjust and test yourself. Freebuff opens your project folder, looks at the files, makes the edit in place, runs the build or the test command, and then reports back what passed and what broke.</p>
+
+<p>That difference sounds small until you use it. Copy-paste breaks in a hundred quiet ways: a missing import, a function that no longer matches its caller, a variable renamed in one file and not the other. An agent that edits inside the repo can see those consequences and fix them in the same pass, because it can read the error output it just caused.</p>
+
+<p>Freebuff is a product of Freebuff, Inc., built by the team behind Codebuff, a Y Combinator funded coding agent company. It has been live since February 2026, and according to the company's own trust page more than a million developers have used it. That detail matters, because "free" invites the obvious question — where does the money come from? The next section answers it.</p>
+
+<p>If you want the background first — what separates an agent from autocomplete, and why the difference is architectural rather than cosmetic — read my <a href="/posts/ai-coding-agents-hindi.html">guide to AI coding agents</a> before this one. This post stays practical: it is about using Freebuff day to day.</p>
+
+<h2>Why Freebuff is free: the ads model</h2>
+
+<p>Every AI tool pays for inference. The more you run, the more the company behind it pays the model provider. Most tools recover that cost in one of two ways: a monthly subscription (usually $20 and up), or your own API key, so the bill lands on your card. Freebuff picked a third route — text ads inside the app.</p>
+
+<p>In practice that means three things:</p>
+
+<ul>
+  <li><strong>No card, no credit meter.</strong> You are not interrupted mid-task by a "credits exhausted" message, and messages are not counted per session.</li>
+  <li><strong>Ads are labelled.</strong> The ads you see are marked as sponsored, and sponsored agent suggestions only run when you accept them yourself. Nothing quietly executes in your repo.</li>
+  <li><strong>The limit is hours, not messages.</strong> The free plan gives 30 hours a day, refilled the next day. Fine if you work in long focused runs; something to watch if you keep an agent running all day.</li>
+</ul>
+
+<p>The company explains the economics in its own blog post, <a href="https://freebuff.com/blog/how-is-freebuff-free" target="_blank" rel="noopener nofollow">How is Freebuff free?</a> — worth ten minutes if you want to know exactly where the money comes from and, more importantly, where it does not.</p>
+
+<h2>The three biggest benefits of Freebuff</h2>
+
+<p>Listing twenty features helps nobody. Three things make Freebuff different from the other free coding tools I have tried, and those three are where your attention should go.</p>
+
+<h3>1. The price is zero, and so are most of the conditions</h3>
+
+<p>The free plan costs $0. No card, no API key, no "start your trial" button. That is not a small detail. For students, for people who write code occasionally, and for anyone trying a coding agent for the first time, "add your card and we will see" is the biggest wall there is. Here the wall simply does not exist: download, sign in, work.</p>
+
+<p>The model behind the free plan is not a cut-down demo either. The recommended default is DeepSeek V4.1 Flash, and Freebuff's own blog puts it around Claude Opus 5 on benchmarks. In other words, you are getting a level of quality that elsewhere costs $20 to $200 a month, for nothing.</p>
+
+<h3>2. One account, every device — work does not get abandoned</h3>
+
+<p>This benefit looks minor at first and turns out to be the one you notice daily. Freebuff threads live in the cloud, so you can start a task on your laptop, check from your phone how far the agent got, and pick it up again in the browser or on the desktop when you are back at your desk.</p>
+
+<p>It also means you do not maintain a separate setup in each place. The desktop app (Windows, macOS, Linux), the browser workspace, the terminal CLI and the mobile app all run off the same account. When a build takes ten minutes, you do not have to sit and stare at it to feel in control.</p>
+
+<h3>3. Not only code — the whole working surface</h3>
+
+<p>The third benefit is that Freebuff is not purely a "code writing" tool. It has separate parts: Code (work inside a repo), Chat (answer any question, produce docs, sheets or decks), Artifacts (edit and share what you made) and Sites (deploy the website you built).</p>
+
+<p>This matters most to people working alone — a blogger who also maintains their own site, a student who writes the report alongside the project, a small business that cannot buy a different tool for every task. Code, content and deployment in one place is the real attraction, and it is the reason I keep it open rather than closing it after a bug fix.</p>
+
+<h2>How to use Freebuff, step by step</h2>
+
+<p>Setup is short. There are three ways in; pick the one that matches how you already work. For a first session I would suggest the desktop app or the browser, simply because a large screen makes it easier to watch what the agent is doing.</p>
+
+<ol>
+  <li><strong>Create an account.</strong> Open <a href="https://freebuff.com/?ref=ref-2659ea63-7216-44f6-86eb-eacb29a49465&amp;via=rewards_link" target="_blank" rel="sponsored nofollow noopener">Freebuff through this link</a> and sign in. You will not be asked for a card — if a payment step appears, you are in the wrong place.</li>
+  <li><strong>Download the app, or stay in the browser.</strong> The desktop app ships for macOS, Windows and Linux. If you would rather not install anything, the browser workspace runs the same thing with no setup.</li>
+  <li><strong>Prefer the terminal? Use the CLI.</strong> Run <code>npm install -g freebuff</code>, then type <code>freebuff</code> inside your project folder. This is for people who already live in a shell.</li>
+  <li><strong>Open your project.</strong> Pick your code folder in the desktop app or the CLI. The agent works inside that folder, so opening the wrong one means edits in the wrong place — treat this as your first checkpoint.</li>
+  <li><strong>Choose a model.</strong> On the free plan, DeepSeek V4.1 Flash (steady speed, more hours) or Flash Fast (faster, fewer hours). Other free models also appear in the picker, such as Solar Pro 4, Solar Mini 4.5, Beam 1.0 and Nemotron 3.5 Lightning.</li>
+  <li><strong>Keep the first task small.</strong> Do not ask it to rewrite the whole app. "Add a null check in this function and run the tests" is the right size: you see the result immediately and you learn how the agent reasons.</li>
+</ol>
+
+<p>If you have never run a coding agent before, spend the first day reading rather than shipping. Read the diff the agent proposes, ask it questions about the diff ("why did this line change?"), and keep the tasks small. That habit will save you far more time later than any feature ever will.</p>
+
+<h2>Your first prompt: how to give an agent work</h2>
+
+<p>More than half of Freebuff's output quality depends on your prompt. People who say "the AI did nothing useful" usually gave it one line — "fix my website". The agent has no way to guess which part is broken, in which file, or what "fixed" would look like.</p>
+
+<p>A good prompt carries three things: <strong>what to do</strong>, <strong>where to do it</strong>, and <strong>how you will know it is done</strong>. Compare:</p>
+
+<p><em>Weak:</em> "Fix the login page."<br>
+<em>Better:</em> "On the login page the button falls off screen on mobile. Look at the form layout in <code>src/pages/login.tsx</code>, make the button fully visible on small screens, and tell me which files you changed."</p>
+
+<p>The second prompt tells the agent where to look, what success means, and what to report. For larger work, split it: first "make a plan for this feature, do not change code", read and correct the plan, then "now implement step 1". You stay in control and the agent stops wandering.</p>
+
+<p>One practical habit: always ask the agent to run the tests or the build after a change. An agent that verifies its own work produces output you can trust. One that writes code and says "done" without running anything is usually half right at best.</p>
+
+<h2>Free plan limits and paid plans</h2>
+
+<p>The free plan is genuinely usable, but you should know its edges before they surprise you. The main constraint is hours: 30 a day, refilled daily. How fast those hours burn depends on the model — roughly 15 hours a day on DeepSeek V4.1 Flash and about 10 on Flash Fast.</p>
+
+<p>If you need paid models or want several things running at once, there are three paid tiers (as of December 2026):</p>
+
+<table>
+<thead>
+<tr><th>Plan</th><th>Price</th><th>Daily hours</th><th>What you get extra</th></tr>
+</thead>
+<tbody>
+<tr><td>Free</td><td>$0</td><td>30</td><td>DeepSeek V4.1 Flash and the other free models, unlimited messages per session</td></tr>
+<tr><td>Starter</td><td>$8 / month</td><td>50</td><td>GPT-6 Luna, Muse Spark 1.3, Claude Haiku 5.5, Muse Ember, GPT-6.1 Terra</td></tr>
+<tr><td>Plus</td><td>$25 / month</td><td>80</td><td>Same paid models, more hours, plus 50 bonus hours a month</td></tr>
+<tr><td>Pro</td><td>$60 / month</td><td>130</td><td>Highest hour allowance, 100 bonus hours a month, more room for parallel work</td></tr>
+</tbody>
+</table>
+
+<p>An honest note: most people never need to leave the free plan. Paid tiers are for those who want a specific third-party model or who run an agent for several hours a day. Prices change, so check the current numbers on <a href="https://freebuff.com/plans" target="_blank" rel="noopener nofollow">Freebuff's official plans page</a> before you buy anything.</p>
+
+<h2>What to watch out for: ads, privacy and limits</h2>
+
+<p>Every free tool comes with terms, and it is better to read them on day one than to discover them on a bad day.</p>
+
+<ul>
+  <li><strong>You will see ads.</strong> That is the business model. If you cannot tolerate ads during work, this is not your tool — and note that paid plans are not an ad-removal switch, they buy more hours and more models.</li>
+  <li><strong>Free models may train on your data.</strong> Freebuff's own model picker states that DeepSeek and some free models can use your data for AI training. For a client's code, private keys or someone else's confidential file, that is a serious consideration.</li>
+  <li><strong>Watch the hours.</strong> Big jobs — a full refactor, a large migration — eat hours quickly. Small, clear tasks spend fewer hours and produce better results.</li>
+  <li><strong>Always read the diff.</strong> The agent is fast, and it can be wrong. Look at what changed before you merge or commit. That single habit removes most of the risk.</li>
+  <li><strong>Keep a backup.</strong> Commit or make a branch before running any agent on a real project. Undoing a bad change then becomes a one-command job instead of an evening.</li>
+</ul>
+
+<p>Ads and data terms are not unique to Freebuff — the same trade-off exists in every free AI tool. What matters is deciding which work you route where. If you are still comparing options, read my list of <a href="/posts/top-free-ai-websites-in-hindi-2026.html">free AI websites</a> alongside the <a href="/posts/ai-agents-kya-hain-hindi-guide.html">explainer on what AI agents are</a>, and the picture becomes much clearer.</p>
+
+<h2>What I learned</h2>
+
+<p>The first time I opened Freebuff I treated it like another chatbot and asked for far too much in one go — redesign the entire blog layout. The agent changed twenty files, half of it was fine and half was not what I had in mind. Reverting took about as long as doing it myself would have.</p>
+
+<p>The next day I changed the approach: one task at a time, first a plan, then the change, then the build. That day I finished three small jobs — a wrong meta description, a broken internal link, and a layout that fell apart on mobile. Reading the diffs took two minutes each and all three were right the first time.</p>
+
+<p>The lesson was that an agent's strength lives less in its model and more in how you break work down. People who say "AI did nothing" usually pour a week of work into one prompt. Tools like Freebuff are fast, but they are not magic — they do exactly what you state clearly. The second lesson is duller and more valuable: never let an agent run on a repo you have not committed. It is not a matter of trust, it is a matter of being able to say "no" cheaply.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Is Freebuff really free?</h3>
+<p>Yes. The free plan costs $0, needs no card or API key, and gives unlimited messages per session. Ads inside the app cover the cost. The only real constraint is the daily hour allowance — 30 hours, refilled each day.</p>
+
+<h3>Do I need to know how to code to use it?</h3>
+<p>Not strictly, but basic familiarity helps. If you understand what a folder, a file and a terminal are, you can start. For complete beginners my advice is to build something small first — a single page — and read every change the agent makes.</p>
+
+<h3>Does Freebuff work on a phone?</h3>
+<p>Yes, there are apps for iOS and Android. A thread started on the desktop stays in the cloud, so you can follow it and continue from your phone. Large code changes are still far more comfortable on a desktop or in the browser.</p>
+
+<h3>Does my code get sent to Freebuff?</h3>
+<p>The agent has to read your code to work on it, so it does reach the model — that is true of every cloud AI tool. Free models may use your data for training, so do not put a client's private code or secrets on them. Read the company's privacy policy before working on anything sensitive.</p>
+
+<h3>When should I move to a paid plan?</h3>
+<p>When the 30 daily hours start running out, or when you need a specific model such as GPT-6 Luna or Claude Haiku 5.5. If you write code only now and then, the free plan can last you months.</p>
+
+<h3>Can I deploy a website with it?</h3>
+<p>Yes — its Sites section deploys a static site or an app you built. Start on a preview, move to production only when it looks right, and check your backup and domain settings before deploying.</p>
+
+<p>If all you want to know is whether a coding agent fits the way you work, Freebuff is the lowest-risk way to find out — no card, no subscription, no API key. Start like this: open a small project, give one clear task, read the diff, run the build. Within a week you will have your own answer instead of someone else's review.</p>
+
+<p>To get started, <a href="https://freebuff.com/?ref=ref-2659ea63-7216-44f6-86eb-eacb29a49465&amp;via=rewards_link" target="_blank" rel="sponsored nofollow noopener">open Freebuff here</a>. And if you want to speed up the rest of your day as well, my guide to <a href="/posts/free-productivity-apps-guide.html">free productivity apps</a> is a good next read.</p>

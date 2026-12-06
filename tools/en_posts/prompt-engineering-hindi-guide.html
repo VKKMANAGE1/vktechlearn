@@ -127,6 +127,8 @@
 
 <p><strong>When the prompt gets too long.</strong> Every model has a context limit, and instructions buried in the middle of a long prompt get ignored. I have also seen a clean 150-word prompt beat a tangled 500-word one. To understand the arithmetic, read the post on <a href="/posts/llm-tokens-context-window-hindi-guide.html">tokens and context windows</a>.</p>
 
+<p><strong>When you want an agent to do the work, not answer a question.</strong> This is where prompt writing earns its keep, because a coding agent needs the task, the location and the definition of done in one instruction. I put the whole method, with real before-and-after prompts, in the <a href="/posts/en/freebuff-free-ai-coding-agent.html">Freebuff guide</a>.</p>
+
 <p><strong>When outside text comes in.</strong> If your app passes user text or website content to the model, an instruction hidden inside it can override your prompt. Always treat such text as data, never as instructions, and require approval before anything risky.</p>
 
 <p><strong>When the task needs live state.</strong> Booking a slot, checking inventory, sending money — those need tools and permissions, not better wording. A prompt can describe an action; only an integration can perform one.</p>

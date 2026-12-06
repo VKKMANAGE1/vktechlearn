@@ -137,6 +137,8 @@
 
 <p><strong>जब prompt बहुत लंबा हो जाए।</strong> हर model की एक context limit होती है, और लंबे prompt में बीच की instructions दब जाती हैं। मैंने यह भी देखा है कि 400 शब्दों के prompt से बेहतर 150 शब्दों का साफ़ prompt चलता है। लंबाई का हिसाब समझने के लिए <a href="/posts/llm-tokens-context-window-hindi-guide.html">tokens और context window वाली पोस्ट</a> पढ़ लें।</p>
 
+<p><strong>जब आपको agent चलाना हो, सिर्फ़ जवाब नहीं चाहिए।</strong> Prompt लिखने का यही हुनर coding agent में सबसे ज़्यादा काम आता है, क्योंकि वहाँ आपको काम, जगह और सफलता की शर्त — तीनों एक साथ बतानी पड़ती है। मैंने यह पूरा तरीका <a href="/posts/freebuff-free-ai-coding-agent.html">Freebuff वाली गाइड</a> में असली prompts के साथ दिखाया है।</p>
+
 <p><strong>जब बाहर का text अंदर आ रहा हो।</strong> अगर आपकी app किसी user का text या किसी website का content model को देती है, तो उसमें छिपी instruction आपके prompt को हरा सकती है। ऐसे text को हमेशा "data" की तरह रखें, निर्देश की तरह नहीं, और खतरनाक कामों से पहले मंज़ूरी रखें।</p>
 
 <h2>पाँच prompts जो मैं बार-बार इस्तेमाल करता हूँ</h2>
