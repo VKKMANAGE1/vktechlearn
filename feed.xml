@@ -5,8 +5,15 @@
     <link>https://vktechlearn.site/</link>
     <description>Tech News, Computer सीखें और Free Tools — आसान हिंदी में।</description>
     <language>hi</language>
-    <lastBuildDate>Sun, 06 Dec 2026 15:39:22 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 16:05:10 +0000</lastBuildDate>
     <atom:link href="https://vktechlearn.site/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>AI Se Paise Kaise Kamaye: 7 Free AI Tools Ki Practical Guide</title>
+      <link>https://vktechlearn.site/posts/ai-se-paise-kaise-kamaye-free-guide.html</link>
+      <guid isPermaLink="true">https://vktechlearn.site/posts/ai-se-paise-kaise-kamaye-free-guide.html</guid>
+      <pubDate>Mon, 07 Dec 2026 11:00:00 +0530</pubDate>
+      <description>Free AI tools se paise kamane ke 7 asli tarike — freelance kaam, shorts, translation aur digital products, bina ek rupaya kharch, poora step by step guide.</description>
+    </item>
     <item>
       <title>Freebuff Kya Hai? Free AI Coding Agent Use Karne Ki Guide</title>
       <link>https://vktechlearn.site/posts/freebuff-free-ai-coding-agent.html</link>
@@ -174,13 +181,6 @@
       <guid isPermaLink="true">https://vktechlearn.site/posts/web-hosting-kya-hai-hindi.html</guid>
       <pubDate>Thu, 26 Nov 2026 13:30:00 +0530</pubDate>
       <description>Web hosting kya hai, shared, VPS, dedicated aur cloud hosting me farq, static hosting kab kaafi hai aur plan chunne ke 7 sawal — ek practical Hinglish guide.</description>
-    </item>
-    <item>
-      <title>Frontend vs Backend vs Full Stack: Kaun Kya Karta Hai</title>
-      <link>https://vktechlearn.site/posts/frontend-vs-backend-vs-full-stack-hindi.html</link>
-      <guid isPermaLink="true">https://vktechlearn.site/posts/frontend-vs-backend-vs-full-stack-hindi.html</guid>
-      <pubDate>Thu, 26 Nov 2026 12:00:00 +0530</pubDate>
-      <description>Frontend, backend aur full stack ka farq, dono ke skills, request ka poora safar, aur shuruaat ke liye 30 din ka plan — aasan Hinglish guide udaharan ke saath.</description>
     </item>
   </channel>
 </rss>
