@@ -20,6 +20,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import adsense  # noqa: E402  (site-wide ads.txt loader)
 import analytics  # noqa: E402  (GA4 page views per post/tool)
 import post_seo  # noqa: E402  (shared SEO head + hero images)
+import share  # noqa: E402  (WhatsApp/Facebook/X/Telegram/LinkedIn share bars)
 
 FEED_URL = os.environ.get("FEED_URL", "https://www.blogger.com/feeds/994118461602418597/posts/default?alt=json&max-results=500")
 SITE_URL = os.environ.get("SITE_URL", "https://vktechlearn.site").rstrip("/")
@@ -169,10 +170,37 @@ footer.site-foot {
   margin: .6rem 0 0; font-size: .78rem; line-height: 1.6;
   color: var(--muted) !important; text-align: left;
 }
+.share-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .45rem;
+  margin: 1rem 0 1.2rem;
+}
+.share-bar .share-label {
+  font-size: .74rem; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--muted); margin-right: .25rem;
+}
+.share-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 2.4rem; height: 2.4rem; padding: 0;
+  border: 1px solid var(--line); border-radius: 999px;
+  background: rgba(11, 16, 32, .72); color: var(--text);
+  cursor: pointer; text-decoration: none;
+  transition: transform .15s ease, border-color .15s ease, color .15s ease;
+}
+.share-btn svg { width: 1.15rem; height: 1.15rem; fill: currentColor; display: block; }
+.share-btn.share-copy svg { fill: none; }
+.share-btn:hover { transform: translateY(-2px); border-color: var(--cyan); color: var(--cyan); }
+.share-wa:hover { color: #25d366; border-color: #25d366; }
+.share-fb:hover { color: #1877f2; border-color: #1877f2; }
+.share-x:hover { color: #ffffff; border-color: #ffffff; }
+.share-tg:hover { color: #2aabee; border-color: #2aabee; }
+.share-li:hover { color: #0a66c2; border-color: #0a66c2; }
+.share-btn.copied { color: #b6ff2e; border-color: #b6ff2e; }
 @media (max-width: 520px) {
   body { font-size: 16px; }
   .post-head .wrap { padding: .65rem 0; }
   .free-tools { padding: .85rem .9rem; }
+  .share-bar .share-label { width: 100%; margin: 0 0 .1rem; }
+  .share-btn { width: 2.7rem; height: 2.7rem; }
 }
 """
 
@@ -217,9 +245,11 @@ PAGE = """<!doctype html>
     </div>
     <h1 class="post-title">{title}</h1>
     {hero_html}
+    {share_top}
     <article class="post-body">
 {body}
     </article>
+    {share_bottom}
     <div class="post-foot">
       <a href="../index.html#latest">&larr; Back to all posts</a>
     </div>
@@ -328,9 +358,11 @@ PAGE_EN = """<!doctype html>
     </div>
     <h1 class="post-title">{title}</h1>
     {hero_html}
+    {share_top}
     <article class="post-body">
 {body}
     </article>
+    {share_bottom}
     <div class="post-foot">
       <a href="../../index.html#latest">&larr; Back to all posts</a>
     </div>
@@ -1048,6 +1080,12 @@ def main():
             iso=dt.isoformat(),
             date=date_text,
             hero_html=hero,
+            share_top=share.block(
+                f"{SITE_URL}/posts/{post['slug']}.html", post["title"], "hi", "यह पोस्ट शेयर करें"
+            ),
+            share_bottom=share.block(
+                f"{SITE_URL}/posts/{post['slug']}.html", post["title"], "hi", "पसंद आया? दोस्तों को भेजें"
+            ),
             seo_html=seo_html,
             adsense=adsense.SNIPPET,
             analytics=analytics.SNIPPET,

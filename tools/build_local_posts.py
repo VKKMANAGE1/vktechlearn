@@ -20,6 +20,7 @@ from datetime import datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_posts as bp  # noqa: E402  (shared PAGE template + clean_content)
 import post_seo  # noqa: E402
+import share  # noqa: E402
 
 ROOT = bp.ROOT
 SRC = os.path.join(ROOT, "tools", "local_posts")
@@ -94,6 +95,8 @@ def render(meta):
         iso=dt.isoformat(),
         date=f"{dt.day} {dt.strftime('%B %Y')}",
         hero_html=hero,
+        share_top=share.block(canonical, title, "hi", "यह पोस्ट शेयर करें"),
+        share_bottom=share.block(canonical, title, "hi", "पसंद आया? दोस्तों को भेजें"),
         seo_html=seo_html,
         adsense=bp.adsense.SNIPPET,
         analytics=bp.analytics.SNIPPET,

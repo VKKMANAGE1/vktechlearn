@@ -19,6 +19,7 @@ from datetime import datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_posts as bp  # noqa: E402  (shared templates)
 import post_seo  # noqa: E402
+import share  # noqa: E402
 
 ROOT = bp.ROOT
 SRC = os.path.join(ROOT, "tools", "en_posts")
@@ -96,6 +97,8 @@ def render(meta):
         iso=dt.isoformat(),
         date=f"{dt.day} {dt.strftime('%B %Y')}",
         hero_html=hero,
+        share_top=share.block(canonical, title, "en", "Share this post"),
+        share_bottom=share.block(canonical, title, "en", "Found it useful? Send it to a friend"),
         adsense=bp.adsense.SNIPPET,
         analytics=bp.analytics.SNIPPET,
         body="\n".join(("      " + line) if line.strip() else "" for line in body.splitlines()),
