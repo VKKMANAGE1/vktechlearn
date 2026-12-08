@@ -84,7 +84,7 @@ def render(meta):
         f'<link rel="alternate" hreflang="hi" href="{bp.SITE_URL}/posts/{slug}.html">\n'
         f'<meta property="og:locale:alternate" content="hi_IN">'
     )
-    return bp.PAGE_EN.format(
+    page = bp.PAGE_EN.format(
         slug=slug,
         title=html.escape(title),
         description=html.escape(description),
@@ -103,6 +103,7 @@ def render(meta):
         analytics=bp.analytics.SNIPPET,
         body="\n".join(("      " + line) if line.strip() else "" for line in body.splitlines()),
     )
+    return bp.strip_retired_links(page)
 
 
 def main():

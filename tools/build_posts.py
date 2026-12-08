@@ -407,6 +407,24 @@ def audit_noindex():
     return set(_read_json(FLAGS_PATH, {}).get("noindex", []))
 
 
+def audit_retired():
+    """Slugs pulled from the site (low-value news rewrites). Their Blogger originals
+    stay online, but no page is generated for them here."""
+    return set(_read_json(FLAGS_PATH, {}).get("retired", []))
+
+
+def strip_retired_links(page):
+    """Unwrap links that point at a retired page, so no page ships a 404 link."""
+    for slug in audit_retired():
+        page = re.sub(
+            r'<a\b[^>]*href="/?[^"]*/posts/' + re.escape(slug) + r'\.html"[^>]*>(.*?)</a>',
+            r"\1",
+            page,
+            flags=re.S | re.I,
+        )
+    return page
+
+
 def audit_covers():
     return {item["slug"]: item for item in _read_json(COVERS_PATH, [])}
 
@@ -710,12 +728,21 @@ def unwrap_paragraph_headings(body):
     return re.sub(r"<h([1-4])\b([^>]*)>(.*?)</h\1>", repl, body, flags=re.S | re.I)
 
 
+def local_cover(slug):
+    """Repo-owned card image, so the homepage never hotlinks another site's photo."""
+    for name in (f"{slug}-cover.jpg", f"{slug}.jpg", f"{slug}-hero-hindi.jpg"):
+        rel = f"img/posts/{name}"
+        if os.path.isfile(os.path.join(ROOT, rel)):
+            return rel
+    return ""
+
+
 def summary_for(post, body):
     text = re.sub(r"<[^>]+>", " ", body)
     text = re.sub(r"\s+", " ", html.unescape(text)).strip()
     if len(text) > 150:
         text = text[:150].rstrip() + "\u2026"
-    image = post["image"] or ""
+    image = local_cover(post["slug"]) or post["image"] or ""
     if image.startswith("http://"):
         image = "https://" + image[len("http://"):]
     return {
@@ -1032,6 +1059,8 @@ def main():
     url_to_slug = {p["url"]: f"posts/{p['slug']}.html" for p in prepared}
 
     for post in prepared:
+        if post["slug"] in audit_retired():
+            continue
         try:
             dt = datetime.fromisoformat(post["published"].replace("Z", "+00:00"))
         except ValueError:
@@ -1106,6 +1135,8 @@ def main():
     if "--update-index" in sys.argv[1:]:
         cards = []
         for post in prepared:
+            if post["slug"] in audit_retired():
+                continue
             body = clean_content(post["content"], url_to_slug, post["title"])
             cards.append(summary_for(post, body))
         update_index(cards)
@@ -1114,6 +1145,20 @@ def main():
     print("audit flags applied:", apply_audit_flags(), "files")
     print("post sources/links applied:", apply_post_links(), "files")
     print("free tools blocks applied:", apply_tools_blocks(), "files")
+
+    retired_clean = 0
+    for name in sorted(os.listdir(OUT_DIR)):
+        if not name.endswith(".html"):
+            continue
+        path = os.path.join(OUT_DIR, name)
+        with open(path, encoding="utf-8") as handle:
+            page = handle.read()
+        fixed = strip_retired_links(page)
+        if fixed != page:
+            with open(path, "w", encoding="utf-8") as handle:
+                handle.write(fixed)
+            retired_clean += 1
+    print("retired links unwrapped:", retired_clean, "files")
 
     total = sum(os.path.getsize(os.path.join(OUT_DIR, f)) for f in os.listdir(OUT_DIR))
     print(f"posts written: {len(prepared)} | html bytes: {total} | css: {os.path.getsize(CSS_PATH)}")

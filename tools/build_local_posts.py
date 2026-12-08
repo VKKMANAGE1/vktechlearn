@@ -110,7 +110,7 @@ def render(meta):
         pos = page.rfind("</article>")
         if pos != -1:
             page = page[:pos].rstrip() + "\n\n" + "\n".join(blocks) + "\n    " + page[pos:]
-    return page
+    return bp.strip_retired_links(page)
 
 
 def main():
