@@ -129,7 +129,8 @@ _SCRIPT = """<script>
 def _icon(key):
     name, path = _ICONS[key]
     return (
-        f'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="{path}"></path></svg>'
+        '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">'
+        f'<path d="{path}"></path></svg>'
     )
 
 
@@ -178,9 +179,9 @@ def block(url, title, lang="hi", label=None, site=False):
     links.append(
         f'<button class="share-btn share-copy" type="button" data-url="{html.escape(url, quote=True)}" '
         f'data-copied="{html.escape(text["copied"])}" aria-label="{html.escape(copy_label)}" '
-        f'title="{html.escape(copy_label)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" '
-        f'stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" '
-        f'focusable="false">{_COPY_ICON}</svg></button>'
+        f'title="{html.escape(copy_label)}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" '
+        f'stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" '
+        f'aria-hidden="true" focusable="false">{_COPY_ICON}</svg></button>'
     )
     return (
         '<div class="share-bar" role="group" aria-label="' + html.escape(label_text) + '">\n'
