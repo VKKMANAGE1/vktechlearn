@@ -258,6 +258,7 @@ PAGE = """<!doctype html>
 <footer class="site-foot">
   <div class="wrap">&copy; {year} VK Tech Learn &middot; All rights reserved &middot; <a href="../index.html">vktechlearn</a></div>
 </footer>
+<script src="../visits.js" defer></script>
 <script>
   (function () {{
     try {{
@@ -371,6 +372,7 @@ PAGE_EN = """<!doctype html>
 <footer class="site-foot">
   <div class="wrap">&copy; {year} VK Tech Learn &middot; All rights reserved &middot; <a href="../../index.html">vktechlearn</a></div>
 </footer>
+<script src="../../visits.js" defer></script>
 </body>
 </html>
 """
