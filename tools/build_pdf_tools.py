@@ -55,10 +55,22 @@ def page(tool):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{tool['name']} — Free Online PDF Tool | VK Tech Learn</title>
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
 <meta name="description" content="{tool['meta']}">
 <link rel="canonical" href="https://vktechlearn.site/pdf/{tool['slug']}.html">
 <link rel="stylesheet" href="/pdf/style.min.css">
 <script src="/pdf/app.min.js"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6586397768938605"
+     crossorigin="anonymous"></script>
+<!-- Google Analytics 4: page views per post and per tool -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZH3J4L1TH4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){{dataLayer.push(arguments);}}
+  gtag('js', new Date());
+  gtag('config', 'G-ZH3J4L1TH4');
+</script>
 </head>
 <body>
 {NAV}
@@ -1266,13 +1278,341 @@ runBtn.addEventListener('click', async () => {
 });""",
 }
 
-CORE = [MERGE, SPLIT, ROTATE, WATERMARK, ANNOTATE, SIGN, COMPRESS, EDIT, EXTRACT, BLANK, PROTECT, INFO]
+RESIZE = {
+    "slug": "resize",
+    "name": "Resize & Margins",
+    "icon": "📐",
+    "desc": "Add or trim white space on any side of every page and watch a live preview. Each page keeps its own size and orientation.",
+    "meta": "Resize PDF margins free: add or trim space on any side, preview every page live, and keep each page's original size. Runs in your browser.",
+    "steps": [
+        "Choose any PDF — A4, Letter, scans or a mix of sizes all work.",
+        "Pick a unit and type a value for <strong>top, right, bottom and left</strong>.",
+        "Positive values add white space, negative values trim it. Watch the preview update as you type and use ◀ ▶ to check every page.",
+        "Press <strong>Apply margins</strong> and download the resized file.",
+    ],
+    "rules": [
+        ("Positive value = add margin outward; negative value = trim that side.", False),
+        ("Every page keeps its own size and orientation — mixed-size PDFs stay mixed.", False),
+        ("A page cannot go below 20 × 20 pt; pages that would are skipped.", True),
+        ("Only the page box changes, so text, images and links are not re-encoded and quality is untouched.", False),
+        ("If the PDF was already cropped, adding margin can reveal a thin strip beside the old crop box.", True),
+        ("Maximum file size is 50 MB.", False),
+    ],
+    "related": [("crop", "Crop PDF"), ("split", "Split PDF"), ("compress", "Compress PDF")],
+    "body": """      <style>
+        .mg-preview { white-space: normal; padding: .9rem; text-align: center; }
+        .mg-bar { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; margin: .9rem 0 .55rem; font-size: .8rem; color: #9fb0c8; }
+        .mg-bar button { background: #131c2f; color: #dbe6f5; border: 1px solid var(--line); border-radius: 8px; padding: .18rem .55rem; cursor: pointer; font: inherit; line-height: 1.4; }
+        .mg-bar button:disabled { opacity: .35; cursor: default; }
+        .mg-bar #mgSizes { margin-left: auto; color: #7f8ea8; }
+        .mg-stage { position: relative; margin: 0 auto; }
+        .mg-stage canvas { position: absolute; display: block; }
+        .mg-add { position: absolute; background: #fff; }
+        .mg-cut { position: absolute; background: repeating-linear-gradient(45deg, rgba(244,63,94,.4) 0 6px, rgba(244,63,94,.14) 6px 12px); }
+        .mg-box, .mg-orig { position: absolute; box-sizing: border-box; pointer-events: none; }
+        .mg-box { border: 1px dashed #00e5ff; }
+        .mg-orig { border: 1px dashed rgba(148,163,184,.55); }
+        .mg-dims { margin-top: .55rem; font-size: .8rem; color: #9fb0c8; line-height: 1.6; }
+        .mg-dims b { color: #dbe6f5; }
+      </style>
+      <div class="field">
+        <label for="file">Choose a PDF file</label>
+        <input type="file" id="file" accept="application/pdf">
+        <div class="hint">Any page format, including documents with mixed sizes. Up to 50 MB.</div>
+      </div>
+      <div class="row-3">
+        <div class="field">
+          <label for="unit">Unit</label>
+          <select id="unit">
+            <option value="mm">mm</option>
+            <option value="cm">cm</option>
+            <option value="in">inch</option>
+            <option value="pt">pt</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="range">Pages to change</label>
+          <input type="text" id="range" placeholder="all, or e.g. 1-3,5">
+        </div>
+        <div class="field">
+          <label for="name">Output filename</label>
+          <input type="text" id="name" value="resized.pdf">
+        </div>
+      </div>
+      <div class="row-3">
+        <div class="field">
+          <label for="top">Top</label>
+          <input type="number" id="top" value="10" step="0.5">
+          <div class="hint">+ adds, − trims</div>
+        </div>
+        <div class="field">
+          <label for="right">Right</label>
+          <input type="number" id="right" value="10" step="0.5">
+          <div class="hint">+ adds, − trims</div>
+        </div>
+        <div class="field">
+          <label for="bottom">Bottom</label>
+          <input type="number" id="bottom" value="10" step="0.5">
+          <div class="hint">+ adds, − trims</div>
+        </div>
+        <div class="field">
+          <label for="left">Left</label>
+          <input type="number" id="left" value="10" step="0.5">
+          <div class="hint">+ adds, − trims</div>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn" id="run" type="button">Apply margins</button>
+        <button class="btn secondary" id="reset" type="button">Reset to 0</button>
+      </div>
+      <div class="mg-bar">
+        <button type="button" id="mgPrev" disabled aria-label="Previous page">◀</button>
+        <span id="mgPage">Page —</span>
+        <button type="button" id="mgNext" disabled aria-label="Next page">▶</button>
+        <span id="mgSizes"></span>
+      </div>
+      <div class="preview mg-preview" id="preview">No file selected yet.</div>
+      <div class="mg-dims" id="mgDims">Positive values add white space, negative values trim it. The dashed blue box is the new page edge.</div>
+""",
+    "script": """const fileInput = document.getElementById('file');
+const runBtn = document.getElementById('run');
+const resetBtn = document.getElementById('reset');
+const unitSel = document.getElementById('unit');
+const previewEl = document.getElementById('preview');
+const dimsEl = document.getElementById('mgDims');
+const prevBtn = document.getElementById('mgPrev');
+const nextBtn = document.getElementById('mgNext');
+const pageLabel = document.getElementById('mgPage');
+const sizesEl = document.getElementById('mgSizes');
+
+const UNIT_PT = { mm: 72 / 25.4, cm: 72 / 2.54, in: 72, pt: 1 };
+const MARGINS = ['top', 'right', 'bottom', 'left'];
+
+let pdfDoc = null;
+let pageCount = 0;
+let pageSizes = [];
+let pageNo = 1;
+let token = 0;
+let timer = null;
+
+const mmFromPt = (pt) => (pt * 25.4) / 72;
+const round = (n) => (Math.abs(n) >= 100 ? n.toFixed(0) : n.toFixed(1));
+
+function readMargins() {
+  const k = UNIT_PT[unitSel.value] || UNIT_PT.mm;
+  const m = {};
+  MARGINS.forEach((side) => {
+    m[side] = (parseFloat(document.getElementById(side).value) || 0) * k;
+  });
+  return m;
+}
+
+/* Visual margins -> page-box deltas, so rotated pages grow on the side the user sees. */
+function deltasFor(rot, m) {
+  const L = m.left, R = m.right, T = m.top, B = m.bottom;
+  if (rot === 90) return { dx0: T, dx1: B, dy0: L, dy1: R };
+  if (rot === 180) return { dx0: R, dx1: L, dy0: T, dy1: B };
+  if (rot === 270) return { dx0: B, dx1: T, dy0: R, dy1: L };
+  return { dx0: L, dx1: R, dy0: B, dy1: T };
+}
+
+function schedulePreview() {
+  clearTimeout(timer);
+  timer = setTimeout(drawPreview, 120);
+}
+
+async function drawPreview() {
+  if (!pdfDoc || !pageSizes.length) return;
+  const my = ++token;
+  const m = readMargins();
+  const size = pageSizes[pageNo - 1];
+  const newW = size.w + m.left + m.right;
+  const newH = size.h + m.top + m.bottom;
+  pageLabel.textContent = 'Page ' + pageNo + ' of ' + pageCount;
+  prevBtn.disabled = pageNo <= 1;
+  nextBtn.disabled = pageNo >= pageCount;
+  if (newW < 20 || newH < 20) {
+    previewEl.innerHTML = '';
+    dimsEl.innerHTML = '<b style="color:#fecdd3">These margins are too large</b> — this page would drop below 20 pt. Lower the trim values.';
+    return;
+  }
+  const ux0 = Math.min(0, -m.left);
+  const ux1 = Math.max(size.w, size.w + m.right);
+  const uy0 = Math.min(0, -m.top);
+  const uy1 = Math.max(size.h, size.h + m.bottom);
+  const uw = ux1 - ux0;
+  const uh = uy1 - uy0;
+  const boxW = Math.max(200, Math.min(340, (previewEl.clientWidth || 360) - 26));
+  const scale = Math.min(boxW / uw, 300 / uh, 1.15);
+  let canvas;
+  try {
+    canvas = await renderPageCanvas(pdfDoc, pageNo, scale);
+  } catch (err) {
+    if (my === token) previewEl.innerHTML = '<span style="color:#fecdd3">Preview failed: ' + friendlyError(err) + '</span>';
+    return;
+  }
+  if (my !== token) return;
+  previewEl.innerHTML = '';
+  const stage = document.createElement('div');
+  stage.className = 'mg-stage';
+  stage.style.width = (uw * scale) + 'px';
+  stage.style.height = (uh * scale) + 'px';
+  const px = -ux0;
+  const py = -uy0;
+
+  const add = document.createElement('div');
+  add.className = 'mg-add';
+  add.style.left = ((-m.left - ux0) * scale) + 'px';
+  add.style.top = ((-m.top - uy0) * scale) + 'px';
+  add.style.width = (newW * scale) + 'px';
+  add.style.height = (newH * scale) + 'px';
+  stage.appendChild(add);
+
+  canvas.style.position = 'absolute';
+  canvas.style.left = (px * scale) + 'px';
+  canvas.style.top = (py * scale) + 'px';
+  canvas.style.width = (size.w * scale) + 'px';
+  canvas.style.height = (size.h * scale) + 'px';
+  stage.appendChild(canvas);
+
+  const strips = [];
+  if (m.left < 0) strips.push([px, py, -m.left, size.h]);
+  if (m.right < 0) strips.push([px + size.w + m.right, py, -m.right, size.h]);
+  if (m.top < 0) strips.push([px, py, size.w, -m.top]);
+  if (m.bottom < 0) strips.push([px, py + size.h + m.bottom, size.w, -m.bottom]);
+  strips.forEach((s) => {
+    const cut = document.createElement('div');
+    cut.className = 'mg-cut';
+    cut.style.left = (s[0] * scale) + 'px';
+    cut.style.top = (s[1] * scale) + 'px';
+    cut.style.width = (Math.max(0, s[2]) * scale) + 'px';
+    cut.style.height = (Math.max(0, s[3]) * scale) + 'px';
+    stage.appendChild(cut);
+  });
+
+  const orig = document.createElement('div');
+  orig.className = 'mg-orig';
+  orig.style.left = (px * scale) + 'px';
+  orig.style.top = (py * scale) + 'px';
+  orig.style.width = (size.w * scale) + 'px';
+  orig.style.height = (size.h * scale) + 'px';
+  stage.appendChild(orig);
+
+  const outline = document.createElement('div');
+  outline.className = 'mg-box';
+  outline.style.left = ((-m.left - ux0) * scale) + 'px';
+  outline.style.top = ((-m.top - uy0) * scale) + 'px';
+  outline.style.width = (newW * scale) + 'px';
+  outline.style.height = (newH * scale) + 'px';
+  stage.appendChild(outline);
+
+  previewEl.appendChild(stage);
+
+  const changed = newW !== size.w || newH !== size.h;
+  dimsEl.innerHTML = 'Page ' + pageNo + ': <b>' + round(mmFromPt(size.w)) + ' × ' + round(mmFromPt(size.h)) + ' mm</b> → <b>' +
+    round(mmFromPt(newW)) + ' × ' + round(mmFromPt(newH)) + ' mm</b>' +
+    (changed ? '' : ' (no change yet)') + ' · ' + round(newW) + ' × ' + round(newH) + ' pt';
+}
+
+fileInput.addEventListener('change', async () => {
+  clearStatus();
+  document.getElementById('output').innerHTML = '';
+  pdfDoc = null;
+  pageSizes = [];
+  pageCount = 0;
+  pageNo = 1;
+  sizesEl.textContent = '';
+  const file = fileInput.files[0];
+  if (!file) {
+    previewEl.textContent = 'No file selected yet.';
+    dimsEl.textContent = 'Positive values add white space, negative values trim it.';
+    pageLabel.textContent = 'Page —';
+    return;
+  }
+  previewEl.textContent = 'Loading preview…';
+  try {
+    pdfDoc = await openPdfJs(file);
+    pageCount = pdfDoc.numPages;
+    for (let i = 1; i <= pageCount; i++) {
+      const p = await pdfDoc.getPage(i);
+      const vp = p.getViewport({ scale: 1 });
+      pageSizes.push({ w: vp.width, h: vp.height });
+    }
+    const uniq = new Set(pageSizes.map((p) => Math.round(p.w) + 'x' + Math.round(p.h)));
+    sizesEl.textContent = uniq.size > 1 ? uniq.size + ' different page sizes' : 'All pages same size';
+    await drawPreview();
+  } catch (err) {
+    previewEl.innerHTML = '<span style="color:#fecdd3">Preview failed: ' + friendlyError(err) + '</span>';
+  }
+});
+
+MARGINS.forEach((side) => document.getElementById(side).addEventListener('input', schedulePreview));
+unitSel.addEventListener('change', schedulePreview);
+prevBtn.addEventListener('click', () => { if (pageNo > 1) { pageNo--; drawPreview(); } });
+nextBtn.addEventListener('click', () => { if (pageNo < pageCount) { pageNo++; drawPreview(); } });
+resetBtn.addEventListener('click', () => {
+  MARGINS.forEach((side) => { document.getElementById(side).value = '0'; });
+  drawPreview();
+});
+
+runBtn.addEventListener('click', async () => {
+  const file = fileInput.files[0];
+  if (!file) { setStatus('err', 'Please choose a PDF file first.'); return; }
+  const m = readMargins();
+  if (!m.top && !m.right && !m.bottom && !m.left) {
+    setStatus('err', 'Enter at least one margin value — positive to add, negative to trim.');
+    return;
+  }
+  document.getElementById('output').innerHTML = '';
+  setBusy(runBtn, true, 'Apply margins', 'Resizing…');
+  setStatus('info', 'Adjusting the page boxes…');
+  try {
+    await ensureLibs();
+    const bytes = await readFileBytes(file);
+    const doc = await PDFLib.PDFDocument.load(bytes);
+    const pages = doc.getPages();
+    const targets = parsePageRange(document.getElementById('range').value, pages.length);
+    let done = 0;
+    let skipped = 0;
+    targets.forEach((idx) => {
+      const page = pages[idx];
+      const crop = page.getCropBox();
+      const media = page.getMediaBox();
+      const rot = ((page.getRotation().angle % 360) + 360) % 360;
+      const d = deltasFor(rot, m);
+      const nw = crop.width + d.dx0 + d.dx1;
+      const nh = crop.height + d.dy0 + d.dy1;
+      if (nw < 20 || nh < 20) { skipped++; return; }
+      page.setCropBox(crop.x - d.dx0, crop.y - d.dy0, nw, nh);
+      page.setMediaBox(media.x - d.dx0, media.y - d.dy0, media.width + d.dx0 + d.dx1, media.height + d.dy0 + d.dy1);
+      done++;
+    });
+    if (!done) {
+      setStatus('err', 'Those margins leave every selected page under 20 × 20 pt. Use smaller values.');
+      return;
+    }
+    const out = await doc.save();
+    const name = (document.getElementById('name').value || 'resized.pdf').trim();
+    addDownload(out, name, 'Download ' + name);
+    const extra = skipped ? ' ' + skipped + ' page(s) skipped — the margins are too big for their size.' : '';
+    setStatus('ok', '✅ Resized ' + done + ' of ' + pages.length + ' page(s). Every page kept its own format and the content was not re-encoded.' + extra);
+  } catch (err) {
+    setStatus('err', '❌ ' + friendlyError(err));
+  } finally {
+    setBusy(runBtn, false, 'Apply margins');
+  }
+});
+""",
+}
+
+CORE = [MERGE, SPLIT, ROTATE, WATERMARK, ANNOTATE, SIGN, COMPRESS, EDIT, EXTRACT, BLANK, RESIZE, PROTECT, INFO]
 
 CORE_CATS = {
     "merge": "Organize",
     "split": "Organize",
     "extract": "Organize",
     "blank": "Organize",
+    "resize": "Edit",
     "compress": "Optimize",
     "info": "Optimize",
     "rotate": "Edit",
