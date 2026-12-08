@@ -119,10 +119,22 @@ HUB = """<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PDF Toolbox — 12 Free PDF Tools That Run in Your Browser | VK Tech Learn</title>
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
 <meta name="description" content="Merge, split, compress, rotate, watermark, sign, annotate, protect and inspect PDFs free. Every tool runs inside your browser — your files never leave your device.">
 <link rel="canonical" href="https://vktechlearn.site/pdf/">
 <link rel="stylesheet" href="/pdf/style.min.css">
 <script src="/pdf/app.min.js"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6586397768938605"
+     crossorigin="anonymous"></script>
+<!-- Google Analytics 4: page views per post and per tool -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZH3J4L1TH4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ZH3J4L1TH4');
+</script>
 </head>
 <body>
 {nav}
@@ -138,6 +150,17 @@ HUB = """<!DOCTYPE html>
       <span class="chip">No uploads</span>
       <span class="chip">Works on mobile</span>
     </div>
+  </section>
+
+  <section class="featured" style="margin:0 0 1.4rem">
+    <a class="card" href="/pdfcraft/" target="_blank" rel="noopener noreferrer" style="border-color:rgba(0,229,255,.55)">
+      <div class="card-icon">🖥️</div>
+      <div class="eyebrow">New · Full editor</div>
+      <h3>PdfCraft Editor</h3>
+      <p>A desktop-class PDF editor that runs in your browser — edit text and images, organize pages, comment, fill forms, sign, protect, redact and OCR. Your file is never uploaded.</p>
+      <span class="go">Open PdfCraft →</span>
+    </a>
+    <p style="font-size:.8rem;color:#8ea0b8;margin:.7rem 0 0;line-height:1.6">PdfCraft v0.22.0 — open-source PDF editor, MIT/Apache-2.0, © ArtCraft Team · <a href="/pdfcraft/LICENSE-MIT">License</a> · <a href="/pdfcraft/NOTICE">NOTICE</a></p>
   </section>
 
   <div class="filters" id="filters">

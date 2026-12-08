@@ -1244,3 +1244,7 @@ addBtn.addEventListener('click', async () => {
 });""",
     },
 ]
+
+from pdf_kdp import KDP_TOOL  # noqa: E402
+
+EXTRA_EDIT.append(KDP_TOOL)
