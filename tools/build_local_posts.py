@@ -64,7 +64,8 @@ def render(meta):
     title = meta["title"]
     slug = meta["slug"]
     body = bp.clean_content(meta["content"], {}, title)
-    body = bp.adsense.insert_units(body)
+    if slug not in bp.audit_noindex():
+        body = bp.adsense.insert_units(body)
     description = meta.get("description") or post_seo.meta_description(body)
     canonical = f"{bp.SITE_URL}/posts/{slug}.html"
     labels = meta.get("labels", [])

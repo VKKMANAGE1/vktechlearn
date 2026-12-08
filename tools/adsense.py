@@ -55,6 +55,9 @@ AD_LABEL_STYLE = (
 )
 AD_INS_STYLE = "display:block;width:100%"
 
+# Articles shorter than this keep one ad unit (end of article) instead of three.
+SHORT_WORDS = int(os.environ.get("ADSENSE_SHORT_WORDS", "700"))
+
 
 def unit(label=True):
     """One responsive ad unit (ins + push). Safe to repeat on the same page."""
@@ -73,9 +76,15 @@ def unit(label=True):
 
 
 def insert_units(body):
-    """Put intro / middle / end ad units into an article body (idempotent)."""
+    """Put intro / middle / end ad units into an article body (idempotent).
+
+    Short articles get a single unit at the end: AdSense treats a page whose ads
+    outnumber its text as low-value, so ad density follows article length.
+    """
     if not body or 'class="ad-slot"' in body:
         return body
+    if len(re.sub(r"<[^>]+>", " ", body).split()) < SHORT_WORDS:
+        return body + "\n" + unit()
     ends = [m.end() for m in re.finditer(r"</p\s*>", body, flags=re.I)]
     if not ends:
         return body + "\n" + unit()

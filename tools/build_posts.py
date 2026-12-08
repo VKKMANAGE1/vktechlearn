@@ -1053,7 +1053,8 @@ def main():
         body = re.sub(r'<span\s+class="author"[^>]*>.*?</span>', '', body, flags=re.I | re.S)
         body = re.sub(r'<p>\s*<strong>\s*(?:लेखक|Author|By)\s*:?.*?</strong>\s*</p>', '', body, flags=re.I | re.S)
         body = post_seo.drop_placeholder_images(body)
-        body = adsense.insert_units(body)
+        if post["slug"] not in audit_noindex():
+            body = adsense.insert_units(body)
         excerpt = post_seo.meta_description(body or post["title"])
         hero = post_seo.hero_html(post["slug"], post["title"])
         hero_path = post_seo.hero_image(post["slug"])[0]
