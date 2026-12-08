@@ -1246,5 +1246,7 @@ addBtn.addEventListener('click', async () => {
 ]
 
 from pdf_kdp import KDP_TOOL  # noqa: E402
+from pdf_cover import COVER_TOOL  # noqa: E402
 
 EXTRA_EDIT.append(KDP_TOOL)
+EXTRA_EDIT.append(COVER_TOOL)
