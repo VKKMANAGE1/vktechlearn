@@ -5,8 +5,15 @@
     <link>https://vktechlearn.site/</link>
     <description>Tech News, Computer सीखें और Free Tools — आसान हिंदी में।</description>
     <language>hi</language>
-    <lastBuildDate>Tue, 08 Dec 2026 08:09:49 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 08:35:57 +0000</lastBuildDate>
     <atom:link href="https://vktechlearn.site/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Blogger se Static Site Tak: Mera 90 Din ka Asli Experience</title>
+      <link>https://vktechlearn.site/posts/blogger-se-static-site-90-din-experience.html</link>
+      <guid isPermaLink="true">https://vktechlearn.site/posts/blogger-se-static-site-90-din-experience.html</guid>
+      <pubDate>Tue, 08 Dec 2026 10:30:00 +0530</pubDate>
+      <description>Blogger blog ko static site me badalne ka mera 90 din ka asli experience — speed ke numbers, 5 galtiyan, AdSense rejection aur 170 se 101 posts tak ka safar.</description>
+    </item>
     <item>
       <title>AI Se Paise Kaise Kamaye: 7 Free AI Tools Ki Practical Guide</title>
       <link>https://vktechlearn.site/posts/ai-se-paise-kaise-kamaye-free-guide.html</link>
@@ -174,13 +181,6 @@
       <guid isPermaLink="true">https://vktechlearn.site/posts/domain-dns-records-hindi.html</guid>
       <pubDate>Thu, 26 Nov 2026 15:00:00 +0530</pubDate>
       <description>A, AAAA, CNAME, MX, TXT aur NS records ka matlab, TTL aur propagation, aur domain ko sahi server par jodne ka practical setup — step by step Hinglish guide.</description>
-    </item>
-    <item>
-      <title>Web Hosting Kya Hai? Shared, VPS aur Cloud ka Farq</title>
-      <link>https://vktechlearn.site/posts/web-hosting-kya-hai-hindi.html</link>
-      <guid isPermaLink="true">https://vktechlearn.site/posts/web-hosting-kya-hai-hindi.html</guid>
-      <pubDate>Thu, 26 Nov 2026 13:30:00 +0530</pubDate>
-      <description>Web hosting kya hai, shared, VPS, dedicated aur cloud hosting me farq, static hosting kab kaafi hai aur plan chunne ke 7 sawal — ek practical Hinglish guide.</description>
     </item>
   </channel>
 </rss>

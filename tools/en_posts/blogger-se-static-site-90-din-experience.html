@@ -1,0 +1,179 @@
+<p>If your blog still runs on Blogger and you keep wondering whether moving it to your own static site is worth the work, this post answers that from the only place I can answer it — my own 90 days. During those three months I moved old posts into a new template, measured what actually got faster, applied for AdSense, got rejected, and ended up deleting close to 70 pages of my own content. Everything below is what I did, what it cost me in time, and which mistakes I had to undo later.</p>
+
+<p>This is written for people who run their own small blog — writing on free Blogger, or on WordPress and thinking about what comes next. I am not selling a shortcut. I am only describing the steps I took by hand, the numbers I measured on my own pages, and the five problems that showed up afterwards.</p>
+
+<blockquote><strong>The short answer:</strong> moving from Blogger to a static site took me 90 days. The biggest gain was speed and control; the biggest shock was an AdSense rejection and discovering 69 thin pages I had forgotten about. If you have fewer than 50 posts and no regular writing habit, staying on Blogger is the smarter choice — a static site only pays off when you want full control of templates, metadata and landing pages.</blockquote>
+
+<h2>Where it started: three problems with Blogger</h2>
+
+<p>To be fair, writing on Blogger was never the problem. The problems were around the writing. The first was speed. The theme was heavy on mobile, and every time I opened PageSpeed the same flags appeared: several CSS and JavaScript files, half of which had nothing to do with my content.</p>
+
+<p>The second was control over the head of the page. Meta descriptions, canonical tags, hreflang, structured data — all of it had to live inside Blogger's settings. Once I wanted a Hindi and an English version of the same post, every article needed its own canonical and alternate tags. Doing that by hand across a hundred posts is simply not workable.</p>
+
+<p>My blog was the source of truth for the content, and I wanted it to stay that way. That single decision shaped the whole migration: I would pull data out of Blogger and render my own pages, not copy content into a new system and hope nothing broke.</p>
+
+<h2>Month one: turning 170 posts into static pages</h2>
+
+<p>The first month had one goal — move every post without losing a single one. I did not delete anything from Blogger, because if the new setup disappointed me, the old blog would still be intact.</p>
+
+<h3>The five steps I actually took</h3>
+
+<ol>
+<li><strong>Pull the data from the feed.</strong> Blogger's public JSON feed gives you the title, labels, publish date and full HTML of every post. I wrote a small Python script that reads the feed and collects all of it in one place.</li>
+<li><strong>Clean up the slugs.</strong> Some old URLs were just numbers or odd strings. I created short, hyphenated English slugs for each post and appended a number when two posts collided.</li>
+<li><strong>Clean the content.</strong> The feed carried old template leftovers: duplicate headings, the author line pasted into the body, images pointing at other websites. I removed those and rewrote internal links to the new local URLs.</li>
+<li><strong>Build one template.</strong> A hundred pages come from the same template, so everything — header, ad slots, author box, language switch — lives in the template and never in a page.</li>
+<li><strong>Rebuild and compare.</strong> After every change I ran the script again and checked that all pages were regenerated. Any difference told me exactly what I had broken in the template.</li>
+</ol>
+
+<p>The lesson from that month was blunt: <strong>anything edited by hand will break across a hundred pages</strong>. Early on I hand-edited two pages, ran the builder, and watched both changes disappear. After that I made a rule — content comes from the feed or from a file in the repo, never from a generated page.</p>
+
+<figure>
+<img src="../../img/posts/blogger-static-site-migration-hindi.jpg" alt="Blogger to static site migration checklist with feed, build and deploy stages" width="1392" height="752" loading="lazy" decoding="async">
+<figcaption>My whole migration sat in three parts: data from the feed, pages from a script, live through deploy</figcaption>
+</figure>
+
+<h3>Where I got stuck the first time</h3>
+
+<p>In the second week something strange happened. The feed loaded fine from my laptop, but from another server it returned "401 Unauthorized". That mattered because the script was supposed to run automatically. I first treated it as a bug, then understood it was an access limit on Blogger's side. The fix was to build only where the feed works, and to make sure that a failed build leaves the existing pages untouched instead of publishing an empty site.</p>
+
+<h2>Month two: the speed and SEO numbers</h2>
+
+<p>The second month was almost entirely measurement. Before making any claim about speed I wanted numbers from my own pages, because "the site got faster" is easy to say and hard to prove. Here is what I have today.</p>
+
+<table>
+<thead><tr><th>Item</th><th>Before (Blogger theme)</th><th>Now (static)</th></tr></thead>
+<tbody>
+<tr><td>CSS files</td><td>4–6 separate files on every page</td><td>1 minified file, 5.7 KB</td></tr>
+<tr><td>Post page HTML</td><td>heavy with theme and widgets</td><td>47 KB on average</td></tr>
+<tr><td>Homepage HTML</td><td>widgets and a sidebar</td><td>166 KB (42 KB after gzip)</td></tr>
+<tr><td>Images</td><td>hotlinked from other sites</td><td>331 local images, 72 KB average</td></tr>
+<tr><td>Deploy time</td><td>—</td><td>1–2 minutes</td></tr>
+<tr><td>Sitemap</td><td>automatic, little control</td><td>213 URLs, managed by me</td></tr>
+</tbody>
+</table>
+
+<p>The 166 KB homepage is easy to explain: the data for 101 posts is inlined into one HTML file so that search and filtering work without a server. After gzip it is 42 KB, which I am fine with — but it is also a ceiling. At 500 posts I will have to change that.</p>
+
+<h3>What actually helped with speed</h3>
+
+<ul>
+<li><strong>One stylesheet.</strong> Every widget used to carry its own CSS. Now there is one minified file, down from 6.8 KB to 5.7 KB. The size saving is small; the reduced number of requests is what matters.</li>
+<li><strong>Images compressed up front.</strong> Every hero image is 1392×752 and lands between 40 and 55 KB, and in-body images load lazily. The old ones came from other sites at 200–400 KB each.</li>
+<li><strong>JavaScript at the bottom.</strong> Counter and view-tracking scripts run at the end of the page so the text appears first.</li>
+<li><strong>Fewer fonts.</strong> Four weights, the same files on every page, so nothing new has to load when a reader moves between posts.</li>
+</ul>
+
+<p>The real benchmark for speed is Core Web Vitals — LCP, INP and CLS. Google explains them in its <a href="https://web.dev/articles/vitals" rel="nofollow noopener" target="_blank">vitals guide on web.dev</a>, and I checked my final score in PageSpeed Insights rather than a third-party tool. If you are doing the same migration, measure after the first month, not halfway through; a half-finished site measures nothing useful.</p>
+
+<h3>What changed in SEO</h3>
+
+<p>Three things made a visible difference. First, every post has its own canonical, plus hreflang alternates between the Hindi and English versions. Second, the sitemap is mine now, so a page I do not want shown never enters it. Third, meta descriptions are generated from each post and trimmed by hand to 150–160 characters; previously several posts had an empty description or one generic line.</p>
+
+<p>The hosting decision came in the same month. I did not need a server, only files — so static hosting won on cost, speed and backups. If you are still comparing shared hosting, a VPS and static hosting, read <a href="../web-hosting-kya-hai-hindi.html">Web Hosting Kya Hai: Shared, VPS aur Cloud ka Farq</a> first; it breaks the cost maths down properly.</p>
+
+<h2>Month three: the AdSense rejection and five concrete mistakes</h2>
+
+<p>In the third month I applied for AdSense and got the message: the account was not approved, and the site needed to meet AdSense programme policies. My first assumption was "not enough content". Then I opened my own site the way a reviewer would, and five problems were obvious. All five were mine.</p>
+
+<figure>
+<img src="../../img/posts/blogger-static-site-adsense-hindi.jpg" alt="AdSense review mistakes found on the site, including ad units on noindexed pages and hotlinked images" width="1392" height="752" loading="lazy" decoding="async">
+<figcaption>Opening my own site like a reviewer found five problems — the worst was ads on pages with no real content</figcaption>
+</figure>
+
+<h3>Mistake 1: three ad units on noindexed pages</h3>
+
+<p>My site had 69 posts I had deliberately set to noindex — short news-style pieces of 300–900 words. Each of those pages also carried three ad units. That is a direct policy risk: showing ads on pages you are keeping out of search results. I removed every unit from those pages and added a rule to the generator so an ad unit is never rendered for a noindexed slug.</p>
+
+<h3>Mistake 2: images from other websites</h3>
+
+<p>Fifteen homepage cards were loading images from other sites' servers — news portals and gadget blogs. The writing was mine; the images were not. That is a copyright problem and it also drags down how the site looks to a reviewer. Now every card uses a local image, and where I had none, the card has no image at all.</p>
+
+<h3>Mistake 3: thin content sitting on the homepage</h3>
+
+<p>The worst part was that those 69 short posts were listed on the homepage. A reviewer could land on the first page and reach weak content in one click. I removed them from the listing, and later retired them completely — that decision is the next section.</p>
+
+<h3>Mistake 4: ad density</h3>
+
+<p>Three ads on a post under 700 words is bad for the reader and bad for policy. The rule is simple now: a short article gets a single unit, at the end.</p>
+
+<h3>Mistake 5: half-finished policy pages</h3>
+
+<p>Privacy, terms, disclaimer, about and contact all existed, but a few were very short and did not clearly mention cookies or advertising. After reading the policies I rewrote them. The full policy is here: <a href="https://support.google.com/adsense/answer/9724" rel="nofollow noopener" target="_blank">AdSense Program Policies</a>.</p>
+
+<h2>From 170 to 101: the decision to prune</h2>
+
+<p>After the rejection I asked one question of every page: "does this help a person, or does it only add to a number?" For 69 pages the answer was the second one. They were 315 to 947 words, mostly summaries of news published elsewhere, with borrowed images. I removed them from the site — while leaving the originals untouched on Blogger, so no content was destroyed.</p>
+
+<p>Two things followed. The site is now 101 substantial guides, each over 960 words with its own images. And I had to clean my own links, because several posts still pointed at the removed pages. There were 72 such links; a script turned them into plain text so nothing 404s. For the URLs people may have bookmarked, I added a clean 404 page with no ads on it.</p>
+
+<p>The decision was not comfortable. Removing 69 pages means giving up some old rankings. But AdSense judges a site as a whole, and I preferred to walk into a review with 101 good pages rather than 170 mixed ones.</p>
+
+<h2>What broke, and how I fixed it</h2>
+
+<p>This is the section that matters most, because every migration breaks something and hiding it helps nobody. Five things broke for me.</p>
+
+<h3>1. The language switch disappeared</h3>
+
+<p>One day the "Read in English" button vanished from a Hindi page. The cause: I had built the Hindi pages first and the English ones after. The switch only appears when the English page already exists. The fix was to lock the build order — English first, Hindi second. A small thing that can cost you two hours.</p>
+
+<h3>2. Old CSS stuck in the browser</h3>
+
+<p>After one deploy the share icons on post pages rendered enormous. The server had the new CSS, but the browser was serving the old file from cache. The fix was twofold: a version in the stylesheet URL (<code>post.min.css?v=2</code>) and width/height attributes on the icons so they stay correct even if the CSS never loads.</p>
+
+<h3>3. The visitor counter only counted the homepage</h3>
+
+<p>The counter script only ran on the page where the counter is displayed — the homepage. People reading posts were never counted. The fix: the script now increments the count on every page, whether or not a counter is visible there.</p>
+
+<h3>4. A deploy failed once</h3>
+
+<p>After one push, the Pages workflow failed without a useful error. I changed no code; I re-ran the workflow and it deployed. The lesson: when a deploy fails, re-run it first. Not every failure is a code problem.</p>
+
+<h3>5. Minifying was a manual step</h3>
+
+<p>The minified CSS was a separate file that did not rebuild itself. Twice I edited the stylesheet and the live site kept serving the old one. The fix was to put minifying on the checklist and to always link the minified file from the template.</p>
+
+<p>All five share one pattern: <strong>each bug lived exactly where something was supposed to happen automatically</strong>. Any step that depends on a human remembering it will be forgotten once a month.</p>
+
+<h2>What publishing a post looks like today</h2>
+
+<p>Today the path from writing to live is seven steps, and I only touch the first two.</p>
+
+<ol>
+<li>Pick the topic and outline — researched with the help of an <a href="freebuff-free-ai-coding-agent.html">AI coding agent</a>, but written by me.</li>
+<li>Write the Hindi draft, then the English version — both by hand, never through a translation tool.</li>
+<li>Create the hero and two in-body images, compress them, and put them in <code>img/posts/</code>.</li>
+<li>Store the post's metadata and body in files in the repo — never in a generated page.</li>
+<li>Run the build: English first, Hindi after, then the homepage card and the sitemap.</li>
+<li>Run the checks — if any page is stale, the build says so.</li>
+<li>Commit and push — deployed in one or two minutes, then open the live URL to check the title and links.</li>
+</ol>
+
+<p>Version control saved me more than anything else. Every time a change turned out wrong, I could go back to the previous commit. If you have not started using Git yet, begin with <a href="../git-github-kya-hai-hindi-guide.html">Git aur GitHub Kya Hai</a> — in a migration it is the most useful tool you have.</p>
+
+<h3>A 30–90 day plan if you start today</h3>
+
+<ul>
+<li><strong>Days 1–7:</strong> pull the data from your old posts and build the template for one page. Not the whole site — one page.</li>
+<li><strong>Days 8–21:</strong> move 20 posts and measure speed. If 20 posts show no difference, moving the rest will not help either.</li>
+<li><strong>Days 22–45:</strong> move the remaining posts, fix internal links, generate the sitemap.</li>
+<li><strong>Days 46–60:</strong> audit the content — which pages help a reader, and which only add a number.</li>
+<li><strong>Days 61–75:</strong> fix the policy pages, the images and ad density.</li>
+<li><strong>Days 76–90:</strong> write two or three new original posts, then apply for AdSense or any other review.</li>
+</ul>
+
+<p>The biggest lesson from all of this: <strong>moving from Blogger to a static site is a content project, not a speed project</strong>. Making a fast site is the easy part; filling it with content people come back for is the hard part. If you do not have time to write, start writing first and change platforms later.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>How long does moving from Blogger to a static site take?</h3>
+<p>It took me 90 days at one to two hours a day. With 20–30 posts and a single template, two to three weeks is realistic. Most of the time goes into cleaning content and fixing links, not into code.</p>
+
+<h3>Will my old Blogger URLs keep working?</h3>
+<p>Not if you create new slugs. I deliberately used new slugs and added a 404 page for old URLs. If your old rankings matter, set redirects from old URLs to new ones — decide that at the start, not at the end.</p>
+
+<h3>Can AdSense run on a static site?</h3>
+<p>Yes, and it runs on mine. The only difference is that the ad code has to be added to your template by you. The requirements are the same: original content, enough text on each page, and no ads on weak pages.</p>
+
+<h3>Do I need to know how to code?</h3>
+<p>Basic HTML and a little Python is enough — the scripts I wrote were 50 to 100 lines each. Without coding, Hugo or Jekyll can do the same job, but you will have less control over the template.</p>

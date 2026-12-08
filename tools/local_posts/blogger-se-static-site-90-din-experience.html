@@ -1,0 +1,177 @@
+<p>अगर आपका ब्लॉग Blogger पर चल रहा है और आप सोच रहे हैं कि उसे अपनी खुद की website में बदलना चाहिए या नहीं, तो यह पोस्ट उसी सवाल का जवाब है — किसी थ्योरी से नहीं, मेरे अपने 90 दिन के काम से। इस दौरान मैंने पुरानी posts को नए template में shift किया, speed नापी, AdSense के लिए apply किया, reject हुआ, और आखिर में करीब 70 pages हटाने पड़े। नीचे पूरा हिसाब है: क्या किया, कितना समय लगा, कौन सी गलती महँगी पड़ी और आज मेरी Blogger से static site वाली setup कैसे चल रही है।</p>
+
+<p>यह पोस्ट उन लोगों के लिए है जो खुद अपना blog चलाते हैं — फ्री Blogger पर लिखते हैं, या WordPress से आगे जाना चाहते हैं और सोच रहे हैं कि क्या static site में इतनी मेहनत बनती है। मैं कोई shortcut नहीं बेचूँगा। मैं सिर्फ़ वो बताऊँगा जो मैंने अपने हाथों से किया, जो numbers मैंने नापे और वो 5 गलतियाँ जो मुझे बाद में सुधारनी पड़ीं।</p>
+
+<blockquote><strong>छोटा जवाब:</strong> Blogger से static site पर जाने में मुझे 90 दिन लगे। सबसे बड़ा फायदा speed और control था, सबसे बड़ा झटका AdSense rejection और 69 thin pages का पता लगना। अगर आपके पास 50 से कम posts हैं और रोज़ लिखने का समय नहीं है, तो Blogger पर ही रहना ज़्यादा समझदारी है — static site तभी फायदेमंद है जब आपको template, SEO और landing page पर पूरा control चाहिए।</blockquote>
+
+<h2>शुरुआत कहाँ से हुई: Blogger पर तीन समस्याएँ</h2>
+
+<p>मेरा blog पहले Blogger पर था और ईमानदारी से कहूँ तो वहाँ लिखने में कोई दिक्कत नहीं थी। दिक्कत कहीं और थी। पहली समस्या — speed। Blogger का theme mobile पर भारी था, और हर बार जब मैं PageSpeed खोलता था, सबसे बड़ा red flag वही था: बहुत सारी CSS और JavaScript files, जिनमें से आधी का मेरे content से कोई लेना-देना नहीं था।</p>
+
+<p>दूसरी समस्या — head पर control। Meta description, canonical, hreflang, structured data, ये सब Blogger की सेटिंग्स के भीतर ही रहना पड़ता था। जब मुझे हिंदी और English दो version एक साथ रखने थे, तो हर पोस्ट के लिए अलग canonical और alternate tag चाहिए थे। Blogger में यह काम बार-बार hand-edit करके होता था, जो 100 posts पर असंभव हो जाता है।</p>
+
+<h2>पहला महीना: 170 posts को static pages में बदलना</h2>
+
+<p>पहले महीने का लक्ष्य सिर्फ़ एक था — एक भी post खोए बिना सारा content नए रूप में गिर जाए। मैंने पुराना content हटाया नहीं, बल्कि Blogger को ही source of truth रखा और उससे data खींचकर अपनी pages बनाईं। इसका फायदा यह हुआ कि अगर नया system पसंद न आए, तो कुछ भी टूटता नहीं — पुराना blog वैसे ही चलता रहता है।</p>
+
+<h3>जो पाँच कदम मैंने उठाए</h3>
+
+<ol>
+<li><strong>Feed से data निकालना।</strong> Blogger का public JSON feed posts की title, labels, published date और पूरा HTML देता है। मैंने एक छोटा Python script लिखा जो यह feed पढ़कर हर post का data एक जगह जमा करता है।</li>
+<li><strong>Slug साफ़ करना।</strong> पुराने URLs में कई जगह सिर्फ़ numbers या अजीब नाम थे। मैंने हर post के लिए छोटा, अंग्रेज़ी, hyphen वाला slug बनाया, और duplicate slug पर आगे number जोड़ दिया।</li>
+<li><strong>Content साफ़ करना।</strong> Feed के अंदर पुरानी template की गंदगी थी — extra headings, लेखक की duplicate line, किसी और साइट के image links। मैंने इन्हें हटाया और internal links को नए local URLs पर मोड़ा।</li>
+<li><strong>Template बनाना।</strong> एक ही template से 100 pages बनते हैं। इसलिए सब कुछ — header, ad slots, author box, language switch — template में ही रखा, हाथ से किसी page में नहीं।</li>
+<li><strong>पूरा build दोबारा चलाकर जाँचना।</strong> हर बदलाव के बाद मैं script फिर चलाता था और देखता था कि सारे pages फिर से बन रहे हैं। जहाँ अंतर आता, वहीं से पता चलता कि template में क्या बिगड़ा।</li>
+</ol>
+
+<p>इस महीने की सबसे बड़ी सीख यह थी कि <strong>जो चीज़ हाथ से edit होती है, वो 100 pages पर ज़रूर टूटती है</strong>। शुरू में मैंने दो pages hand-edit किए, अगली बार script चलाया तो दोनों बदलाव गायब थे। उसके बाद मैंने नियम बना लिया — content का source या तो feed है या repo की file, generated page में कभी हाथ नहीं।</p>
+
+<figure>
+<img src="../img/posts/blogger-static-site-migration-hindi.jpg" alt="Blogger से static site migration की checklist — feed, script और deploy के तीन चरण" width="1392" height="752" loading="lazy" decoding="async">
+<figcaption>मेरा पूरा migration तीन हिस्सों में था: feed से data, script से pages, और deploy से live</figcaption>
+</figure>
+
+<h3>जहाँ पहली बार अटक गया</h3>
+
+<p>दूसरे हफ्ते एक अजीब दिक्कत आई। मेरे laptop से feed खुल रहा था, पर बाहर के किसी दूसरे server से वही feed "401 Unauthorized" दे रहा था। इसका मतलब था कि जो script मैंने automatic चलाने के लिए सोचा था, वह कुछ जगहों से feed ही नहीं पढ़ पाएगा। मैंने इसे शुरू में bug समझा, बाद में समझा कि यह Blogger की तरफ़ से access की सीमा है। हल यह निकला कि जहाँ feed खुलता है वहीं से build चले, और अगर न चले तो पुराने pages जैसे हैं वैसे ही रहें — build fail होने पर site खाली न हो।</p>
+
+<h2>दूसरा महीना: speed और SEO के असली numbers</h2>
+
+<p>दूसरा महीना पूरा measurement का था। मैंने कोई बड़ा claim करने से पहले हर चीज़ नापी, क्योंकि "site fast ho gayi" कहना आसान है और साबित करना मुश्किल। नीचे वही numbers हैं जो मेरे पास आज मौजूद हैं, किसी थ्योरी से नहीं।</p>
+
+<table>
+<thead><tr><th>चीज़</th><th>पहले (Blogger theme)</th><th>आज (static)</th></tr></thead>
+<tbody>
+<tr><td>CSS files</td><td>4–6 अलग files, हर page पर</td><td>1 minified file, 5.7 KB</td></tr>
+<tr><td>Post page का HTML</td><td>theme + widgets के साथ भारी</td><td>औसत 47 KB</td></tr>
+<tr><td>Homepage का HTML</td><td>widgets और sidebar</td><td>166 KB (gzip के बाद 42 KB)</td></tr>
+<tr><td>Images</td><td>मूल site से hotlink</td><td>331 local images, औसत 72 KB</td></tr>
+<tr><td>Deploy का समय</td><td>—</td><td>1–2 मिनट</td></tr>
+<tr><td>Sitemap</td><td>auto, कम control</td><td>213 URLs, हाथ में</td></tr>
+</tbody>
+</table>
+
+<p>Homepage के 166 KB का कारण साफ़ है — 101 posts का data एक ही HTML में inline है, ताकि search और filter बिना server के चले। gzip के बाद यह 42 KB रह जाता है, जो मेरे हिसाब से ठीक है; पर यह भी सीमा है, 500 posts पर मुझे इसे बदलना पड़ेगा।</p>
+
+<h3>जो चीज़ें speed में सबसे ज़्यादा मदद करीं</h3>
+
+<ul>
+<li><strong>एक ही stylesheet।</strong> पहले हर widget की अपनी CSS थी। अब एक file है, minify की हुई — 6.8 KB से 5.7 KB। बड़ा अंतर नहीं लगता, पर request कम होना ज़्यादा मायने रखता है।</li>
+<li><strong>Images पहले से compress।</strong> हर post की hero image 1392×752 और 40–55 KB के बीच है, और नीचे की images lazy load होती हैं। पहले किसी और site से आ रही images 200–400 KB की थीं।</li>
+<li><strong>JavaScript सबसे नीचे।</strong> Counter और view-tracking जैसी चीज़ें page के अंत में चलती हैं, ताकि पहला text जल्दी दिखे।</li>
+<li><strong>Font सीमित।</strong> सिर्फ़ चार font weight, और वही fonts हर page पर — नया font load करने की ज़रूरत नहीं।</li>
+</ul>
+
+<p>Speed का असली पैमाना Core Web Vitals हैं — LCP, INP और CLS। इनका official explanation Google के <a href="https://web.dev/articles/vitals" rel="nofollow noopener" target="_blank">web.dev पर vitals guide</a> में है, और मैंने अपनी site का final score PageSpeed Insights से ही देखा, किसी third-party tool से नहीं। अगर आप भी यह बदलाव कर रहे हैं तो पहले महीने के बाद ही score देखें — आधे काम पर नापना बेकार है।</p>
+
+<h3>SEO में जो सचमुच बदला</h3>
+
+<p>तीन चीज़ों ने साफ़ फर्क किया। पहला — हर post का अपना canonical, और हिंदी-अंग्रेज़ी दोनों versions के बीच hreflang alternate। दूसरा — sitemap अब मेरे हाथ में है, इसलिए जो page नहीं दिखाना, वो sitemap में जाता ही नहीं। तीसरा — meta description हर post के content से बनती है, हाथ से 150–160 characters में काटी जाती है। पहले कई posts की description खाली थी या वही generic line थी।</p>
+
+<p>Hosting का फैसला भी इसी महीने हुआ। मुझे server नहीं चाहिए था, सिर्फ़ files चाहिए थीं। इसलिए static hosting चुनी — free, fast और backup आसान। अगर आप अभी तय नहीं कर पा रहे कि shared hosting, VPS या static में क्या लें, तो <a href="web-hosting-kya-hai-hindi.html">Web Hosting Kya Hai: Shared, VPS aur Cloud ka Farq</a> पहले पढ़ लें; उसमें खर्च का हिसाब साफ़ है।</p>
+
+<h2>तीसरा महीना: AdSense rejection और 5 ठोस गलतियाँ</h2>
+
+<p>तीसरे महीने मैंने AdSense के लिए apply किया और जवाब आया — account approved नहीं हुआ, "meet AdSense programme policies"। पहले तो लगा कि content की कमी है, पर जब मैंने अपनी ही site को reviewer की तरह खोलकर देखा, तो पाँच गलतियाँ साफ़ दिखीं। ये सब मेरी अपनी थीं, किसी tool की नहीं।</p>
+
+<figure>
+<img src="../img/posts/blogger-static-site-adsense-hindi.jpg" alt="AdSense review में पकड़ी गई गलतियाँ — noindex pages पर ads और hotlinked images" width="1392" height="752" loading="lazy" decoding="async">
+<figcaption>reviewer की तरह site खोलने पर पाँच गलतियाँ मिलीं — सबसे बड़ी थी बिना content वाले pages पर ads</figcaption>
+</figure>
+
+<h3>गलती 1: noindex pages पर तीन-तीन ad units</h3>
+
+<p>मेरी site पर 69 ऐसी posts थीं जिन्हें मैंने खुद noindex कर रखा था — छोटी news जैसी posts, 300–900 words। उन pages पर भी तीन-तीन ad units लगे हुए थे। यह सीधा policy risk है: जिन pages को आप खुद search से बाहर रख रहे हैं, उन पर ads दिखाना सही नहीं। मैंने उन सब पर units हटा दिए और generator में नियम डाल दिया कि noindex slug पर ad unit न बने।</p>
+
+<h3>गलती 2: दूसरी sites की images</h3>
+
+<p>Homepage cards पर 15 जगह images किसी और site के server से आ रही थीं — news sites, gadget blogs। Content मेरा था, पर image किसी और की। यह copyright का सीधा मामला है, और reviewer की नज़र में site की quality भी गिराता है। अब हर card अपनी ही image use करता है, और जहाँ अपनी image नहीं थी वहाँ card से image हटा दी।</p>
+
+<h3>गलती 3: thin content जो homepage पर दिख रहा था</h3>
+
+<p>सबसे बड़ी गलती यह थी कि 69 छोटी posts homepage पर भी listed थीं। मतलब reviewer पहले page पर आकर ही कमज़ोर content तक पहुँच सकता था। मैंने उन्हें homepage से हटाया, फिर आगे चलकर पूरी तरह retire किया — उसका हिसाब अगले section में है।</p>
+
+<h3>गलती 4: ads की density</h3>
+
+<p>700 words से छोटी post पर तीन ads लगाना पढ़ने वाले के लिए भी बुरा है और policy के लिए भी। अब नियम सीधा है — छोटी post पर एक ही unit, और वो भी article के अंत में।</p>
+
+<h3>गलती 5: policy pages को अधूरा छोड़ना</h3>
+
+<p>Privacy, terms, disclaimer, about, contact — ये सब थे, पर कुछ बहुत छोटे थे और उनमें AdSense/cookie वाली बात साफ़ नहीं थी। AdSense की program policies पढ़ने के बाद मैंने इन्हें दोबारा लिखा। पूरी policy यहाँ है: <a href="https://support.google.com/adsense/answer/9724" rel="nofollow noopener" target="_blank">AdSense Program Policies</a>।</p>
+
+<h2>170 से 101: content prune करने का फैसला</h2>
+
+<p>Rejection के बाद मैंने हर page पर एक सवाल पूछा: "क्या यह page किसी इंसान के काम आ रहा है, या सिर्फ़ number badhane के लिए है?" 69 pages का जवाब दूसरा था। वे 315 से 947 words के बीच थे, ज़्यादातर किसी और site की news का summary, और images भी उधार की। मैंने उन्हें site से हटा दिया — पर Blogger पर original posts जैसी थीं वैसी ही हैं, इसलिए content बर्बाद नहीं हुआ।</p>
+
+<p>इसका असर दो जगह दिखा। पहला — site अब 101 ठोस guides हैं, हर एक 960+ words, अपनी images के साथ। दूसरा — मुझे अपनी ही links साफ़ करनी पड़ीं, क्योंकि कई posts उन हटाए गए pages को link कर रही थीं। 72 ऐसे links थे; मैंने script से उन links को plain text में बदला, ताकि कहीं 404 न जाए। और जो पुराने URL किसी के bookmark में हैं, उनके लिए एक साफ़ 404 page बनाया, जिस पर कोई ad नहीं है।</p>
+
+<p>यह फैसला आसान नहीं था। 69 pages हटाने का मतलब था कि कुछ पुरानी ranking चली जाएगी। पर AdSense के लिए site का overall impression मायने रखता है, और मैं 101 अच्छे pages के साथ review पर जाना चाहता था, 170 मिले-जुले pages के साथ नहीं।</p>
+
+<h2>जो चीज़ें टूटीं और उनका हल</h2>
+
+<p>यह section सबसे ज़रूरी है, क्योंकि हर migration में कुछ न कुछ टूटता है और उसे छिपाना ठीक नहीं। मेरे साथ पाँच चीज़ें टूटीं।</p>
+
+<h3>1. Language switch गायब हो गया</h3>
+
+<p>एक बार हिंदी page पर "Read in English" का button अचानक नहीं दिखा। कारण यह था कि मैंने पहले हिंदी pages बनाए और उसके बाद English। Switch सिर्फ़ तब दिखता है जब English page पहले से मौजूद हो। हल — build का क्रम तय कर दिया: पहले English, फिर हिंदी। छोटी बात है, पर दो घंटे बर्बाद करा सकती है।</p>
+
+<h3>2. पुरानी CSS browser में अटक गई</h3>
+
+<p>एक बदलाव के बाद post pages पर icons बहुत बड़े दिखने लगे। Server पर CSS नई थी, पर browser पुरानी file cache से ला रहा था। हल — stylesheet के URL में version जोड़ दिया (<code>post.min.css?v=2</code>), और icons को width/height attributes भी दे दिए ताकि CSS न लगे तो भी size सही रहे।</p>
+
+<h3>3. Visitor counter सिर्फ़ homepage गिन रहा था</h3>
+
+<p>Counter का script सिर्फ़ उस page पर चलता था जहाँ counter दिखता है — यानी homepage। Post पढ़ने वाले गिनती में नहीं आ रहे थे। हल — script को ऐसा बनाया कि वह हर page पर count बढ़ाए, चाहे वहाँ counter दिखे या न दिखे। अब किसी भी post पर click होने से वही number बढ़ता है।</p>
+
+<h3>4. Deploy एक बार fail हुआ</h3>
+
+<p>एक push के बाद GitHub Pages का workflow बिना साफ़ error के fail हो गया। मैंने कोई code बदला नहीं, बस workflow दोबारा चलाया और deploy हो गया। सीख — deploy fail होने पर पहले दोबारा चलाएँ; हर बार code में गड़बड़ ढूँढना ज़रूरी नहीं।</p>
+
+<h3>5. Minify हाथ से चलाना पड़ता था</h3>
+
+<p>CSS का minified version अलग file था और वह अपने आप नहीं बनता था। दो बार ऐसा हुआ कि मैंने CSS बदली और live site पर पुराना ही चलता रहा। हल — minify को checklist का हिस्सा बनाया, और page में हमेशा minified file ही link की।</p>
+
+<p>इन पाँचों में एक बात common है: <strong>हर bug वहीं था जहाँ काम अपने आप होना चाहिए था</strong>। जो चीज़ manual step पर टिकी हो, वह महीने में एक बार ज़रूर भूल जाती है।</p>
+
+<h2>आज एक post publish होने का पूरा सफर</h2>
+
+<p>आज मेरी setup में एक post लिखने से live होने तक का सफर सात कदम का है, और इसमें मेरा हाथ सिर्फ़ पहले दो कदमों में लगता है।</p>
+
+<ol>
+<li>Topic और outline तय करना — पहले से बने <a href="ai-coding-agents-hindi.html">AI coding agents</a> की मदद से research, पर लिखना खुद।</li>
+<li>Hindi draft लिखना, फिर English version — दोनों हाथ से, translation tool से नहीं।</li>
+<li>Hero और 2 in-body images बनाना, compress करके <code>img/posts/</code> में रखना।</li>
+<li>Post का data और body repo की file में रखना — generated page में कभी नहीं।</li>
+<li>Build चलाना: English पहले, हिंदी बाद में, फिर homepage card और sitemap।</li>
+<li>Check चलाना — अगर कोई page पुराना रह गया हो तो build खुद बता देता है।</li>
+<li>Commit और push — 1–2 मिनट में deploy, फिर live URL खोलकर title और links जाँचना।</li>
+</ol>
+
+<p>Version control की आदत ने यहाँ सबसे ज़्यादा बचाया। जब भी कोई बदलाव उलटा पड़ा, मैं पिछले commit पर लौट सका। अगर आपने अभी Git शुरू नहीं किया है, तो <a href="git-github-kya-hai-hindi-guide.html">Git और GitHub Kya Hai</a> से शुरुआत कर लें — migration में यह सबसे काम की चीज़ है।</p>
+
+<h3>30–90 दिन का plan, अगर आप आज शुरू करें</h3>
+
+<ul>
+<li><strong>दिन 1–7:</strong> पुराने posts का data निकालें और एक page का template बनाएँ। पूरी site नहीं, एक page।</li>
+<li><strong>दिन 8–21:</strong> 20 posts shift करें और speed नापें। अगर 20 posts पर फर्क नहीं दिखा, तो आगे बढ़ने का फायदा नहीं।</li>
+<li><strong>दिन 22–45:</strong> बाकी posts shift करें, internal links ठीक करें, sitemap बनाएँ।</li>
+<li><strong>दिन 46–60:</strong> content audit करें — कौन सा page किसी के काम का है, कौन सा सिर्फ़ number है।</li>
+<li><strong>दिन 61–75:</strong> policy pages, images और ads की density ठीक करें।</li>
+<li><strong>दिन 76–90:</strong> 2–3 नए original posts लिखें, फिर AdSense या किसी और review के लिए apply करें।</li>
+</ul>
+
+<p>मेरी सबसे बड़ी सीख यही है: <strong>Blogger से static site पर जाना speed का काम नहीं, content का काम है</strong>। तेज़ site बनाना आसान है; उस पर ऐसा content रखना मुश्किल है जिसे पढ़कर कोई वापस आए। अगर आपके पास लिखने का समय नहीं है, तो पहले लिखना शुरू करें — platform बाद में बदलें।</p>
+
+<h2>अक्सर पूछे जाने वाले सवाल</h2>
+
+<h3>Blogger से static site पर जाने में कितना समय लगता है?</h3>
+<p>मेरे साथ 90 दिन लगे, जिसमें रोज़ 1–2 घंटे का काम था। अगर आपके पास 20–30 posts हैं और एक ही template है, तो 2–3 हफ्ते काफी हैं। सबसे ज़्यादा समय content साफ़ करने और links ठीक करने में जाता है, coding में नहीं।</p>
+
+<h3>क्या पुराने Blogger URLs काम करते रहेंगे?</h3>
+<p>नहीं, अगर आप नए URLs बनाते हैं। मैंने जानबूझकर नए slug रखे और पुराने pages के लिए 404 page बनाया। अगर आपकी पुरानी ranking अहम है, तो पुराने URL से नए पर redirect लगाएँ — यह एक अलग काम है और इसे शुरू में ही तय कर लें।</p>
+
+<h3>क्या static site पर AdSense चल सकता है?</h3>
+<p>हाँ, चलता है और मेरी site पर लगा है। फर्क सिर्फ़ इतना है कि ads का code template में आपको खुद जोड़ना पड़ता है। शर्त वही है — content original हो, हर page पर पर्याप्त text हो और कमज़ोर pages पर ads न दिखें।</p>
+
+<h3>क्या इसके लिए coding आनी चाहिए?</h3>
+<p>बुनियादी HTML और थोड़ा Python काफ़ी है — मैंने जो script लिखे वे 50–100 lines के थे। अगर coding नहीं आती, तो Hugo या Jekyll जैसे tools से यही काम बिना code किया जा सकता है, पर तब template पर control कम रहेगा।</p>
