@@ -30,7 +30,7 @@ TOOLKIT_CARD = re.compile(
     re.S,
 )
 AI_TOOL = re.compile(
-    r'<div class="tool">.*?<h3><a href="([^"]+)"[^>]*>(.*?)</a></h3>\s*<p>(.*?)</p>',
+    r'<div class="tool(?: mini)?">.*?<h3><a href="([^"]+)"[^>]*>(.*?)</a></h3>\s*<p>(.*?)</p>',
     re.S,
 )
 
