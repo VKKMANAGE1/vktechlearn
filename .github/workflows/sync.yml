@@ -33,6 +33,9 @@ jobs:
       - name: Rebuild sitemap and RSS feed
         run: python3 tools/build_index_files.py
 
+      - name: Rebuild homepage search index
+        run: python3 tools/build_site_search.py
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
