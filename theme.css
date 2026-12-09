@@ -207,4 +207,11 @@ html[data-theme="day"] .lang-switch:hover { color: #005f70; border-color: #00778
 @media (max-width: 520px) {
   .post-actions { gap: .35rem; }
   .post-actions .lang-switch, .post-actions .back { font-size: .72rem; padding: .28rem .6rem; }
+  /* Mobile: let the logo and the back pill share one narrow row */
+  header.post-head .wrap { gap: .5rem; }
+  header.post-head .brand { min-width: 0; overflow: hidden; }
+  header.post-head .brand .brand-name {
+    display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  header.post-head .back { flex: 0 0 auto; }
 }
