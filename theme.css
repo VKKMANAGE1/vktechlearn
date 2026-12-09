@@ -214,4 +214,11 @@ html[data-theme="day"] .lang-switch:hover { color: #005f70; border-color: #00778
     display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   header.post-head .back { flex: 0 0 auto; }
+  /* Language switch + back button: give them their own row, brand stays readable */
+  header.post-head .wrap:has(.post-actions) { flex-wrap: wrap; }
+  header.post-head .wrap:has(.post-actions) .brand { flex: 1 1 0; min-width: 0; }
+  header.post-head .wrap:has(.post-actions) .theme-toggle { order: 2; margin-left: auto; }
+  header.post-head .wrap:has(.post-actions) .post-actions {
+    order: 3; flex-basis: 100%; justify-content: flex-start;
+  }
 }
