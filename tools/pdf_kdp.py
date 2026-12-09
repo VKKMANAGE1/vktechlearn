@@ -92,6 +92,7 @@ KDP_TOOL = {
       <div class="actions">
         <button class="btn" id="run" type="button">Check KDP rules</button>
         <button class="btn secondary" id="fix" type="button">Build KDP-ready PDF</button>
+        <button class="btn secondary" id="reset" type="button">Reset</button>
       </div>
       <div class="kdp-bar">
         <button type="button" id="kdpPrev" disabled aria-label="Previous page">◀</button>
@@ -109,6 +110,7 @@ const inkSel = document.getElementById('ink');
 const bleedSel = document.getElementById('bleed');
 const runBtn = document.getElementById('run');
 const fixBtn = document.getElementById('fix');
+const resetBtn = document.getElementById('reset');
 const previewEl = document.getElementById('preview');
 const dimsEl = document.getElementById('kdpDims');
 const needEl = document.getElementById('kdpNeed');
@@ -679,9 +681,37 @@ async function buildKdp() {
   }
 }
 
+/* Reset: clear the file and every setting, back to a fresh page. */
+function resetTool() {
+  token++;
+  pdfDoc = null;
+  pageCount = 0;
+  pageSizes = [];
+  pageNo = 1;
+  sizesKey = '';
+  measured.clear();
+  fileInput.value = '';
+  trimSel.value = 'auto';
+  inkSel.value = 'white';
+  bleedSel.value = 'no';
+  userTouchedBleed = false;
+  prevBtn.disabled = true;
+  nextBtn.disabled = true;
+  pageLabel.textContent = 'Page —';
+  sizesEl.textContent = '';
+  reportEl.innerHTML = '';
+  previewEl.textContent = 'No file selected yet.';
+  dimsEl.textContent = 'The amber strip is the gutter, the green dashed box is the KDP safe area, the grey box is where your ink actually is.';
+  document.getElementById('output').innerHTML = '';
+  updateNeed();
+  clearStatus();
+  setStatus('ok', '✅ Reset done — choose a PDF to start again.');
+}
+
 fileInput.addEventListener('change', loadFile);
 runBtn.addEventListener('click', runCheck);
 fixBtn.addEventListener('click', buildKdp);
+resetBtn.addEventListener('click', resetTool);
 trimSel.addEventListener('change', () => { updateNeed(); drawPreview(); });
 inkSel.addEventListener('change', () => { updateNeed(); });
 bleedSel.addEventListener('change', () => { userTouchedBleed = true; updateNeed(); drawPreview(); });
