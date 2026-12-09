@@ -86,7 +86,9 @@
           <input type="number" id="fieldH" value="24">
         </div>
       </div>
-      <div class="actions"><button class="btn secondary" id="addField" type="button">Add field &amp; download</button></div>
+      <div class="actions"><button class="btn secondary" id="addField" type="button">Add field &amp; download</button>
+          <button class="btn secondary" id="reset" type="button">Reset</button>
+      </div>
       <div class="status" id="status"></div>
       <div class="output" id="output"></div>
     </section>
@@ -111,6 +113,25 @@
         <br>© 2026 VK Tech Learn · All rights reserved. Design and code may not be reused without permission.
       </div>
     </footer>
+<script>
+/* Remember the panel's first state so Reset can put it back. */
+(function () {
+  var panel = document.querySelector('main .panel');
+  if (!panel) return;
+  window.__toolState = {
+    fields: Array.prototype.map.call(panel.querySelectorAll('input, select, textarea'), function (el) {
+      return {
+        el: el,
+        value: el.tagName === 'SELECT' ? (el.options.length ? el.selectedIndex : null) : el.value,
+        checked: el.checked
+      };
+    }),
+    boxes: Array.prototype.map.call(panel.querySelectorAll(".preview, #result, #diff, #side, #thumbs, #fields, #list, #kcFigs, #kcNote, #kdpReport, #boxCount, #output, #status, #mgDims"), function (el) {
+      return { el: el, html: el.innerHTML };
+    })
+  };
+})();
+</script>
 <script>
 const fileInput = document.getElementById('file');
 const fieldsBox = document.getElementById('fields');
@@ -238,6 +259,25 @@ addBtn.addEventListener('click', async () => {
     setBusy(addBtn, false, 'Add field & download');
   }
 });
+
+/* Reset: clear the file, the settings and every result, back to a fresh page. */
+(function () {
+  var btn = document.getElementById('reset');
+  if (!btn || btn.dataset.ready) return;
+  btn.dataset.ready = '1';
+  btn.addEventListener('click', function () {
+    var st = window.__toolState || { fields: [], boxes: [] };
+    st.fields.forEach(function (f) {
+      if (f.el.type === 'file') { f.el.value = ''; return; }
+      if (f.el.type === 'checkbox' || f.el.type === 'radio') { f.el.checked = f.checked; return; }
+      if (f.el.tagName === 'SELECT') { if (f.value !== null) f.el.selectedIndex = f.value; return; }
+      f.el.value = f.value;
+    });
+    st.boxes.forEach(function (b) { b.el.innerHTML = b.html; });
+    doc = null; formDoc = null;
+    setStatus('ok', '✅ Reset done — the tool is back to its first state.');
+  });
+})();
 </script>
 </body>
 </html>

@@ -114,7 +114,7 @@
       </div>
       <div class="actions">
         <button class="btn" id="run" type="button">Apply margins</button>
-        <button class="btn secondary" id="reset" type="button">Reset to 0</button>
+          <button class="btn secondary" id="reset" type="button">Reset</button>
       </div>
       <div class="mg-bar">
         <button type="button" id="mgPrev" disabled aria-label="Previous page">◀</button>
@@ -150,9 +150,27 @@
       </div>
     </footer>
 <script>
+/* Remember the panel's first state so Reset can put it back. */
+(function () {
+  var panel = document.querySelector('main .panel');
+  if (!panel) return;
+  window.__toolState = {
+    fields: Array.prototype.map.call(panel.querySelectorAll('input, select, textarea'), function (el) {
+      return {
+        el: el,
+        value: el.tagName === 'SELECT' ? (el.options.length ? el.selectedIndex : null) : el.value,
+        checked: el.checked
+      };
+    }),
+    boxes: Array.prototype.map.call(panel.querySelectorAll(".preview, #result, #diff, #side, #thumbs, #fields, #list, #kcFigs, #kcNote, #kdpReport, #boxCount, #output, #status, #mgDims"), function (el) {
+      return { el: el, html: el.innerHTML };
+    })
+  };
+})();
+</script>
+<script>
 const fileInput = document.getElementById('file');
 const runBtn = document.getElementById('run');
-const resetBtn = document.getElementById('reset');
 const unitSel = document.getElementById('unit');
 const previewEl = document.getElementById('preview');
 const dimsEl = document.getElementById('mgDims');
@@ -326,11 +344,6 @@ MARGINS.forEach((side) => document.getElementById(side).addEventListener('input'
 unitSel.addEventListener('change', schedulePreview);
 prevBtn.addEventListener('click', () => { if (pageNo > 1) { pageNo--; drawPreview(); } });
 nextBtn.addEventListener('click', () => { if (pageNo < pageCount) { pageNo++; drawPreview(); } });
-resetBtn.addEventListener('click', () => {
-  MARGINS.forEach((side) => { document.getElementById(side).value = '0'; });
-  drawPreview();
-});
-
 runBtn.addEventListener('click', async () => {
   const file = fileInput.files[0];
   if (!file) { setStatus('err', 'Please choose a PDF file first.'); return; }
@@ -379,6 +392,25 @@ runBtn.addEventListener('click', async () => {
   }
 });
 
+
+/* Reset: clear the file, the settings and every result, back to a fresh page. */
+(function () {
+  var btn = document.getElementById('reset');
+  if (!btn || btn.dataset.ready) return;
+  btn.dataset.ready = '1';
+  btn.addEventListener('click', function () {
+    var st = window.__toolState || { fields: [], boxes: [] };
+    st.fields.forEach(function (f) {
+      if (f.el.type === 'file') { f.el.value = ''; return; }
+      if (f.el.type === 'checkbox' || f.el.type === 'radio') { f.el.checked = f.checked; return; }
+      if (f.el.tagName === 'SELECT') { if (f.value !== null) f.el.selectedIndex = f.value; return; }
+      f.el.value = f.value;
+    });
+    st.boxes.forEach(function (b) { b.el.innerHTML = b.html; });
+    MARGINS.forEach(function (side) { document.getElementById(side).value = '0'; }); pdfDoc = null; pageSizes = []; pageCount = 0; pageNo = 1; sizesEl.textContent = ''; pageLabel.textContent = 'Page —'; prevBtn.disabled = true; nextBtn.disabled = true; previewEl.textContent = 'No file selected yet.'; dimsEl.textContent = 'Positive values add white space, negative values trim it. The dashed blue box is the new page edge.';
+    setStatus('ok', '✅ Reset done — the tool is back to its first state.');
+  });
+})();
 </script>
 </body>
 </html>

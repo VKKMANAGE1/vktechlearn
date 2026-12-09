@@ -40,12 +40,108 @@ FOOT = """    <footer class="foot">
     </footer>"""
 
 
+# ---------------------------------------------------------------- reset
+
+# Extra state that lives only in JavaScript, per tool. Runs after the fields and
+# output boxes are put back, so a list or canvas that no field controls is cleared too.
+RESET_HOOKS = {
+    "merge": "items = []; seq = 0; render();",
+    "sign": "ctx.clearRect(0, 0, pad.width, pad.height); drawing = false; last = null;",
+    "organize": "order = []; sourceBytes = null; thumbs.textContent = 'No file selected yet.';",
+    "scan-to-pdf": "shots.forEach(function (s) { URL.revokeObjectURL(s.url); }); shots = []; refresh();",
+    "redact": (
+        "Object.keys(boxes).forEach(function (k) { delete boxes[k]; }); "
+        "sourceBytes = null; currentPage = 1; pageCount = 0; drag = null; "
+        "base.width = 0; base.height = 0; overlay.width = 0; overlay.height = 0; "
+        "document.getElementById('boxCount').textContent = 'No boxes yet.';"
+    ),
+    "forms": "doc = null; formDoc = null;",
+    "resize": (
+        "MARGINS.forEach(function (side) { document.getElementById(side).value = '0'; }); "
+        "pdfDoc = null; pageSizes = []; pageCount = 0; pageNo = 1; sizesEl.textContent = ''; "
+        "pageLabel.textContent = 'Page \u2014'; prevBtn.disabled = true; nextBtn.disabled = true; "
+        "previewEl.textContent = 'No file selected yet.'; "
+        "dimsEl.textContent = 'Positive values add white space, negative values trim it. "
+        "The dashed blue box is the new page edge.';"
+    ),
+    "cover": "trimSel.value = '4'; paperSel.value = '0'; pagesInput.value = '120'; render();",
+}
+
+RESET_BUTTON = '<button class="btn secondary" id="reset" type="button">Reset</button>'
+
+# Boxes that only hold output. Their first HTML is saved on load and put back on Reset.
+RESET_BOXES = (".preview, #result, #diff, #side, #thumbs, #fields, #list, #kcFigs, #kcNote, "
+               "#kdpReport, #boxCount, #output, #status, #mgDims")
+
+CAPTURE_SCRIPT = """<script>
+/* Remember the panel's first state so Reset can put it back. */
+(function () {
+  var panel = document.querySelector('main .panel');
+  if (!panel) return;
+  window.__toolState = {
+    fields: Array.prototype.map.call(panel.querySelectorAll('input, select, textarea'), function (el) {
+      return {
+        el: el,
+        value: el.tagName === 'SELECT' ? (el.options.length ? el.selectedIndex : null) : el.value,
+        checked: el.checked
+      };
+    }),
+    boxes: Array.prototype.map.call(panel.querySelectorAll(BOXES), function (el) {
+      return { el: el, html: el.innerHTML };
+    })
+  };
+})();
+</script>
+""".replace("BOXES", repr(RESET_BOXES).replace("'", "\""))
+
+RESET_SCRIPT = """/* Reset: clear the file, the settings and every result, back to a fresh page. */
+(function () {
+  var btn = document.getElementById('reset');
+  if (!btn || btn.dataset.ready) return;
+  btn.dataset.ready = '1';
+  btn.addEventListener('click', function () {
+    var st = window.__toolState || { fields: [], boxes: [] };
+    st.fields.forEach(function (f) {
+      if (f.el.type === 'file') { f.el.value = ''; return; }
+      if (f.el.type === 'checkbox' || f.el.type === 'radio') { f.el.checked = f.checked; return; }
+      if (f.el.tagName === 'SELECT') { if (f.value !== null) f.el.selectedIndex = f.value; return; }
+      f.el.value = f.value;
+    });
+    st.boxes.forEach(function (b) { b.el.innerHTML = b.html; });
+    HOOK
+    setStatus('ok', '\u2705 Reset done \u2014 the tool is back to its first state.');
+  });
+})();"""
+
+
+def with_reset_button(body):
+    """Put the Reset button in the last action row, next to the main button."""
+    if 'id="reset"' in body:
+        return body
+    at = body.rfind('<div class="actions">')
+    if at < 0:
+        return body
+    end = body.find('</div>', at)
+    if end < 0:
+        return body
+    tail = body[end:]
+    return body[:end].rstrip() + '\n          ' + RESET_BUTTON + '\n      ' + tail
+
+
 def page(tool):
     related = "".join(
         f'<a href="/pdf/{slug}.html" target="_blank" rel="noopener">{name}</a>'
         for slug, name in tool["related"]
     )
     steps = "".join(f"<li>{s}</li>" for s in tool["steps"])
+    body = tool["body"]
+    script = tool["script"]
+    capture = ""
+    if "resetTool" not in script:
+        body = with_reset_button(body)
+        hook = RESET_HOOKS.get(tool["slug"], "")
+        script = script + "\n\n" + RESET_SCRIPT.replace("HOOK", hook)
+        capture = CAPTURE_SCRIPT
     rules = "".join(
         f'<li class="{"warn" if warn else ""}">{text}</li>' for text, warn in tool["rules"]
     )
@@ -86,7 +182,7 @@ def page(tool):
   <div class="two-col">
     <section class="panel">
       <h2><span>1</span>Upload &amp; set options</h2>
-{tool['body']}
+{body}
       <div class="status" id="status"></div>
       <div class="output" id="output"></div>
     </section>
@@ -105,8 +201,8 @@ def page(tool):
 </main>
 
 {FOOT}
-<script>
-{tool['script']}
+{capture}<script>
+{script}
 </script>
 </body>
 </html>
@@ -1386,7 +1482,6 @@ RESIZE = {
       </div>
       <div class="actions">
         <button class="btn" id="run" type="button">Apply margins</button>
-        <button class="btn secondary" id="reset" type="button">Reset to 0</button>
       </div>
       <div class="mg-bar">
         <button type="button" id="mgPrev" disabled aria-label="Previous page">◀</button>
@@ -1399,7 +1494,6 @@ RESIZE = {
 """,
     "script": """const fileInput = document.getElementById('file');
 const runBtn = document.getElementById('run');
-const resetBtn = document.getElementById('reset');
 const unitSel = document.getElementById('unit');
 const previewEl = document.getElementById('preview');
 const dimsEl = document.getElementById('mgDims');
@@ -1573,11 +1667,6 @@ MARGINS.forEach((side) => document.getElementById(side).addEventListener('input'
 unitSel.addEventListener('change', schedulePreview);
 prevBtn.addEventListener('click', () => { if (pageNo > 1) { pageNo--; drawPreview(); } });
 nextBtn.addEventListener('click', () => { if (pageNo < pageCount) { pageNo++; drawPreview(); } });
-resetBtn.addEventListener('click', () => {
-  MARGINS.forEach((side) => { document.getElementById(side).value = '0'; });
-  drawPreview();
-});
-
 runBtn.addEventListener('click', async () => {
   const file = fileInput.files[0];
   if (!file) { setStatus('err', 'Please choose a PDF file first.'); return; }

@@ -70,6 +70,7 @@ COVER_TOOL = {
           <select id="kcPaper"></select>
         </div>
       </div>
+      <div class="actions"><button class="btn secondary" id="reset" type="button">Reset</button></div>
       <div class="preview kc-preview" id="preview">Loading the preview…</div>
       <div class="kc-figs" id="kcFigs"></div>
       <div class="kc-note" id="kcNote"></div>
