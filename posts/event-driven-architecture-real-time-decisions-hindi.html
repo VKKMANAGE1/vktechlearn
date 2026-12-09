@@ -224,10 +224,10 @@
       <h2>पाँच design नियम जो टूटने पर सबसे बड़ी गड़बड़ होती है</h2>
 
       <p><strong>1. Idempotency।</strong> हर consumer ऐसा होना चाहिए कि एक ही event दो बार आ जाए तो नतीजा वही रहे। Network की दुनिया में duplicate सामान्य है, अपवाद नहीं। इसके लिए event में एक unique id रखें और consumer उसे याद रखे।</p>
-
-      <p><strong>2. Ordering की सच्चाई।</strong> ज़्यादातर brokers ordering की गारंटी सिर्फ एक partition या एक key के अंदर देते हैं। अगर आपको "पहले payment, फिर invoice" चाहिए, तो दोनों events को एक ही key पर भेजें, वरना क्रम बिगड़ सकता है।</p>
       <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
 
+
+      <p><strong>2. Ordering की सच्चाई।</strong> ज़्यादातर brokers ordering की गारंटी सिर्फ एक partition या एक key के अंदर देते हैं। अगर आपको "पहले payment, फिर invoice" चाहिए, तो दोनों events को एक ही key पर भेजें, वरना क्रम बिगड़ सकता है।</p>
 
       <p><strong>3. Schema का अनुशासन।</strong> Event का ढाँचा बदलना सबसे आसान तरीका है पूरे सिस्टम को तोड़ने का। नियम रखें — नए field जोड़ सकते हैं, पुराने हटाएँ नहीं। और schema का version रखें।</p>
 
@@ -318,7 +318,7 @@
       <h3>क्या इसे बाद में बदलना मुश्किल है?</h3>
       <p>Pattern बदलना मुश्किल है, पर events का ढाँचा संभालना आसान है अगर आप शुरू से schema का version रखें और पुराने fields न हटाएँ। इस एक आदत से बाद के बदलाव बहुत सस्ते हो जाते हैं।</p>
 
-      <p>अगर आप backend और system design की बुनियादी बातें दोहराना चाहते हैं, तो <a href="basic-computer-fundamentals-in-hindi.html">Basic Computer Fundamentals के नोट्स</a> और <a href="computer-network-what-is-computer.html">Computer Network क्या है</a> वाला आर्टिकल पहले पढ़ लें। Database की तुलना के लिए <a href="what-is-the-difference-between-dbms-and-rdbms.html">DBMS और RDBMS का फर्क</a> भी काम आएगा।</p>
+      <p>अगर आप backend और system design की बुनियादी बातें दोहराना चाहते हैं, तो <a href="basic-computer-fundamentals-in-hindi.html">Basic Computer Fundamentals के नोट्स</a> और Computer Network क्या है वाला आर्टिकल पहले पढ़ लें। Database की तुलना के लिए DBMS और RDBMS का फर्क भी काम आएगा।</p>
 
       <p><em>Broker, latency और retention की संख्याएँ हर setup में अलग होती हैं — अपने load test से पुष्टि करें, और events का schema शुरू से version करें।</em></p>
       <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
