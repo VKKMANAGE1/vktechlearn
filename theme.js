@@ -58,7 +58,7 @@
     if (!document.getElementById("vk-phoenix-js")) {
       var ph = document.createElement("script");
       ph.id = "vk-phoenix-js";
-      ph.src = base + "phoenix.js?v=1";
+      ph.src = base + "phoenix.js?v=2";
       ph.defer = true;
       (document.head || document.documentElement).appendChild(ph);
     }

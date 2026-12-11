@@ -13,7 +13,7 @@
     position: fixed; right: .9rem; bottom: 4.7rem; z-index: 74;
     width: 120px; height: 116px; pointer-events: none;
     transform: translate3d(0, 0, 0);
-    transition: transform .95s cubic-bezier(.22, 1, .36, 1);
+    transition: transform 1.15s cubic-bezier(.34, .9, .3, 1);
     will-change: transform;
   }
   .phx[hidden] { display: none; }
@@ -56,12 +56,12 @@
     50% { transform: translateY(-8px) rotate(2.5deg); }
   }
   @keyframes phxFlapL {
-    0%, 100% { transform: rotate(10deg); }
-    50% { transform: rotate(-18deg); }
+    0%, 100% { transform: rotate(13deg) scaleY(.97); }
+    50% { transform: rotate(-24deg) scaleY(1.03); }
   }
   @keyframes phxFlapR {
-    0%, 100% { transform: rotate(-10deg); }
-    50% { transform: rotate(18deg); }
+    0%, 100% { transform: rotate(-13deg) scaleY(.97); }
+    50% { transform: rotate(24deg) scaleY(1.03); }
   }
   @keyframes phxHead {
     0%, 100% { transform: rotate(-1.5deg); }
@@ -208,15 +208,16 @@
   }
 
   function baseRect() {
-    var prev = el.style.transform;
-    el.style.transition = "none";
-    el.style.transform = "none";
-    var r = el.getBoundingClientRect();
-    void el.offsetWidth;
-    el.style.transform = prev || "translate3d(0,0,0) scale(1)";
-    void el.offsetWidth;
-    el.style.transition = "";
-    return r;
+    var cs = window.getComputedStyle(el);
+    var w = el.offsetWidth, h = el.offsetHeight;
+    var right = parseFloat(cs.right) || 0;
+    var bottom = parseFloat(cs.bottom) || 0;
+    return {
+      left: window.innerWidth - right - w,
+      top: window.innerHeight - bottom - h,
+      width: w,
+      height: h
+    };
   }
 
   function searchInput() {
@@ -246,16 +247,51 @@
 
   var retries = 0;
   function settle() {
-    if (el.dataset.state !== "peek" || retries > 12) return;
+    if (el.dataset.state !== "peek" || retries > 5) return;
     retries += 1;
     place();
-    window.setTimeout(settle, 70);
+    window.setTimeout(settle, 90);
+  }
+
+  var wanderTimer = 0;
+  var flightTimer = 0;
+
+  function stopWander() {
+    window.clearTimeout(wanderTimer);
+    window.clearTimeout(flightTimer);
+  }
+
+  /* Short flights around the corner every few seconds, so the phoenix never
+     stands still. Skipped while it is perched over the search box. */
+  function wander() {
+    window.clearTimeout(wanderTimer);
+    wanderTimer = window.setTimeout(function () {
+      if (document.hidden || !el || el.hidden || el.dataset.state !== "idle") {
+        wander();
+        return;
+      }
+      var path = [[-10, -28], [-38, -14], [-20, 8], [0, 0]];
+      var i = 0;
+      (function step() {
+        if (el.dataset.state !== "idle") {
+          tx = 0; ty = 0; sc = 1; apply();
+          return;
+        }
+        var p = path[i];
+        i += 1;
+        tx = p[0]; ty = p[1]; sc = 1;
+        apply();
+        if (i < path.length) flightTimer = window.setTimeout(step, 1400);
+        else wander();
+      })();
+    }, 6500 + Math.random() * 5000);
   }
 
   function peek() {
     window.clearTimeout(idleTimer);
     if (!input) return;
     if (el.dataset.state === "peek") { place(); return; }
+    stopWander();
     el.dataset.state = "peek";
     place();
     retries = 0;
@@ -264,10 +300,11 @@
 
   function idle() {
     window.clearTimeout(idleTimer);
-    if (el.dataset.state === "idle") { tx = 0; ty = 0; sc = 1; apply(); return; }
+    stopWander();
     el.dataset.state = "idle";
     tx = 0; ty = 0; sc = 1;
     apply();
+    wander();
   }
 
   function schedule() {
@@ -304,9 +341,8 @@
       idleTimer = window.setTimeout(function () {
         var active = document.activeElement;
         if (active && (active === input || (results && results.contains(active)))) return;
-        if (results && !results.hidden) return;
         idle();
-      }, 1000);
+      }, 900);
     });
 
     input.addEventListener("keydown", function (e) {
@@ -342,6 +378,7 @@
     document.body.appendChild(el);
     apply();
     wire();
+    wander();
   }
 
   if (document.readyState === "loading") {
