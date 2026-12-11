@@ -166,3 +166,38 @@ function drawSelectionStage(baseCanvas, overlay, rect, opts) {
 }
 
 function clamp01(n) { return Math.min(1, Math.max(0, n)); }
+
+/* Move each tool preview into the right column and show it as an A5 page. */
+(function () {
+  function mount() {
+    var grids = document.querySelectorAll('.two-col');
+    for (var i = 0; i < grids.length; i++) {
+      var grid = grids[i];
+      var panel = null, aside = null;
+      for (var j = 0; j < grid.children.length; j++) {
+        var c = grid.children[j];
+        if (!panel && c.tagName === 'SECTION' && c.classList.contains('panel')) panel = c;
+        if (!aside && c.tagName === 'ASIDE') aside = c;
+      }
+      if (!panel || !aside) continue;
+      var previews = panel.querySelectorAll('.preview');
+      if (!previews.length) continue;
+      var box = document.createElement('section');
+      box.className = 'panel tool-preview-panel';
+      var moved = [];
+      for (var k = 0; k < previews.length; k++) {
+        var p = previews[k];
+        p.classList.add('tool-preview');
+        p.style.maxHeight = '';
+        p.style.minHeight = '';
+        var field = p.closest ? p.closest('.field') : null;
+        var node = field && field.querySelectorAll('.preview').length === 1 ? field : p;
+        if (moved.indexOf(node) === -1) moved.push(node);
+      }
+      for (var m = 0; m < moved.length; m++) box.appendChild(moved[m]);
+      aside.insertBefore(box, aside.firstChild);
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
+  else mount();
+})();

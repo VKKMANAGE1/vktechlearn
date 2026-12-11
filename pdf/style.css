@@ -400,7 +400,7 @@ input[type="color"] {
 .rules li::before { content: "✓"; position: absolute; left: 0; color: var(--ok); font-weight: 700; }
 .rules li.warn::before { content: "!"; color: #fbbf24; }
 
-.two-col { display: grid; grid-template-columns: 1.55fr 1fr; gap: 1.2rem; align-items: start; }
+.two-col { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 1.2rem; align-items: start; }
 
 @media (max-width: 820px) {
   .two-col { grid-template-columns: 1fr; }
@@ -532,3 +532,20 @@ table.meta th { color: var(--muted); font-weight: 500; width: 42%; }
 
 .skip { position: absolute; left: -9999px; }
 .skip:focus { left: 1rem; top: .5rem; background: var(--brand); color: #fff; padding: .5rem .8rem; border-radius: 8px; z-index: 50; }
+
+/* Tool previews sit in the right column as an A5 page. */
+.tool-preview-panel .preview {
+  aspect-ratio: 148 / 210;
+  max-height: 68vh;
+  min-height: 240px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: auto;
+  padding: .8rem;
+}
+.tool-preview-panel .preview canvas,
+.tool-preview-panel .preview img { max-width: 100%; max-height: 100%; height: auto; }
+
+.foot { text-align: center; }
