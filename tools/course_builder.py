@@ -76,7 +76,7 @@ def foot():
     return f"""
 <footer class="c-foot">
   <div class="wrap">
-    <span>&copy; 2026 VK Tech Learn &middot; by {AUTHOR}</span>
+    <span>&copy; 2026 VK Tech Learn &middot; by <a href="{SITE}/profile.html">{AUTHOR}</a></span>
     <span><a href="/courses/">Courses</a> &middot; <a href="/about.html">About</a> &middot; <a href="/privacy-policy.html">Privacy</a></span>
   </div>
 </footer>
@@ -194,7 +194,7 @@ def lesson_jsonld(course, slug, title, summary):
         '<script type="application/ld+json">{"@context":"https://schema.org","@graph":['
         f'{{"@type":"Article","headline":"{safe_title}","description":"{summary}","inLanguage":"hi",'
         f'"url":"{SITE}{course.base}/{slug}.html",'
-        f'"author":{{"@type":"Person","name":"{AUTHOR}","url":"{SITE}/about.html"}},'
+        f'"author":{{"@type":"Person","name":"{AUTHOR}","url":"{SITE}/profile.html"}},'
         f'"publisher":{{"@type":"Organization","name":"VK Tech Learn","url":"{SITE}/"}},'
         f'"isPartOf":{{"@type":"Course","name":"{course.schema_name}","url":"{SITE}{course.base}/"}}}},'
         '{"@type":"BreadcrumbList","itemListElement":['
@@ -268,7 +268,7 @@ def build_lessons(course, lessons):
 <header class="lesson-head">
   <span class="badge">Chapter {chapter} · {course.titles[chapter]}</span>
   <h1>{title}</h1>
-  <div class="lesson-meta"><span>लेसन {index} / {len(lessons)}</span><span>·</span><span>~{minutes} मिनट</span><span>·</span><span>by {AUTHOR}</span></div>
+  <div class="lesson-meta"><span>लेसन {index} / {len(lessons)}</span><span>·</span><span>~{minutes} मिनट</span><span>·</span><span>by <a href="{SITE}/profile.html">{AUTHOR}</a></span></div>
   <div class="progress" aria-hidden="true"><i style="width:{round(index * 100 / len(lessons))}%"></i></div>
 </header>
 <article class="lesson-body">

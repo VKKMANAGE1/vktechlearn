@@ -178,7 +178,7 @@ def seo_block(title, description, canonical, published="", modified="", labels=N
         "description": description,
         "inLanguage": lang,
         "mainEntityOfPage": {"@type": "WebPage", "@id": canonical},
-        "author": {"@type": "Person", "name": AUTHOR, "url": f"{SITE_URL}/about.html"},
+        "author": {"@type": "Person", "name": AUTHOR, "url": f"{SITE_URL}/profile.html"},
         "publisher": {
             "@type": "Organization",
             "name": SITE_NAME,

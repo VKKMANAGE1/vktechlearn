@@ -241,7 +241,7 @@ PAGE = """<!doctype html>
     <div class="meta">
       {label_html}
       <time datetime="{iso}">{date}</time>
-      <span class="author" style="color: var(--muted); font-size: .78rem;">by {author}</span>
+      <span class="author" style="color: var(--muted); font-size: .78rem;">by <a href="/profile.html">{author}</a></span>
     </div>
     <h1 class="post-title">{title}</h1>
     {hero_html}
@@ -355,7 +355,7 @@ PAGE_EN = """<!doctype html>
     <div class="meta">
       {label_html}
       <time datetime="{iso}">{date}</time>
-      <span class="author" style="color: var(--muted); font-size: .78rem;">by {author}</span>
+      <span class="author" style="color: var(--muted); font-size: .78rem;">by <a href="/profile.html">{author}</a></span>
     </div>
     <h1 class="post-title">{title}</h1>
     {hero_html}

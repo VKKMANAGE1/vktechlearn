@@ -64,6 +64,49 @@
     }
   } catch (e) { /* ignore */ }
 
+
+  /* Author name: every mention links to the profile page. */
+  (function () {
+    var NAME = "V\u00efn\u00e2\u00fd K\u00fashw\u00e2h\u00e5";
+    var HREF = "/profile.html";
+    function link() {
+      if (/\/profile\.html$/.test(location.pathname)) return;
+      var anchors = document.querySelectorAll("a");
+      for (var i = 0; i < anchors.length; i++) {
+        if (anchors[i].textContent.trim() === NAME) {
+          anchors[i].setAttribute("href", HREF);
+          anchors[i].removeAttribute("target");
+        }
+      }
+      if (!document.body) return;
+      var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+      var nodes = [];
+      while (walker.nextNode()) {
+        var n = walker.currentNode;
+        if (n.nodeValue.indexOf(NAME) === -1) continue;
+        var tag = n.parentNode && n.parentNode.nodeName;
+        if (tag === "SCRIPT" || tag === "STYLE" || tag === "TEXTAREA" || tag === "CODE" || tag === "PRE" || tag === "A") continue;
+        nodes.push(n);
+      }
+      for (var j = 0; j < nodes.length; j++) {
+        var node = nodes[j], text = node.nodeValue, frag = document.createDocumentFragment();
+        var idx = 0, pos;
+        while ((pos = text.indexOf(NAME, idx)) !== -1) {
+          if (pos > idx) frag.appendChild(document.createTextNode(text.slice(idx, pos)));
+          var a = document.createElement("a");
+          a.setAttribute("href", HREF);
+          a.textContent = NAME;
+          frag.appendChild(a);
+          idx = pos + NAME.length;
+        }
+        if (idx < text.length) frag.appendChild(document.createTextNode(text.slice(idx)));
+        node.parentNode.replaceChild(frag, node);
+      }
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", link);
+    else link();
+  })();
+
   apply(theme());
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", mount);
