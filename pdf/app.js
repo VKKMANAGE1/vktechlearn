@@ -28,7 +28,8 @@ function ensureLibs() {
   return libsPromise;
 }
 
-const MAX_MB = 50;
+/* Pages can raise the per-file limit with window.VK_MAX_MB before this loads. */
+const MAX_MB = window.VK_MAX_MB || 50;
 
 const formatBytes = (n) => {
   if (n < 1024) return n + ' B';

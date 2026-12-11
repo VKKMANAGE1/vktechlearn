@@ -9,6 +9,7 @@
 <meta name="description" content="Check a paperback interior against Amazon KDP rules: trim size, gutter, outside margins, page count and text size. Rebuild it at KDP-safe margins free.">
 <link rel="canonical" href="https://vktechlearn.site/pdf/kdp.html">
 <link rel="stylesheet" href="/pdf/style.min.css">
+<script>window.VK_MAX_MB = 100;</script>
 <script src="/pdf/app.min.js"></script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6586397768938605"
      crossorigin="anonymous"></script>
@@ -47,7 +48,7 @@
     <div class="related"><a href="/pdf/resize.html" target="_blank" rel="noopener">Resize & Margins</a><a href="/pdf/crop.html" target="_blank" rel="noopener">Crop PDF</a><a href="/pdf/info.html" target="_blank" rel="noopener">PDF Information</a></div>
   </div>
 
-  <div class="two-col">
+  <div class="kdp-layout">
     <section class="panel">
       <h2><span>1</span>Upload &amp; set options</h2>
       <style>
@@ -76,11 +77,37 @@
         .kdp-report li.kdp-warn { border-color: rgba(245,158,11,.4); }
         .kdp-report li.kdp-bad { border-color: rgba(244,63,94,.45); }
         .kdp-report li.kdp-info { border-color: rgba(0,229,255,.28); }
+
+        /* Big book-style preview on the side; guides move below the tool. */
+        body { font-size: 12pt; }
+        .kdp-layout { display: grid; grid-template-columns: minmax(0, 1fr) 470px; gap: 1.2rem; align-items: start; }
+        .kdp-side { position: sticky; top: 5rem; }
+        .kdp-side .kdp-bar { margin-top: 0; }
+        .kdp-preview { max-height: none; overflow: visible; min-height: 430px; display: flex; align-items: center; justify-content: center; padding: .8rem; }
+        .kdp-bar { font-size: .9rem; }
+        .kdp-sum { font-size: .92rem; }
+        .kdp-report { font-size: .95rem; }
+        .kdp-guides { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-top: 1.2rem; align-items: start; }
+        .kdp-guides .steps, .kdp-guides .rules { font-size: .95rem; }
+        .kdp-guides .rules { gap: .55rem; }
+        .kdp-layout .actions { gap: .5rem; }
+        .kdp-layout .actions .btn { padding: .62rem .85rem; font-size: .85rem; }
+        .btn.kdp-dl { background: #1f2a3f; color: #9fb0c8; border: 1px solid var(--line); }
+        .btn.kdp-dl:disabled { opacity: .6; cursor: not-allowed; box-shadow: none; transform: none; }
+        .btn.kdp-dl.ready { background: linear-gradient(140deg, #059669, #16a34a); color: #ecfdf5; border-color: transparent; box-shadow: 0 0 0 2px rgba(34,197,94,.28), 0 12px 26px -16px rgba(16,185,129,.9); }
+        @media (max-width: 1080px) {
+          .kdp-layout { grid-template-columns: minmax(0, 1fr); }
+          .kdp-side { position: static; }
+          .kdp-preview { min-height: 0; }
+        }
+        @media (max-width: 760px) {
+          .kdp-guides { grid-template-columns: minmax(0, 1fr); }
+        }
       </style>
       <div class="field">
         <label for="file">Choose the interior PDF</label>
         <input type="file" id="file" accept="application/pdf">
-        <div class="hint">The manuscript pages only — not the cover. Up to 50 MB.</div>
+        <div class="hint">The manuscript pages only — not the cover. Up to 100 MB.</div>
       </div>
       <div class="row-3">
         <div class="field">
@@ -112,7 +139,15 @@
         <button class="btn" id="run" type="button">Check KDP rules</button>
         <button class="btn secondary" id="fix" type="button">Build KDP-ready PDF</button>
         <button class="btn secondary" id="reset" type="button">Reset</button>
+        <button class="btn kdp-dl" id="kdpDownload" type="button" disabled>Download PDF</button>
       </div>
+      <ul class="kdp-report" id="kdpReport"></ul>
+      <div class="status" id="status"></div>
+      <div class="output" id="output"></div>
+    </section>
+
+    <section class="panel kdp-side">
+      <h2><span>2</span>Page preview</h2>
       <div class="kdp-bar">
         <button type="button" id="kdpPrev" disabled aria-label="Previous page">◀</button>
         <span id="kdpPage">Page —</span>
@@ -121,22 +156,18 @@
       </div>
       <div class="preview kdp-preview" id="preview">No file selected yet.</div>
       <div class="kdp-sum" id="kdpDims">The amber strip is the gutter, the green dashed box is the KDP safe area, the grey box is where your ink actually is.</div>
-      <ul class="kdp-report" id="kdpReport"></ul>
-
-      <div class="status" id="status"></div>
-      <div class="output" id="output"></div>
     </section>
+  </div>
 
-    <aside>
-      <section class="panel">
-        <h2><span>2</span>How to use</h2>
+  <div class="kdp-guides">
+    <section class="panel">
+        <h2><span>3</span>How to use</h2>
         <ol class="steps"><li>Choose your <strong>interior</strong> PDF — the manuscript pages, not the cover.</li><li>Pick the trim size, ink/paper and bleed. Auto-detect matches your page size to the nearest KDP trim.</li><li>Press <strong>Check KDP rules</strong> to compare trim, gutter, outside margins, page count and text size with KDP's own numbers.</li><li>Press <strong>Build KDP-ready PDF</strong> to get margins that pass, then confirm the file in KDP Print Previewer.</li></ol>
       </section>
       <section class="panel">
-        <h2><span>3</span>Rules &amp; limits</h2>
-        <ul class="rules"><li class="">The numbers come from Amazon KDP: outside margins 0.25 in (no bleed) or 0.375 in (with bleed), inside gutter 0.375–0.875 in by page count, 24-page minimum, 7 pt minimum text. KDP can change them, so confirm in Print Previewer before publishing.</li><li class="">Odd pages are treated as right-hand pages, so their gutter is on the left — KDP's left-to-right pagination.</li><li class="">With bleed the page must be 0.125 in wider and 0.25 in taller than the trim size; the extra width goes on the outer edge of each page.</li><li class="">Margins are measured from the visible ink on each page; blank pages are skipped and long books are sampled (~36 pages) to keep the check quick.</li><li class="warn">Build KDP-ready PDF rebuilds every page at the exact trim size, scales content down (never up) and centres it in the safe area — text and images stay vector.</li><li class="warn">Links, form fields and annotations are not carried into the rebuilt file. Always open the result in KDP Print Previewer before you publish.</li><li class="">Maximum file size is 50 MB.</li></ul>
+        <h2><span>4</span>Rules &amp; limits</h2>
+        <ul class="rules"><li class="">The numbers come from Amazon KDP: outside margins 0.25 in (no bleed) or 0.375 in (with bleed), inside gutter 0.375–0.875 in by page count, 24-page minimum, 7 pt minimum text. KDP can change them, so confirm in Print Previewer before publishing.</li><li class="">Odd pages are treated as right-hand pages, so their gutter is on the left — KDP's left-to-right pagination.</li><li class="">With bleed the page must be 0.125 in wider and 0.25 in taller than the trim size; the extra width goes on the outer edge of each page.</li><li class="">Margins are measured from the visible ink on each page; blank pages are skipped and long books are sampled (~36 pages) to keep the check quick.</li><li class="warn">Build KDP-ready PDF rebuilds every page at the exact trim size, scales content down (never up) and centres it in the safe area — text and images stay vector.</li><li class="warn">Links, form fields and annotations are not carried into the rebuilt file. Always open the result in KDP Print Previewer before you publish.</li><li class="">Maximum file size is 100 MB.</li></ul>
       </section>
-    </aside>
   </div>
 </main>
 
@@ -163,6 +194,31 @@ const prevBtn = document.getElementById('kdpPrev');
 const nextBtn = document.getElementById('kdpNext');
 const pageLabel = document.getElementById('kdpPage');
 const sizesEl = document.getElementById('kdpSizes');
+const dlBtn = document.getElementById('kdpDownload');
+
+let dlUrl = '';
+function clearDownload() {
+  if (dlUrl) { URL.revokeObjectURL(dlUrl); dlUrl = ''; }
+  dlBtn.disabled = true;
+  dlBtn.classList.remove('ready');
+  dlBtn.textContent = 'Download PDF';
+}
+function setDownload(bytes) {
+  clearDownload();
+  dlUrl = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
+  dlBtn.disabled = false;
+  dlBtn.classList.add('ready');
+  dlBtn.textContent = 'Download PDF';
+}
+dlBtn.addEventListener('click', () => {
+  if (!dlUrl) return;
+  const a = document.createElement('a');
+  a.href = dlUrl;
+  a.download = 'kdp-ready.pdf';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+});
 
 const PT = 72;
 const MAX_SCAN = 36;
@@ -362,8 +418,9 @@ async function drawPreview() {
   prevBtn.disabled = pageNo <= 1;
   nextBtn.disabled = pageNo >= pageCount;
   const size = pageSizes[pageNo - 1];
-  const boxW = Math.max(200, Math.min(340, (previewEl.clientWidth || 360) - 26));
-  const scale = Math.min(boxW / size.w, 300 / size.h, 1.2);
+  const boxW = Math.max(220, (previewEl.clientWidth || 430) - 28);
+  const boxH = Math.min(window.innerHeight * 0.68, 580);
+  const scale = Math.min(boxW / size.w, boxH / size.h, 1.9);
   let canvas;
   try {
     canvas = await renderPageCanvas(pdfDoc, pageNo, scale);
@@ -453,6 +510,7 @@ async function drawPreview() {
 
 async function loadFile() {
   clearStatus();
+  clearDownload();
   document.getElementById('output').innerHTML = '';
   reportEl.innerHTML = '';
   pdfDoc = null;
@@ -711,7 +769,7 @@ async function buildKdp() {
     out.setCreator('VK PDF Toolbox');
     out.setAuthor('Vïnâý Kúshwâhå');
     const saved = await out.save();
-    addDownload(saved, 'kdp-ready.pdf', 'Download kdp-ready.pdf');
+    setDownload(saved);
     const scaleNote = minScale < 0.995
       ? ' Content was scaled to ' + (minScale * 100).toFixed(0) + '%–' + (maxScale * 100).toFixed(0) + '% to fit the safe area.'
       : ' Nothing needed scaling — pages only moved inside the safe area.';
@@ -747,6 +805,7 @@ function resetTool() {
   previewEl.textContent = 'No file selected yet.';
   dimsEl.textContent = 'The amber strip is the gutter, the green dashed box is the KDP safe area, the grey box is where your ink actually is.';
   document.getElementById('output').innerHTML = '';
+  clearDownload();
   updateNeed();
   clearStatus();
   setStatus('ok', '✅ Reset done — choose a PDF to start again.');
@@ -761,6 +820,11 @@ inkSel.addEventListener('change', () => { updateNeed(); });
 bleedSel.addEventListener('change', () => { userTouchedBleed = true; updateNeed(); drawPreview(); });
 prevBtn.addEventListener('click', () => { if (pageNo > 1) { pageNo--; drawPreview(); } });
 nextBtn.addEventListener('click', () => { if (pageNo < pageCount) { pageNo++; drawPreview(); } });
+let resizeTimer = 0;
+window.addEventListener('resize', () => {
+  window.clearTimeout(resizeTimer);
+  resizeTimer = window.setTimeout(() => { if (pdfDoc) drawPreview(); }, 250);
+});
 updateNeed();
 
 </script>
