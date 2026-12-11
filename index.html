@@ -219,16 +219,6 @@
       .main-nav .nav-toggle { width: auto; }
     }
 
-    .search-panel { display: none; border-top: 1px solid var(--line); background: rgba(5, 8, 18, .95); }
-    .search-panel.is-open { display: block; }
-    .search-form { display: flex; gap: .6rem; padding: .85rem 0; }
-    .search-form input {
-      flex: 1; min-width: 0; font: inherit; color: var(--text); background: rgba(0, 240, 255, .05);
-      border: 1px solid var(--line); padding: .7rem 1rem;
-      clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
-    }
-    .search-form input::placeholder { color: var(--muted); }
-
     /* ---------- buttons ---------- */
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
@@ -761,9 +751,6 @@
 
         <div class="header-side right">
           <button class="icon-btn lang-btn" id="lang-toggle" type="button" aria-label="Switch language" title="English / हिंदी"><span id="lang-label">EN</span></button>
-          <button class="icon-btn" id="search-toggle" type="button" aria-label="Search" aria-expanded="false" aria-controls="search-panel">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
-          </button>
         </div>
       </div>
 
@@ -842,15 +829,6 @@
         </div>
       </nav>
 
-      <div class="search-panel" id="search-panel">
-        <div class="container">
-          <form class="search-form" id="search-form" role="search">
-            <label class="sr-only" for="post-search">पोस्ट खोजें</label>
-            <input id="post-search" type="search" autocomplete="off" placeholder="Search Windows, AI, PF, WhatsApp…" data-en-ph="Search Windows, AI, PF, WhatsApp…" data-hi-ph="Windows, AI, PF, WhatsApp… कुछ भी खोजें">
-            <button class="btn" type="submit" data-en="Search" data-hi="खोजें">Search</button>
-          </form>
-        </div>
-      </div>
     </header>
 
     <main id="main">
@@ -1156,9 +1134,6 @@
       toolGrid: document.getElementById("tool-grid"),
       trending: document.getElementById("trending-list"),
       popular: document.getElementById("popular-list"),
-      searchPanel: document.getElementById("search-panel"),
-      searchInput: document.getElementById("post-search"),
-      searchToggle: document.getElementById("search-toggle"),
       menuToggle: document.getElementById("menu-toggle"),
       nav: document.getElementById("main-nav"),
       toTop: document.getElementById("to-top")
@@ -1875,32 +1850,10 @@
       if (filter) setCategory(filter);
     });
 
-    const setSearchOpen = (open) => {
-      els.searchPanel.classList.toggle("is-open", open);
-      els.searchToggle.setAttribute("aria-expanded", String(open));
-      if (open) els.searchInput.focus();
-    };
-    els.searchToggle.addEventListener("click", () => setSearchOpen(!els.searchPanel.classList.contains("is-open")));
-
-    document.getElementById("search-form").addEventListener("submit", (event) => {
-      event.preventDefault();
-      state.query = els.searchInput.value.trim().toLocaleLowerCase("hi");
-      state.shown = PAGE_SIZE;
-      renderGrid();
-      document.getElementById("latest").scrollIntoView({ behavior: reduceMotion.matches ? "auto" : "smooth", block: "start" });
-    });
-    els.searchInput.addEventListener("input", (event) => {
-      state.query = event.target.value.trim().toLocaleLowerCase("hi");
-      state.shown = PAGE_SIZE;
-      renderGrid();
-    });
     document.addEventListener("keydown", (event) => {
-      const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
-      if (event.key === "/" && !typing) { event.preventDefault(); setSearchOpen(true); }
-      if (event.key === "Escape") { setSearchOpen(false); els.nav.classList.remove("is-open"); }
+      if (event.key === "Escape") { els.nav.classList.remove("is-open"); }
     });
     document.getElementById("reset-filters").addEventListener("click", () => {
-      els.searchInput.value = "";
       state.query = "";
       state.shown = PAGE_SIZE;
       setCategory("all");
