@@ -50,6 +50,20 @@
     apply(root.getAttribute("data-theme") === "day" ? "day" : theme());
   }
 
+  /* Site-wide phoenix companion (see phoenix.js). Loaded from this file so
+     every page that already loads theme.js gets it without extra tags. */
+  try {
+    var self = document.currentScript;
+    var base = self && self.src ? self.src.replace(/theme\.js(\?.*)?$/, "") : "";
+    if (!document.getElementById("vk-phoenix-js")) {
+      var ph = document.createElement("script");
+      ph.id = "vk-phoenix-js";
+      ph.src = base + "phoenix.js?v=1";
+      ph.defer = true;
+      (document.head || document.documentElement).appendChild(ph);
+    }
+  } catch (e) { /* ignore */ }
+
   apply(theme());
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", mount);
