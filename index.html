@@ -603,6 +603,55 @@
     .to-top.is-visible { opacity: 1; visibility: visible; transform: none; }
     .to-top svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 2.6; fill: none; stroke-linecap: round; stroke-linejoin: round; }
 
+    /* ---------- Reddy: floating companion ---------- */
+    .reddy {
+      position: fixed; right: 1.1rem; bottom: 4.9rem; z-index: 75;
+      display: flex; flex-direction: column; align-items: flex-end; gap: .4rem;
+      pointer-events: none; font-family: 'Inter', 'Mukta', sans-serif;
+    }
+    .reddy[hidden] { display: none; }
+    .reddy-bubble {
+      pointer-events: auto; max-width: 230px; padding: .6rem .8rem; border-radius: 14px;
+      background: rgba(11, 16, 33, .94); border: 1px solid var(--line-strong); color: var(--text);
+      font-size: .82rem; line-height: 1.45; box-shadow: 0 18px 40px -22px rgba(0, 0, 0, .9);
+      transform-origin: bottom right; animation: reddyPop .26s ease;
+    }
+    .reddy-bubble[hidden] { display: none; }
+    .reddy-wand {
+      pointer-events: auto; position: relative; width: 92px; height: 98px;
+      border: 0; background: none; padding: 0; display: block;
+    }
+    .reddy-svg { width: 100%; height: 100%; overflow: visible; display: block; filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .55)); }
+    .reddy-stage { animation: reddyBob 3.4s ease-in-out infinite; transform-origin: 50% 100%; }
+    .rd-ear { animation: reddyEar 3.4s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 90%; }
+    .rd-ear-l { animation-delay: .5s; }
+    .rd-arm { animation: reddyWave 2.6s ease-in-out infinite; transform-box: fill-box; transform-origin: 20% 85%; }
+    .rd-eye { animation: reddyBlink 4.6s infinite; transform-box: fill-box; transform-origin: center; }
+    .reddy-halo { animation: reddyHalo 3.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .reddy-close {
+      position: absolute; right: 0; bottom: 0; width: 22px; height: 22px; border-radius: 50%;
+      pointer-events: auto; display: grid; place-items: center; font-size: 12px; line-height: 1; padding: 0; z-index: 2;
+      color: #0a0e1c; background: #cfe4ff; border: 1px solid rgba(0, 0, 0, .25);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, .45); transition: background .2s ease, opacity .2s ease;
+    }
+    .reddy-close:hover { background: #fff; }
+    .reddy-close { opacity: .6; }
+    .reddy:hover .reddy-close, .reddy-close:focus-visible { opacity: 1; }
+    @keyframes reddyBob { 0%, 100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(-7px) rotate(1.5deg); } }
+    @keyframes reddyEar { 0%, 82%, 100% { transform: rotate(0); } 88% { transform: rotate(-9deg); } 94% { transform: rotate(7deg); } }
+    @keyframes reddyWave { 0%, 60%, 100% { transform: rotate(0); } 70% { transform: rotate(-26deg); } 80% { transform: rotate(-6deg); } 90% { transform: rotate(-22deg); } }
+    @keyframes reddyBlink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.12); } }
+    @keyframes reddyHalo { 0%, 100% { opacity: .35; transform: scale(.94); } 50% { opacity: .7; transform: scale(1.04); } }
+    @keyframes reddyPop { from { opacity: 0; transform: translateY(6px) scale(.94); } to { opacity: 1; transform: none; } }
+    @media (max-width: 640px) {
+      .reddy { right: .75rem; bottom: 4.7rem; }
+      .reddy-wand { width: 76px; height: 82px; }
+      .reddy-bubble { max-width: 200px; font-size: .78rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reddy-stage, .rd-ear, .rd-arm, .rd-eye, .reddy-halo, .reddy-bubble { animation: none; }
+    }
+
     .reveal { opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .5s ease; }
     .reveal.is-visible { opacity: 1; transform: none; }
 
@@ -1025,6 +1074,54 @@
   <button class="to-top" id="to-top" type="button" aria-label="ऊपर जाएँ">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"></path></svg>
   </button>
+
+  <div class="reddy" id="reddy">
+    <button class="reddy-close" id="reddy-close" type="button" aria-label="Reddy छिपाएँ">✕</button>
+    <div class="reddy-bubble" id="reddy-bubble" role="status" aria-live="polite" hidden></div>
+    <button class="reddy-wand" id="reddy-toggle" type="button" aria-label="Reddy — साइट की छोटी मदद" aria-controls="reddy-bubble" aria-expanded="true">
+      <svg class="reddy-svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+        <defs>
+          <radialGradient id="rdFur" cx="35%" cy="28%" r="80%">
+            <stop offset="0" stop-color="#ff8f7a"></stop>
+            <stop offset="55%" stop-color="#ef4b52"></stop>
+            <stop offset="100" stop-color="#b41f2e"></stop>
+          </radialGradient>
+        </defs>
+        <circle class="reddy-halo" cx="50" cy="58" r="40" fill="#ff4d6d" opacity=".35"></circle>
+        <g class="reddy-stage">
+          <ellipse cx="50" cy="80" rx="23" ry="17" fill="url(#rdFur)"></ellipse>
+          <ellipse cx="50" cy="83" rx="13" ry="11" fill="#ffe3cf"></ellipse>
+          <ellipse cx="31" cy="74" rx="7" ry="11" fill="#d63a44" transform="rotate(20 31 74)"></ellipse>
+          <g class="rd-arm">
+            <ellipse cx="71" cy="72" rx="7" ry="12" fill="#e04750" transform="rotate(-24 71 72)"></ellipse>
+            <circle cx="78" cy="62" r="6.4" fill="#ff9d8c"></circle>
+          </g>
+          <g class="rd-ear rd-ear-l">
+            <circle cx="28" cy="30" r="11" fill="url(#rdFur)"></circle>
+            <circle cx="28" cy="30" r="5.2" fill="#ffb3a7"></circle>
+          </g>
+          <g class="rd-ear">
+            <circle cx="72" cy="30" r="11" fill="url(#rdFur)"></circle>
+            <circle cx="72" cy="30" r="5.2" fill="#ffb3a7"></circle>
+          </g>
+          <circle cx="50" cy="43" r="23" fill="url(#rdFur)"></circle>
+          <ellipse cx="50" cy="52" rx="13.5" ry="10" fill="#ffe3cf"></ellipse>
+          <ellipse cx="31" cy="48" rx="4.6" ry="3" fill="#ff8fa0" opacity=".65"></ellipse>
+          <ellipse cx="69" cy="48" rx="4.6" ry="3" fill="#ff8fa0" opacity=".65"></ellipse>
+          <g class="rd-eye">
+            <circle cx="41" cy="39" r="3.6" fill="#26121a"></circle>
+            <circle cx="42.2" cy="37.8" r="1.1" fill="#ffffff"></circle>
+          </g>
+          <g class="rd-eye">
+            <circle cx="59" cy="39" r="3.6" fill="#26121a"></circle>
+            <circle cx="60.2" cy="37.8" r="1.1" fill="#ffffff"></circle>
+          </g>
+          <ellipse cx="50" cy="49" rx="4.2" ry="3.2" fill="#3a1b22"></ellipse>
+          <path d="M46 55 q4 4.5 8 0" fill="none" stroke="#7a2b33" stroke-width="1.8" stroke-linecap="round"></path>
+        </g>
+      </svg>
+    </button>
+  </div>
 
   <noscript><div class="container" style="padding:1rem 0;color:#8fa3c0">पोस्ट और टूल्स दिखाने के लिए JavaScript चालू करें।</div></noscript>
 
@@ -2186,6 +2283,63 @@
       document.addEventListener("keydown", function (event) {
         if (event.key === "Escape" && !list.hidden) close();
       });
+    })();
+  </script>
+  <script>
+    /* ---------- Reddy: floating companion ---------- */
+    (function () {
+      var root = document.getElementById("reddy");
+      if (!root) return;
+      var toggle = document.getElementById("reddy-toggle");
+      var bubble = document.getElementById("reddy-bubble");
+      var closeBtn = document.getElementById("reddy-close");
+      var KEY = "vk-reddy-off";
+      try { if (sessionStorage.getItem(KEY) === "1") root.hidden = true; } catch (e) {}
+
+      var lines = [
+        ["Hi! I am Reddy. Tap me for help.", "नमस्ते! मैं Reddy हूँ। मदद चाहिए तो मुझे दबाएँ।"],
+        ["Tip: use the search bar to find any post fast.", "टिप: कोई भी पोस्ट जल्दी ढूँढने के लिए ऊपर का search इस्तेमाल करें।"],
+        ["All PDF and AI tools are free. Try one today!", "सभी PDF और AI टूल्स मुफ़्त हैं। आज एक आज़माएँ!"],
+        ["New guides come every week. Keep reading!", "हर हफ़्ते नई गाइड आती है। पढ़ते रहें!"]
+      ];
+      var index = 0;
+
+      function lang() {
+        try { return localStorage.getItem("vk-lang") === "hi" ? "hi" : "en"; } catch (e) { return "en"; }
+      }
+      function paint() {
+        bubble.textContent = lines[index % lines.length][lang() === "hi" ? 1 : 0];
+      }
+      var autoHide = 0;
+      function show(auto) {
+        paint();
+        bubble.hidden = false;
+        toggle.setAttribute("aria-expanded", "true");
+        window.clearTimeout(autoHide);
+        if (auto) autoHide = window.setTimeout(hideBubble, 9000);
+      }
+      function hideBubble() {
+        window.clearTimeout(autoHide);
+        bubble.hidden = true;
+        toggle.setAttribute("aria-expanded", "false");
+      }
+
+      show(true);
+      window.setInterval(function () { index += 1; if (!bubble.hidden) paint(); }, 6000);
+
+      toggle.addEventListener("click", function () {
+        if (bubble.hidden) { show(false); } else { hideBubble(); }
+      });
+
+      closeBtn.addEventListener("click", function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        root.hidden = true;
+        try { sessionStorage.setItem(KEY, "1"); } catch (e) {}
+      });
+
+      var langBtn = document.getElementById("lang-toggle");
+      if (langBtn) langBtn.addEventListener("click", function () { window.setTimeout(paint, 0); });
     })();
   </script>
   <script>
