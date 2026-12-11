@@ -292,7 +292,7 @@ function dominantSize() {
   if (!pageSizes.length) return null;
   const counts = new Map();
   pageSizes.forEach((s) => {
-    const key = Math.round(s.w) + 'x' + Math.round(s.h);
+    const key = Math.round(s.bw) + 'x' + Math.round(s.bh);
     const hit = counts.get(key);
     if (hit) hit.n++;
     else counts.set(key, { n: 1, s: s });
@@ -317,7 +317,7 @@ function currentTrim() {
   if (!pageSizes.length) return null;
   if (trimSel.value !== 'auto') return { trim: TRIMS[parseInt(trimSel.value, 10)], auto: null };
   const size = dominantSize();
-  const d = detectTrim(size.w, size.h);
+  const d = detectTrim(size.bw, size.bh);
   return { trim: TRIMS[d.i], auto: d };
 }
 
@@ -533,12 +533,13 @@ async function loadFile() {
     for (let i = 1; i <= pageCount; i++) {
       const p = await pdfDoc.getPage(i);
       const vp = p.getViewport({ scale: 1 });
-      pageSizes.push({ w: vp.width, h: vp.height });
+      const box = p.view;
+      pageSizes.push({ w: vp.width, h: vp.height, bw: box[2] - box[0], bh: box[3] - box[1] });
     }
-    sizesKey = pageSizes.map((p) => Math.round(p.w) + 'x' + Math.round(p.h)).join(',');
+    sizesKey = pageSizes.map((p) => Math.round(p.bw) + 'x' + Math.round(p.bh)).join(',');
     const uniq = new Set(sizesKey.split(','));
     sizesEl.textContent = uniq.size > 1 ? uniq.size + ' different page sizes' : 'All pages same size';
-    const d = detectTrim(dominantSize().w, dominantSize().h);
+    const d = detectTrim(dominantSize().bw, dominantSize().bh);
     if (!userTouchedBleed) bleedSel.value = d.bleed ? 'yes' : 'no';
     updateNeed();
     await drawPreview();
@@ -596,14 +597,24 @@ async function runCheck() {
     }
 
     /* 1 — page size / trim */
-    const near = detectTrim(dm.w, dm.h);
+    const picked = trimSel.value === 'auto' ? null : TRIMS[parseInt(trimSel.value, 10)];
+    let near;
+    if (picked) {
+      const wishW = (picked.w + (bleed ? 0.125 : 0)) * PT;
+      const wishH = (picked.h + (bleed ? 0.25 : 0)) * PT;
+      near = { i: parseInt(trimSel.value, 10), bleed: bleed, d: Math.max(Math.abs(dm.bw - wishW), Math.abs(dm.bh - wishH)) };
+    } else {
+      near = detectTrim(dm.bw, dm.bh);
+    }
     const offBy = near.d / PT;
     if (offBy <= 0.02) {
-      items.push({ state: 'ok', text: 'Page size <b>' + fmtIn(dm.w / PT) + ' × ' + fmtIn(dm.h / PT) + '</b> matches KDP trim size <b>' + TRIMS[near.i].label + '</b>' + (near.bleed ? ' with bleed' : '') + '.' });
+      items.push({ state: 'ok', text: 'Page size <b>' + fmtIn(dm.bw / PT) + ' × ' + fmtIn(dm.bh / PT) + '</b> matches KDP trim size <b>' + TRIMS[near.i].label + '</b>' + (near.bleed ? ' with bleed' : '') + '.' });
+    } else if (picked) {
+      items.push({ state: 'bad', text: 'Page size is <b>' + fmtIn(dm.bw / PT) + ' × ' + fmtIn(dm.bh / PT) + '</b>, but the trim you picked is <b>' + picked.label + '</b>, off by ' + offBy.toFixed(2) + ' in. Choose Auto-detect, the matching trim, or rebuild the file.' });
     } else {
-      items.push({ state: 'warn', text: 'Page size is <b>' + fmtIn(dm.w / PT) + ' × ' + fmtIn(dm.h / PT) + '</b>, which is not an exact KDP trim. Nearest is <b>' + TRIMS[near.i].label + '</b>, off by ' + offBy.toFixed(2) + ' in. Use Build KDP-ready PDF to rebuild it at the trim above.' });
+      items.push({ state: 'warn', text: 'Page size is <b>' + fmtIn(dm.bw / PT) + ' × ' + fmtIn(dm.bh / PT) + '</b>, which is not an exact KDP trim. Nearest is <b>' + TRIMS[near.i].label + '</b>, off by ' + offBy.toFixed(2) + ' in. Use Build KDP-ready PDF to rebuild it at the trim above.' });
     }
-    if (ct.auto && Math.abs(ct.trim.w * PT - dm.w) > 2 && !bleed) {
+    if (ct.auto && Math.abs(ct.trim.w * PT - dm.bw) > 2 && !bleed) {
       items.push({ state: 'warn', text: 'The trim used for these limits is <b>' + ct.trim.label + '</b>. Pick the size you actually chose in KDP if it differs.' });
     }
 
