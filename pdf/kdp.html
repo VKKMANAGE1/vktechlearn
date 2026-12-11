@@ -734,10 +734,14 @@ async function buildKdp() {
       const outerPt = req.outer * PT;
       const xOff = bleed ? (recto ? 0 : 9) : 0;
       const yOff = bleed ? 9 : 0;
-      const safeX = xOff + (recto ? gutterPt : outerPt);
-      const safeW = req.trimW - gutterPt - outerPt;
-      const safeY = yOff + outerPt;
-      const safeH = req.trimH - outerPt * 2;
+      /* Keep a hair of extra room inside the safe area, so the rebuilt page
+         still passes when its ink is measured again (anti-aliasing can add
+         about one pixel to the ink box). */
+      const pad = 0.02 * PT;
+      const safeX = xOff + (recto ? gutterPt : outerPt) + pad;
+      const safeW = req.trimW - gutterPt - outerPt - pad * 2;
+      const safeY = yOff + outerPt + pad;
+      const safeH = req.trimH - outerPt * 2 - pad * 2;
 
       let m = null;
       try {
