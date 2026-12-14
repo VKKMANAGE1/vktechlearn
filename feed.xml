@@ -5,8 +5,15 @@
     <link>https://vktechlearn.site/</link>
     <description>Tech News, Computer सीखें और Free Tools — आसान हिंदी में।</description>
     <language>hi</language>
-    <lastBuildDate>Sun, 13 Dec 2026 15:18:50 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 05:23:04 +0000</lastBuildDate>
     <atom:link href="https://vktechlearn.site/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Ulefone Armor 35 Pro लॉन्च: 1.2KM रेंजफाइंडर वाला रग्ड फोन</title>
+      <link>https://vktechlearn.site/posts/ulefone-armor-35-pro-rangefinder-rugged-phone.html</link>
+      <guid isPermaLink="true">https://vktechlearn.site/posts/ulefone-armor-35-pro-rangefinder-rugged-phone.html</guid>
+      <pubDate>Mon, 14 Dec 2026 11:00:00 +0530</pubDate>
+      <description>Ulefone Armor 35 Pro: 1.2 किलोमीटर लेजर रेंजफाइंडर, 800 ल्यूमेन लाइट, 11,000mAh बैटरी, 12GB RAM, असली कीमत, भारत में उपलब्धता और कमियों की पूरी जानकारी।</description>
+    </item>
     <item>
       <title>Lexar x ZOTAC Gaming PC Giveaway: RTX 5070 PC Kaise Jeetein</title>
       <link>https://vktechlearn.site/posts/lexar-zotac-wired2fire-gaming-pc-giveaway-2027.html</link>
@@ -174,13 +181,6 @@
       <guid isPermaLink="true">https://vktechlearn.site/posts/ci-cd-pipeline-kya-hai-hindi.html</guid>
       <pubDate>Thu, 26 Nov 2026 19:30:00 +0530</pubDate>
       <description>CI/CD pipeline kya hai, build-test-deploy ke stages, GitHub Actions ka chhota example, secrets, rollback aur pehla pipeline — step by step Hinglish guide.</description>
-    </item>
-    <item>
-      <title>Cloud Computing Kya Hai? IaaS, PaaS aur SaaS ka Farq</title>
-      <link>https://vktechlearn.site/posts/cloud-computing-kya-hai-hindi.html</link>
-      <guid isPermaLink="true">https://vktechlearn.site/posts/cloud-computing-kya-hai-hindi.html</guid>
-      <pubDate>Thu, 26 Nov 2026 18:00:00 +0530</pubDate>
-      <description>Cloud computing kya hai, IaaS, PaaS aur SaaS me farq, public-private-hybrid cloud, kharch ka hisaab aur kab on-prem better hai — ek practical Hinglish guide.</description>
     </item>
   </channel>
 </rss>
