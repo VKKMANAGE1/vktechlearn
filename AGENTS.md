@@ -103,6 +103,18 @@ sentence structure with common English tech words, same as existing posts).
 - Kahin bhi copyrighted image, kisi aur site ka screenshot, ya duplicate copy-paste content nahi.
 - AdSense snippet (`ca-pub-6586397768938605`) har page ke `<head>` me rehna chahiye —
   template se aata hai, use hatao mat.
+- **Ad slots har post me hone chahiye (naya rule, sab post par lagu).**
+  - Har post me teen ad unit: intro ke baad, article ke beech, aur article ke end me.
+    700 shabd se chhote post me sirf ek unit, article ke end me.
+  - Ye kaam `tools/adsense.py` ka `insert_units()` karta hai aur generator khud lagata hai
+    (`build_posts.py`, `build_local_posts.py`, `build_en_posts.py`) — hand-edit me ads hatao mat.
+  - Hindi aur English dono page par ad slots barabar hone chahiye.
+  - Hand-written pages (toolkit, landing pages) me `inject_unit()` se ek unit lagao.
+    Policy pages (privacy, terms, disclaimer, about, contact) par ad unit nahi.
+  - Publish se pehle check karo: `grep -c 'class="ad-slot"' posts/<slug>.html` — 2000+ shabd
+    wale post me 3 aana chahiye, chhote post me 1. Zero aaye to post publish mat karo.
+  - Ads ke beech real content ho: ek page par ads text se zyada na hon, warna AdSense
+    low-value page maanta hai.
 - Policy pages (privacy, terms, disclaimer, about, contact) live aur update rakho, kyunki
   AdSense review inhe bhi dekhta hai.
 
