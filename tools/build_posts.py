@@ -940,6 +940,7 @@ def apply_tools_blocks(posts_dir=None):
 
 
 LINKS_PATH = os.path.join(ROOT, "tools", "post_sources.json")
+META_DESC_PATH = os.path.join(ROOT, "tools", "meta_descriptions.json")
 LINK_BLOCKS = (
     re.compile(r'\n?[ \t]*<h2 id="post-sources">.*?</ul>\n', re.S),
     re.compile(r'\n?[ \t]*<p class="post-related">.*?</p>\n', re.S),
@@ -1008,10 +1009,57 @@ def apply_post_links(posts_dir=None):
     return changed
 
 
+def meta_desc_overrides():
+    data = _read_json(META_DESC_PATH, {})
+    return {k: v.strip() for k, v in data.items() if isinstance(v, str) and v.strip()}
+
+
+def apply_meta_descriptions(posts_dir=None):
+    """Keep hand-written meta descriptions on Blogger-synced post pages.
+
+    Blogger rebuilds reset the description from the article text, so the
+    overrides in tools/meta_descriptions.json are applied here for the plain
+    meta tag as well as Open Graph, Twitter and JSON-LD copies.
+    """
+    overrides = meta_desc_overrides()
+    posts_dir = posts_dir or OUT_DIR
+    changed = 0
+    for slug, description in overrides.items():
+        path = os.path.join(posts_dir, f"{slug}.html")
+        if not os.path.exists(path):
+            continue
+        with open(path, encoding="utf-8") as handle:
+            page = handle.read()
+        quoted = html.escape(description, quote=True)
+        updated = re.sub(
+            r'(<meta name="description" content=")[^"]*(")',
+            lambda m: m.group(1) + quoted + m.group(2), page,
+        )
+        updated = re.sub(
+            r'(<meta property="og:description" content=")[^"]*(")',
+            lambda m: m.group(1) + quoted + m.group(2), updated, count=1,
+        )
+        updated = re.sub(
+            r'(<meta name="twitter:description" content=")[^"]*(")',
+            lambda m: m.group(1) + quoted + m.group(2), updated, count=1,
+        )
+        escaped = json.dumps(description, ensure_ascii=False)[1:-1]
+        updated = re.sub(
+            r'("description":")(?:[^"\\]|\\.)*(")',
+            lambda m: m.group(1) + escaped + m.group(2), updated, count=1,
+        )
+        if updated != page:
+            with open(path, "w", encoding="utf-8") as handle:
+                handle.write(updated)
+            changed += 1
+    return changed
+
+
 def main():
     if "--apply-links" in sys.argv[1:]:
         print("post sources/links applied:", apply_post_links(), "files")
         print("free tools blocks applied:", apply_tools_blocks(), "files")
+        print("meta descriptions applied:", apply_meta_descriptions(), "files")
         return
     if "--apply-tools" in sys.argv[1:]:
         print("free tools blocks applied:", apply_tools_blocks(), "files")
@@ -1058,6 +1106,7 @@ def main():
 
     url_to_slug = {p["url"]: f"posts/{p['slug']}.html" for p in prepared}
 
+    meta_overrides = meta_desc_overrides()
     for post in prepared:
         if post["slug"] in audit_retired():
             continue
@@ -1084,7 +1133,7 @@ def main():
         body = post_seo.drop_placeholder_images(body)
         if post["slug"] not in audit_noindex():
             body = adsense.insert_units(body)
-        excerpt = post_seo.meta_description(body or post["title"])
+        excerpt = meta_overrides.get(post["slug"]) or post_seo.meta_description(body or post["title"])
         hero = post_seo.hero_html(post["slug"], post["title"])
         hero_path = post_seo.hero_image(post["slug"])[0]
         share_image = post_seo.first_usable_image(body) or post_seo.absolute(hero_path)
@@ -1145,6 +1194,7 @@ def main():
     print("audit flags applied:", apply_audit_flags(), "files")
     print("post sources/links applied:", apply_post_links(), "files")
     print("free tools blocks applied:", apply_tools_blocks(), "files")
+    print("meta descriptions applied:", apply_meta_descriptions(), "files")
 
     retired_clean = 0
     for name in sorted(os.listdir(OUT_DIR)):
