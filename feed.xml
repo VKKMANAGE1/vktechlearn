@@ -5,8 +5,15 @@
     <link>https://vktechlearn.site/</link>
     <description>Tech News, Computer सीखें और Free Tools — आसान हिंदी में।</description>
     <language>hi</language>
-    <lastBuildDate>Wed, 16 Dec 2026 02:26:05 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 11:11:33 +0000</lastBuildDate>
     <atom:link href="https://vktechlearn.site/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Google Search AI Off: Schools aur Parents ke liye Naya Control</title>
+      <link>https://vktechlearn.site/posts/google-search-ai-off-schools-ftc-settlement.html</link>
+      <guid isPermaLink="true">https://vktechlearn.site/posts/google-search-ai-off-schools-ftc-settlement.html</guid>
+      <pubDate>Thu, 17 Dec 2026 09:00:00 +0530</pubDate>
+      <description>Google Search me AI Overviews, AI Mode aur Lens band karne ka option schools aur parents ko mil gaya hai, $1 billion FTC settlement ke baad. Poori guide.</description>
+    </item>
     <item>
       <title>Windows 11 vs macOS 27: 2026 में कौन सा OS किस काम में बेहतर?</title>
       <link>https://vktechlearn.site/posts/windows-11-vs-macos-2026.html</link>
@@ -40,7 +47,7 @@
       <link>https://vktechlearn.site/posts/lexar-zotac-wired2fire-gaming-pc-giveaway-2027.html</link>
       <guid isPermaLink="true">https://vktechlearn.site/posts/lexar-zotac-wired2fire-gaming-pc-giveaway-2027.html</guid>
       <pubDate>Sun, 13 Dec 2026 18:30:00 +0530</pubDate>
-      <description>Lexar, ZOTAC UK aur Wired2Fire ki RTX 5070 gaming PC giveaway: kya milega, 3 January 2027 ki last date, Gleam entry steps aur scam se bachne ke tips.</description>
+      <description>Lexar, ZOTAC UK aur Wired2Fire ki RTX 5070 gaming PC giveaway: kya milega, 3 January 2027 ki last date, Gleam entry steps aur scam se bachne ke tips Hindi me.</description>
     </item>
     <item>
       <title>Trading Psychology Kya Hai? 7 Emotional Traps Se Kaise Bacho</title>
@@ -174,13 +181,6 @@
       <guid isPermaLink="true">https://vktechlearn.site/posts/monitoring-logging-hindi.html</guid>
       <pubDate>Fri, 27 Nov 2026 10:30:00 +0530</pubDate>
       <description>Monitoring, logging aur tracing ka farq, 4 golden signals, SLO-based alerts, dashboard, incident ke 15 minute aur retention — production ke liye guide.</description>
-    </item>
-    <item>
-      <title>Serverless Kya Hai? Lambda, Cold Start aur Kab Sahi Hai</title>
-      <link>https://vktechlearn.site/posts/serverless-kya-hai-hindi.html</link>
-      <guid isPermaLink="true">https://vktechlearn.site/posts/serverless-kya-hai-hindi.html</guid>
-      <pubDate>Fri, 27 Nov 2026 09:00:00 +0530</pubDate>
-      <description>Serverless kya hai, AWS Lambda kaise chalta hai, cold start ki sacchai, kharch ka hisaab aur kab serverless nahi lena chahiye — practical Hinglish guide.</description>
     </item>
   </channel>
 </rss>
