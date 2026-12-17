@@ -202,7 +202,7 @@ OVERRIDES = {
         "android-16-7",
         "top-10-free-games-websites-for-online",
     ],
-    "blog-post-2": ["gmail-gmail", "cybersecurity-basics-hindi"],
+    "blog-post-2": ["cybersecurity-basics-hindi", "internet-kaise-kaam-karta-hai-hindi"],
     "blog-post-3": [
         "basic-computer-fundamentals-in-hindi",
         "application-software-kya-hai-guide",
@@ -213,8 +213,42 @@ OVERRIDES = {
         "link-voter-id-card-with-aadhaar-card-in",
         "pan-20",
     ],
-    "bsod": ["tv", "windows-10", "win-11"],
-    "cybersecurity-basics-hindi": ["blog-post-4", "pan-20", "google-ai-risk-ai"],
+    "bsod": ["tv", "windows-10", "windows-11-vs-macos-2026"],
+    "windows-10": ["tv", "windows-11-vs-macos-2026", "ci-cd-pipeline-kya-hai-hindi"],
+    "project-management-tools-guide": [
+        "agile-methodology-complete-guide-hindi",
+        "free-productivity-apps-guide",
+        "devops-kya-hai-hindi",
+    ],
+    "airtel-perplexity-pro-chatgpt-go-199": [
+        "claude-code-android-phone-free-models-guide",
+        "ai-tools-ki-wave-2025-top-free-ai-tools",
+        "best-phones-10k-15k-30k-budget-december-2026",
+    ],
+    "wifi-speed-boost-tips-slow-wi-fi-5": [
+        "smartphone-slow-charging",
+        "browser-cache-dns",
+        "internet-kaise-kaam-karta-hai-hindi",
+    ],
+    "browser-cache-dns": [
+        "wifi-speed-boost-tips-slow-wi-fi-5",
+        "internet-kaise-kaam-karta-hai-hindi",
+        "domain-dns-records-hindi",
+    ],
+    "smartphone-slow-charging": [
+        "wifi-speed-boost-tips-slow-wi-fi-5",
+        "best-phones-10k-15k-30k-budget-december-2026",
+        "windows-11-me-android-kaise-use-kare",
+    ],
+    "ai-tools-ki-wave-2025-top-free-ai-tools": [
+        "iot-examples-india-guide",
+        "claude-code-android-phone-free-models-guide",
+        "top-free-ai-websites-in-hindi-2026",
+    ],
+    "blog-post-4": ["blog-post-3", "cybersecurity-basics-hindi"],
+    "bahubali-satellite-2026": ["blog-post", "top-free-ai-websites-in-hindi-2026", "internet-kaise-kaam-karta-hai-hindi"],
+    "gta-6-pc-requirements-2026-laptop-pc": ["tv", "gpu-price-hike-2026-india-guide", "gaming-laptop-under-50000-december-2026"],
+    "cybersecurity-basics-hindi": ["blog-post-4", "http-vs-https-ssl-tls-hindi", "ai-ethics-bias-hindi"],
     "elon-musk-vs-apple-ai": ["apple-apple-1-whatsapp", "google-ai-risk-ai", "ai-ethics-bias-hindi"],
     "event-driven-architecture-real-time-decisions-hindi": [
         "system-design-basics-hindi",
@@ -222,7 +256,7 @@ OVERRIDES = {
         "api-kya-hai-hindi",
     ],
     "gmail": ["gmail-gmail", "windows-10"],
-    "google-maps": ["whatsapp-pnr", "how-to-transfer-your-fastag-from-one", "internet-kaise-kaam-karta-hai-hindi"],
+    "google-maps": ["internet-kaise-kaam-karta-hai-hindi", "smartphone-slow-charging", "windows-11-me-android-kaise-use-kare"],
     "gpay-phonepe-15-upi": [
         "upi-autopay-paytm-phonepe-google-pay",
         "computer-ki-puri-knowledge-kya-hai",
@@ -254,7 +288,7 @@ OVERRIDES = {
         "iphone-iphone-16e-6300-ai",
         "amazon-black-friday-sale-2025",
     ],
-    "seo": ["new-blog-ko-rank-kaise-kare-15", "core-web-vitals-hindi", "blogging-step-by-step"],
+    "seo": ["new-blog-ko-rank-kaise-kare-15", "core-web-vitals-hindi", "web-hosting-kya-hai-hindi"],
     "smart-tv": ["tv-remote-broken", "android-16-7", "win-11"],
     "sovereign-cloud-kya-hai-india-guide": [
         "cloud-computing-kya-hai-hindi",
@@ -264,7 +298,7 @@ OVERRIDES = {
     "talent-acquisition-kya-hai-guide": ["project-management-tools-guide", "data-science-roadmap-india-hindi"],
     "top-free-ai-websites-in-hindi-2026": [
         "ai-tools-ki-wave-2025-top-free-ai-tools",
-        "chatgpt-ai-image-step-by-step",
+        "ai-image-generation-hindi-guide",
     ],
     "unit-testing-kya-hai-guide": [
         "ci-cd-pipeline-kya-hai-hindi",
