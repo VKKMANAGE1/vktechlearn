@@ -1328,11 +1328,25 @@
             updateConnectionStatus('loading', '🔄 Loading DSR data...');
             
             try {
-                // Try the main Firebase path
-                const dbRef = ref(db, '/');
-                
-                onValue(dbRef, (snapshot) => {
+                // Preferred path: DSR items live under /dsr, so other data can stay private.
+                // Fallback: older layout where DSR items are at the database root.
+                const DSR_PATH = '/dsr';
+                const handleError = (error) => {
+                    console.error('Firebase error:', error);
+                    updateConnectionStatus('disconnected', '❌ Firebase connection failed');
+                    window.showToast('Firebase connection failed. Check your internet connection.', 'error');
+                };
+
+                const startLoad = (path, fallbackPath) => onValue(ref(db, path), (snapshot) => {
                     const data = snapshot.val();
+
+                    // If /dsr is empty or blocked, try the legacy root path once
+                    if ((!data || Object.keys(data).length === 0) && fallbackPath) {
+                        console.log('No data at ' + path + ', trying legacy path ' + fallbackPath);
+                        startLoad(fallbackPath, null);
+                        return;
+                    }
+
                     console.log('Firebase data received:', data ? 'Found' : 'Not found');
                     
                     if (!data) {
@@ -1552,11 +1566,17 @@
                     window.showToast(`🔥 Firebase data loaded! ${processedData.length} items available`, 'success');
                     
                 }, (error) => {
-                    console.error('Firebase error:', error);
-                    updateConnectionStatus('disconnected', '❌ Firebase connection failed');
-                    window.showToast('Firebase connection failed. Check your internet connection.', 'error');
+                    // If /dsr read is denied, fall back to the legacy root path once
+                    if (fallbackPath) {
+                        console.warn('Cannot read ' + path + ', trying legacy path ' + fallbackPath, error);
+                        startLoad(fallbackPath, null);
+                        return;
+                    }
+                    handleError(error);
                 });
-                
+
+                startLoad(DSR_PATH, '/');
+
             } catch (error) {
                 console.error('Firebase initialization error:', error);
                 updateConnectionStatus('disconnected', '❌ Connection failed');
