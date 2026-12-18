@@ -1,0 +1,192 @@
+<p>Anthropic Claude Conjectures — 17 दिसंबर 2026 को Anthropic ने अपने official blog पर एक ऐसी घोषणा की जिसने biology और AI दोनों जगत को हिला दिया है। कंपनी ने कहा कि उसकी molecular biology team ने Claude agents की टीमों के साथ मिलकर public genomics data की जाँच की और हजारों candidate discoveries निकालीं। इनमें से सबसे मज़बूत कुछ सौ ideas को एक open catalog में डाला गया है, जिसका नाम है <strong>Claude Conjectures</strong>। साथ ही Anthropic ने academic और nonprofit labs के लिए <strong>$100 million तक के grants</strong> का ऐलान किया है, ताकि वैज्ञानिक इन ideas को अपनी lab में test कर सकें।</p>
+
+<p>यह खबर इसलिए बड़ी है क्योंकि अब तक AI को लोग मुख्य रूप से chat, coding और image बनाने वाला tool समझते थे। यहाँ Claude ने सीधे science में नई खोजों के clues दिए हैं — DNA के उन patterns की तरफ़ इशारा किया है जिन पर आम तौर पर वैज्ञानिकों की नज़र नहीं जाती। Anthropic खुद कहती है कि इनमें से कुछ conjectures गलत भी साबित हो सकती हैं, इसलिए असली फैसला lab के experiments ही करेंगे।</p>
+
+<p>इस पोस्ट में मैंने Anthropic की official announcement और उसके technical paper को पढ़कर आपको आसान भाषा में बता रहा हूँ कि Claude Conjectures क्या है, Claude ने ये खोजें कैसे कीं, catalog में कौन-कौन सी बड़ी बातें हैं, grants कैसे मिलेंगे और भारत के students और researchers के लिए इसका क्या मतलब है।</p>
+
+<blockquote>
+<p><strong>छोटा जवाब:</strong> Anthropic ने Claude agents से public DNA और protein data में patterns ढूँढकर biology की कुछ सौ संभावित खोजों का open catalog (Claude Conjectures) जारी किया है। इनमें से चार को कंपनी की अपनी lab में शुरुआती test में support मिला है। Academic और nonprofit labs के वैज्ञानिक हर conjecture को test करने के लिए grant के लिए apply कर सकते हैं — हर project के लिए $120,000 cash और $100,000 Claude credits, कुल program $100 million तक का है।</p>
+</blockquote>
+
+<h2>Claude Conjectures क्या है? एक नज़र में</h2>
+
+<p>पहले नीचे दी गई table देख लें। इसमें पूरी घोषणा का सार एक जगह रखा है, ताकि आगे की बातें समझना आसान हो।</p>
+
+<table>
+<thead>
+<tr><th>बात</th><th>क्या हुआ</th></tr>
+</thead>
+<tbody>
+<tr><td>क्या जारी हुआ</td><td>Claude Conjectures — biology की संभावित खोजों का open catalog, जिसे कोई भी researcher online देख सकता है।</td></tr>
+<tr><td>किसने बनाया</td><td>Anthropic की molecular biology team ने Claude agents की टीमों के साथ मिलकर, public genomics data पर काम करके।</td></tr>
+<tr><td>कितनी खोजें</td><td>Agents ने हजारों candidate discoveries निकालीं; technical paper में 270 conjectures का ज़िक्र है, जिनमें से कुछ सौ catalog में हैं।</td></tr>
+<tr><td>Lab test</td><td>Anthropic की lab ने चार conjectures test कीं और शुरुआती evidence मिला — FRIDGE enzymes, ebg enzyme, coral DNA cutter और animal inteins।</td></tr>
+<tr><td>Grants</td><td>$100 million तक का program; हर accepted project को $120,000 cash और $100,000 Claude credits।</td></tr>
+<tr><td>कौन apply कर सकता है</td><td>Academic या nonprofit institution से जुड़े researchers, जिनके पास संस्था की मंज़ूरी और Claude Enterprise/Team plan हो।</td></tr>
+<tr><td>कब से</td><td>Applications 17 दिसंबर 2026 से खुली हैं, कोई fixed deadline नहीं; review जनवरी के पहले हफ्ते से शुरू होगा।</td></tr>
+</tbody>
+</table>
+
+<p>ध्यान दें, Anthropic ने इन्हें “discoveries” नहीं बल्कि <strong>conjectures</strong> कहा है। कंपनी के मुताबिक conjecture का मतलब है — ऐसी बात जिसके पीछे मज़बूत evidence है, पर जिसे experiment से confirm नहीं किया गया है। यह hypothesis से ज़्यादा विकसित होती है, क्योंकि हर conjecture को Anthropic के human scientists ने जाँचा और refine किया है।</p>
+
+<h2>Anthropic ने Claude से खोज कैसे कराई?</h2>
+
+<p>Anthropic का कहना है कि पिछले दो महीनों में उसकी molecular biology team ने Claude agents की टीमों के साथ काम किया। Agents को public genomes और protein structures के data पर चलाया गया। ज़्यादातर बार उन्हें सिर्फ़ high-level निर्देश दिए गए — “ऐसा कुछ ढूँढो जो novel, unusual या unprecedented लगे, जो सच हो तो biology की समझ बदल दे या किसी नए tool का रास्ता खोले।”</p>
+
+<h3>Genome gazing: कच्चे DNA में pattern ढूँढना</h3>
+
+<p>सबसे दिलचस्प तरीका जिसे Anthropic ने “genome gazing” कहा है। इसमें Claude को public database से <strong>64,000 letters तक का कच्चा DNA</strong> दिया जाता है और कहा जाता है कि बिना किसी specialist software के देखो कि कुछ अजीब या खास pattern दिखता है या नहीं। Anthropic के मुताबिक नए models अकेले sequence से अक्सर protein की structure और कभी-कभी उसका function तक पहचान लेते हैं।</p>
+
+<p>कंपनी ने इसकी तुलना आसमान में तारों की आकृतियाँ पहचानने से की है — जैसे कोई बहुत सारे stars में constellation देख लेता है, वैसे ही Claude बहुत सारे DNA letters में meaningful pattern देख लेता है।</p>
+
+<figure>
+<img src="../img/posts/claude-conjectures-dna.jpg" alt="Claude Conjectures — DNA double helix का rendering, जिसमें Claude agents ने genome gazing से नए genetic patterns खोजे" width="1200" height="675" loading="lazy" decoding="async">
+<figcaption>Genome gazing में Claude को कच्चा DNA दिया जाता है और वह उसमें ऐसे patterns ढूँढता है जो आम analysis में छूट जाते हैं। (Image: PantheraLeo1359531, CC0, via Wikimedia Commons)</figcaption>
+</figure>
+
+<h3>Agents की टीम और scientists की जाँच</h3>
+
+<p>Anthropic ने बताया कि agents खुद को organize करते थे — कुछ coordinating करते, तो कुछ specialist काम के लिए बुलाए जाते। जब किसी agent को कोई interesting lead मिलता, तो दूसरे agents उसकी आलोचना करते, novelty और evidence जाँचते, published literature पढ़कर citations देते और analysis दोबारा करके देखते कि नतीजा repeat होता है या नहीं। इसके बाद lead एक forum में post होता, जहाँ Anthropic के scientists उसे देखते, सवाल पूछते और reasoning को challenge करते।</p>
+
+<p>यही back-and-forth किसी lead को conjecture बनाता है — यानी ऐसा idea जिसे टीम का कम से कम एक scientist test करने लायक मानता है। कंपनी ने यह भी कहा कि कई searches अभी भी चल रही हैं, यानी यह catalog आखिरी नहीं है।</p>
+
+<h3>mgdb और VIA-align: दो नए open tools</h3>
+
+<p>Claude की मदद के लिए Anthropic ने दो tools भी public किए हैं। पहला है <strong>mgdb</strong> — कंपनी का protein और DNA database, जिससे agents अरबों proteins और उनके आसपास का DNA देख सकते हैं। इसे आज Claude के लिए एक connector के रूप में public किया गया है। दूसरा है <strong>VIA-align</strong> — एक open-source algorithm जिसे Claude ने Anthropic की team के साथ मिलकर बनाया। यह proteins की shapes की तुलना करता है, ताकि दूर के रिश्तेदार proteins पकड़े जा सकें, भले उनकी sequence अलग हो।</p>
+
+<h2>Catalog में कौन-सी बड़ी खोजें हैं?</h2>
+
+<p>Anthropic के मुताबिक catalog में bacteria, archaea, viruses, fungi, plants और animals — पूरे tree of life से conjectures हैं। कुछ examples देखिए, क्योंकि इन्हीं से अंदाज़ा मिलता है कि बात कितनी बड़ी है।</p>
+
+<h3>1. Genetic code का नया pattern</h3>
+
+<p>Biology की बुनियादी बात यह है कि DNA चार letters में लिखा होता है और cells उसे तीन-तीन letters के group में पढ़ते हैं। हर group तीन letters का एक amino acid बनाता है या start/stop का काम करता है। Claude ने ऐसे viruses के संकेत ढूँढे हैं जो नए DNA letters इस्तेमाल करते हैं, ऐसे bacteria जिनमें कोई अनजाना amino acid दिखता है, और ऐसे genetic codes जो तीन की जगह <strong>चार, आठ या सोलह letters</strong> एक साथ पढ़े जाते हैं। अगर यह सही निकला, तो यह biology के सबसे बुनियादी नियमों में बदलाव होगा।</p>
+
+<h3>2. Human brain का एक छूटा हुआ gene</h3>
+
+<p>Catalog में एक ऐसे gene का ज़िक्र है जो इंसान के दिमाग में active है, पर अब तक लोगों की नज़र से छूटा हुआ था। Anthropic इसे हाल के सालों की दुर्लभ खोज बताती है। साथ ही एक conjecture यह भी कहती है कि human cells में RNA splicing का एक नया तरीका हो सकता है, जो कुछ postviral autoimmune diseases से जुड़ा हो सकता है — यानी वायरल infection के बाद शरीर की immunity खुद पर हमला करने की समस्या।</p>
+
+<h3>3. Sharks की सूँघने की ताकत का राज़</h3>
+
+<p>Sharks अपनी सूँघने की क्षमता के लिए मशहूर हैं, पर उनके known smell-receptor genes सिर्फ़ कुछ दर्जन थे। Claude ने एक ऐसा gene group देखा जो अब तक अनदेखा था — कई shark species में इसकी सैकड़ों या हज़ारों copies हैं और यह shark की नाक में active भी है। Anthropic के मुताबिक यह एक नया family of olfactory receptors हो सकता है, जो इस पुराने सवाल का जवाब दे सकता है कि sharks की सूँघने की शक्ति इतनी तेज़ क्यों है।</p>
+
+<h3>4. Nature के अपने gene editors</h3>
+
+<p>Catalog में “Nature’s gene editors” नाम का एक पूरा section है, जिसमें ऐसे लगभग 60 conjectures हैं जो bacteria और दूसरे organisms में naturally मिलने वाले gene-editing तरीकों के बारे में हैं। कुछ bacteria ऐसा दिखते हैं जो base editing जैसी technique से अपना DNA खुद बदलते हैं — यह वही तरीका है जो इंसानों ने दवाओं के लिए बनाया है और जो अभी clinical trials में है। एक bacterium, जो mouse की आँत में मिलता है, शायद 137 stored templates की library से अपने gene का हिस्सा दोबारा लिखता है।</p>
+
+<p>इनके अलावा catalog में hummingbirds के immune system, bread molds में giant virus के टूटे genome, hippos के unusual antibodies और marine microbes के mRNA जैसी कई अजीब बातें हैं। Anthropic साफ़ कहती है कि इनमें से कुछ पहले से ज्ञात हो सकती हैं और कुछ गलत भी निकल सकती हैं।</p>
+
+<h2>किन चार conjectures को lab में test किया गया?</h2>
+
+<p>Anthropic ने अपनी ही lab में चार conjectures पर शुरुआती experiments किए और उनके नतीजे technical paper में बताए हैं। कंपनी इन्हें “preliminary evidence” कहती है — यानी अभी यह पक्का नहीं कि ये living organisms में भी काम करेंगे।</p>
+
+<h3>FRIDGE: RNA-guided DNA-cutting enzymes</h3>
+
+<p>यह सबसे चर्चित नतीजा है। Anthropic ने RNA-guided enzymes के एक नए family को <strong>FRIDGE</strong> नाम दिया है, जो DNA को काटते हैं। कंपनी के मुताबिक 24 enzymes test किए गए और उनमें से 4 ने predicted sites पर DNA की दोनों strands को काटा। यह CRISPR जैसी gene-editing tools की दुनिया में नया रास्ता खोल सकता है।</p>
+
+<h3>ebg enzyme: 50 साल पुरानी पहेली</h3>
+
+<p>E. coli bacteria का एक enzyme, ebg, वैज्ञानिकों के लिए 50 साल से पहेली बना हुआ था। Anthropic के मुताबिक दो ebg proteins ने मिलकर एक sugar-lysine compound को तोड़ा — और वह भी जाने-माने LacZ enzyme से तेज़ी से। अगर यह सही है, तो यह पुरानी पहेली का जवाब हो सकता है।</p>
+
+<h3>Coral DNA cutter</h3>
+
+<p>दूसरा नतीजा corals से जुड़ा है। Anthropic ने बताया कि coral species से 12 enzymes test किए गए और उनमें से 3 ने phage DNA को नष्ट किया। यानी समुद्र के जीवों में भी ऐसे DNA-cutting tools छिपे हो सकते हैं जिनके बारे में हमें ज़्यादा नहीं पता।</p>
+
+<h3>Animals में self-splicing proteins</h3>
+
+<p>चौथा नतीजा उन proteins के बारे में है जो खुद को काटकर जोड़ लेते हैं — इन्हें inteins कहा जाता है। अब तक माना जाता था कि ये animals में नहीं होते। Anthropic के मुताबिक जो पाँच test किए गए, उन सभी ने खुद को splice किया।</p>
+
+<figure>
+<img src="../img/posts/claude-conjectures-lab.jpg" alt="Claude Conjectures — biology lab में वैज्ञानिक DNA samples पर काम करते हुए, जहाँ AI की खोजों को experiment से test किया जाएगा" width="1000" height="667" loading="lazy" decoding="async">
+<figcaption>Anthropic ने साफ़ कहा है कि conjectures को साबित या गलत साबित करने के लिए असली lab experiments ज़रूरी हैं — और यही काम grants वाले labs करेंगे। (Photo: Esculab, CC0, via Wikimedia Commons)</figcaption>
+</figure>
+
+<h2>$100 million grants: कौन और कैसे apply करे?</h2>
+
+<p>Anthropic का कहना है कि ideas तो बहुत हैं, पर उन्हें test करने के लिए उन वैज्ञानिकों की ज़रूरत है जिन्हें उस विषय की गहरी समझ हो। इसलिए कंपनी ने grant program शुरू किया है, जिसमें कुल <strong>$100 million तक</strong> की funding दी जा सकती है।</p>
+
+<h3>कितना पैसा और क्या मिलेगा</h3>
+
+<ul>
+<li><strong>$120,000 cash</strong> — हर accepted project को शुरुआती award, जिसमें indirect costs के लिए $20,000 तक शामिल हैं।</li>
+<li><strong>$100,000 Claude credits</strong> — AI for Science program के तहत, ताकि lab Claude का इस्तेमाल कर सके।</li>
+<li><strong>Extra funding का मौका</strong> — जो grantees छह महीने के अंदर अपना progress public करेंगे (paper, preprint या public dataset के रूप में), वे और funding के लिए apply कर सकते हैं।</li>
+<li><strong>एक conjecture पर एक grant</strong> — labs एक से ज़्यादा awards के लिए apply कर सकते हैं, पर Anthropic हर researcher या संस्था के applications की संख्या सीमित कर सकती है।</li>
+</ul>
+
+<h3>Eligibility: कौन apply कर सकता है</h3>
+
+<p>Anthropic के मुताबिक applicant किसी academic या nonprofit institution से जुड़ा होना चाहिए और उसके पास संस्था की मंज़ूरी होनी चाहिए। साथ ही Claude का access होना ज़रूरी है — Claude Enterprise या Team plan के ज़रिए, जिसमें scientists के लिए बना Claude Team plan भी शामिल है। जो researchers पहले से किसी मिलते-जुलते idea पर काम कर रहे हैं या जिनके पास unpublished data है, उन्हें भी apply करने के लिए प्रोत्साहित किया गया है।</p>
+
+<h3>Apply करने के steps</h3>
+
+<ol>
+<li><strong>Catalog खोलें:</strong> conjectures.claude.com पर जाकर अपनी expertise से मिलती conjecture चुनें। हर conjecture के साथ उसका claim, evidence और आगे research के ideas दिए हैं।</li>
+<li><strong>Form भरें:</strong> हर conjecture के साथ दिया गया grant application form भरें और अपनी संस्था की मंज़ूरी जोड़ें।</li>
+<li><strong>अपना plan बताएं:</strong> आप experiment कैसे design करेंगे, कौन से resources चाहिए और नतीजा कैसे जाँचेंगे — यह साफ़ लिखें।</li>
+<li><strong>Review का इंतज़ार करें:</strong> Anthropic जनवरी के पहले हफ्ते से applications देखना शुरू करेगी और जल्दी जवाब देने की कोशिश करेगी। कोई fixed deadline नहीं है।</li>
+</ol>
+
+<p>एक ज़रूरी बात — labs अपने experiments खुद design और run करेंगे और <strong>सारे results उन्हीं के होंगे</strong>। Anthropic कहती है कि उसका publish होने वाले results पर कोई नियंत्रण नहीं है, बस यह request है कि grantees छह महीने में results public करें — null results भी, यानी जो experiments fail हुए वो भी।</p>
+
+<figure>
+<img src="../img/posts/claude-conjectures-logos.jpg" alt="Claude Conjectures — Anthropic और Claude के official logos, जिनकी biology team ने यह catalog और grant program शुरू किया" width="1000" height="500" loading="lazy" decoding="async">
+<figcaption>Anthropic की molecular biology team ने Claude agents के साथ मिलकर यह catalog तैयार किया और grants की घोषणा की। (Logos: Anthropic, public domain text logos, via Wikimedia Commons)</figcaption>
+</figure>
+
+<h2>Scientists और experts क्या कह रहे हैं?</h2>
+
+<p>Anthropic ने कई बाहरी वैज्ञानिकों से conjectures पर feedback लिया है और उनकी प्रतिक्रियाएँ भी blog पर छापी हैं। Stanford University के Michael Fischbach ने कहा कि लोग इसे उस पल के रूप में याद रखेंगे जब कुछ महत्वपूर्ण बदला — “AI नए ideas नहीं बना सकता” वाली आम शंका को ये conjectures चुनौती देती हैं।</p>
+
+<p>Johns Hopkins University के Stephen Fried ने लिखा कि कुछ observations ने उन्हें दोबारा सोचने पर मजबूर किया — “अगर यह सच हुआ तो बहुत मज़ेदार होगा, चलो test करते हैं।” Spain के Institute of Evolutionary Biology (IBE) की Rosa Fernández ने कहा कि science में अक्सर कोई अनोखा pattern देखकर नई दिशा मिलती है, और Claude इस creative काम में नया साथी बन सकता है। Indiana University Bloomington की Keerthi Gottipati ने इसे AI-generated hypotheses को biochemical और structural experiments से जाँचने का अच्छा मौका बताया।</p>
+
+<p>Anthropic ने यह भी बताया कि Johns Hopkins, IBE, Indiana University और University of Chicago जैसी संस्थाएँ पहले चरण में इन conjectures को explore कर रही हैं। साथ ही कंपनी ने अपना guest investigators program भी दोबारा खोला है, जिसमें researchers 8 से 12 हफ्ते Anthropic के scientists और Claude के साथ अपने project पर काम कर सकते हैं।</p>
+
+<h2>India के students और researchers के लिए इसका क्या मतलब है?</h2>
+
+<p>भारत में biology, biotechnology और bioinformatics के हज़ारों students और researchers हैं। इस घोषणा का उनके लिए सीधा मतलब यह है कि AI अब सिर्फ़ assignment लिखने का tool नहीं, बल्कि research के लिए एक नया starting point भी है।</p>
+
+<h3>1. Bioinformatics में नए tools का सीधा फायदा</h3>
+
+<p>mgdb connector और VIA-align जैसे tools public हैं। जो students protein structures और genomes पर काम करते हैं, वे इन्हें सीखकर अपने college projects में इस्तेमाल कर सकते हैं। यह उनके लिए उसी तरह का skill है जैसे कभी BLAST या AlphaFold सीखना था।</p>
+
+<h3>2. Grants के लिए apply करने का रास्ता</h3>
+
+<p>Grant के लिए academic या nonprofit संस्था से जुड़ा होना ज़रूरी है, और देश का कोई restriction blog में नहीं लिखा गया है — यानी भारतीय universities और research institutes के labs भी eligibility जाँचकर apply कर सकते हैं। शर्तें और terms ध्यान से पढ़ें, क्योंकि final नियम grant terms में ही हैं।</p>
+
+<h3>3. AI को लेकर सही सोच ज़रूरी</h3>
+
+<p>यहाँ एक बात याद रखने लायक है — Claude ने जो कहा है, वह अंतिम सच नहीं है। यही AI की खूबी और सीमा दोनों है। AI बहुत सारे data में patterns ढूँढ सकता है, पर वह गलत pattern भी देख सकता है। इसलिए जो students AI के साथ science करना चाहते हैं, उन्हें पहले यह समझना चाहिए कि <a href="/posts/ai-kya-hai-aur-manav-buddhi-se-kaise-bhin-deti-hai.html">AI क्या है और मानव बुद्धि से कैसे अलग है</a>। साथ ही AI के जवाबों में bias और गलती कैसे पकड़ें, यह हमारी <a href="/posts/ai-ethics-bias-hindi.html">AI ethics और bias वाली गाइड</a> में समझाया है।</p>
+
+<h3>4. Data science की तैयारी</h3>
+
+<p>Genome gazing जैसे काम की नींव data analysis पर टिकी है। अगर आप biology के student हैं और AI की तरफ़ जाना चाहते हैं, तो Python, statistics और data handling सीखना बहुत फायदेमंद रहेगा। इसकी शुरुआत के लिए हमारी <a href="/posts/data-science-roadmap-india-hindi.html">Data Science roadmap (India)</a> पढ़ सकते हैं।</p>
+
+<h2>मेरी राय: AI ideas देगा, सच lab में तय होगा</h2>
+
+<p>इस खबर को पढ़ते हुए मुझे सबसे ज़्यादा यह बात पसंद आई कि Anthropic ने अपने दावों को बढ़ा-चढ़ाकर पेश नहीं किया। कंपनी ने खुद लिखा है कि कुछ conjectures गलत साबित होंगी और कुछ शायद पहले से ज्ञात होंगी। यही ईमानदारी science की असली भाषा है।</p>
+
+<p>दूसरी बात, यह पूरा model — AI ideas देगा, इंसान test करेंगे, नतीजे lab के होंगे — मुझे बहुत संतुलित लगता है। इसमें AI को नायक नहीं, बल्कि एक सहायक की तरह रखा गया है। जो वैज्ञानिक पहले सालों में एक-दो अच्छे ideas के लिए तरसते थे, उनके पास अब सैकड़ों leads हैं। पर lead होना और discovery होना दो अलग चीज़ें हैं — और यही फ़र्क lab का experiment तय करता है।</p>
+
+<p>मुझे लगता है कि आने वाले समय में हम ऐसे और catalogs देखेंगे — chemistry, materials, medicine में भी। जो students अभी AI और biology दोनों सीख रहे हैं, उनके लिए यह बहुत रोमांचक समय है।</p>
+
+<h2>अक्सर पूछे जाने वाले सवाल</h2>
+
+<h3>क्या Claude Conjectures की खोजें साबित हो चुकी हैं?</h3>
+<p>नहीं। ये conjectures हैं — मज़बूत evidence वाली संभावनाएँ, जिन्हें experiment से confirm नहीं किया गया है। सिर्फ़ चार को Anthropic की lab में शुरुआती evidence मिला है, और वह भी अभी peer-reviewed नहीं है।</p>
+
+<h3>क्या कोई भी researcher grant के लिए apply कर सकता है?</h3>
+<p>Academic या nonprofit institution से जुड़े researchers, जिनके पास संस्था की मंज़ूरी और Claude Enterprise या Team plan हो। हर conjecture के साथ catalog website पर form मौजूद है।</p>
+
+<h3>Grant में कितना पैसा मिलता है?</h3>
+<p>हर accepted project को $120,000 cash (जिसमें indirect costs के लिए $20,000 तक शामिल) और $100,000 Claude credits मिलते हैं। छह महीने में results public करने पर extra funding के लिए भी apply किया जा सकता है।</p>
+
+<h3>क्या Anthropic results publish करने पर रोक लगाती है?</h3>
+<p>नहीं। Anthropic कहती है कि labs अपने experiments खुद करेंगे और results उन्हीं के होंगे। कंपनी सिर्फ़ request करती है कि grantees छह महीने में results public करें, जिसमें fail हुए experiments भी शामिल हैं।</p>
+
+<h3>क्या यह catalog भारत के labs के लिए भी खुला है?</h3>
+<p>Catalog दुनिया के किसी भी researcher के लिए online खुला है और grant eligibility में देश का कोई restriction नहीं बताया गया है। भारतीय universities और nonprofit research institutes के labs terms पढ़कर apply कर सकते हैं।</p>
+
+<p><strong>स्रोत:</strong> <a href="https://www.anthropic.com/conjectures" target="_blank" rel="noopener nofollow">Anthropic — Claude Conjectures</a> (17 दिसंबर 2026: catalog, $100M grants, चार lab tests और apply करने का तरीका) और <a href="https://www.anthropic.com/document/scaling-agentic-discovery-reveals-anomalous-biological-phenomena" target="_blank" rel="noopener nofollow">Anthropic technical paper — Scaling agentic discovery</a> (genome gazing, agents का funnel और conjectures की technical details)।</p>
+
+<p><em>यह पोस्ट 18 दिसंबर 2026 तक की official जानकारी पर आधारित है। Conjectures अभी unconfirmed हैं और grant की शर्तें बदल सकती हैं, इसलिए apply करने से पहले catalog website पर grant terms ज़रूर पढ़ें।</em></p>

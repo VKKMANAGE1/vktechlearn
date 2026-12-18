@@ -1,0 +1,11 @@
+{
+  "slug": "mistral-5-nano-flash-open-weight-models",
+  "title": "Mistral 5 Nano and Flash: Open-Weight Models Built With Nvidia",
+  "description": "Mistral 5 Nano and Flash are open-weight AI models built with Nvidia, with 1M context, low prices and a modified MIT license. Specs, benchmarks and how to use.",
+  "published": "2026-12-18T11:30:00+05:30",
+  "labels": ["Mistral", "AI", "Open Source", "Tech News"],
+  "hero": "img/posts/mistral-5-nano-flash-hero.jpg",
+  "hero_width": 1200,
+  "hero_height": 675,
+  "hero_caption": "Mistral AI launched the Mistral 5 Nano and Flash open-weight models with Nvidia — small models can run on an in-house Nvidia GPU server. (Image: Wikideas1, CC0, via Wikimedia Commons)"
+}

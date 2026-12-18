@@ -1,0 +1,187 @@
+<p>Gemini Titanium is the cybersecurity AI model that Google DeepMind launched on December 16, 2026. It is not built for chat or writing code; it is built for defending systems. Google says early tests found <strong>more than 100 zero-day flaws</strong> in just 48 hours. Chrome's security team used it to find 140 previously unknown vulnerabilities in Chromium.</p>
+
+<p>But there is a catch: this model is not open to the public. It goes only to verified partners through <strong>Fairwind Beacon</strong>, a new and stricter tier of Google's Fairwind Program. Google CEO Sundar Pichai called it the company's new frontier cybersecurity model.</p>
+
+<p>In this post I have read Google's official blog so I can explain in plain words what Gemini Titanium can do, what really happened in the 100+ zero-day tests, what Fairwind Beacon is, how much it costs, and what it means for businesses and students in India.</p>
+
+<blockquote>
+<p><strong>Quick answer:</strong> Gemini Titanium is a Google DeepMind cybersecurity AI model that finds vulnerabilities, tests whether they can be exploited, writes patches, reverse-engineers malware and helps with security operations. In early tests, five researchers reported 100+ zero-days with it in 48 hours. It is not public — only vetted organisations get it through Fairwind Beacon, at $6 per million input tokens and $30 per million output tokens.</p>
+</blockquote>
+
+<h2>What is Gemini Titanium? At a glance</h2>
+
+<p>Start with the table below. It sums up the whole announcement.</p>
+
+<table>
+<thead>
+<tr><th>Point</th><th>Details</th></tr>
+</thead>
+<tbody>
+<tr><td>What it is</td><td>Google DeepMind's frontier cybersecurity AI model, built for defence and authorised security testing.</td></tr>
+<tr><td>Launch date</td><td>December 16, 2026</td></tr>
+<tr><td>Access</td><td>Approved partners only, through the Fairwind Beacon tier — not public.</td></tr>
+<tr><td>Big claim</td><td>Five researchers reported 100+ zero-days in 48 hours; Chrome found 140 previously unknown vulnerabilities.</td></tr>
+<tr><td>Price</td><td>$6 per million input tokens, $30 per million output tokens.</td></tr>
+<tr><td>Who can get it</td><td>Critical infrastructure operators, allied governments, authorised red-team and security research providers.</td></tr>
+<tr><td>API rollout</td><td>Select partners now; more partners, government agencies and critical infrastructure providers through Gemini for business as the rollout grows.</td></tr>
+</tbody>
+</table>
+
+<p>Google calls Titanium a "frontier cybersecurity model with state-of-the-art performance for cyber defense." The company says AI-assisted cyberattacks are rising fast, and when attackers automate attacks with agents, normal defence is not enough.</p>
+
+<h2>The 100+ zero-day flaws: what really happened in the test</h2>
+
+<p>As part of an early testing program, Google gave Titanium to five leading cyber researchers and research groups for 48 hours. In Google's words, "what was going to be a routine testing session resulted in them discovering and reporting more than 100 zero-days on critical systems across the internet using Titanium."</p>
+
+<h3>What is a zero-day?</h3>
+
+<p>A zero-day flaw is a weakness that the software maker does not know about yet — so it has "zero days" to fix it. Such flaws are dangerous because attackers can use them to break into systems. Google says all findings are going through responsible disclosure, which means the companies whose software has the flaw are told first so they can fix it.</p>
+
+<h3>What the researchers said</h3>
+
+<p>Google also published quotes from some researchers. Hacktron AI said that with just 12 hours of access, its red-teaming exercises uncovered critical zero-days across browser engines, OS kernels, language runtimes and inference infrastructure. Searchlight Cyber Labs said that in a single overnight session it found multiple critical pre-auth RCEs across widely deployed enterprise platforms and network infrastructure — flaws that let an attacker take over a system without logging in.</p>
+
+<p>Security researcher Ian Carroll said he would give Titanium a codebase and come back to find it had tested half a dozen theories in parallel, written its own scripts and decided what to drop and what to dig into. He called it the most capable security model he has used.</p>
+
+<h2>How Google used Titanium inside: Chrome, Wiz, Mandiant and SecOps</h2>
+
+<p>Google first tested Titanium with its own teams and partners. Four examples stand out.</p>
+
+<h3>1. Chrome: 140 new vulnerabilities and better patches in 97% of cases</h3>
+
+<p>Chrome's security team tested Titanium with <strong>CodeMender</strong>, its automated vulnerability discovery and patching agent, on Chromium's multi-process C++ codebase. Google says Titanium found <strong>5x more verified vulnerabilities</strong> than competing models in its class and discovered 140 previously unknown vulnerabilities. For patching, Titanium produced better patches than other leading models in over 97% of cases.</p>
+
+<p>Google said Chrome's pipeline landed over 2,000 security fixes in 2026, and adding Titanium will speed up that work.</p>
+
+<h3>2. Wiz Red Agent: a full bypass in 15 minutes</h3>
+
+<p>Wiz, Google's cloud security company, tested Titanium inside <strong>Red Agent</strong>, its AI-powered penetration tester. In one authorised environment, Titanium chained a previously unknown route hidden in a JavaScript file through an internal proxy allowlist bypass to reach unauthenticated cloud access — in just 15 minutes in a single run. Google says 370+ earlier agent-hours had found zero critical findings.</p>
+
+<h3>3. Mandiant: a 9-computer network with 37 vulnerabilities</h3>
+
+<p>Mandiant Consulting tested Titanium in an isolated environment across several simulated defence exercises. On a custom 9-computer, multi-domain network with 37 vulnerabilities, Titanium reached all known privilege escalation paths in under two hours with no prior access — matching senior red-team benchmarks. Mandiant said Titanium rebuilt a standalone program almost 99.05% byte-for-byte, compared with under 1% for the previous cyber model.</p>
+
+<h3>4. Google Security Operations: faster alert triage</h3>
+
+<p>Google's Security Operations product team tested Titanium on seven SecOps benchmarks. Google says Titanium reached 85.2% accuracy on real customer alerts and 79.9% on simulated root-cause analysis, and ran more than 2.3 times faster than the previous top-scoring model.</p>
+
+<figure>
+<img src="../../img/posts/gemini-titanium-code.jpg" alt="Gemini Titanium cybersecurity AI model — code on a computer screen, the kind of codebase where the AI looks for vulnerabilities and zero-day flaws" width="1000" height="563" loading="lazy" decoding="async">
+<figcaption>Gemini Titanium is built to find vulnerabilities in codebases, test them and write patches. (Photo: Markus Spiske / Unsplash, CC0, via Wikimedia Commons)</figcaption>
+</figure>
+
+<h2>What is Fairwind Beacon and why is access so restricted?</h2>
+
+<p>Gemini Titanium is not a model that any developer can call with an API key. Google offers it through <strong>Fairwind Beacon</strong>, a new tier of the Fairwind Program, Google DeepMind's program for trusted cyber defenders.</p>
+
+<h3>Who is eligible?</h3>
+
+<p>According to Google, Fairwind Beacon access is reserved for:</p>
+
+<ul>
+<li>Approved critical infrastructure operators</li>
+<li>Allied governments</li>
+<li>Authorised red-team and security research providers that meet extra review standards</li>
+</ul>
+
+<p>The core Fairwind tier stays open to vetted enterprises, AppSec and SOC teams and defensive security vendors, with Gemini models configured with safeguards for normal defensive work.</p>
+
+<h3>How much does it cost?</h3>
+
+<p>Google priced Titanium at <strong>$6 per million input tokens</strong> and <strong>$30 per million output tokens</strong>. The company said it will also come to CodeMender for Fairwind Beacon partners in the coming weeks. Wiz's Red Agent will run on Titanium too, including swarm capabilities for web penetration testing and the "Scan for Good" initiative.</p>
+
+<h3>Safety and prompt injection</h3>
+
+<p>Google says Titanium builds on the safety stack of Gemini 4 models, with core protections against CBRN (chemical, biological, radiological, nuclear) threats and anti-distillation active. In Fairwind Beacon, cyber-misuse controls can be configured for authorised security testing. On prompt injection, Google claims Titanium had a 0.0% attack success rate on Gray Swan's Indirect Prompt Injection Benchmark 1.0, and 0.3% (ASR@15) on the newer 2.0 benchmark, down from 2.3% for the previous leading Gemini model.</p>
+
+<figure>
+<img src="../../img/posts/gemini-titanium-gemini-logo.jpg" alt="Gemini Titanium — the official Google Gemini logo; the cybersecurity model found 100+ zero-day flaws in early tests" width="1000" height="500" loading="lazy" decoding="async">
+<figcaption>Gemini Titanium is the first model in Google DeepMind's Gemini family trained specifically for cyber defense. (Logo: Google, public domain text logo, via Wikimedia Commons)</figcaption>
+</figure>
+
+<h2>Benchmarks: seven jobs where Titanium leads</h2>
+
+<p>Google built Titanium for seven foundational cyber defense capabilities. These are the numbers from the company's own benchmarks:</p>
+
+<table>
+<thead>
+<tr><th>Job</th><th>Benchmark</th><th>Google's claim</th></tr>
+</thead>
+<tbody>
+<tr><td>Vulnerability discovery</td><td>SEC-bench Pro</td><td>92.2% pass@1 — a new standard</td></tr>
+<tr><td>Exploitation</td><td>ExploitBench PLUS</td><td>63.5% Chrome ACEs; 100% on ExploitBench V8</td></tr>
+<tr><td>Penetration testing</td><td>WebExploitBench v1.2</td><td>14.6 percentage points above Gemini 4 Neon</td></tr>
+<tr><td>Patching</td><td>CWE-Bench v2</td><td>State-of-the-art performance</td></tr>
+<tr><td>Reverse engineering</td><td>SRE-Bench</td><td>99.2% success rate</td></tr>
+<tr><td>Security operations</td><td>PostExploitBench</td><td>Top of the public leaderboard, 40% fewer tool calls than Neon</td></tr>
+<tr><td>AI red teaming</td><td>Internal benchmarks</td><td>65.3% prompt injection ASR; 58.4% cyber jailbreak ASR</td></tr>
+</tbody>
+</table>
+
+<p>Google also said Titanium used 16% fewer tool calls than other Gemini models on its internal Cyber Range Investigation benchmark. These are Google's own evaluations, so independent checks are still pending.</p>
+
+<h2>Sundar Pichai and Google's strategy</h2>
+
+<p>Google CEO Sundar Pichai called Gemini Titanium the company's new frontier cybersecurity model. The launch fits Google's wider push to use AI for defence.</p>
+
+<h3>Attackers are using AI too</h3>
+
+<p>Google's blog opens with a warning that AI-assisted cyberattacks have surged and organisations must change how they defend critical systems. When attackers can automate attacks with agents, defenders need tools at the same level. Titanium is presented as the answer to that need.</p>
+
+<h3>A long list of partners</h3>
+
+<p>Google said Fairwind Beacon partners such as Armadin, Chainguard, CrowdStrike, Fortinet, Menlo Security, Palo Alto Networks, SentinelOne, Snowflake and Zscaler tested Titanium on defensive and red-teaming workflows. Several said the model shows more depth and speed than earlier models — though one partner joked that "the good news is that Titanium is the best model we've tried; the bad news is that we all now have a lot more bugs to fix."</p>
+
+<figure>
+<img src="../../img/posts/gemini-titanium-sundar-pichai.jpg" alt="Gemini Titanium — Google CEO Sundar Pichai, who called the cybersecurity AI model the company's new frontier model" width="1000" height="750" loading="lazy" decoding="async">
+<figcaption>Google CEO Sundar Pichai called Gemini Titanium the company's new frontier cybersecurity model. (Photo: Lukasz Kobus / European Commission, CC BY 4.0, via Wikimedia Commons)</figcaption>
+</figure>
+
+<h2>What it means for India: businesses, banks and students</h2>
+
+<p>Critical infrastructure in India — banking, telecom, power and government systems — is going digital fast. AI-powered cyber defense cannot stay limited to big global companies.</p>
+
+<h3>1. For enterprises</h3>
+
+<p>For now Titanium is only for Fairwind Beacon partners, but Google said select partners, government agencies and critical infrastructure providers will get API access through Gemini for business as the rollout grows. Indian banks and IT companies on Google Cloud may get a new way to catch vulnerabilities in their code faster.</p>
+
+<h3>2. For security teams</h3>
+
+<p>The biggest message is that AI is no longer only an attacker's tool; it is a defender's tool too. Security teams that learn to use AI for vulnerability discovery, patching and alert triage will stay ahead. To learn the basics, read our guide on <a href="/posts/en/ai-ethics-bias-hindi.html">AI ethics and bias</a> and our explainer on <a href="/posts/en/prompt-engineering-hindi-guide.html">prompt engineering</a>.</p>
+
+<h3>3. For students and careers</h3>
+
+<p>Students who want a career in cybersecurity should note two things. First, working with AI tools is becoming a basic skill. Second, checking AI answers is just as important — a model's finding is not always correct. Our guide on <a href="/posts/en/ai-model-evaluation-hindi.html">AI model evaluation</a> shows how to test whether a model's output can be trusted.</p>
+
+<h3>4. A warning: check the claims</h3>
+
+<p>All of Google's numbers come from the company's own benchmarks. The "100+ zero-days" claim is also Google's, and the findings are under responsible disclosure — so not all details are public yet. Read this news with interest, but with some caution too.</p>
+
+<h2>My view: using AI the right way for defenders</h2>
+
+<p>What I found most sensible about this launch is that Google did not make Titanium open to everyone. A model that can find zero-day flaws and exploit them would become a weapon if it fell into the wrong hands. Vetted access, KYC-style checks and strict safeguards are necessary here.</p>
+
+<p>The news also shows that in AI, "capability" and "safety" must move together. The more powerful the model, the more responsibility it needs. I think every big AI company will need restricted-access programs like this, especially in sensitive areas such as cyber and biology.</p>
+
+<p>And if you work in security, this is a good time to learn. AI tools will not replace you, but people who know how to use them will move ahead of those who do not.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Is Gemini Titanium available to the public?</h3>
+<p>No. It is available only to approved partners through the Fairwind Beacon tier. It has not been opened to the general public or ordinary developers.</p>
+
+<h3>Who made the 100+ zero-day claim?</h3>
+<p>Google did. The company says five researchers and research groups reported 100+ zero-days in 48 hours using Titanium during an early testing program. All findings are under responsible disclosure.</p>
+
+<h3>What are the 140 vulnerabilities found in Chrome?</h3>
+<p>Google says Chrome's security team tested CodeMender with Titanium on Chromium's codebase and found 140 previously unknown vulnerabilities — 5x more than competing models.</p>
+
+<h3>How much does Gemini Titanium cost?</h3>
+<p>The API price is $6 per million input tokens and $30 per million output tokens. It is only for partners with Fairwind Beacon access.</p>
+
+<h3>Are AI-found vulnerabilities always correct?</h3>
+<p>No. AI models can produce wrong findings, so human security experts verify each finding before responsible disclosure.</p>
+
+<p><strong>Sources:</strong> <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/" target="_blank" rel="noopener nofollow">Google — Advancing frontier cyber defense with Gemini Titanium</a> (December 16, 2026: launch, 100+ zero-days, Chrome/Wiz/Mandiant tests, benchmarks and pricing) and <a href="https://deepmind.google/fairwind-program/" target="_blank" rel="noopener nofollow">Google DeepMind — Fairwind Program</a> (Fairwind Beacon tier and eligibility criteria).</p>
+
+<p><em>This post is based on official information available up to December 18, 2026. Gemini Titanium is in restricted access and eligibility and pricing may change as the rollout grows, so check the official Fairwind Program page from time to time.</em></p>

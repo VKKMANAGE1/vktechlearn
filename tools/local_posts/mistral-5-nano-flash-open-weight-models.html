@@ -1,0 +1,185 @@
+<p>Mistral 5 Nano aur Flash — 17 दिसंबर 2026 को फ्रांस की AI कंपनी Mistral ने अपनी पांचवीं पीढ़ी के दो open-weight models का preview launch किया। दोनों models Nvidia के साथ मिलकर बनाए गए हैं और कंपनी ने इन्हें प्यार से <strong>“NemoChonks”</strong> नाम दिया है। सबसे बड़ी बात यह है कि Mistral का दावा है कि ये दोनों models अपने से कई गुना बड़े frontier models को टक्कर देते हैं, पर चलाने में बहुत सस्ते पड़ते हैं।</p>
+
+<p>Mistral 5 Nano 95 billion parameters का model है, जिसमें से हर बार सिर्फ़ लगभग 7 billion active होते हैं — यानी इसे एक ही Nvidia Hopper GPU पर चलाया जा सकता है। दूसरी तरफ़ Mistral 5 Flash 422 billion parameters (24 billion active) का है और Artificial Analysis Intelligence Index पर 40.4 score लाता है। दोनों के weights Hugging Face पर उपलब्ध हैं और API की कीमत भी काफी कम रखी गई है।</p>
+
+<p>इस पोस्ट में मैंने Mistral की official announcement और उसकी documentation पढ़कर आपको आसान भाषा में बता रहा हूँ कि ये models क्या हैं, इनकी specs क्या हैं, benchmarks में ये कहाँ खड़े हैं, license की शर्तें क्या हैं और आप इन्हें आज ही कैसे इस्तेमाल कर सकते हैं।</p>
+
+<blockquote>
+<p><strong>छोटा जवाब:</strong> Mistral 5 Nano (95B total, 7B active) और Mistral 5 Flash (422B total, 24B active) दो open-weight, multimodal models हैं जिन्हें Nvidia के साथ मिलकर बनाया गया है। दोनों 1 million token तक का context लेते हैं, API पर Flash $0.21/$0.60 और Nano $0.105/$0.30 प्रति million tokens पर मिलते हैं, और modified MIT license के तहत weights मुफ़्त download किए जा सकते हैं — सिर्फ़ बड़ी कंपनियों और model hosting करने वालों के लिए अलग license चाहिए।</p>
+</blockquote>
+
+<h2>Mistral 5 Nano और Flash क्या हैं? एक नज़र में</h2>
+
+<p>पहले नीचे दी गई table देखें। इसमें दोनों models की पूरी पहचान एक जगह है।</p>
+
+<table>
+<thead>
+<tr><th>बात</th><th>Mistral 5 Nano</th><th>Mistral 5 Flash</th></tr>
+</thead>
+<tbody>
+<tr><td>Total parameters</td><td>95B</td><td>422B</td></tr>
+<tr><td>Active parameters</td><td>लगभग 7B</td><td>24B</td></tr>
+<tr><td>Context window</td><td>1 million tokens</td><td>1 million tokens</td></tr>
+<tr><td>Type</td><td>Open-weight, multimodal, reasoning</td><td>Open-weight, multimodal, reasoning</td></tr>
+<tr><td>Input price</td><td>$0.105 प्रति million tokens</td><td>$0.21 प्रति million tokens</td></tr>
+<tr><td>Output price</td><td>$0.30 प्रति million tokens</td><td>$0.60 प्रति million tokens</td></tr>
+<tr><td>Hardware</td><td>एक Nvidia Hopper GPU पर चल सकता है</td><td>बड़े GPU cluster की ज़रूरत</td></tr>
+<tr><td>License</td><td>Mistral Ecosystem Open-Weight 5 (modified MIT)</td><td>Mistral Ecosystem Open-Weight 5 (modified MIT)</td></tr>
+<tr><td>Status</td><td>Public preview</td><td>Public preview</td></tr>
+</tbody>
+</table>
+
+<p>Mistral के मुताबिक Nano “frontier-class intelligence” देता है, वह भी average frontier model के लगभग 1/10th size पर। Flash को कंपनी “90% AI workloads के लिए frontier intelligence, speed, cost और trust का सबसे अच्छा balance” बताती है। दोनों अभी preview हैं, यानी आने वाले हफ्तों और महीनों में इनमें सुधार होते रहेंगे।</p>
+
+<h2>Nvidia के साथ partnership: NemoChonks कैसे बने?</h2>
+
+<p>यह models अकेले Mistral ने नहीं बनाए। कंपनी ने बताया कि Mistral 5 family को Nvidia के साथ, <strong>Nemotron Coalition</strong> के तहत और Nvidia के DSX AI Factory Platform पर बनाया गया है। काम का बँटवारा साफ़ था — pre-training Mistral और Nemotron की pretraining teams ने मिलकर किया, और post-training Mistral ने खुद किया।</p>
+
+<h3>Pre-training और post-training में फ़र्क क्या है?</h3>
+
+<p>आसान भाषा में, pre-training में model को बहुत सारे data से भाषा, code और दुनिया की सामान्य समझ सिखाई जाती है — यह सबसे महंगा और लंबा हिस्सा है। Post-training में model को खास कामों के लिए तैयार किया जाता है, जैसे instructions मानना, reasoning करना, tools चलाना और safety rules पर चलना। Mistral ने pre-training के लिए Nvidia का infrastructure और expertise ली, और post-training अपने हाथ में रखा।</p>
+
+<h3>Nvidia के लिए यह क्यों मायने रखता है?</h3>
+
+<p>Nvidia सिर्फ़ GPU नहीं बेचती, वह open models की दुनिया में भी अपनी जगह बनाना चाहती है। जब Mistral जैसी कंपनी का model Nvidia के hardware और platform पर बनता है, तो यह दिखाता है कि Nvidia का stack बड़े open models के लिए तैयार है। दूसरी तरफ़ Mistral को एक भरोसेमंद hardware partner मिलता है, जिससे वह अपने models को कम कीमत पर चला सके।</p>
+
+<figure>
+<img src="../img/posts/mistral-5-arthur-mensch.jpg" alt="Mistral 5 Nano aur Flash — Mistral AI के co-founder और CEO Arthur Mensch एक कार्यक्रम में बोलते हुए" width="1000" height="750" loading="lazy" decoding="async">
+<figcaption>Mistral AI के co-founder और CEO Arthur Mensch — कंपनी ने Mistral 5 family को Nvidia के साथ मिलकर बनाया है। (Photo: Slush, CC BY 4.0, via Wikimedia Commons)</figcaption>
+</figure>
+
+<h2>Specs का असली मतलब: 95B, 422B और 1M context</h2>
+
+<p>Numbers देखकर थोड़ा भ्रम हो सकता है, इसलिए इन्हें आसान भाषा में समझते हैं।</p>
+
+<h3>Mixture-of-Experts (MoE) क्या है?</h3>
+
+<p>दोनों models Mixture-of-Experts architecture पर बने हैं। इसका मतलब है कि model के अंदर बहुत सारे “experts” होते हैं, पर हर token पर सिर्फ़ कुछ experts ही active होते हैं। इसलिए Nano के 95B parameters होने के बावजूद हर बार सिर्फ़ लगभग 7B active होते हैं। यानी model के पास बड़े model जैसा knowledge है, पर खर्च छोटे model जैसा है।</p>
+
+<p>यही वजह है कि Nano एक ही Nvidia Hopper GPU पर चल सकता है। जो कंपनियाँ अपना data बाहर नहीं भेजना चाहतीं, वे Nano को अपने server पर चलाकर काम कर सकती हैं। Flash का size बड़ा है, इसलिए उसे चलाने के लिए ज़्यादा GPUs चाहिए — पर वह भी अपने class के बड़े models से काफी छोटा है।</p>
+
+<h3>1 million token context window</h3>
+
+<p>दोनों models एक साथ 1 million tokens तक का input ले सकते हैं और 256K tokens तक output दे सकते हैं। इसे आसान भाषा में समझें तो — आप एक बड़ी PDF, लंबा codebase या कई documents एक ही बार में model को दे सकते हैं और उससे सवाल पूछ सकते हैं। इसके लिए context window कैसे काम करता है, यह हमारी <a href="/posts/llm-tokens-context-window-hindi-guide.html">LLM tokens और context window वाली गाइड</a> में विस्तार से समझाया है।</p>
+
+<figure>
+<img src="../img/posts/mistral-5-gpu-workstation.jpg" alt="Mistral 5 Nano aur Flash — Nvidia GPU वाला workstation, जिस पर छोटे open-weight models अपने server पर चल सकते हैं" width="1000" height="563" loading="lazy" decoding="async">
+<figcaption>Mistral का दावा है कि Nano एक ही Nvidia Hopper GPU पर चल जाता है, जिससे कंपनियाँ अपना AI अपने infrastructure पर रख सकती हैं। (Image: Wikideas1, CC0, via Wikimedia Commons)</figcaption>
+</figure>
+
+<h2>Benchmarks: क्या ये सच में बड़े models को टक्कर देते हैं?</h2>
+
+<p>Mistral ने अपनी blog पर कई benchmarks के numbers दिए हैं। ध्यान रखें, ये ज़्यादातर कंपनी के अपने evaluations हैं, इसलिए इन्हें सिर्फ़ एक तस्वीर का हिस्सा मानें।</p>
+
+<h3>Artificial Analysis Intelligence Index</h3>
+
+<p>Flash ने इस index पर <strong>40.4</strong> score किया। Mistral के मुताबिक यह DeepSeek, GLM और Qwen के नए models के बराबर है, पर उनसे काफी छोटे size पर। कंपनी का दावा है कि यह हर US-built open-weight model से आगे है। Nano इसी index पर अपने size के हिसाब से मज़बूत प्रदर्शन करता है और Mistral Large 4 जैसे बड़े model को भी पीछे छोड़ता है।</p>
+
+<h3>Coding: 77% tasks पहली कोशिश में</h3>
+
+<p>Mistral ने अपने monorepo के 200 merged pull requests को coding tasks में बदला और उन्हें training से बाहर रखा। नतीजा — Devstral 2 ने 6% tasks हल किए, Mistral Large 4 ने 60%, और Mistral 5 Flash ने <strong>77%</strong>। कंपनी के मुताबिक Flash, Large 4 से आधे size पर भी यह कर दिखाता है, और Nano भी Large 4 को हराकर 15 गुना तेज़ चलता है।</p>
+
+<p>एक और internal benchmark में 301 multi-turn tasks थे, जहाँ agent को बातचीत के दौरान गलतियाँ सुधारनी थीं। Mistral के अनुसार Flash ने Large 4 से 45 percentage points ज़्यादा score किया और DeepSeek तथा Kimi के नए models को पीछे छोड़ा।</p>
+
+<h3>Frontend, knowledge work और science</h3>
+
+<ul>
+<li><strong>Frontend design:</strong> 100 tasks और 12 languages वाले internal test में Flash ने Kimi K3.1 Pro और Claude Haiku 5.5 को पीछे छोड़ा और DeepSeek-V4.1-Flash-1012 से लगभग 2 points पीछे रहा। Nano लगभग Claude Haiku 5.5 के बराबर है, पर काफी कम कीमत पर।</li>
+<li><strong>Knowledge work:</strong> Mistral के मुताबिक Flash, AA-Briefcase evaluation में Gemini 4 Neon को टक्कर देता है और GDP.pdf पर Claude Fable 5.2 के करीब है। Spreadsheet बनाने-सुधारने वाले test में दोनों models open-source frontier पर हैं।</li>
+<li><strong>Science:</strong> Physics के CritPt v2 (hard subset) पर Flash सबसे अच्छा open model है और Claude Fable 5.1 से भी ऊपर score करता है।</li>
+<li><strong>Chip design:</strong> Nvidia के CVDP benchmark पर Flash, DeepSeek V4.1 से आगे है और Kimi K3.1 से लगभग 2 points पीछे।</li>
+<li><strong>CAD:</strong> Agentic CAD-QA पर Flash और Nano दोनों DeepSeek V4.1, Kimi K3.1 और Opus 5.5 से आगे निकले।</li>
+</ul>
+
+<h3>Cyber defense और safety</h3>
+
+<p>Mistral ने cyber defense को खास तौर पर उभारा है। कंपनी के मुताबिक Artificial Analysis Cyber Index के defensive tasks में Nano उन open models के बराबर है जो उससे 28 गुना बड़े हैं — और जिन्हें चलाने के लिए GPUs का पूरा cluster चाहिए। साथ ही दोनों models ने malicious cyber requests को ठुकराने में frontier open-weight models में सबसे ऊँचा refusal rate दिखाया, जिसे Mistral ने अपने internal tests और CyberSecEval 4, StrongREJECT तथा JailbreakBench जैसे external benchmarks पर देखा।</p>
+
+<h2>License: क्या commercial use मुफ़्त है?</h2>
+
+<p>दोनों models <strong>Mistral Ecosystem Open-Weight 5 license</strong> के तहत आते हैं, जिसे Mistral ने “modified MIT license” कहा है। कंपनी के शब्दों में — “ये मुफ़्त हैं, जब तक आप इनसे बहुत पैसा नहीं कमा रहे (model hosters या बड़ी कंपनियाँ)।” Testing और benchmarking की इजाज़त हर हाल में है।</p>
+
+<h3>किन्हें अलग license चाहिए?</h3>
+
+<p>Mistral ने साफ़ किया है कि जो कंपनियाँ दूसरों को hosted model service देती हैं (model hosters), या जिनकी सालाना revenue बहुत बड़ी है (रिपोर्टों के मुताबिक $1 billion से ऊपर), उन्हें Mistral से अलग license लेना होगा। बाकी developers, startups, researchers और कंपनियाँ अपने काम के लिए models मुफ़्त इस्तेमाल कर सकती हैं।</p>
+
+<p>यह शर्त पहले के कुछ open licenses से ज़्यादा उदार है, पर पूरी तरह “कुछ भी करो” वाली नहीं। अगर आप किसी product में इन models का इस्तेमाल करने की सोच रहे हैं, तो license की शर्तें खुद पढ़ लें।</p>
+
+<h3>Safety: cyber misuse पर Mistral का रुख</h3>
+
+<p>एक open-weight model जो cyber defense में अच्छा है, वह गलत हाथों में misuse का risk भी लाता है। Mistral ने इस पर दो बातें कही हैं। पहली, उसके models malicious cyber requests को बहुत ऊँचे rate पर ठुकराते हैं — कंपनी के मुताबिक यह frontier open-weight models में सबसे ऊँचा refusal rate है। दूसरी, जो वैध offensive security काम करते हैं — red teaming और penetration testing — उनके लिए Mistral का Cyber Program है, जिसमें KYC (Know Your Customer) प्रक्रिया से verified partners को ही access मिलेगा।</p>
+
+<p>कंपनी ने यह भी कहा कि external red teaming के results जनवरी की शुरुआत में आएँगे। यानी safety के दावे अभी पूरी तरह independent जाँच के इंतज़ार में हैं।</p>
+
+<figure>
+<img src="../img/posts/mistral-5-logo.jpg" alt="Mistral 5 Nano aur Flash — Mistral AI का official logo, जिसकी नई open-weight models 17 दिसंबर 2026 को preview में आईं" width="1000" height="563" loading="lazy" decoding="async">
+<figcaption>Mistral AI ने Mistral 5 Nano और Flash को public preview में जारी किया है — weights Hugging Face पर और API Mistral platform पर उपलब्ध हैं। (Logo: Mistral AI, public domain text logo, via Wikimedia Commons)</figcaption>
+</figure>
+
+<h2>Pricing और availability: आज ही कैसे इस्तेमाल करें?</h2>
+
+<p>Mistral ने कहा है कि दोनों models आज से preview में उपलब्ध हैं। आप इन्हें तीन तरह से इस्तेमाल कर सकते हैं।</p>
+
+<h3>1. API से</h3>
+
+<p>Mistral platform पर Flash $0.21 input, $0.025 cached input और $0.60 output प्रति million tokens पर मिलता है। Nano $0.105 input, $0.0125 cached input और $0.30 output प्रति million tokens पर। यानी Nano की कीमत Flash से ठीक आधी है। OpenRouter पर भी ये models उपलब्ध हैं।</p>
+
+<h3>2. Weights download करके</h3>
+
+<p>Hugging Face से दोनों models के weights मुफ़्त download किए जा सकते हैं। अपने server पर चलाने का फायदा यह है कि data बाहर नहीं जाता और लंबे समय में लागत कम पड़ सकती है — खासकर Nano के लिए, जो एक GPU पर चल जाता है।</p>
+
+<h3>3. Mistral Vibe में</h3>
+
+<p>Mistral ने बताया कि दोनों previews सभी paid users के लिए Mistral Vibe में भी उपलब्ध हैं। जो लोग बिना code लिखे models आज़माना चाहते हैं, वे यहाँ से शुरू कर सकते हैं।</p>
+
+<h3>शुरू करने के steps</h3>
+
+<ol>
+<li><strong>अपना काम तय करें:</strong> अगर बहुत सारे छोटे-छोटे queries हैं (जैसे document analysis या summarization), तो Nano चुनें। अगर लंबा coding या गहरा reasoning चाहिए, तो Flash चुनें।</li>
+<li><strong>API key लें:</strong> Mistral platform या OpenRouter पर account बनाकर key लें और एक छोटा test call करें।</li>
+<li><strong>अपने data पर test करें:</strong> Public benchmarks अच्छे हैं, पर असली फैसला आपके अपने tasks पर होता है। कुछ 20–30 real examples पर दोनों models को चलाकर देखें।</li>
+<li><strong>लागत जोड़ें:</strong> Input और output tokens की कीमत मिलाकर अपने use case की monthly cost निकालें, फिर अपने server पर चलाने से तुलना करें।</li>
+</ol>
+
+<p>Models को अपने काम के हिसाब से जाँचने का तरीका हमारी <a href="/posts/ai-model-evaluation-hindi.html">AI model evaluation वाली गाइड</a> में है। अगर आप coding agents बनाना चाहते हैं, तो <a href="/posts/ai-coding-agents-hindi.html">AI coding agents की हिंदी गाइड</a> और <a href="/posts/freebuff-free-ai-coding-agent.html">Freebuff free AI coding agent</a> वाला पोस्ट भी पढ़ें।</p>
+
+<h2>भारतीय developers और startups के लिए क्या मतलब है?</h2>
+
+<h3>1. कम कीमत पर frontier जैसा model</h3>
+
+<p>भारत के ज़्यादातर startups के लिए सबसे बड़ी रुकावट cost होती है। Nano जैसा model, जो एक GPU पर चल सकता है और API पर $0.105 प्रति million input tokens पर मिलता है, छोटी कंपनियों के लिए AI product बनाना आसान बनाता है।</p>
+
+<h3>2. Data अपने पास रखने का option</h3>
+
+<p>Healthcare, finance और legal जैसे क्षेत्रों में data बाहर भेजना मुश्किल होता है। Open weights का मतलब है कि कंपनियाँ model अपने server या अपने cloud पर चला सकती हैं। यह भारत के data protection rules के हिसाब से भी एक अच्छा option है।</p>
+
+<h3>3. मुकाबला और भी तेज़ होगा</h3>
+
+<p>DeepSeek, Qwen और GLM जैसे Chinese open models ने पिछले साल कीमतें गिराई हैं। Mistral का कहना है कि Flash उन्हीं के बराबर है, पर छोटे size पर। इससे भारतीय developers को ज़्यादा choices मिलेंगी और कीमतें और कम हो सकती हैं।</p>
+
+<h2>मेरी राय: छोटा model, बड़ी सोच</h2>
+
+<p>इस launch की सबसे दिलचस्प बात मुझे यह लगी कि Mistral ने “सबसे बड़ा model” बनाने की होड़ में शामिल होने के बजाय “काम के हिसाब से सबसे कुशल model” बनाने पर ज़ोर दिया। तीन साल पहले Mistral 7B ने दिखाया था कि छोटा model भी बड़ा काम कर सकता है; Nano को कंपनी उसी की अगली कड़ी बताती है।</p>
+
+<p>मेरे हिसाब से असली परीक्षा अब benchmarks की नहीं, बल्कि यह है कि क्या developers इन models को अपने असली काम में भरोसे से लगा पाते हैं। Benchmarks अच्छे हैं, पर जब कोई startup अपना पूरा product Nano या Flash पर चलाएगा, तब पता चलेगा कि दावे कितने पक्के हैं। मैं तो यही कहूँगा — अगर आप AI product बना रहे हैं, तो इन्हें एक बार अपने data पर ज़रूर test कीजिए।</p>
+
+<h2>अक्सर पूछे जाने वाले सवाल</h2>
+
+<h3>क्या Mistral 5 Nano और Flash मुफ़्त हैं?</h3>
+<p>Weights मुफ़्त download किए जा सकते हैं और modified MIT license के तहत ज़्यादातर लोगों के लिए commercial use भी मुफ़्त है। सिर्फ़ model hosting करने वाली कंपनियों और बहुत बड़ी कंपनियों को Mistral से अलग license लेना होगा। API इस्तेमाल करने पर tokens की कीमत लगती है।</p>
+
+<h3>क्या Nano सच में एक GPU पर चलता है?</h3>
+<p>Mistral का दावा है कि Nano एक ही Nvidia Hopper GPU पर चल सकता है, क्योंकि इसमें 95B parameters में से हर बार सिर्फ़ लगभग 7B active होते हैं।</p>
+
+<h3>Flash और Nano में कौन सा चुनें?</h3>
+<p>बहुत सारे छोटे, high-volume queries और कम लागत के लिए Nano। लंबे coding tasks, गहरे reasoning और जटिल knowledge work के लिए Flash।</p>
+
+<h3>क्या ये models images भी समझते हैं?</h3>
+<p>हाँ, Mistral ने दोनों को multimodal बताया है — यानी ये text के साथ images भी ले सकते हैं।</p>
+
+<h3>क्या ये models भारत में उपलब्ध हैं?</h3>
+<p>हाँ, Mistral platform, OpenRouter और Hugging Face पर ये दुनिया भर में उपलब्ध हैं, इसलिए भारतीय developers इन्हें सीधे इस्तेमाल कर सकते हैं।</p>
+
+<p><strong>स्रोत:</strong> <a href="https://mistral.ai/news/mistral-5/" target="_blank" rel="noopener nofollow">Mistral — Mistral 5. Nano and Flash</a> (17 दिसंबर 2026: specs, pricing, license, benchmarks और Nvidia partnership) और <a href="https://docs.mistral.ai/models/mistral-5-nano" target="_blank" rel="noopener nofollow">Mistral docs — Mistral 5 Nano</a> (1M context window, preview status और features)।</p>
+
+<p><em>यह पोस्ट 18 दिसंबर 2026 तक की official जानकारी पर आधारित है। दोनों models अभी preview में हैं, इसलिए benchmarks, कीमतें और license की शर्तें बदल सकती हैं — इस्तेमाल से पहले official page ज़रूर देखें।</em></p>

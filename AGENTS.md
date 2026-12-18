@@ -38,6 +38,13 @@ sentence structure with common English tech words, same as existing posts).
    - Body text colour `#dbe6f5` on dark panels, links cyan `#00e5ff`.
    - Short paragraphs (2–4 lines), so justified text has no big gaps.
 7. **Images:**
+   - **Real images first (naya rule, har post par lagu):** har blog me 99% images **real**
+     hone chahiye — asli photos (Unsplash/Pexels/Wikimedia Commons), official logos/product
+     images, ya site ke apne branded graphics. AI-generated image sirf tab use karo jab real
+     image na mile (ya copyrighted/paywalled ho); us case me caption me saaf likho ki image
+     AI-generated hai.
+   - Real image ka licence check karo (CC0/PD/CC BY) aur caption me credit do —
+     photographer/source, licence aur “via Wikimedia Commons”.
    - One featured/hero image at the top, plus 2–4 in-body images for a 2000-word post.
    - Use free-licence sources (Unsplash/Pexels/Wikimedia) or the site's own branded graphics;
      never copy copyrighted screenshots or other sites' images.

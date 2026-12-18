@@ -1,0 +1,11 @@
+{
+  "slug": "anthropic-claude-conjectures-biology-grants",
+  "title": "Claude Conjectures: Anthropic's AI Biology Catalog and Grants",
+  "description": "Anthropic's Claude Conjectures catalog shares 270 AI-found biology ideas and up to $100 million in grants for labs. See what was found and how to apply.",
+  "published": "2026-12-18T09:00:00+05:30",
+  "labels": ["Anthropic", "AI", "Biology", "Tech News"],
+  "hero": "img/posts/claude-conjectures-biology-hero.jpg",
+  "hero_width": 1200,
+  "hero_height": 675,
+  "hero_caption": "Anthropic announced an open catalog of biology discoveries found by Claude agents and up to $100 million in grants for labs. (Photo: Diane A. Reid / U.S. National Cancer Institute, public domain, via Wikimedia Commons)"
+}

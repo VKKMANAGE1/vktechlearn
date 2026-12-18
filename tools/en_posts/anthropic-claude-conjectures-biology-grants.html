@@ -1,0 +1,192 @@
+<p>Anthropic Claude Conjectures is the announcement that shook both biology and AI on December 17, 2026. On its official blog, Anthropic said its molecular biology team worked with teams of Claude agents to search public genomics data and produced tens of thousands of candidate discoveries. The strongest few hundred ideas are now in an open catalog called <strong>Claude Conjectures</strong>. Along with it, Anthropic announced <strong>up to $100 million in grants</strong> for academic and nonprofit labs so scientists can test these ideas in their own experiments.</p>
+
+<p>The story matters because, until now, most people saw AI as a tool for chat, coding and making images. Here, Claude has pointed at clues for new science — patterns in DNA that scientists usually miss. Anthropic itself says some of these conjectures will turn out to be wrong, so the real verdict will come from lab experiments.</p>
+
+<p>In this post I have read Anthropic's official announcement and its technical paper so I can explain in plain words what Claude Conjectures is, how Claude made these finds, what the catalog contains, how the grants work, and what it means for students and researchers in India.</p>
+
+<blockquote>
+<p><strong>Quick answer:</strong> Anthropic has released Claude Conjectures, an open catalog of a few hundred possible biology discoveries that Claude agents found in public DNA and protein data. Anthropic's own lab found early evidence for four of them. Scientists at academic and nonprofit labs can apply for a grant to test any conjecture — $120,000 in cash plus $100,000 in Claude credits per project, under a program of up to $100 million.</p>
+</blockquote>
+
+<h2>What is Claude Conjectures? At a glance</h2>
+
+<p>Start with the table below. It keeps the whole announcement in one place so the rest of the post is easier to follow.</p>
+
+<table>
+<thead>
+<tr><th>Point</th><th>What happened</th></tr>
+</thead>
+<tbody>
+<tr><td>What was released</td><td>Claude Conjectures — an open catalog of possible biology discoveries that any researcher can read online.</td></tr>
+<tr><td>Who made it</td><td>Anthropic's molecular biology team, working with teams of Claude agents on public genomics data.</td></tr>
+<tr><td>How many ideas</td><td>Agents logged thousands of candidate discoveries; the technical paper mentions 270 conjectures, and a few hundred are in the catalog.</td></tr>
+<tr><td>Lab tests</td><td>Anthropic's lab tested four conjectures and found early evidence — FRIDGE enzymes, the ebg enzyme, a coral DNA cutter and animal inteins.</td></tr>
+<tr><td>Grants</td><td>A program of up to $100 million; each accepted project gets $120,000 in cash and $100,000 in Claude credits.</td></tr>
+<tr><td>Who can apply</td><td>Researchers at academic or nonprofit institutions with institutional approval and access to Claude Enterprise or Team plans.</td></tr>
+<tr><td>When</td><td>Applications opened on December 17, 2026, with no fixed deadline; review starts in the first week of January.</td></tr>
+</tbody>
+</table>
+
+<p>Note that Anthropic calls these <strong>conjectures</strong>, not discoveries. In the company's words, a conjecture is a statement supported by strong evidence but not yet confirmed by experiment. It is more developed than a hypothesis, because human scientists at Anthropic have reviewed and refined each one.</p>
+
+<h2>How did Anthropic get Claude to make these finds?</h2>
+
+<p>Anthropic says its molecular biology team worked with teams of Claude agents over the past two months. The agents ran across public data on genomes and protein structures. Most of the time they got only high-level guidance: look for "anything that looks novel, unusual, or unprecedented that would, if true, change our understanding of biology or provide us with a lead for a new tool."</p>
+
+<h3>Genome gazing: finding patterns in raw DNA</h3>
+
+<p>The most interesting method is what Anthropic calls "genome gazing." Claude is given up to <strong>64,000 letters of raw DNA</strong> from public databases and asked to spot noteworthy patterns without any specialist software. Anthropic says recent models can often tell the structure, and sometimes the function, of the proteins that the DNA encodes from the sequence alone.</p>
+
+<p>The company compares this to recognising constellations in the stars — Claude looks for meaningful patterns in a huge amount of raw DNA, the way a person sees a shape among many stars.</p>
+
+<figure>
+<img src="../../img/posts/claude-conjectures-dna.jpg" alt="Claude Conjectures — a DNA double helix rendering, showing the raw genetic data where Claude agents looked for new patterns" width="1200" height="675" loading="lazy" decoding="async">
+<figcaption>In genome gazing, Claude gets raw DNA and looks for patterns that normal analysis misses. (Image: PantheraLeo1359531, CC0, via Wikimedia Commons)</figcaption>
+</figure>
+
+<h3>Teams of agents and human checks</h3>
+
+<p>Anthropic says the agents organised themselves — some coordinated the work while others were brought in for specialist jobs. When an agent found an interesting lead, other agents critiqued it, judged its novelty and evidence, read the published literature to cite it, and tried to reproduce the analysis. If a lead passed, it was posted to a forum that Anthropic's scientists monitor. The scientists then asked questions, suggested more analyses and challenged the reasoning.</p>
+
+<p>That back-and-forth turns a lead into a conjecture — an idea that at least one scientist on the team believes is well supported and worth testing. Anthropic also said many searches are still running, so this catalog is not the final word.</p>
+
+<h3>mgdb and VIA-align: two new open tools</h3>
+
+<p>Anthropic also made two tools public to support this work. The first is <strong>mgdb</strong>, the team's database of protein and DNA data, which lets agents look up billions of proteins and the DNA around them. It is now available as a connector for Claude. The second is <strong>VIA-align</strong>, an open-source algorithm Claude developed with Anthropic's team. It compares protein shapes to find distant relatives even when their sequences are different.</p>
+
+<h2>What is in the catalog? The biggest finds</h2>
+
+<p>Anthropic says the catalog covers the whole tree of life — bacteria, archaea, viruses, fungi, plants and animals. Here are some examples that show how big the claims are.</p>
+
+<h3>1. A new pattern in the genetic code</h3>
+
+<p>Biology's basic rule is that DNA is written in four letters and cells read it three letters at a time. Each group of three makes one amino acid or acts as start and stop punctuation. Claude found signs of viruses that use new DNA letters, bacteria that use an unfamiliar amino acid, and genetic codes that are read <strong>four, eight or even sixteen letters at a time</strong>. If true, this would change one of biology's most basic rules.</p>
+
+<h3>2. An overlooked gene active in the human brain</h3>
+
+<p>The catalog includes a gene that is active in the human brain but was overlooked until now. Anthropic calls it a rare find in recent years. Another conjecture suggests a form of RNA splicing in human cells that might contribute to some postviral autoimmune diseases — conditions where the immune system attacks the body after a viral infection.</p>
+
+<h3>3. Why sharks have such a keen sense of smell</h3>
+
+<p>Sharks are famous for their sense of smell, yet only a few dozen smell-receptor genes were known. Claude found an overlooked group of genes — often hundreds or thousands of copies in a single shark species — that is active in a shark's nose. Anthropic says this could be a new family of olfactory receptors that answers the long-standing question of why sharks smell so well.</p>
+
+<h3>4. Nature's own gene editors</h3>
+
+<p>The catalog has a whole section called "Nature's gene editors" with about 60 conjectures about naturally occurring gene-editing methods. Some bacteria appear to edit their own DNA in a way similar to base editing — a human-made method now in clinical trials. One bacterium found in the mouse gut may rewrite part of a gene using a library of 137 stored templates.</p>
+
+<p>There are many more: hummingbirds that may lack killer T cells, bread molds that pass down the shattered genome of a giant virus, unusual antibodies in hippos, and marine microbes that build mRNAs from hundreds of small overlapping templates. Anthropic is clear that some of these may already be known and some may prove false.</p>
+
+<h2>Which four conjectures were tested in the lab?</h2>
+
+<p>Anthropic ran early experiments on four conjectures in its own lab and described the results in its technical paper. The company calls this "preliminary evidence" — it is not yet proven that these work in living organisms.</p>
+
+<h3>FRIDGE: RNA-guided DNA-cutting enzymes</h3>
+
+<p>This is the most talked-about result. Anthropic named a new family of RNA-guided enzymes <strong>FRIDGE</strong>. According to the company, 24 enzymes were tested and 4 cut both DNA strands at the predicted sites. This could open a new path in the world of gene-editing tools like CRISPR.</p>
+
+<h3>The ebg enzyme: a 50-year puzzle</h3>
+
+<p>An E. coli enzyme called ebg has puzzled scientists for 50 years. Anthropic says two ebg proteins together broke down a sugar-lysine compound faster than the well-known LacZ enzyme. If correct, this could be the answer to an old puzzle.</p>
+
+<h3>A coral DNA cutter</h3>
+
+<p>The second result comes from corals. Anthropic says 12 enzymes from coral species were tested and 3 destroyed phage DNA. In other words, ocean life may hold DNA-cutting tools we know little about.</p>
+
+<h3>Self-splicing proteins in animals</h3>
+
+<p>The fourth result is about proteins that cut and join themselves, called inteins. Until now they were thought to exist only outside animals. Anthropic says all five that were tested spliced themselves.</p>
+
+<figure>
+<img src="../../img/posts/claude-conjectures-lab.jpg" alt="Claude Conjectures — scientists working in a biology lab, where AI-found ideas will be tested with real experiments" width="1000" height="667" loading="lazy" decoding="async">
+<figcaption>Anthropic says real lab experiments are needed to prove or disprove the conjectures — and that is the work the grant-funded labs will do. (Photo: Esculab, CC0, via Wikimedia Commons)</figcaption>
+</figure>
+
+<h2>The $100 million grants: who can apply and how</h2>
+
+<p>Anthropic says ideas are plentiful, but testing them needs scientists with deep expertise in the topic. So the company started a grant program with <strong>up to $100 million</strong> in funding.</p>
+
+<h3>How much money and what you get</h3>
+
+<ul>
+<li><strong>$120,000 in cash</strong> — the initial award for each accepted project, including up to $20,000 for indirect costs.</li>
+<li><strong>$100,000 in Claude credits</strong> — through the AI for Science program, so the lab can use Claude.</li>
+<li><strong>A chance at more funding</strong> — grantees who share their progress publicly within six months (as a paper, preprint or public dataset) can apply for additional funding.</li>
+<li><strong>One grant per conjecture</strong> — labs can apply for more than one award, but Anthropic may limit the number of applications per researcher or organisation.</li>
+</ul>
+
+<h3>Eligibility: who can apply</h3>
+
+<p>Applicants must be affiliated with an academic or nonprofit institution and must have its approval to apply. They also need access to Claude through Claude Enterprise or a Team plan, including the Claude Team plan for scientists. Researchers who already work on a closely related idea, or who have related unpublished data, are encouraged to apply too.</p>
+
+<h3>Steps to apply</h3>
+
+<ol>
+<li><strong>Open the catalog:</strong> go to conjectures.claude.com and pick a conjecture that matches your expertise. Each one lists its claim, the evidence and ideas for further research.</li>
+<li><strong>Fill the form:</strong> use the grant application form next to each conjecture and add your institution's approval.</li>
+<li><strong>Explain your plan:</strong> describe how you will design the experiment, what resources you need and how you will check the result.</li>
+<li><strong>Wait for review:</strong> Anthropic will start reviewing applications in the first week of January and aims to respond quickly. There is no fixed deadline.</li>
+</ol>
+
+<p>One important point: labs design and run their own experiments, and <strong>all results belong to them</strong>. Anthropic says it has no say over what they publish; it only asks grantees to share results publicly within six months, including null results — experiments that did not work.</p>
+
+<figure>
+<img src="../../img/posts/claude-conjectures-logos.jpg" alt="Claude Conjectures — the official Anthropic and Claude logos; Anthropic's biology team created the catalog and grant program" width="1000" height="500" loading="lazy" decoding="async">
+<figcaption>Anthropic's molecular biology team built the catalog with Claude agents and announced the grants. (Logos: Anthropic, public domain text logos, via Wikimedia Commons)</figcaption>
+</figure>
+
+<h2>What scientists and experts are saying</h2>
+
+<p>Anthropic asked several outside scientists for feedback and published their reactions on its blog. Michael Fischbach of Stanford University said people will look back on this as a moment when something important changed — the common doubt that "AI can't generate new ideas" is challenged by these conjectures.</p>
+
+<p>Stephen Fried of Johns Hopkins University wrote that some observations made him do a double-take — "that would be really cool if it were true; let's test it out." Rosa Fernández of the Institute of Evolutionary Biology (IBE) in Spain said science often moves forward when someone notices an unusual pattern, and Claude could become a new partner in that creative work. Keerthi Gottipati of Indiana University Bloomington called it a good chance to test AI-generated hypotheses with biochemical and structural experiments.</p>
+
+<p>Anthropic also said institutions such as Johns Hopkins, IBE, Indiana University and the University of Chicago are exploring these conjectures in the early phase. The company has reopened its guest investigators program too, where researchers spend 8 to 12 weeks working with Anthropic's scientists and Claude on their own project.</p>
+
+<h2>What it means for students and researchers in India</h2>
+
+<p>India has thousands of students and researchers in biology, biotechnology and bioinformatics. For them, the direct message is that AI is no longer just a tool for writing assignments — it can be a starting point for research.</p>
+
+<h3>1. New tools for bioinformatics</h3>
+
+<p>Tools like the mgdb connector and VIA-align are public. Students who work with protein structures and genomes can learn them and use them in college projects. This is the kind of skill that BLAST or AlphaFold once were.</p>
+
+<h3>2. A route to apply for grants</h3>
+
+<p>Grant applicants must be at an academic or nonprofit institution, and the blog does not list any country restriction — so labs at Indian universities and research institutes can check eligibility and apply. Read the grant terms carefully, because the final rules live there.</p>
+
+<h3>3. The right mindset about AI</h3>
+
+<p>One thing to remember: what Claude says is not the final truth. That is both the strength and the limit of AI. It can find patterns in a lot of data, but it can also see patterns that are not there. Students who want to do science with AI should first understand how AI answers can be wrong. Our guide on <a href="/posts/en/llm-hallucination-hindi.html">LLM hallucinations</a> explains why models make things up, and our <a href="/posts/en/ai-ethics-bias-hindi.html">AI ethics and bias guide</a> covers how to spot mistakes and bias.</p>
+
+<h3>4. Build data skills</h3>
+
+<p>Work like genome gazing rests on data analysis. If you are a biology student moving toward AI, learning Python, statistics and data handling will help a lot. Our <a href="/posts/en/ai-model-evaluation-hindi.html">AI model evaluation guide</a> is a good next step to learn how to test whether a model's output is actually useful.</p>
+
+<h2>My view: AI gives ideas, the lab decides the truth</h2>
+
+<p>What I liked most about this news is that Anthropic did not oversell its claims. The company itself wrote that some conjectures will prove false and some may already be known. That honesty is the real language of science.</p>
+
+<p>The whole model — AI gives ideas, humans test them, the results belong to the lab — feels balanced to me. AI is not the hero here; it is an assistant. Scientists who once waited years for one or two good ideas now have hundreds of leads. But a lead is not a discovery, and that gap is closed only by experiments.</p>
+
+<p>I think we will see more catalogs like this in chemistry, materials and medicine. For students learning both AI and biology right now, this is an exciting time to be in the field.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Are the Claude Conjectures findings proven?</h3>
+<p>No. They are conjectures — strong possibilities that have not been confirmed by experiment. Only four have early evidence from Anthropic's own lab, and that work is not yet peer reviewed.</p>
+
+<h3>Can any researcher apply for a grant?</h3>
+<p>Researchers at academic or nonprofit institutions with institutional approval and access to Claude Enterprise or a Team plan. Each conjecture has a form on the catalog website.</p>
+
+<h3>How much money does a grant give?</h3>
+<p>Each accepted project gets $120,000 in cash (including up to $20,000 for indirect costs) and $100,000 in Claude credits. Grantees who share results publicly within six months can apply for extra funding.</p>
+
+<h3>Does Anthropic control what gets published?</h3>
+<p>No. Anthropic says labs run their own experiments and own the results. The company only asks grantees to share results publicly within six months, including failed experiments.</p>
+
+<h3>Is the catalog open to labs in India?</h3>
+<p>The catalog is open online to any researcher, and the grant eligibility does not list a country restriction. Indian universities and nonprofit research labs can read the terms and apply.</p>
+
+<p><strong>Sources:</strong> <a href="https://www.anthropic.com/conjectures" target="_blank" rel="noopener nofollow">Anthropic — Claude Conjectures</a> (December 17, 2026: catalog, $100M grants, four lab tests and how to apply) and <a href="https://www.anthropic.com/document/scaling-agentic-discovery-reveals-anomalous-biological-phenomena" target="_blank" rel="noopener nofollow">Anthropic technical paper — Scaling agentic discovery</a> (genome gazing, the agents' funnel and technical details of the conjectures).</p>
+
+<p><em>This post is based on official information available up to December 18, 2026. The conjectures are unconfirmed and grant terms may change, so read the grant terms on the catalog website before you apply.</em></p>

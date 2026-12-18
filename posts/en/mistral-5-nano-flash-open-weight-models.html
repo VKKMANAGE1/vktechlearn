@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mistral 5 Nano and Flash: Open-Weight Models Built With Nvidia — VK Tech Learn</title>
+<meta name="description" content="Mistral 5 Nano and Flash are open-weight AI models built with Nvidia, with 1M context, low prices and a modified MIT license. Specs, benchmarks and how to use.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Mistral 5 Nano and Flash: Open-Weight Models Built With Nvidia">
+<meta property="og:description" content="Mistral 5 Nano and Flash are open-weight AI models built with Nvidia, with 1M context, low prices and a modified MIT license. Specs, benchmarks and how to use.">
+<meta property="og:url" content="https://vktechlearn.site/posts/en/mistral-5-nano-flash-open-weight-models.html">
+<meta property="og:locale" content="en_IN">
+<link rel="canonical" href="https://vktechlearn.site/posts/en/mistral-5-nano-flash-open-weight-models.html">
+<link rel="alternate" hreflang="hi" href="https://vktechlearn.site/posts/mistral-5-nano-flash-open-weight-models.html">
+<meta property="og:locale:alternate" content="hi_IN">
+<!--seo:start-->
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#05070d">
+<meta name="keywords" content="Mistral, AI, Open Source, Tech News">
+<meta property="og:site_name" content="VK Tech Learn">
+<meta property="og:locale" content="hi_IN">
+<meta property="og:image" content="https://vktechlearn.site/img/posts/mistral-5-nano-flash-hero.jpg">
+<meta property="og:image:alt" content="Mistral 5 Nano and Flash: Open-Weight Models Built With Nvidia">
+<meta property="article:published_time" content="2026-12-18T11:30:00+05:30">
+<meta property="article:modified_time" content="2026-12-18T11:30:00+05:30">
+<meta property="article:author" content="Vïnâý Kúshwâhå">
+<meta property="article:section" content="Mistral">
+<meta property="article:tag" content="Mistral">
+<meta property="article:tag" content="AI">
+<meta property="article:tag" content="Open Source">
+<meta property="article:tag" content="Tech News">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mistral 5 Nano and Flash: Open-Weight Models Built With Nvidia">
+<meta name="twitter:description" content="Mistral 5 Nano and Flash are open-weight AI models built with Nvidia, with 1M context, low prices and a modified MIT license. Specs, benchmarks and how to…">
+<meta name="twitter:image" content="https://vktechlearn.site/img/posts/mistral-5-nano-flash-hero.jpg">
+<meta name="twitter:image:alt" content="Mistral 5 Nano and Flash: Open-Weight Models Built With Nvidia">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Mistral 5 Nano and Flash: Open-Weight Models Built With Nvidia","description":"Mistral 5 Nano and Flash are open-weight AI models built with Nvidia, with 1M context, low prices and a modified MIT license. Specs, benchmarks and how to…","inLanguage":"hi","mainEntityOfPage":{"@type":"WebPage","@id":"https://vktechlearn.site/posts/en/mistral-5-nano-flash-open-weight-models.html"},"author":{"@type":"Person","name":"Vïnâý Kúshwâhå","url":"https://vktechlearn.site/profile.html"},"publisher":{"@type":"Organization","name":"VK Tech Learn","url":"https://vktechlearn.site/","logo":{"@type":"ImageObject","url":"https://vktechlearn.site/img/posts/publisher-logo.png"}},"url":"https://vktechlearn.site/posts/en/mistral-5-nano-flash-open-weight-models.html","image":[{"@type":"ImageObject","url":"https://vktechlearn.site/img/posts/mistral-5-nano-flash-hero.jpg"}],"thumbnailUrl":"https://vktechlearn.site/img/posts/mistral-5-nano-flash-hero.jpg","datePublished":"2026-12-18T11:30:00+05:30","dateModified":"2026-12-18T11:30:00+05:30","articleSection":"Mistral","keywords":"Mistral, AI, Open Source, Tech News"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://vktechlearn.site/"},{"@type":"ListItem","position":2,"name":"Mistral 5 Nano and Flash: Open-Weight Models Built With Nvidia","item":"https://vktechlearn.site/posts/en/mistral-5-nano-flash-open-weight-models.html"}]}]}</script>
+<!--seo:end-->
+<link rel="icon" type="image/png" href="../../img/favicon.png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Mukta:wght@400;500;600;700&family=Sora:wght@600;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../post.min.css?v=2">
+<link rel="stylesheet" href="../../theme.css">
+<script src="../../theme.js"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6586397768938605"
+     crossorigin="anonymous"></script>
+<!-- Google Analytics 4: page views per post and per tool -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZH3J4L1TH4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ZH3J4L1TH4');
+</script>
+</head>
+<body>
+<header class="post-head">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><img class="brand-mark" src="../../img/logo.png" alt="" width="116" height="40" aria-hidden="true" decoding="async" /><span class="brand-name brand-glitch" data-text="VK TECH LEARN">VK <span>TECH</span> LEARN</span></a>
+    <div class="post-actions">
+      <a class="lang-switch" href="../mistral-5-nano-flash-open-weight-models.html" hreflang="hi" lang="hi">हिंदी में पढ़ें</a>
+      <a class="back" href="../../index.html#latest">&larr; All posts</a>
+    </div>
+  </div>
+</header>
+<main class="post">
+  <div class="wrap">
+    <div class="meta">
+      <span class="tag">Mistral</span><span class="tag">AI</span>
+      <time datetime="2026-12-18T11:30:00+05:30">18 December 2026</time>
+      <span class="author" style="color: var(--muted); font-size: .78rem;">by <a href="/profile.html">Vïnâý Kúshwâhå</a></span>
+    </div>
+    <h1 class="post-title">Mistral 5 Nano and Flash: Open-Weight Models Built With Nvidia</h1>
+        <figure class="post-hero">
+      <img src="../../img/posts/mistral-5-nano-flash-hero.jpg" alt="Mistral 5 Nano and Flash: Open-Weight Models Built With Nvidia" width="1200" height="675" loading="eager" decoding="async" fetchpriority="high">
+      <figcaption>Mistral AI launched the Mistral 5 Nano and Flash open-weight models with Nvidia — small models can run on an in-house Nvidia GPU server. (Image: Wikideas1, CC0, via Wikimedia Commons)</figcaption>
+    </figure>
+    <div class="share-bar" role="group" aria-label="Share this post">
+      <span class="share-label">Share this post</span>
+      <a class="share-btn share-wa" href="https://wa.me/?text=Mistral%205%20Nano%20and%20Flash%3A%20Open-Weight%20Models%20Built%20With%20Nvidia%20https%3A%2F%2Fvktechlearn.site%2Fposts%2Fen%2Fmistral-5-nano-flash-open-weight-models.html" target="_blank" rel="noopener nofollow" aria-label="WhatsApp Share this post" title="WhatsApp Share this post"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path></svg></a>
+      <a class="share-btn share-fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fvktechlearn.site%2Fposts%2Fen%2Fmistral-5-nano-flash-open-weight-models.html" target="_blank" rel="noopener nofollow" aria-label="Facebook Share this post" title="Facebook Share this post"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"></path></svg></a>
+      <a class="share-btn share-x" href="https://x.com/intent/post?text=Mistral%205%20Nano%20and%20Flash%3A%20Open-Weight%20Models%20Built%20With%20Nvidia&amp;url=https%3A%2F%2Fvktechlearn.site%2Fposts%2Fen%2Fmistral-5-nano-flash-open-weight-models.html" target="_blank" rel="noopener nofollow" aria-label="X (Twitter) Share this post" title="X (Twitter) Share this post"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"></path></svg></a>
+      <a class="share-btn share-tg" href="https://t.me/share/url?url=https%3A%2F%2Fvktechlearn.site%2Fposts%2Fen%2Fmistral-5-nano-flash-open-weight-models.html&amp;text=Mistral%205%20Nano%20and%20Flash%3A%20Open-Weight%20Models%20Built%20With%20Nvidia" target="_blank" rel="noopener nofollow" aria-label="Telegram Share this post" title="Telegram Share this post"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"></path></svg></a>
+      <a class="share-btn share-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fvktechlearn.site%2Fposts%2Fen%2Fmistral-5-nano-flash-open-weight-models.html" target="_blank" rel="noopener nofollow" aria-label="LinkedIn Share this post" title="LinkedIn Share this post"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"></path></svg></a>
+      <button class="share-btn share-copy" type="button" data-url="https://vktechlearn.site/posts/en/mistral-5-nano-flash-open-weight-models.html" data-copied="Copied!" aria-label="Copy link" title="Copy link"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg></button>
+    </div>
+    <script>
+(function () {
+  if (window.vkShareReady) return;
+  window.vkShareReady = true;
+  function fallbackCopy(url, done) {
+    var ta = document.createElement("textarea");
+    ta.value = url;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); done(); } catch (err) {}
+    document.body.removeChild(ta);
+  }
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest ? e.target.closest(".share-copy") : null;
+    if (!btn) return;
+    var url = btn.getAttribute("data-url") || location.href;
+    var original = btn.getAttribute("aria-label") || "Copy link";
+    var done = function () {
+      btn.classList.add("copied");
+      btn.setAttribute("aria-label", btn.getAttribute("data-copied") || "Copied");
+      setTimeout(function () {
+        btn.classList.remove("copied");
+        btn.setAttribute("aria-label", original);
+      }, 1800);
+    };
+    e.preventDefault();
+    if (navigator.share) {
+      navigator.share({ title: document.title, url: url }).then(done, function () {});
+      return;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done, function () { fallbackCopy(url, done); });
+    } else {
+      fallbackCopy(url, done);
+    }
+  });
+})();
+</script>
+    <article class="post-body">
+      <p>Mistral 5 Nano and Flash are the two new open-weight models that the French AI company Mistral launched in preview on December 17, 2026. Both were built with Nvidia, and Mistral calls them the <strong>"NemoChonks."</strong> The big claim is that these models match far larger frontier models while costing much less to run.</p>
+      <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
+
+      <p>Mistral 5 Nano has 95 billion parameters, of which only about 7 billion are active on each request — so it can run on a single Nvidia Hopper GPU. Mistral 5 Flash is larger at 422 billion parameters (24 billion active) and scores 40.4 on the Artificial Analysis Intelligence Index. The weights are on Hugging Face and the API prices are low.</p>
+
+      <p>In this post I have read Mistral's official announcement and its documentation so I can explain in plain words what these models are, their specs, where they stand on benchmarks, what the license allows, and how you can try them today.</p>
+
+      <blockquote>
+      <p><strong>Quick answer:</strong> Mistral 5 Nano (95B total, 7B active) and Mistral 5 Flash (422B total, 24B active) are open-weight, multimodal models built with Nvidia. Both take up to 1 million tokens of context. On the API, Flash costs $0.21 input and $0.60 output per million tokens, and Nano costs $0.105 and $0.30. The weights are free to download under a modified MIT license, except for model hosters and very large companies.</p>
+      </blockquote>
+
+      <h2>What are Mistral 5 Nano and Flash? At a glance</h2>
+
+      <p>Start with the table below. It puts both models side by side.</p>
+
+      <table>
+      <thead>
+      <tr><th>Point</th><th>Mistral 5 Nano</th><th>Mistral 5 Flash</th></tr>
+      </thead>
+      <tbody>
+      <tr><td>Total parameters</td><td>95B</td><td>422B</td></tr>
+      <tr><td>Active parameters</td><td>About 7B</td><td>24B</td></tr>
+      <tr><td>Context window</td><td>1 million tokens</td><td>1 million tokens</td></tr>
+      <tr><td>Type</td><td>Open-weight, multimodal, reasoning</td><td>Open-weight, multimodal, reasoning</td></tr>
+      <tr><td>Input price</td><td>$0.105 per million tokens</td><td>$0.21 per million tokens</td></tr>
+      <tr><td>Output price</td><td>$0.30 per million tokens</td><td>$0.60 per million tokens</td></tr>
+      <tr><td>Hardware</td><td>Runs on one Nvidia Hopper GPU</td><td>Needs a larger GPU cluster</td></tr>
+      <tr><td>License</td><td>Mistral Ecosystem Open-Weight 5 (modified MIT)</td><td>Mistral Ecosystem Open-Weight 5 (modified MIT)</td></tr>
+      <tr><td>Status</td><td>Public preview</td><td>Public preview</td></tr>
+      </tbody>
+      </table>
+
+      <p>Mistral says Nano delivers "frontier-class intelligence" at about one tenth the size of the average frontier model. Flash is described as the best balance of frontier intelligence, speed, cost and trust for 90% of AI workloads. Both are previews, so they will keep improving.</p>
+
+      <h2>The Nvidia partnership: how the NemoChonks were built</h2>
+
+      <p>Mistral did not build these models alone. The company says the Mistral 5 family was created with Nvidia under the <strong>Nemotron Coalition</strong> and on Nvidia's DSX AI Factory Platform. The work was split clearly: pre-training was done jointly by Mistral and the Nemotron pre-training teams, and post-training was done by Mistral.</p>
+
+      <h3>What is the difference between pre-training and post-training?</h3>
+
+      <p>In simple words, pre-training teaches a model language, code and general knowledge from a huge amount of data — it is the longest and most expensive part. Post-training prepares the model for specific jobs, such as following instructions, reasoning, using tools and staying safe. Mistral used Nvidia's infrastructure and expertise for pre-training and kept post-training in its own hands.</p>
+
+      <h3>Why this matters for Nvidia</h3>
+
+      <p>Nvidia does not only sell GPUs; it also wants a strong place in the open-model world. When a model from a company like Mistral is built on Nvidia's hardware and platform, it shows that Nvidia's stack is ready for large open models. Mistral, in turn, gets a reliable hardware partner that helps it run models at lower cost.</p>
+
+      <figure>
+      <img src="../../img/posts/mistral-5-arthur-mensch.jpg" alt="Mistral 5 Nano and Flash — Mistral AI co-founder and CEO Arthur Mensch speaking at an event" width="1000" height="750" loading="lazy" decoding="async">
+      <figcaption>Mistral AI co-founder and CEO Arthur Mensch — the company built the Mistral 5 family with Nvidia. (Photo: Slush, CC BY 4.0, via Wikimedia Commons)</figcaption>
+      </figure>
+
+      <h2>What the specs mean: 95B, 422B and 1M context</h2>
+
+      <p>The numbers can be confusing, so let us break them down.</p>
+
+      <h3>What is Mixture-of-Experts (MoE)?</h3>
+
+      <p>Both models use a Mixture-of-Experts architecture. That means the model holds many "experts" inside, but only a few are active for each token. So even though Nano has 95B parameters, only about 7B are active at a time. The model keeps the knowledge of a large model while paying the bill of a small one.</p>
+
+      <p>That is why Nano can run on one Nvidia Hopper GPU. Companies that do not want to send their data outside can run Nano on their own servers. Flash is bigger, so it needs more GPUs — but it is still much smaller than the large models in its class.</p>
+
+      <h3>A 1 million token context window</h3>
+
+      <p>Both models accept up to 1 million tokens of input at once and can produce up to 256K tokens of output. In plain words, you can give the model a long PDF, a large codebase or many documents in one go and ask questions about them. Our guide on <a href="/posts/en/llm-tokens-context-window-hindi-guide.html">LLM tokens and context windows</a> explains how this works in detail.</p>
+
+      <figure>
+      <img src="../../img/posts/mistral-5-gpu-workstation.jpg" alt="Mistral 5 Nano and Flash — an Nvidia GPU workstation, the kind of hardware that can run small open-weight models on your own server" width="1000" height="563" loading="lazy" decoding="async">
+      <figcaption>Mistral says Nano runs on a single Nvidia Hopper GPU, so companies can keep their AI on their own infrastructure. (Image: Wikideas1, CC0, via Wikimedia Commons)</figcaption>
+      </figure>
+
+      <h2>Benchmarks: do they really match bigger models?</h2>
+
+      <p>Mistral shared many benchmark numbers on its blog. Note that most of these are the company's own evaluations, so treat them as one part of the picture.</p>
+
+      <h3>Artificial Analysis Intelligence Index</h3>
+
+      <p>Flash scored <strong>40.4</strong> on this index. Mistral says that matches the latest models from DeepSeek, GLM and Qwen at a much smaller size, and claims it beats every US-built open-weight model. Nano performs strongly for its size and, according to Mistral, beats the larger Mistral Large 4.</p>
+
+      <h3>Coding: 77% of tasks on the first try</h3>
+
+      <p>Mistral turned 200 merged pull requests from its monorepo into coding tasks and kept them out of training. The result: Devstral 2 solved 6%, Mistral Large 4 solved 60%, and Mistral 5 Flash solved <strong>77%</strong>. Mistral says Flash does this at less than half the size of Large 4, and Nano beats Large 4 while running over 15 times faster.</p>
+
+      <p>In another internal benchmark with 301 multi-turn tasks, where an agent had to recover from mistakes during a conversation, Mistral says Flash scored 45 percentage points higher than Large 4 and beat the latest DeepSeek and Kimi models.</p>
+      <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
+
+      <h3>Frontend, knowledge work and science</h3>
+
+      <ul>
+      <li><strong>Frontend design:</strong> on 100 tasks across 12 languages, Flash beat Kimi K3.1 Pro and Claude Haiku 5.5 and landed about 2 points behind DeepSeek-V4.1-Flash-1012. Nano nearly matches Claude Haiku 5.5 at a fraction of the price.</li>
+      <li><strong>Knowledge work:</strong> Mistral says Flash rivals Gemini 4 Neon on the AA-Briefcase evaluation and is close to Claude Fable 5.2 on GDP.pdf. On its spreadsheet benchmark, both models sit at the open-source frontier.</li>
+      <li><strong>Science:</strong> on the hard subset of CritPt v2 for physics, Flash is the best open model and scores above Claude Fable 5.1.</li>
+      <li><strong>Chip design:</strong> on Nvidia's CVDP benchmark, Flash beats DeepSeek V4.1 and is about 2 points behind Kimi K3.1.</li>
+      <li><strong>CAD:</strong> on Agentic CAD-QA, both Flash and Nano beat DeepSeek V4.1, Kimi K3.1 and Opus 5.5.</li>
+      </ul>
+
+      <h3>Cyber defense and safety</h3>
+
+      <p>Mistral highlighted cyber defense. On the defensive tasks of the Artificial Analysis Cyber Index, Nano ties for the highest score among open models with a model 28 times its size — one that needs a cluster of GPUs. Mistral also says both models refuse more malicious cyber requests than any open-weight model at the frontier, based on its internal tests and external benchmarks such as CyberSecEval 4, StrongREJECT and JailbreakBench.</p>
+
+      <h2>License: is commercial use free?</h2>
+
+      <p>Both models come under the <strong>Mistral Ecosystem Open-Weight 5 license</strong>, which Mistral calls a modified MIT license. In the company's words, they are free to use unless you are making a lot of money from them (model hosters or big companies). Testing and benchmarking are always allowed.</p>
+
+      <h3>Who needs a separate license?</h3>
+
+      <p>Mistral says companies that offer hosted model services to others (model hosters), or that have very large annual revenue (reports put the line at more than $1 billion), need a separate license from Mistral. Other developers, startups, researchers and companies can use the models for their work for free.</p>
+
+      <p>This is more generous than some earlier open licenses, but it is not "do anything you want." If you plan to use these models in a product, read the license terms yourself.</p>
+
+      <h3>Safety: Mistral's stand on cyber misuse</h3>
+
+      <p>An open-weight model that is good at cyber defense also carries a risk of misuse. Mistral said two things about this. First, its models refuse malicious cyber requests at a very high rate — the highest refusal rate among frontier open-weight models, according to the company. Second, for legitimate offensive security work such as red teaming and penetration testing, Mistral has a Cyber Program where only vetted partners get access after a KYC (Know Your Customer) process.</p>
+
+      <p>The company also said external red-teaming results will come in early January. So the safety claims are still waiting for independent checks.</p>
+
+      <figure>
+      <img src="../../img/posts/mistral-5-logo.jpg" alt="Mistral 5 Nano and Flash — the official Mistral AI logo; the new open-weight models entered preview on December 17, 2026" width="1000" height="563" loading="lazy" decoding="async">
+      <figcaption>Mistral AI released Mistral 5 Nano and Flash in public preview — weights on Hugging Face and the API on the Mistral platform. (Logo: Mistral AI, public domain text logo, via Wikimedia Commons)</figcaption>
+      </figure>
+
+      <h2>Pricing and availability: how to use them today</h2>
+
+      <p>Mistral says both models are available in preview from today. You can use them in three ways.</p>
+
+      <h3>1. Through the API</h3>
+
+      <p>On the Mistral platform, Flash costs $0.21 for input, $0.025 for cached input and $0.60 for output per million tokens. Nano costs $0.105 for input, $0.0125 for cached input and $0.30 for output per million tokens. Nano is exactly half the price of Flash. Both models are also on OpenRouter.</p>
+
+      <h3>2. By downloading the weights</h3>
+
+      <p>The weights of both models can be downloaded free from Hugging Face. Running them on your own server keeps your data inside and can lower costs over time — especially for Nano, which fits on one GPU.</p>
+
+      <h3>3. In Mistral Vibe</h3>
+
+      <p>Mistral said both previews are available to all paid users in Mistral Vibe. If you want to try the models without writing code, start there.</p>
+
+      <h3>Steps to get started</h3>
+
+      <ol>
+      <li><strong>Pick your job:</strong> if you have many small queries (like document analysis or summarisation), choose Nano. If you need long coding sessions or deeper reasoning, choose Flash.</li>
+      <li><strong>Get an API key:</strong> create an account on the Mistral platform or OpenRouter, get a key and make a small test call.</li>
+      <li><strong>Test on your own data:</strong> public benchmarks are useful, but the real answer comes from your tasks. Run both models on 20 to 30 real examples.</li>
+      <li><strong>Add up the cost:</strong> combine input and output token prices to estimate your monthly cost, then compare it with running the model on your own server.</li>
+      </ol>
+
+      <p>Our guide on <a href="/posts/en/ai-model-evaluation-hindi.html">AI model evaluation</a> shows how to test a model for your work. If you want to understand the architecture behind these models, read our explainer on <a href="/posts/en/transformer-attention-hindi.html">transformer attention</a>.</p>
+
+      <h2>What it means for Indian developers and startups</h2>
+
+      <h3>1. Frontier-like AI at a lower price</h3>
+
+      <p>For most Indian startups, cost is the biggest barrier. A model like Nano, which runs on one GPU and costs $0.105 per million input tokens on the API, makes it easier for small teams to build AI products.</p>
+
+      <h3>2. The option to keep data in-house</h3>
+
+      <p>In healthcare, finance and legal work, sending data outside is hard. Open weights mean companies can run the model on their own servers or cloud. That is also a good fit for India's data protection rules.</p>
+
+      <h3>3. More competition ahead</h3>
+
+      <p>Chinese open models like DeepSeek, Qwen and GLM pushed prices down last year. Mistral says Flash matches them at a smaller size. That gives Indian developers more choices, and prices may fall further.</p>
+
+      <h2>My view: small model, big thinking</h2>
+
+      <p>What I found most interesting about this launch is that Mistral did not join the race to build the biggest model. It focused on the most efficient model for the job. Three years ago Mistral 7B showed that a small model could do big work; Nano is its successor.</p>
+
+      <p>The real test now is not benchmarks but whether developers trust these models in real work. The numbers look good, but we will know how solid the claims are when startups run their whole product on Nano or Flash. My advice: if you are building an AI product, test these models on your own data once.</p>
+
+      <h2>Frequently asked questions</h2>
+
+      <h3>Are Mistral 5 Nano and Flash free?</h3>
+      <p>The weights are free to download, and commercial use is free for most people under the modified MIT license. Only model hosters and very large companies need a separate license from Mistral. Using the API costs money per token.</p>
+
+      <h3>Does Nano really run on one GPU?</h3>
+      <p>Mistral says Nano can run on a single Nvidia Hopper GPU, because only about 7B of its 95B parameters are active at a time.</p>
+
+      <h3>Should I choose Flash or Nano?</h3>
+      <p>Nano for many small, high-volume queries and low cost. Flash for long coding tasks, deeper reasoning and complex knowledge work.</p>
+
+      <h3>Do these models understand images?</h3>
+      <p>Yes. Mistral describes both as multimodal, which means they can take images along with text.</p>
+
+      <h3>Are these models available in India?</h3>
+      <p>Yes. They are available worldwide on the Mistral platform, OpenRouter and Hugging Face, so Indian developers can use them directly.</p>
+
+      <p><strong>Sources:</strong> <a href="https://mistral.ai/news/mistral-5/" target="_blank" rel="noopener nofollow">Mistral — Mistral 5. Nano and Flash</a> (December 17, 2026: specs, pricing, license, benchmarks and the Nvidia partnership) and <a href="https://docs.mistral.ai/models/mistral-5-nano" target="_blank" rel="noopener nofollow">Mistral docs — Mistral 5 Nano</a> (1M context window, preview status and features).</p>
+
+      <p><em>This post is based on official information available up to December 18, 2026. Both models are in preview, so benchmarks, prices and license terms may change — check the official pages before you use them.</em></p>
+      <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+    </article>
+    <div class="share-bar" role="group" aria-label="Found it useful? Send it to a friend">
+      <span class="share-label">Found it useful? Send it to a friend</span>
+      <a class="share-btn share-wa" href="https://wa.me/?text=Mistral%205%20Nano%20and%20Flash%3A%20Open-Weight%20Models%20Built%20With%20Nvidia%20https%3A%2F%2Fvktechlearn.site%2Fposts%2Fen%2Fmistral-5-nano-flash-open-weight-models.html" target="_blank" rel="noopener nofollow" aria-label="WhatsApp Found it useful? Send it to a friend" title="WhatsApp Found it useful? Send it to a friend"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path></svg></a>
+      <a class="share-btn share-fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fvktechlearn.site%2Fposts%2Fen%2Fmistral-5-nano-flash-open-weight-models.html" target="_blank" rel="noopener nofollow" aria-label="Facebook Found it useful? Send it to a friend" title="Facebook Found it useful? Send it to a friend"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"></path></svg></a>
+      <a class="share-btn share-x" href="https://x.com/intent/post?text=Mistral%205%20Nano%20and%20Flash%3A%20Open-Weight%20Models%20Built%20With%20Nvidia&amp;url=https%3A%2F%2Fvktechlearn.site%2Fposts%2Fen%2Fmistral-5-nano-flash-open-weight-models.html" target="_blank" rel="noopener nofollow" aria-label="X (Twitter) Found it useful? Send it to a friend" title="X (Twitter) Found it useful? Send it to a friend"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"></path></svg></a>
+      <a class="share-btn share-tg" href="https://t.me/share/url?url=https%3A%2F%2Fvktechlearn.site%2Fposts%2Fen%2Fmistral-5-nano-flash-open-weight-models.html&amp;text=Mistral%205%20Nano%20and%20Flash%3A%20Open-Weight%20Models%20Built%20With%20Nvidia" target="_blank" rel="noopener nofollow" aria-label="Telegram Found it useful? Send it to a friend" title="Telegram Found it useful? Send it to a friend"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"></path></svg></a>
+      <a class="share-btn share-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fvktechlearn.site%2Fposts%2Fen%2Fmistral-5-nano-flash-open-weight-models.html" target="_blank" rel="noopener nofollow" aria-label="LinkedIn Found it useful? Send it to a friend" title="LinkedIn Found it useful? Send it to a friend"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"></path></svg></a>
+      <button class="share-btn share-copy" type="button" data-url="https://vktechlearn.site/posts/en/mistral-5-nano-flash-open-weight-models.html" data-copied="Copied!" aria-label="Copy link" title="Copy link"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg></button>
+    </div>
+    <script>
+(function () {
+  if (window.vkShareReady) return;
+  window.vkShareReady = true;
+  function fallbackCopy(url, done) {
+    var ta = document.createElement("textarea");
+    ta.value = url;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); done(); } catch (err) {}
+    document.body.removeChild(ta);
+  }
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest ? e.target.closest(".share-copy") : null;
+    if (!btn) return;
+    var url = btn.getAttribute("data-url") || location.href;
+    var original = btn.getAttribute("aria-label") || "Copy link";
+    var done = function () {
+      btn.classList.add("copied");
+      btn.setAttribute("aria-label", btn.getAttribute("data-copied") || "Copied");
+      setTimeout(function () {
+        btn.classList.remove("copied");
+        btn.setAttribute("aria-label", original);
+      }, 1800);
+    };
+    e.preventDefault();
+    if (navigator.share) {
+      navigator.share({ title: document.title, url: url }).then(done, function () {});
+      return;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done, function () { fallbackCopy(url, done); });
+    } else {
+      fallbackCopy(url, done);
+    }
+  });
+})();
+</script>
+    <div class="post-foot">
+      <a href="../../index.html#latest">&larr; Back to all posts</a>
+    </div>
+  </div>
+</main>
+<footer class="site-foot">
+  <div class="wrap">&copy; 2026 VK Tech Learn &middot; All rights reserved &middot; <a href="../../index.html">vktechlearn</a></div>
+</footer>
+<script src="../../visits.js" defer></script>
+</body>
+</html>

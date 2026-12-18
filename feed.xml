@@ -5,8 +5,29 @@
     <link>https://vktechlearn.site/</link>
     <description>Tech News, Computer सीखें और Free Tools — आसान हिंदी में।</description>
     <language>hi</language>
-    <lastBuildDate>Thu, 17 Dec 2026 11:11:33 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 04:08:49 +0000</lastBuildDate>
     <atom:link href="https://vktechlearn.site/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Gemini Titanium: Google ka Cybersecurity AI aur 100+ Zero-Day</title>
+      <link>https://vktechlearn.site/posts/gemini-titanium-cybersecurity-ai-model.html</link>
+      <guid isPermaLink="true">https://vktechlearn.site/posts/gemini-titanium-cybersecurity-ai-model.html</guid>
+      <pubDate>Fri, 18 Dec 2026 14:00:00 +0530</pubDate>
+      <description>Google ne Gemini Titanium cybersecurity AI model launch kiya hai — 48 ghante me 100+ zero-day flaws, Chrome me 140 bugs aur Fairwind Beacon access. Poori guide.</description>
+    </item>
+    <item>
+      <title>Mistral 5 Nano aur Flash: Open-Weight AI Models ka Naya Muqabla</title>
+      <link>https://vktechlearn.site/posts/mistral-5-nano-flash-open-weight-models.html</link>
+      <guid isPermaLink="true">https://vktechlearn.site/posts/mistral-5-nano-flash-open-weight-models.html</guid>
+      <pubDate>Fri, 18 Dec 2026 11:30:00 +0530</pubDate>
+      <description>Mistral 5 Nano aur Flash open-weight AI models launch hue hain — Nvidia ke saath, 1M context, kam keemat aur sasta API. Specs, benchmarks aur kaise use karein.</description>
+    </item>
+    <item>
+      <title>Claude Conjectures: Anthropic ka AI Biology Discovery Catalog</title>
+      <link>https://vktechlearn.site/posts/anthropic-claude-conjectures-biology-grants.html</link>
+      <guid isPermaLink="true">https://vktechlearn.site/posts/anthropic-claude-conjectures-biology-grants.html</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0530</pubDate>
+      <description>Anthropic ne Claude Conjectures catalog jaari kiya hai — AI se bani 270 biology khoj aur $100 million tak grants. Kaun apply kar sakta hai, poori guide.</description>
+    </item>
     <item>
       <title>Google Search AI Off: Schools aur Parents ke liye Naya Control</title>
       <link>https://vktechlearn.site/posts/google-search-ai-off-schools-ftc-settlement.html</link>
@@ -160,27 +181,6 @@
       <guid isPermaLink="true">https://vktechlearn.site/posts/embeddings-vector-search-hindi.html</guid>
       <pubDate>Fri, 27 Nov 2026 21:20:00 +0530</pubDate>
       <description>Embeddings क्या हैं, text से vector कैसे बनता है, similarity और vector database का पूरा हिसाब, और RAG में इसका role — code example के साथ आसान practical गाइड।</description>
-    </item>
-    <item>
-      <title>Transformer आर्किटेक्चर: Attention कैसे काम करता है, आसान गाइड</title>
-      <link>https://vktechlearn.site/posts/transformer-attention-hindi.html</link>
-      <guid isPermaLink="true">https://vktechlearn.site/posts/transformer-attention-hindi.html</guid>
-      <pubDate>Fri, 27 Nov 2026 21:10:00 +0530</pubDate>
-      <description>Transformer architecture कैसे काम करती है — attention, query-key-value, multi-head और positional encoding, आसान उदाहरण के साथ हिंदी में समझाया गया है।</description>
-    </item>
-    <item>
-      <title>Neural Network क्या है? Layer, Weight और Training की पूरी Guide</title>
-      <link>https://vktechlearn.site/posts/neural-network-kya-hai-hindi.html</link>
-      <guid isPermaLink="true">https://vktechlearn.site/posts/neural-network-kya-hai-hindi.html</guid>
-      <pubDate>Fri, 27 Nov 2026 21:00:00 +0530</pubDate>
-      <description>Neural network क्या है, neuron में weight और bias का काम, layers, training loop, overfitting और कब ज़रूरत नहीं — शुरुआत से समझने वाली आसान हिंदी guide।</description>
-    </item>
-    <item>
-      <title>Monitoring aur Logging: Production Me Kya Napein</title>
-      <link>https://vktechlearn.site/posts/monitoring-logging-hindi.html</link>
-      <guid isPermaLink="true">https://vktechlearn.site/posts/monitoring-logging-hindi.html</guid>
-      <pubDate>Fri, 27 Nov 2026 10:30:00 +0530</pubDate>
-      <description>Monitoring, logging aur tracing ka farq, 4 golden signals, SLO-based alerts, dashboard, incident ke 15 minute aur retention — production ke liye guide.</description>
     </item>
   </channel>
 </rss>
