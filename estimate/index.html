@@ -1,0 +1,3588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CPWD Estimation Tool - by Vinay Kushwaha</title>
+    <meta name="description" content="Free CPWD estimation tool: build DSR-based building estimates with 4,000+ CPWD items, cost index, contingency, BOQ and Excel export.">
+    <link rel="canonical" href="https://vktechlearn.site/estimate/">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+    <!-- SheetJS for Excel export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <style>
+        :root {
+            --primary-color: #1e40af;
+            --primary-hover: #1d4ed8;
+            --secondary-color: #64748b;
+            --success-color: #059669;
+            --warning-color: #d97706;
+            --error-color: #dc2626;
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8fafc;
+            --bg-tertiary: #e2e8f0;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --border-color: #cbd5e1;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #1e293b;
+            --bg-secondary: #334155;
+            --bg-tertiary: #475569;
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --border-color: #475569;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            transition: all 0.3s ease;
+        }
+
+        [data-theme="dark"] body {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+        }
+
+        /* Header */
+        .header {
+            background: var(--bg-primary);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 2rem;
+            text-align: center;
+            box-shadow: var(--shadow-md);
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4, #feca57, #ff9ff3);
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 3s ease-in-out infinite;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            letter-spacing: 2px;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .header .subtitle {
+            font-size: 1rem;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        .header .tagline {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-style: italic;
+        }
+
+        /* Create Estimate Form */
+        .create-estimate-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: calc(100vh - 120px);
+            padding: 2rem;
+            background: var(--bg-secondary);
+        }
+
+        .create-form {
+            background: var(--bg-primary);
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: var(--shadow-lg);
+            max-width: 600px;
+            width: 100%;
+            border: 1px solid var(--border-color);
+            z-index: 10;
+            position: relative;
+        }
+
+        .create-form h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--primary-color);
+            font-size: 1.8rem;
+            font-weight: 600;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 0.9rem;
+        }
+
+        .form-control {
+            padding: 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 4px rgba(30, 64, 175, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), #7c3aed);
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Main Application */
+        .main-app {
+            display: none;
+            padding: 2rem;
+            max-width: 100%;
+            margin: 0 auto;
+            background: var(--bg-secondary);
+        }
+
+        .main-app.show {
+            display: block;
+        }
+
+        /* Controls Bar */
+        .controls-bar {
+            background: var(--bg-primary);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-md);
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            position: relative;
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 0.75rem 1rem 0.75rem 3rem;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            font-size: 1rem;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+        }
+
+        /* Estimate Info */
+        .estimate-info {
+            background: var(--bg-primary);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-md);
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .info-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .info-label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .info-value {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        /* Items Section */
+        .items-section {
+            background: var(--bg-primary);
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 2rem;
+        }
+
+        .items-area {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .toolbar {
+            display: flex;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-sm {
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+            border-radius: 8px;
+            border: 2px solid var(--border-color);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-sm:hover {
+            background: var(--bg-tertiary);
+            transform: translateY(-1px);
+        }
+
+        .btn-sm.btn-primary {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .btn-sm.btn-danger {
+            background: var(--error-color);
+            color: white;
+            border-color: var(--error-color);
+        }
+
+        .btn-sm.btn-success {
+            background: var(--success-color);
+            color: white;
+            border-color: var(--success-color);
+        }
+
+        /* Table */
+        .table-container {
+            overflow: auto;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            background: var(--bg-primary);
+        }
+
+        .items-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        .items-table th,
+        .items-table td {
+            padding: 1rem 0.75rem;
+            border-bottom: 1px solid var(--border-color);
+            text-align: left;
+        }
+
+        .items-table th {
+            background: var(--bg-tertiary);
+            font-weight: 700;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+            text-align: center;
+        }
+
+        .items-table th.col-description {
+            text-align: left;
+        }
+
+        .items-table tbody tr:hover {
+            background: var(--bg-secondary);
+        }
+
+        .items-table input,
+        .items-table textarea {
+            width: 100%;
+            border: 1px solid transparent;
+            background: transparent;
+            color: inherit;
+            padding: 0.5rem;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .items-table input:focus,
+        .items-table textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            background: rgba(30, 64, 175, 0.05);
+        }
+
+        .col-sno { width: 80px; text-align: center; }
+        .col-code { width: 120px; text-align: center; }
+        .col-description { min-width: 350px; text-align: justify; }
+        .col-qty { width: 120px; text-align: right; }
+        .col-unit { width: 100px; text-align: center; }
+        .col-rate { width: 140px; text-align: right; }
+        .col-amount { width: 140px; text-align: right; }
+        .col-select { width: 60px; text-align: center; }
+
+        /* Summary Section - Full Width */
+        .summary-section {
+            background: var(--bg-primary);
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 2rem;
+        }
+
+        .summary-content {
+            max-width: 100%;
+        }
+
+        .summary-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            text-align: center;
+            color: var(--primary-color);
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .summary-calculations {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            padding: 2rem;
+            color: white;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .summary-row:last-child {
+            border-bottom: none;
+        }
+
+        .summary-row.total {
+            border-top: 2px solid rgba(255, 255, 255, 0.3);
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-top: 1rem;
+            padding-top: 1rem;
+        }
+
+        .summary-input {
+            width: 80px;
+            text-align: right;
+            padding: 0.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            backdrop-filter: blur(10px);
+        }
+
+        .summary-input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .action-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .action-buttons .btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .action-buttons .btn:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+
+        /* Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--bg-primary);
+            border-radius: 20px;
+            padding: 2rem;
+            max-width: 1200px;
+            max-height: 90vh;
+            width: 95%;
+            overflow: auto;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--text-secondary);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .close-btn:hover {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+        }
+
+        /* DSR Grid */
+        .dsr-grid {
+            max-height: 500px;
+            overflow: auto;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            margin-top: 1rem;
+        }
+
+        .dsr-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        .dsr-table th,
+        .dsr-table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+            text-align: left;
+        }
+
+        .dsr-table th {
+            background: var(--bg-tertiary);
+            position: sticky;
+            top: 0;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+        }
+
+        .dsr-row {
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .dsr-row:hover {
+            background: var(--bg-secondary);
+        }
+
+        .dsr-row.selected {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        /* Toast Notifications */
+        .toast-container {
+            position: fixed;
+            top: 2rem;
+            right: 2rem;
+            z-index: 1100;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .toast {
+            background: var(--bg-primary);
+            border-radius: 12px;
+            padding: 1rem 1.5rem;
+            box-shadow: var(--shadow-lg);
+            min-width: 300px;
+            animation: slideIn 0.4s ease;
+            border-left: 4px solid var(--primary-color);
+            color: var(--text-primary);
+        }
+
+        .toast.success {
+            border-left-color: var(--success-color);
+        }
+
+        .toast.error {
+            border-left-color: var(--error-color);
+        }
+
+        .toast.warning {
+            border-left-color: var(--warning-color);
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Beautiful Loading Spinner */
+        .loading {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            position: relative;
+        }
+
+        .loading::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: conic-gradient(
+                from 0deg,
+                #ff6b6b 0deg,
+                #4ecdc4 60deg,
+                #45b7d1 120deg,
+                #96ceb4 180deg,
+                #feca57 240deg,
+                #ff9ff3 300deg,
+                #ff6b6b 360deg
+            );
+            animation: spinGlow 1.2s linear infinite;
+            filter: blur(1px);
+        }
+
+        .loading::after {
+            content: '';
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 18px;
+            height: 18px;
+            background: var(--bg-primary);
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        @keyframes spinGlow {
+            0% { 
+                transform: rotate(0deg);
+                filter: blur(1px) drop-shadow(0 0 8px rgba(255, 107, 107, 0.4));
+            }
+            16.66% { 
+                filter: blur(1px) drop-shadow(0 0 8px rgba(78, 205, 196, 0.4));
+            }
+            33.33% { 
+                filter: blur(1px) drop-shadow(0 0 8px rgba(69, 183, 209, 0.4));
+            }
+            50% { 
+                filter: blur(1px) drop-shadow(0 0 8px rgba(150, 206, 180, 0.4));
+            }
+            66.66% { 
+                filter: blur(1px) drop-shadow(0 0 8px rgba(254, 202, 87, 0.4));
+            }
+            83.33% { 
+                filter: blur(1px) drop-shadow(0 0 8px rgba(255, 159, 243, 0.4));
+            }
+            100% { 
+                transform: rotate(360deg);
+                filter: blur(1px) drop-shadow(0 0 8px rgba(255, 107, 107, 0.4));
+            }
+        }
+
+
+
+
+
+        /* Disclaimer Scroll Section */
+        .disclaimer-container {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 0.8rem 0;
+            overflow: hidden;
+            white-space: nowrap;
+            position: relative;
+            margin-top: 1rem;
+            border-radius: 8px;
+        }
+
+        .disclaimer-text {
+            display: inline-block;
+            animation: scroll-left 60s linear infinite;
+            font-size: 0.9rem;
+            font-weight: 500;
+            padding-left: 100%;
+        }
+
+        .disclaimer-text a {
+            color: #ffd700;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .disclaimer-text a:hover {
+            color: #ffed4e;
+            text-shadow: 0 0 5px rgba(255, 215, 0, 0.5);
+        }
+
+        @keyframes scroll-left {
+            0% {
+                transform: translate3d(100%, 0, 0);
+            }
+            100% {
+                transform: translate3d(-100%, 0, 0);
+            }
+        }
+
+        /* Connection Status */
+        .connection-status {
+            position: fixed;
+            top: 1rem;
+            left: 1rem;
+            padding: 0.75rem 1.25rem;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            z-index: 1200;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .connection-status.connected {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            animation: pulseSuccess 2s ease-in-out infinite;
+        }
+
+        .connection-status.disconnected {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white;
+            animation: pulseError 2s ease-in-out infinite;
+        }
+
+        .connection-status.loading {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: white;
+            animation: pulseLoading 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulseSuccess {
+            0%, 100% { box-shadow: 0 8px 32px rgba(16, 185, 129, 0.3); }
+            50% { box-shadow: 0 8px 32px rgba(16, 185, 129, 0.6); }
+        }
+
+        @keyframes pulseError {
+            0%, 100% { box-shadow: 0 8px 32px rgba(239, 68, 68, 0.3); }
+            50% { box-shadow: 0 8px 32px rgba(239, 68, 68, 0.6); }
+        }
+
+        @keyframes pulseLoading {
+            0%, 100% { box-shadow: 0 8px 32px rgba(245, 158, 11, 0.3); }
+            50% { box-shadow: 0 8px 32px rgba(245, 158, 11, 0.6); }
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .summary-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .create-form {
+                padding: 2rem;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .main-app {
+                padding: 1rem;
+            }
+
+            .controls-bar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .toolbar {
+                justify-content: center;
+            }
+
+            .items-table {
+                font-size: 0.8rem;
+            }
+
+            .items-table th,
+            .items-table td {
+                padding: 0.5rem;
+            }
+        }
+
+        /* Autocomplete Styling */
+        .autocomplete {
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .autocomplete-list {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: var(--bg-primary);
+            border: 2px solid var(--primary-color);
+            border-radius: 8px;
+            max-height: 200px;
+            overflow-y: auto;
+            z-index: 1000;
+            display: none;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .autocomplete-item {
+            padding: 0.75rem;
+            cursor: pointer;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.85rem;
+            line-height: 1.3;
+        }
+
+        .autocomplete-item:hover {
+            background: var(--bg-secondary);
+        }
+
+        .autocomplete-item:last-child {
+            border-bottom: none;
+        }
+
+        /* Category Buttons */
+        .category-btn {
+            padding: 0.4rem 0.8rem;
+            border: 2px solid var(--border-color);
+            border-radius: 6px;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .category-btn:hover {
+            background: var(--bg-tertiary);
+            border-color: var(--primary-color);
+            transform: translateY(-1px);
+        }
+
+        .category-btn.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .category-btn.active:hover {
+            background: var(--primary-hover);
+        }
+
+        /* Pagination buttons */
+        .pagination-btn {
+            padding: 0.5rem 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: 6px;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .pagination-btn:hover:not(:disabled) {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .pagination-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Dark mode improvements */
+        [data-theme="dark"] .items-table input,
+        [data-theme="dark"] .items-table textarea {
+            color: var(--text-primary);
+        }
+
+        [data-theme="dark"] .form-control {
+            color: var(--text-primary);
+        }
+
+        [data-theme="dark"] .search-box input {
+            color: var(--text-primary);
+        }
+
+        [data-theme="dark"] .autocomplete-list {
+            background: var(--bg-primary);
+            border-color: var(--primary-color);
+        }
+
+        [data-theme="dark"] .autocomplete-item {
+            border-bottom-color: var(--border-color);
+        }
+
+        [data-theme="dark"] .autocomplete-item:hover {
+            background: var(--bg-secondary);
+        }
+
+        /* Dark mode parent row styling */
+        [data-theme="dark"] .parent-row {
+            background-color: #334155 !important;
+            color: #f1f5f9 !important;
+            border-left-color: #60a5fa !important;
+        }
+
+        [data-theme="dark"] .parent-row td {
+            color: #f1f5f9 !important;
+        }
+
+
+    </style>
+</head>
+<body>
+    <!-- Connection Status -->
+    <div class="connection-status loading" id="connectionStatus">
+        🔄 Connecting to Firebase...
+    </div>
+
+
+
+    <!-- Header -->
+    <header class="header" id="mainHeader">
+        <h1>CPWD ESTIMATION TOOL</h1>
+        <p class="subtitle">by <a href="https://vktechlearn.site/" target="_blank" style="text-decoration: none; color: inherit; font-family: 'Dancing Script', cursive; font-size: 1.4em; font-weight: 700; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); transition: all 0.3s ease; background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;" onmouseover="this.style.transform='scale(1.1)'; this.style.textShadow='3px 3px 6px rgba(0,0,0,0.5)';" onmouseout="this.style.transform='scale(1)'; this.style.textShadow='2px 2px 4px rgba(0,0,0,0.3)';">Vinay Kushwaha</a></p>
+        <p class="tagline">"Building Tomorrow's Infrastructure with Precision & Excellence"</p>
+        
+        <!-- Disclaimer Scroll Section -->
+        <div class="disclaimer-container">
+            <p class="disclaimer-text">
+                Disclaimer: This tool is independently developed and is not affiliated with CPWD or any private company. It uses publicly available CPWD schedule of rates and formats for estimation purposes only. If you face any issues with this tool, please send feedback to <a href="mailto:vkkmanage@gmail.com">vkkmanage@gmail.com</a> or visit our official website <a href="https://vktechlearn.site/" target="_blank"><strong>VK Tech Learn</strong></a> to share your opinion or contact us.
+            </p>
+        </div>
+    </header>
+
+    <!-- Create Estimate Form -->
+    <div class="create-estimate-container" id="createContainer">
+        <div class="create-form">
+            <h2>Create New Estimate</h2>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="newEstimateId">Estimate ID *</label>
+                    <input type="text" id="newEstimateId" class="form-control" placeholder="Estt. ID" required>
+                </div>
+                <div class="form-group">
+                    <label for="newDivision">Division *</label>
+                    <input type="text" id="newDivision" class="form-control" placeholder="Enter Division" required>
+                </div>
+                <div class="form-group full-width">
+                    <label for="newWorkName">Name of Work *</label>
+                    <input type="text" id="newWorkName" class="form-control" placeholder="Enter work description" required>
+                </div>
+                <div class="form-group full-width">
+                    <label for="newSubDivision">Sub-Division *</label>
+                    <input type="text" id="newSubDivision" class="form-control" placeholder="Enter Sub-Division" required>
+                </div>
+            </div>
+            <button class="btn btn-primary" id="createEstimateBtn" onclick="createEstimate()">
+                <span class="btn-text">Create Estimate</span>
+                <span class="loading" style="display: none;"></span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div class="main-app" id="mainApp">
+        <!-- Controls Bar -->
+        <div class="controls-bar">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Search items by DSR No. or description...">
+                <span class="search-icon">🔍</span>
+            </div>
+            <button class="btn-sm" onclick="newEstimate()" title="Create New Estimate">📋 New Estimate</button>
+            <button class="btn-sm btn-primary" onclick="openDSRModal()" title="Browse DSR Items">📊 DSR Items</button>
+            <button class="btn-sm" onclick="window.reloadFirebaseData()" title="Reload Firebase Data">🔄 Reload Data</button>
+            <button class="btn-sm" onclick="toggleTheme()" title="Toggle Dark/Light Mode">🌙 Theme</button>
+        </div>
+
+        <!-- Estimate Info -->
+        <div class="estimate-info">
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="info-label">Estimate ID</span>
+                    <span class="info-value" id="displayEstimateId">-</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Name of Work</span>
+                    <span class="info-value" id="displayWorkName">-</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Division</span>
+                    <span class="info-value" id="displayDivision">-</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Sub-Division</span>
+                    <span class="info-value" id="displaySubDivision">-</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Items Section -->
+        <div class="items-section">
+            <div class="items-area">
+                <div class="toolbar">
+                    <button class="btn-sm btn-primary" onclick="addRow()">+ Add Row</button>
+                    <button class="btn-sm btn-danger" onclick="deleteSelected()">Delete Selected</button>
+                    <button class="btn-sm" onclick="moveSelectedUp()">↑ Move Up</button>
+                    <button class="btn-sm" onclick="moveSelectedDown()">↓ Move Down</button>
+                    <button class="btn-sm" onclick="clearAll()">Clear All</button>
+                </div>
+
+                <div class="table-container">
+                    <table class="items-table">
+                        <thead>
+                            <tr>
+                                <th class="col-sno">Item No.</th>
+                                <th class="col-code">DSR No.</th>
+                                <th class="col-description">Description</th>
+                                <th class="col-qty">Qty</th>
+                                <th class="col-unit">Unit</th>
+                                <th class="col-rate">Rate</th>
+                                <th class="col-amount">Amount</th>
+                                <th class="col-select">Select</th>
+                            </tr>
+                        </thead>
+                        <tbody id="itemsTableBody">
+                            <!-- Items will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Summary Section - Full Width at Bottom -->
+        <div class="summary-section">
+            <div class="summary-content">
+                <h3 class="summary-title">Estimate Summary</h3>
+                <div class="summary-grid">
+                    <div class="summary-calculations">
+                        <div class="summary-row">
+                            <span>Total:</span>
+                            <span id="subtotal">₹0.00</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Cost Index on DSR item:</span>
+                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                <input type="number" id="costIndexPercent" class="summary-input" value="-1" min="-100" max="100" step="0.1">
+                                <span>%</span>
+                                <span id="costIndexAmount">₹0.00</span>
+                            </div>
+                        </div>
+                        <div class="summary-row">
+                            <span>Total:</span>
+                            <span id="afterCostIndex">₹0.00</span>
+                        </div>
+                        <div class="summary-row">
+                            <span style="font-size: 0.9rem;">Modified Estimated cost after using correction factor on DSR 2023 on account of GST @ 0.973:</span>
+                            <span id="modifiedCost">₹0.00</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Total:</span>
+                            <span id="afterModification">₹0.00</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Add Contingency:</span>
+                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                <input type="number" id="contingencyPercent" class="summary-input" value="3" min="0" max="100" step="0.1">
+                                <span>%</span>
+                                <span id="contingencyAmount">₹0.00</span>
+                            </div>
+                        </div>
+                        <div class="summary-row total">
+                            <span>Grand Total:</span>
+                            <span id="grandTotal">₹0.00</span>
+                        </div>
+                    </div>
+                    
+                    <div class="action-buttons">
+                      <p style="color:gray; font-size:14px;">⚙️ Some buttons are still under development. Please check back soon.</p>
+                        <button class="btn" onclick="save()">💾 Save (Ctrl+S)“Under Development”</button>
+                        <button class="btn" onclick="exportCSV()">📊 Export Excel</button>
+                        <button class="btn" onclick="exportBOQ()">📋 Export BOQ</button>
+                        <button class="btn" onclick="printDetailed()">🖨️ Print Estimate</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DSR Import Modal -->
+    <div class="modal" id="dsrModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">📊 DSR Items Browser</h3>
+                <button class="close-btn" onclick="closeDSRModal()">&times;</button>
+            </div>
+            <div style="margin-bottom: 1rem;">
+                <div class="form-group" style="margin-bottom: 1rem;">
+                    <input type="text" id="dsrSearch" class="form-control" placeholder="Search by DSR No. or description...">
+                </div>
+                <div class="form-group">
+                    <label style="font-weight: 600; margin-bottom: 0.5rem; display: block;">Filter by Category:</label>
+                    <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; max-height: 150px; overflow-y: auto; padding: 1rem; border: 2px solid var(--border-color); border-radius: 8px; background: var(--bg-primary); width: 100%;">
+                        <button class="category-btn active" data-category="all" onclick="selectCategory(this, 'all')">All Categories</button>
+                        <button class="category-btn" data-category="1" onclick="selectCategory(this, '1')">1 - Carriage of Materials</button>
+                        <button class="category-btn" data-category="2" onclick="selectCategory(this, '2')">2 - Earth Work</button>
+                        <button class="category-btn" data-category="3" onclick="selectCategory(this, '3')">3 - Mortar</button>
+                        <button class="category-btn" data-category="4" onclick="selectCategory(this, '4')">4 - Concrete Work</button>
+                        <button class="category-btn" data-category="5" onclick="selectCategory(this, '5')">5 - Reinforced Cement Concrete</button>
+                        <button class="category-btn" data-category="6" onclick="selectCategory(this, '6')">6 - Masonry Work</button>
+                        <button class="category-btn" data-category="7" onclick="selectCategory(this, '7')">7 - Stone Work</button>
+                        <button class="category-btn" data-category="8" onclick="selectCategory(this, '8')">8 - Cladding Work</button>
+                        <button class="category-btn" data-category="9" onclick="selectCategory(this, '9')">9 - Wood and PVC Work</button>
+                        <button class="category-btn" data-category="10" onclick="selectCategory(this, '10')">10 - Steel Work</button>
+                        <button class="category-btn" data-category="11" onclick="selectCategory(this, '11')">11 - Flooring</button>
+                        <button class="category-btn" data-category="12" onclick="selectCategory(this, '12')">12 - Roofing</button>
+                        <button class="category-btn" data-category="13" onclick="selectCategory(this, '13')">13 - Finishing</button>
+                        <button class="category-btn" data-category="14" onclick="selectCategory(this, '14')">14 - Repairs to Building</button>
+                        <button class="category-btn" data-category="15" onclick="selectCategory(this, '15')">15 - Dismantling and Demolishing</button>
+                        <button class="category-btn" data-category="16" onclick="selectCategory(this, '16')">16 - Road Work</button>
+                        <button class="category-btn" data-category="17" onclick="selectCategory(this, '17')">17 - Sanitary Installations</button>
+                        <button class="category-btn" data-category="18" onclick="selectCategory(this, '18')">18 - Water Supply</button>
+                        <button class="category-btn" data-category="19" onclick="selectCategory(this, '19')">19 - Drainage</button>
+                        <button class="category-btn" data-category="20" onclick="selectCategory(this, '20')">20 - Pile Work</button>
+                        <button class="category-btn" data-category="21" onclick="selectCategory(this, '21')">21 - Aluminium</button>
+                        <button class="category-btn" data-category="22" onclick="selectCategory(this, '22')">22 - Waterproofing</button>
+                        <button class="category-btn" data-category="23" onclick="selectCategory(this, '23')">23 - Rain Water Harvesting & Tubewells</button>
+                        <button class="category-btn" data-category="24" onclick="selectCategory(this, '24')">24 - Conservation of Heritage Buildings</button>
+                        <button class="category-btn" data-category="25" onclick="selectCategory(this, '25')">25 - Structural Glazing Aluminium Composite Panel</button>
+                        <button class="category-btn" data-category="26" onclick="selectCategory(this, '26')">26 - New Technologies and Materials</button>
+                    </div>
+                </div>
+            </div>
+            <div class="dsr-grid">
+                <table class="dsr-table">
+                    <thead>
+                        <tr>
+                            <th>DSR No.</th>
+                            <th>Description</th>
+                            <th>Unit</th>
+                            <th>Rate (₹)</th>
+                            <th>Select</th>
+                        </tr>
+                    </thead>
+                    <tbody id="dsrTableBody">
+                        <!-- DSR items will be populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+            <div style="margin-top: 1.5rem; display: flex; gap: 1rem; justify-content: space-between; align-items: center;">
+                <div id="selectionCounter" style="font-weight: 600; color: var(--primary-color);">
+                    📋 Selected: 0 items
+                </div>
+                <div style="display: flex; gap: 1rem;">
+                    <button class="btn btn-primary" onclick="addSelectedDSRItems()">Add Selected Items</button>
+                    <button class="btn-sm" onclick="clearAllSelections()">Clear Selections</button>
+                    <button class="btn-sm" onclick="closeDSRModal()">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Security Protection Script -->
+    <script>
+        // Disable Right Click (silent)
+        document.addEventListener("contextmenu", function(e) {
+            e.preventDefault();
+        }, false);
+
+        // Disable Ctrl+U (View Source)
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey && (e.key === "u" || e.key === "U")) {
+                e.preventDefault();
+            }
+        });
+
+        // Disable F12 (DevTools)
+        document.addEventListener('keydown', function(e) {
+            if (e.key === "F12") {
+                e.preventDefault();
+            }
+        });
+
+        // Disable Ctrl+Shift+I / Ctrl+Shift+J (Inspect/Console)
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey && e.shiftKey && 
+               (e.key.toLowerCase() === "i" || e.key.toLowerCase() === "j")) {
+                e.preventDefault();
+            }
+        });
+    </script>
+
+    <!-- Firebase SDK -->
+    <script type="module">
+        // Import Firebase SDK - using working version 10.12.2
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+
+        // Firebase config - your exact configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyDqxt93CuXJG0uu6XG71JkHVYiOVxkG_CA",
+            authDomain: "dsr-2023-ae55e.firebaseapp.com",
+            databaseURL: "https://dsr-2023-ae55e-default-rtdb.firebaseio.com",
+            projectId: "dsr-2023-ae55e",
+            storageBucket: "dsr-2023-ae55e.firebasestorage.app",
+            messagingSenderId: "682396727459",
+            appId: "1:682396727459:web:a0bd958030ef4b180e2716",
+            measurementId: "G-1MPPEGVGY4"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+
+        // Global variables for Firebase data
+        window.firebaseData = [];
+        window.isFirebaseLoaded = false;
+        window.firebaseError = null;
+        window.rawFirebaseData = null;
+
+        // Update connection status
+        function updateConnectionStatus(status, message) {
+            const statusEl = document.getElementById('connectionStatus');
+            statusEl.className = `connection-status ${status}`;
+            statusEl.textContent = message;
+            
+            // Hide status after 3 seconds if connected
+            if (status === 'connected') {
+                setTimeout(() => {
+                    statusEl.style.opacity = '0';
+                    setTimeout(() => statusEl.style.display = 'none', 300);
+                }, 3000);
+            }
+        }
+
+        // Load DSR data from Firebase - enhanced with better data processing
+        function loadFirebaseData() {
+            updateConnectionStatus('loading', '🔄 Loading DSR data...');
+            
+            try {
+                // Try the main Firebase path
+                const dbRef = ref(db, '/');
+                
+                onValue(dbRef, (snapshot) => {
+                    const data = snapshot.val();
+                    console.log('Firebase data received:', data ? 'Found' : 'Not found');
+                    
+                    if (!data) {
+                        console.error('No data found in Firebase');
+                        updateConnectionStatus('disconnected', '❌ No data found');
+                        window.showToast('Firebase data not found. Check connection.', 'error');
+                        return;
+                    }
+
+                    window.rawFirebaseData = data;
+                    console.log('Raw Firebase data structure:', Object.keys(data));
+                    
+                    // Process Firebase data - handle nested structure properly
+                    let processedData = [];
+                    
+                    // Define parent categories with correct names
+                    const parentCategories = {
+                        '1': 'Carriage of Materials',
+                        '2': 'EARTHWORK',
+                        '3': 'MORTAR',
+                        '4': 'CEMENT CONCRETE (CAST IN SITU)',
+                        '5': 'REINFORCED CEMENT CONCRETE',
+                        '6': 'MASONRY WORK',
+                        '7': 'STONE WORK',
+                        '8': 'CLADDING WORK',
+                        '9': 'WOOD AND P. V. C. WORK',
+                        '10': 'STEEL WORK',
+                        '11': 'FLOORING',
+                        '12': 'ROOFING',
+                        '13': 'FINISHING',
+                        '14': 'REPAIRS TO BUILDING',
+                        '15': 'Dismantling and Demolishing',
+                        '16': 'ROAD WORK',
+                        '17': 'SANITARY INSTALLATIONS',
+                        '18': 'WATER SUPPLY',
+                        '19': 'DRAINAGE',
+                        '20': 'PILE WORK',
+                        '21': 'ALUMINIUM WORK',
+                        '22': 'WATER PROOFING',
+                        '23': 'RAIN WATER HARVESTING & TUBEWELLS',
+                        '24': 'CONSERVATION OF HERITAGE BUILDINGS',
+                        '25': 'STRUCTURAL GLAZING ALUMMINIUM COMPOSITE PANEL',
+                        '26': 'NEW TECHNOLOGIES AND MATERIALS'
+                    };
+                    
+                    // Enhanced data processing with better field detection
+                    function processDataRecursively(obj, parentKey = '', currentPath = '') {
+                        if (!obj || typeof obj !== 'object') return;
+                        
+                        Object.keys(obj).forEach(key => {
+                            const item = obj[key];
+                            const newPath = currentPath ? `${currentPath}.${key}` : key;
+                            
+                            if (item && typeof item === 'object') {
+                                // Enhanced field detection with more variations
+                                const possibleDsrFields = [
+                                    "DSR No", "dsrNo", "sr_no", "SerialNo", "S.No", "DSR_No", "dsr_no", 
+                                    "item_no", "DSR", "dsr", "Sr No", "Sr. No", "Serial No", "Item No"
+                                ];
+                                const possibleDescFields = [
+                                    "Description of Item", "description", "item_description", "desc", 
+                                    "Description", "DESCRIPTION", "item_desc", "Description of item",
+                                    "Item Description", "Work Description", "Details", "Item"
+                                ];
+                                const possibleUnitFields = [
+                                    "Unit", "units", "measurement_unit", "uom", "UNIT", "Units",
+                                    "Unit of Measurement", "Measurement Unit", "UOM"
+                                ];
+                                const possibleRateFields = [
+                                    "Rate", "rate", "amount", "price", "Rate (Rs)", "RATE", "Rate_Rs", 
+                                    "cost", "Rate Rs", "Rate(Rs)", "Amount", "Price", "Cost"
+                                ];
+                                
+                                let dsrNo = "";
+                                let description = "";
+                                let unit = "";
+                                let rate = 0;
+                                
+                                // Enhanced DSR No detection
+                                for (const field of possibleDsrFields) {
+                                    if (item[field] !== undefined && item[field] !== null && item[field] !== "") {
+                                        dsrNo = item[field].toString().trim();
+                                        if (dsrNo) break;
+                                    }
+                                }
+                                
+                                // Enhanced Description detection - preserve original formatting
+                                for (const field of possibleDescFields) {
+                                    if (item[field] !== undefined && item[field] !== null && item[field] !== "") {
+                                        description = item[field].toString().trim();
+                                        if (description) break;
+                                    }
+                                }
+                                
+                                // Enhanced Unit detection
+                                for (const field of possibleUnitFields) {
+                                    if (item[field] !== undefined && item[field] !== null && item[field] !== "") {
+                                        unit = item[field].toString().trim();
+                                        if (unit) break;
+                                    }
+                                }
+                                
+                                // Enhanced Rate detection - handle various formats
+                                for (const field of possibleRateFields) {
+                                    if (item[field] !== undefined && item[field] !== null && item[field] !== "") {
+                                        const rateStr = item[field].toString().replace(/[^\d.-]/g, ''); // Remove non-numeric chars
+                                        const rateValue = parseFloat(rateStr);
+                                        if (!isNaN(rateValue) && rateValue >= 0) {
+                                            rate = rateValue;
+                                            break;
+                                        }
+                                    }
+                                }
+                                
+                                // Process if we have valid DSR data
+                                // Accept letter-suffix DSR numbers too (e.g. 2.25A, 4.1.2A, 4.20A.1)
+                                if (dsrNo && /^\d[A-Za-z0-9]*(?:\.[A-Za-z0-9]+)*$/.test(dsrNo)) { // Valid DSR format
+                                    const processedItem = {
+                                        srNo: dsrNo,
+                                        description: description || `DSR Item ${dsrNo}`,
+                                        unit: unit || '',
+                                        rate: rate,
+                                        isParent: false,
+                                        level: dsrNo.split('.').length - 1,
+                                        parentCategory: parentKey,
+                                        rawData: item
+                                    };
+                                    
+                                    // Determine if this is a parent category
+                                    const srNoNum = processedItem.srNo.split('.')[0];
+                                    if (parentCategories[srNoNum] && processedItem.srNo === srNoNum) {
+                                        processedItem.isParent = true;
+                                        processedItem.description = parentCategories[srNoNum];
+                                        processedItem.rate = 0;
+                                    }
+                                    
+                                    processedData.push(processedItem);
+                                    
+                                    // Debug log for specific DSR
+                                    if (dsrNo === "9.10") {
+                                        console.log(`🔍 Found DSR 9.10:`, {
+                                            dsrNo: processedItem.srNo,
+                                            description: processedItem.description,
+                                            unit: processedItem.unit,
+                                            rate: processedItem.rate,
+                                            rawData: item
+                                        });
+                                    }
+                                } else {
+                                    // Recurse into nested objects
+                                    processDataRecursively(item, key, newPath);
+                                }
+                            }
+                        });
+                    }
+                    
+                    // Start processing from root
+                    console.log('Starting Firebase data processing...');
+                    processDataRecursively(data);
+                    
+                    // Sort by DSR number for proper ordering
+                    // Natural DSR order: 1.2 before 1.10, 4.1.2 before 4.1.2A
+                    const dsrSegments = (s) => String(s || '').split('.').map(part => {
+                        const m = part.match(/^(\d+)(.*)$/);
+                        return m
+                            ? { num: parseInt(m[1], 10), suffix: m[2].toUpperCase() }
+                            : { num: Infinity, suffix: part.toUpperCase() };
+                    });
+                    const compareDsrNo = (a, b) => {
+                        const aParts = dsrSegments(a), bParts = dsrSegments(b);
+                        const len = Math.min(aParts.length, bParts.length);
+                        for (let i = 0; i < len; i++) {
+                            if (aParts[i].num !== bParts[i].num) return aParts[i].num - bParts[i].num;
+                            if (aParts[i].suffix !== bParts[i].suffix) return aParts[i].suffix < bParts[i].suffix ? -1 : 1;
+                        }
+                        return aParts.length - bParts.length;
+                    };
+                    processedData.sort((a, b) => compareDsrNo(a.srNo, b.srNo));
+
+                    console.log('Total items processed:', processedData.length);
+                    
+                    if (processedData.length === 0) {
+                        console.log('No valid DSR items found in Firebase data');
+                        updateConnectionStatus('disconnected', '❌ No valid DSR items found');
+                        window.showToast('No valid DSR items found in Firebase', 'error');
+                        return;
+                    }
+
+                    // Log sample data for verification
+                    if (processedData.length > 0) {
+                        console.log('Sample processed items:', processedData.slice(0, 5));
+                        processedData.slice(0, 5).forEach((item, i) => {
+                            console.log(`Item ${i + 1}:`, {
+                                srNo: item.srNo,
+                                description: item.description.substring(0, 50) + '...',
+                                unit: item.unit,
+                                rate: item.rate,
+                                isParent: item.isParent
+                            });
+                        });
+                    }
+
+                    window.firebaseData = processedData;
+                    window.isFirebaseLoaded = true;
+                    window.firebaseError = null;
+                    
+                    // Replace existing data completely with Firebase data
+                    dsrData = processedData;
+                    window.processDSRData(processedData);
+                    
+                    // Update DSR modal if it's open
+                    if (document.getElementById('dsrModal').classList.contains('show')) {
+                        populateDSRModal();
+                    }
+                    
+                    updateConnectionStatus('connected', `✅ ${processedData.length} DSR items loaded from Firebase`);
+                    window.showToast(`🔥 Firebase data loaded! ${processedData.length} items available`, 'success');
+                    
+                }, (error) => {
+                    console.error('Firebase error:', error);
+                    updateConnectionStatus('disconnected', '❌ Firebase connection failed');
+                    window.showToast('Firebase connection failed. Check your internet connection.', 'error');
+                });
+                
+            } catch (error) {
+                console.error('Firebase initialization error:', error);
+                updateConnectionStatus('disconnected', '❌ Connection failed');
+                window.showToast('Firebase connection failed. Check your internet connection.', 'error');
+            }
+        }
+
+
+
+
+
+        // Expose Firebase functions to global scope
+        window.reloadFirebaseData = loadFirebaseData;
+        
+        // Auto-start Firebase loading
+        setTimeout(() => {
+            console.log('Starting Firebase data load...');
+            loadFirebaseData();
+        }, 500);
+        
+        // Debug function to inspect raw data
+        window.inspectFirebaseData = () => {
+            console.log('Raw Firebase Data:', window.rawFirebaseData);
+            console.log('Processed Firebase Data:', window.firebaseData);
+            return {
+                raw: window.rawFirebaseData,
+                processed: window.firebaseData
+            };
+        };
+
+        // Debug function to search specific DSR
+        window.findDSR = (dsrNo) => {
+            console.log(`🔍 Searching for DSR: ${dsrNo}`);
+            
+            // Search in processed data
+            const processedMatch = window.firebaseData.find(item => item.srNo === dsrNo);
+            if (processedMatch) {
+                console.log('✅ Found in processed data:', processedMatch);
+                return processedMatch;
+            }
+            
+            // Search in raw data with enhanced logging
+            function searchRawData(obj, path = '') {
+                if (!obj || typeof obj !== 'object') return null;
+                
+                for (const key in obj) {
+                    const item = obj[key];
+                    if (item && typeof item === 'object') {
+                        // Check if this item has the DSR number we're looking for
+                        const possibleDsrFields = ["DSR No", "dsrNo", "sr_no", "SerialNo", "S.No", "DSR_No", "dsr_no", "item_no"];
+                        for (const field of possibleDsrFields) {
+                            if (item[field] && item[field].toString().trim() === dsrNo) {
+                                console.log(`✅ Found in raw data at path: ${path}.${key}`);
+                                console.log('Raw item data:', item);
+                                
+                                // Show all available fields
+                                console.log('Available fields:', Object.keys(item));
+                                
+                                // Check for rate fields specifically
+                                const possibleRateFields = ["Rate", "rate", "amount", "price", "Rate (Rs)", "RATE", "Rate_Rs", "cost"];
+                                possibleRateFields.forEach(rateField => {
+                                    if (item[rateField] !== undefined) {
+                                        console.log(`Rate field "${rateField}":`, item[rateField]);
+                                    }
+                                });
+                                
+                                return item;
+                            }
+                        }
+                        
+                        // Recurse into nested objects
+                        const result = searchRawData(item, path ? `${path}.${key}` : key);
+                        if (result) return result;
+                    }
+                }
+                return null;
+            }
+            
+            const rawMatch = searchRawData(window.rawFirebaseData);
+            if (rawMatch) {
+                return rawMatch;
+            }
+            
+            console.log(`❌ DSR ${dsrNo} not found in either processed or raw data`);
+            
+            // Also search for partial matches
+            console.log('🔍 Searching for partial matches...');
+            const partialMatches = window.firebaseData.filter(item => 
+                item.srNo.includes(dsrNo) || dsrNo.includes(item.srNo)
+            );
+            if (partialMatches.length > 0) {
+                console.log('📋 Partial matches found:', partialMatches);
+            }
+            
+            return null;
+        };
+    </script>
+
+    <script>
+        // Global variables
+        let currentEstimate = {
+            id: '',
+            name: '',
+            division: '',
+            subDivision: '',
+            items: []
+        };
+
+        let dsrData = [];
+        let dsrMap = {}; // Fast lookup index
+        let autoSaveInterval;
+        let debounceTimer;
+        let isDataLoaded = false;
+
+        // Pagination variables
+        let currentPage = 1;
+        let itemsPerPage = 100;
+        let filteredDSRData = [];
+        let selectedCategory = 'all';
+        
+        // Selection tracking - maintain selected items across filters
+        let selectedDSRItems = new Set(); // Track selected DSR indices
+
+        // No fallback data - Firebase connection required
+
+
+
+        // Initialize application
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeAppSettings();
+            setupEventListeners();
+            
+            // Load Firebase data immediately
+            setTimeout(() => {
+                loadFirebaseData();
+            }, 1000); // Give Firebase SDK time to initialize
+        });
+
+
+
+        function initializeAppSettings() {
+            // Load theme preference
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            
+            // Authentication will handle showing appropriate page
+        }
+
+        function setupEventListeners() {
+            // Form validation
+            const requiredFields = ['newEstimateId', 'newWorkName', 'newDivision', 'newSubDivision'];
+            requiredFields.forEach(id => {
+                document.getElementById(id).addEventListener('input', validateCreateForm);
+            });
+
+            // Search functionality
+            document.getElementById('searchInput').addEventListener('input', filterItems);
+
+            // Summary inputs
+            ['contingencyPercent', 'costIndexPercent'].forEach(id => {
+                document.getElementById(id).addEventListener('input', recalcTotals);
+            });
+
+            // DSR search
+            document.getElementById('dsrSearch').addEventListener('input', filterDSRItems);
+
+            // Keyboard shortcuts
+            document.addEventListener('keydown', handleKeyboardShortcuts);
+        }
+
+        function loadFallbackData() {
+            console.log('Fallback data disabled - Firebase connection required');
+            updateConnectionStatus('disconnected', '❌ Firebase connection required');
+            showToast('Firebase connection required for DSR data', 'error');
+        }
+
+        // Make loadFallbackData available globally
+        window.loadFallbackData = loadFallbackData;
+
+        function processDSRData(data) {
+            if (!data || !Array.isArray(data)) {
+                console.error('Invalid DSR data provided to processDSRData');
+                return;
+            }
+
+            // Use Firebase data if available, otherwise use provided data
+            dsrData = window.isFirebaseLoaded ? window.firebaseData : data;
+            
+            // Create fast lookup index
+            dsrMap = {};
+            dsrData.forEach(item => {
+                if (item.srNo) {
+                    dsrMap[item.srNo] = item;
+                    // Also index by description keywords for better search
+                    const keywords = (item.description || '').toLowerCase().split(' ');
+                    keywords.forEach(keyword => {
+                        if (keyword.length > 3) { // Only index meaningful words
+                            if (!dsrMap[keyword]) dsrMap[keyword] = [];
+                            if (Array.isArray(dsrMap[keyword])) {
+                                dsrMap[keyword].push(item);
+                            }
+                        }
+                    });
+                }
+            });
+            
+            isDataLoaded = true;
+            console.log('DSR data processed:', dsrData.length, 'items indexed');
+        }
+
+        // Make processDSRData available globally for Firebase
+        window.processDSRData = processDSRData;
+
+        function validateCreateForm() {
+            const estimateId = document.getElementById('newEstimateId').value.trim();
+            const workName = document.getElementById('newWorkName').value.trim();
+            const division = document.getElementById('newDivision').value.trim();
+            const subDivision = document.getElementById('newSubDivision').value.trim();
+
+            const isValid = estimateId && workName && division && subDivision;
+            const btn = document.getElementById('createEstimateBtn');
+            if (btn) {
+                btn.disabled = false; // Always keep button enabled
+                btn.style.opacity = '1';
+                btn.style.cursor = 'pointer';
+            }
+        }
+
+        function createEstimate() {
+            console.log('Create Estimate button clicked!'); // Debug log
+            
+            // Get form values
+            const estimateId = document.getElementById('newEstimateId').value.trim();
+            const workName = document.getElementById('newWorkName').value.trim();
+            const division = document.getElementById('newDivision').value.trim();
+            const subDivision = document.getElementById('newSubDivision').value.trim();
+
+            // Check if any field is empty
+            if (!estimateId) {
+                showToast('Please enter Estimate ID', 'error');
+                document.getElementById('newEstimateId').focus();
+                return;
+            }
+            if (!workName) {
+                showToast('Please enter Name of Work', 'error');
+                document.getElementById('newWorkName').focus();
+                return;
+            }
+            if (!division) {
+                showToast('Please enter Division', 'error');
+                document.getElementById('newDivision').focus();
+                return;
+            }
+            if (!subDivision) {
+                showToast('Please enter Sub-Division', 'error');
+                document.getElementById('newSubDivision').focus();
+                return;
+            }
+
+            const btn = document.getElementById('createEstimateBtn');
+            
+            // Disable button to prevent double clicks
+            btn.disabled = true;
+            btn.innerHTML = '<span class="loading"></span> Creating...';
+
+            // Set current estimate data
+            currentEstimate = {
+                id: estimateId,
+                name: workName,
+                division: division,
+                subDivision: subDivision,
+                items: []
+            };
+
+            // Show main app immediately
+            showMainApp();
+            updateEstimateDisplay();
+            showToast('Estimate created successfully! 🎉', 'success');
+            
+            // Reset button state
+            btn.disabled = false;
+            btn.innerHTML = 'Create Estimate';
+        }
+
+        function showCreateForm() {
+            document.getElementById('createContainer').style.display = 'flex';
+            document.getElementById('mainApp').classList.remove('show');
+        }
+
+        function showMainApp() {
+            document.getElementById('createContainer').style.display = 'none';
+            document.getElementById('mainApp').classList.add('show');
+            
+            startAutoSave();
+        }
+
+        function updateEstimateDisplay() {
+            document.getElementById('displayEstimateId').textContent = currentEstimate.id;
+            document.getElementById('displayWorkName').textContent = currentEstimate.name;
+            document.getElementById('displayDivision').textContent = currentEstimate.division;
+            document.getElementById('displaySubDivision').textContent = currentEstimate.subDivision;
+        }
+
+        // Simple DSR modal opening function
+        function openDSRModal() {
+            // Always allow opening since we have fallback data
+            populateDSRModal();
+            document.getElementById('dsrModal').classList.add('show');
+        }
+
+        function renderItemsTable() {
+            const tbody = document.getElementById('itemsTableBody');
+            tbody.innerHTML = '';
+
+            currentEstimate.items.forEach((item, index) => {
+                const row = createItemRow(item, index + 1);
+                tbody.appendChild(row);
+            });
+        }
+
+        function createItemRow(item, index) {
+            const row = document.createElement('tr');
+            const amount = (item.qty || 0) * (item.rate || 0);
+            
+            // Calculate hierarchical item number
+            const itemNumber = calculateHierarchicalNumber(index);
+
+            // Check if this is a parent item
+            if (item.isParent) {
+                // Parent item row - only show Sr No and Description, no input fields
+                row.innerHTML = `
+                    <td class="col-sno" style="font-weight: bold; background-color: #f0f8ff; text-align: center;">${itemNumber}</td>
+                    <td class="col-code" style="font-weight: bold; background-color: #f0f8ff; text-align: center;">${item.srNo || ''}</td>
+                    <td class="col-description" style="font-weight: bold; background-color: #f0f8ff; text-align: justify; padding: 12px; line-height: 1.4; word-wrap: break-word; max-width: 350px;">${item.description || ''}</td>
+                    <td class="col-qty" style="background-color: #f0f8ff;"></td>
+                    <td class="col-unit" style="background-color: #f0f8ff;"></td>
+                    <td class="col-rate" style="background-color: #f0f8ff;"></td>
+                    <td class="col-amount" style="background-color: #f0f8ff;"></td>
+                    <td class="col-select" style="background-color: #f0f8ff; text-align: center;">
+                        <input type="checkbox" onchange="toggleRowSelection(this)" style="transform: scale(1.2);">
+                    </td>
+                `;
+                row.style.backgroundColor = '#f0f8ff';
+                row.style.borderLeft = '4px solid #1e40af';
+            } else {
+                // Regular item row with all input fields
+                row.innerHTML = `
+                    <td class="col-sno" style="text-align: center;">${itemNumber}</td>
+                    <td class="col-code" style="text-align: center;">
+                        <div class="autocomplete">
+                            <input type="text" value="${item.srNo || ''}" 
+                                   onchange="updateItem(this, 'srNo')" 
+                                   onfocus="showAutocomplete(this)"
+                                   onblur="hideAutocomplete(this)"
+                                   placeholder="DSR No."
+                                   style="text-align: center;">
+                            <div class="autocomplete-list"></div>
+                        </div>
+                    </td>
+                    <td class="col-description">
+                        <textarea rows="4" onchange="updateItem(this, 'description')" placeholder="Description" style="text-align: justify; resize: vertical; width: 100%; min-height: 80px; line-height: 1.4; word-wrap: break-word; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">${item.description || ''}</textarea>
+                    </td>
+                    <td class="col-qty" style="text-align: right;">
+                        <input type="number" value="${item.qty === 0 ? '' : item.qty}" min="0" step="0.01" 
+                               onchange="updateItem(this, 'qty')" onkeydown="handleCellKeydown(event)" 
+                               oninput="liveCalculation(this)" onfocus="this.select()" placeholder="0" style="text-align: right;">
+                    </td>
+                    <td class="col-unit" style="text-align: center;">
+                        <input type="text" value="${item.unit || ''}" onchange="updateItem(this, 'unit')" placeholder="Unit" style="text-align: center;">
+                    </td>
+                    <td class="col-rate" style="text-align: right;">
+                        <input type="number" value="${item.rate || ''}" min="0" step="0.01" 
+                               onchange="updateItem(this, 'rate')" onkeydown="handleCellKeydown(event)"
+                               oninput="liveCalculation(this)" placeholder="0.00" style="text-align: right;">
+                    </td>
+                    <td class="col-amount" style="font-weight: 600; color: var(--primary-color); text-align: right;">${formatCurrency(amount)}</td>
+                    <td class="col-select" style="text-align: center;">
+                        <input type="checkbox" onchange="toggleRowSelection(this)" style="transform: scale(1.2);">
+                    </td>
+                `;
+            }
+
+            return row;
+        }
+
+        // Natural DSR comparator: 1.2 before 1.10, 4.1.2 before 4.1.2A
+        function compareDsrNo(a, b) {
+            const seg = (s) => String(s || '').split('.').map(part => {
+                const m = part.match(/^(\d+)(.*)$/);
+                return m
+                    ? { num: parseInt(m[1], 10), suffix: m[2].toUpperCase() }
+                    : { num: Infinity, suffix: part.toUpperCase() };
+            });
+            const aParts = seg(a), bParts = seg(b);
+            const len = Math.min(aParts.length, bParts.length);
+            for (let i = 0; i < len; i++) {
+                if (aParts[i].num !== bParts[i].num) return aParts[i].num - bParts[i].num;
+                if (aParts[i].suffix !== bParts[i].suffix) return aParts[i].suffix < bParts[i].suffix ? -1 : 1;
+            }
+            return aParts.length - bParts.length;
+        }
+
+        // Advanced hierarchical numbering system following all specified rules
+        function calculateHierarchicalNumber(currentIndex) {
+            const item = currentEstimate.items[currentIndex];
+            
+            if (!item || !item.srNo) {
+                return (currentIndex + 1).toString();
+            }
+            
+            // Create DSR hierarchy mapping for all items
+            const dsrHierarchy = buildAdvancedDSRHierarchy();
+            
+            // Get the item number from the hierarchy mapping
+            return dsrHierarchy[item.srNo] || (currentIndex + 1).toString();
+        }
+
+        // Build complete DSR to Item Number hierarchy mapping with all advanced rules
+        function buildAdvancedDSRHierarchy() {
+            const hierarchy = {};
+            
+            // Step 1: Extract all DSR numbers and sort by selection order (Order Preservation Rule)
+            const allDSRs = currentEstimate.items
+                .filter(item => item.srNo)
+                .map(item => item.srNo);
+            
+            if (allDSRs.length === 0) return hierarchy;
+            
+            // Step 2: Group DSRs by root number and apply Reordering Rule
+            const rootGroups = {};
+            const rootOrder = [];
+            
+            allDSRs.forEach(dsrNo => {
+                const rootDSR = dsrNo.split('.')[0];
+                if (!rootGroups[rootDSR]) {
+                    rootGroups[rootDSR] = [];
+                    rootOrder.push(rootDSR);
+                }
+                rootGroups[rootDSR].push(dsrNo);
+            });
+            
+            // Sort root DSRs numerically for proper sequential order (Reordering Rule)
+            const sortedRoots = rootOrder.sort((a, b) => compareDsrNo(a, b));
+            
+            // Step 3: Process each root group with advanced hierarchy rules
+            let parentItemCounter = 1;
+            
+            sortedRoots.forEach(rootDSR => {
+                const dsrsInGroup = rootGroups[rootDSR];
+                
+                // Sort DSRs within group by hierarchy depth and natural DSR order
+                dsrsInGroup.sort((a, b) => {
+                    const aDepth = a.split('.').length;
+                    const bDepth = b.split('.').length;
+                    // First compare by depth (parents before children)
+                    if (aDepth !== bDepth) {
+                        return aDepth - bDepth;
+                    }
+                    // Then compare naturally at each level
+                    return compareDsrNo(a, b);
+                });
+                
+                // Step 4: Apply Hierarchy Mapping Rule and Continuous Sub-Head Rule
+                const groupHierarchy = {};
+                const levelCounters = {}; // Track continuous counters at each level
+                
+                dsrsInGroup.forEach(dsrNo => {
+                    const dsrParts = dsrNo.split('.');
+                    const depth = dsrParts.length;
+                    
+                    if (depth === 1) {
+                        // Parent Head Rule: DSR 15 → Item 1
+                        groupHierarchy[dsrNo] = parentItemCounter.toString();
+                        levelCounters[parentItemCounter] = {};
+                        
+                    } else {
+                        // Build parent path for hierarchy
+                        let parentPath = '';
+                        let itemPath = parentItemCounter.toString();
+                        
+                        // Navigate through each level to build continuous numbering
+                        for (let level = 2; level <= depth; level++) {
+                            const parentDSRPath = dsrParts.slice(0, level - 1).join('.');
+                            const currentLevelKey = dsrParts.slice(0, level).join('.');
+                            
+                            // Initialize level counter if needed
+                            if (!levelCounters[parentItemCounter][level]) {
+                                levelCounters[parentItemCounter][level] = {};
+                            }
+                            
+                            // Get parent item path
+                            if (level === 2) {
+                                parentPath = parentItemCounter.toString();
+                            } else {
+                                parentPath = groupHierarchy[parentDSRPath] || itemPath;
+                            }
+                            
+                            // Apply Continuous Sub-Head Rule
+                            const levelKey = parentPath;
+                            if (!levelCounters[parentItemCounter][level][levelKey]) {
+                                levelCounters[parentItemCounter][level][levelKey] = 0;
+                            }
+                            
+                            // Check if this exact DSR path already has a number assigned
+                            if (!groupHierarchy[currentLevelKey]) {
+                                levelCounters[parentItemCounter][level][levelKey]++;
+                                itemPath = `${parentPath}.${levelCounters[parentItemCounter][level][levelKey]}`;
+                                groupHierarchy[currentLevelKey] = itemPath;
+                            } else {
+                                itemPath = groupHierarchy[currentLevelKey];
+                            }
+                        }
+                    }
+                });
+                
+                // Merge group hierarchy into main hierarchy
+                Object.assign(hierarchy, groupHierarchy);
+                
+                // Increment parent counter for next root group
+                parentItemCounter++;
+            });
+            
+            return hierarchy;
+        }
+        
+        // Helper function to validate and demonstrate the rules
+        function demonstrateHierarchyRules() {
+            console.log('🎯 Advanced Hierarchical Numbering Rules Demo:');
+            console.log('');
+            
+            const examples = [
+                { dsr: '2', expected: '1', rule: 'Parent Head Rule' },
+                { dsr: '2.1', expected: '1.1', rule: 'Sub Head Rule' },
+                { dsr: '2.1.1', expected: '1.1.1', rule: 'Sub Sub Head Rule' },
+                { dsr: '2.1.4', expected: '1.1.2', rule: 'Continuous Sub-Head Rule' },
+                { dsr: '14', expected: '2', rule: 'Order Preservation Rule' },
+                { dsr: '14.1.1.1', expected: '2.1.1.1', rule: 'Hierarchy Mapping Rule' }
+            ];
+            
+            examples.forEach(ex => {
+                console.log(`📋 ${ex.rule}: DSR ${ex.dsr} → Item ${ex.expected}`);
+            });
+            
+            console.log('');
+            console.log('✅ All rules implemented in buildAdvancedDSRHierarchy()');
+        }
+        
+        // Make demo function available globally
+        window.demonstrateHierarchyRules = demonstrateHierarchyRules;
+
+        function liveCalculation(input) {
+            const row = input.closest('tr');
+            const qtyInput = row.querySelector('.col-qty input');
+            const rateInput = row.querySelector('.col-rate input');
+            const amountCell = row.querySelector('.col-amount');
+            
+            // Skip calculation for parent items
+            if (!qtyInput || !rateInput || !amountCell) return;
+            
+            const qty = parseFloat(qtyInput.value) || 0;
+            const rate = parseFloat(rateInput.value) || 0;
+            const amount = qty * rate;
+            
+            amountCell.textContent = formatCurrency(amount);
+            
+            // Update the item in currentEstimate
+            const index = Array.from(row.parentNode.children).indexOf(row);
+            if (index < currentEstimate.items.length) {
+                currentEstimate.items[index].qty = qty;
+                currentEstimate.items[index].rate = rate;
+            }
+            
+            recalcTotals();
+        }
+
+        function addRow() {
+            const newItem = {
+                srNo: '',
+                description: '',
+                unit: '',
+                qty: 0,
+                rate: 0,
+                remarks: ''
+            };
+
+            currentEstimate.items.push(newItem);
+            renderItemsTable();
+            recalcTotals();
+
+            // Focus on the new row's first input
+            const tbody = document.getElementById('itemsTableBody');
+            const lastRow = tbody.lastElementChild;
+            const firstInput = lastRow.querySelector('input');
+            if (firstInput) {
+                firstInput.focus();
+            }
+
+            showToast('New row added', 'success');
+        }
+
+        function deleteSelected() {
+            const checkboxes = document.querySelectorAll('#itemsTableBody input[type="checkbox"]:checked');
+            if (checkboxes.length === 0) {
+                showToast('Please select rows to delete', 'warning');
+                return;
+            }
+
+            const indicesToDelete = [];
+            checkboxes.forEach(checkbox => {
+                const row = checkbox.closest('tr');
+                const index = Array.from(row.parentNode.children).indexOf(row);
+                indicesToDelete.push(index);
+            });
+
+            // Sort in descending order to delete from end to beginning
+            indicesToDelete.sort((a, b) => b - a);
+            indicesToDelete.forEach(index => {
+                currentEstimate.items.splice(index, 1);
+            });
+
+            renderItemsTable();
+            recalcTotals();
+            showToast(`${checkboxes.length} row(s) deleted`, 'success');
+        }
+
+        function moveSelectedUp() {
+            const checkboxes = document.querySelectorAll('#itemsTableBody input[type="checkbox"]:checked');
+            if (checkboxes.length !== 1) {
+                showToast('Please select exactly one row to move', 'warning');
+                return;
+            }
+
+            const row = checkboxes[0].closest('tr');
+            const index = Array.from(row.parentNode.children).indexOf(row);
+
+            if (index > 0) {
+                [currentEstimate.items[index], currentEstimate.items[index - 1]] = 
+                [currentEstimate.items[index - 1], currentEstimate.items[index]];
+
+                renderItemsTable();
+                
+                const newRow = document.getElementById('itemsTableBody').children[index - 1];
+                newRow.querySelector('input[type="checkbox"]').checked = true;
+                
+                showToast('Row moved up', 'success');
+            } else {
+                showToast('Cannot move first row up', 'warning');
+            }
+        }
+
+        function moveSelectedDown() {
+            const checkboxes = document.querySelectorAll('#itemsTableBody input[type="checkbox"]:checked');
+            if (checkboxes.length !== 1) {
+                showToast('Please select exactly one row to move', 'warning');
+                return;
+            }
+
+            const row = checkboxes[0].closest('tr');
+            const index = Array.from(row.parentNode.children).indexOf(row);
+
+            if (index < currentEstimate.items.length - 1) {
+                [currentEstimate.items[index], currentEstimate.items[index + 1]] = 
+                [currentEstimate.items[index + 1], currentEstimate.items[index]];
+
+                renderItemsTable();
+                
+                const newRow = document.getElementById('itemsTableBody').children[index + 1];
+                newRow.querySelector('input[type="checkbox"]').checked = true;
+                
+                showToast('Row moved down', 'success');
+            } else {
+                showToast('Cannot move last row down', 'warning');
+            }
+        }
+
+        function populateDSRModal() {
+            const tbody = document.getElementById('dsrTableBody');
+            
+            if (!isDataLoaded) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="5" style="text-align: center; padding: 2rem;">
+                            <div class="loading" style="margin: 0 auto;"></div>
+                            <p style="margin-top: 1rem;">Loading DSR data...</p>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            if (dsrData.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="5" style="text-align: center; padding: 2rem;">
+                            <p>No DSR data available.</p>
+                            <button onclick="window.reloadFirebaseData()" class="btn-sm btn-primary" style="margin-top: 1rem;">🔄 Retry Connection</button>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            // Apply category filter
+            applyFilters();
+        }
+
+        function selectCategory(button, category) {
+            // Remove active class from all buttons
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Add active class to clicked button
+            button.classList.add('active');
+            
+            // Set selected category and apply filters
+            selectedCategory = category;
+            applyFilters();
+            
+            // Show toast with category info
+            const categoryName = button.textContent;
+            showToast(`📂 Filtered to: ${categoryName}`, 'info');
+        }
+
+        function filterByCategory() {
+            // This function is kept for compatibility but now handled by selectCategory
+            applyFilters();
+        }
+
+        function applyFilters() {
+            let filtered = dsrData;
+
+            // Apply category filter
+            if (selectedCategory !== 'all') {
+                filtered = dsrData.filter(item => {
+                    if (!item.srNo) return false;
+                    // Only show items that start with the selected category number
+                    const firstPart = item.srNo.split('.')[0];
+                    return firstPart === selectedCategory;
+                });
+            }
+
+            // Apply search filter if there's a search term
+            const searchTerm = document.getElementById('dsrSearch').value.toLowerCase().trim();
+            if (searchTerm.length >= 2) {
+                filtered = filtered.filter(item => 
+                    item.srNo.toLowerCase().includes(searchTerm) || 
+                    item.description.toLowerCase().includes(searchTerm)
+                );
+            }
+
+            filteredDSRData = filtered;
+            currentPage = 1;
+            
+            if (filtered.length === 0) {
+                const tbody = document.getElementById('dsrTableBody');
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="5" style="text-align: center; padding: 2rem;">
+                            <p>No items found for the selected filters</p>
+                            <p><small>Try changing category or search term</small></p>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            showPaginatedData();
+        }
+
+        function showPaginatedData() {
+            const tbody = document.getElementById('dsrTableBody');
+            const startIndex = (currentPage - 1) * itemsPerPage;
+            const endIndex = startIndex + itemsPerPage;
+            const itemsToShow = filteredDSRData.slice(startIndex, endIndex);
+            
+            tbody.innerHTML = '';
+            
+            // Add info row
+            const infoRow = document.createElement('tr');
+            const dataSource = window.isFirebaseLoaded ? '🔥 Firebase Live Data' : '⚠️ Offline Data (Limited)';
+            const categoryText = selectedCategory === 'all' ? 'All Categories' : `Category ${selectedCategory}`;
+            infoRow.innerHTML = `
+                <td colspan="5" style="text-align: center; padding: 1rem; background: #f0f8ff;">
+                    <p><strong>💡 Tip:</strong> Click anywhere on a row to select it. Use category filter and search.</p>
+                    <p>Showing ${startIndex + 1}-${Math.min(endIndex, filteredDSRData.length)} of ${filteredDSRData.length} items | ${categoryText} | ${dataSource}</p>
+                </td>
+            `;
+            tbody.appendChild(infoRow);
+
+            itemsToShow.forEach((item, index) => {
+                const actualIndex = dsrData.indexOf(item);
+                const row = document.createElement('tr');
+                row.className = 'dsr-row';
+                
+                row.style.cursor = 'pointer';
+                row.onclick = function(e) {
+                    if (e.target.type !== 'checkbox') {
+                        const checkbox = this.querySelector('input[type="checkbox"]');
+                        checkbox.checked = !checkbox.checked;
+                        toggleDSRRowSelection(checkbox);
+                    }
+                };
+                
+                const displayRate = item.rate > 0 ? formatCurrency(item.rate) : 'No Rate';
+                const displayUnit = item.unit || '-';
+                
+                // Check if this item was previously selected
+                const isSelected = selectedDSRItems.has(actualIndex);
+                
+                row.innerHTML = `
+                    <td><strong>${item.srNo}</strong></td>
+                    <td>${item.description}</td>
+                    <td>${displayUnit}</td>
+                    <td style="text-align: right;">${displayRate}</td>
+                    <td style="text-align: center;">
+                        <input type="checkbox" data-index="${actualIndex}" style="transform: scale(1.2);" onclick="toggleDSRRowSelection(this)" ${isSelected ? 'checked' : ''}>
+                    </td>
+                `;
+                
+                // Apply selection styling if selected
+                if (isSelected) {
+                    row.style.backgroundColor = 'rgba(30, 64, 175, 0.1)';
+                }
+                
+                tbody.appendChild(row);
+            });
+            
+            // Add pagination controls
+            createPaginationControls();
+        }
+
+        function createPaginationControls() {
+            const tbody = document.getElementById('dsrTableBody');
+            const totalPages = Math.ceil(filteredDSRData.length / itemsPerPage);
+            
+            if (totalPages <= 1) return;
+            
+            const paginationRow = document.createElement('tr');
+            paginationRow.innerHTML = `
+                <td colspan="5" style="text-align: center; padding: 1rem; background: #f8f9fa;">
+                    <div style="display: flex; justify-content: center; align-items: center; gap: 0.5rem;">
+                        <button class="pagination-btn" onclick="changePage(${currentPage - 1})" ${currentPage === 1 ? 'disabled' : ''}>← Previous</button>
+                        <span style="margin: 0 1rem;">Page ${currentPage} of ${totalPages}</span>
+                        <button class="pagination-btn" onclick="changePage(${currentPage + 1})" ${currentPage === totalPages ? 'disabled' : ''}>Next →</button>
+                    </div>
+                </td>
+            `;
+            tbody.appendChild(paginationRow);
+        }
+
+        function changePage(newPage) {
+            const totalPages = Math.ceil(filteredDSRData.length / itemsPerPage);
+            if (newPage < 1 || newPage > totalPages) return;
+            
+            currentPage = newPage;
+            showPaginatedData();
+        }
+
+        function toggleDSRRowSelection(checkbox) {
+            const row = checkbox.closest('tr');
+            const index = parseInt(checkbox.dataset.index);
+            const selectedItem = dsrData[index];
+            
+            if (!selectedItem) return;
+            
+            // Update selection tracking
+            if (checkbox.checked) {
+                selectedDSRItems.add(index);
+                row.style.backgroundColor = 'rgba(30, 64, 175, 0.1)';
+            } else {
+                selectedDSRItems.delete(index);
+                row.style.backgroundColor = '';
+            }
+            
+            // Update selection counter
+            updateSelectionCounter();
+        }
+
+        function filterDSRItems() {
+            clearTimeout(debounceTimer);
+            
+            debounceTimer = setTimeout(() => {
+                applyFilters();
+            }, 300); // 300ms debounce for search
+        }
+
+        function showSearchResults(searchTerm) {
+            const tbody = document.getElementById('dsrTableBody');
+            const startIndex = (currentPage - 1) * itemsPerPage;
+            const endIndex = startIndex + itemsPerPage;
+            const itemsToShow = filteredDSRData.slice(startIndex, endIndex);
+            
+            tbody.innerHTML = '';
+            
+            // Add search results info
+            const infoRow = document.createElement('tr');
+            infoRow.innerHTML = `
+                <td colspan="5" style="text-align: center; padding: 1rem; background: #f0f8ff;">
+                    <p><strong>🔍 Search Results for "${searchTerm}"</strong></p>
+                    <p>Found ${filteredDSRData.length} items. Showing ${startIndex + 1}-${Math.min(endIndex, filteredDSRData.length)}</p>
+                </td>
+            `;
+            tbody.appendChild(infoRow);
+
+            itemsToShow.forEach((item) => {
+                const actualIndex = dsrData.indexOf(item);
+                const row = document.createElement('tr');
+                row.className = 'dsr-row';
+                
+                row.style.cursor = 'pointer';
+                row.onclick = function(e) {
+                    if (e.target.type !== 'checkbox') {
+                        const checkbox = this.querySelector('input[type="checkbox"]');
+                        checkbox.checked = !checkbox.checked;
+                        toggleDSRRowSelection(checkbox);
+                    }
+                };
+                
+                // Highlight search term
+                const highlightedSrNo = item.srNo.replace(
+                    new RegExp(searchTerm, 'gi'), 
+                    `<mark style="background: yellow; padding: 2px;">$&</mark>`
+                );
+                const highlightedDesc = item.description.replace(
+                    new RegExp(searchTerm, 'gi'), 
+                    `<mark style="background: yellow; padding: 2px;">$&</mark>`
+                );
+                
+                const displayRate = item.rate > 0 ? formatCurrency(item.rate) : 'No Rate';
+                const displayUnit = item.unit || '-';
+                
+                // Check if this item was previously selected
+                const isSelected = selectedDSRItems.has(actualIndex);
+                
+                row.innerHTML = `
+                    <td><strong>${highlightedSrNo}</strong></td>
+                    <td>${highlightedDesc}</td>
+                    <td>${displayUnit}</td>
+                    <td style="text-align: right;">${displayRate}</td>
+                    <td style="text-align: center;">
+                        <input type="checkbox" data-index="${actualIndex}" style="transform: scale(1.2);" onclick="toggleDSRRowSelection(this)" ${isSelected ? 'checked' : ''}>
+                    </td>
+                `;
+                
+                // Apply selection styling if selected
+                if (isSelected) {
+                    row.style.backgroundColor = 'rgba(30, 64, 175, 0.1)';
+                }
+                
+                tbody.appendChild(row);
+            });
+            
+            // Add pagination for search results
+            createPaginationControls();
+        }
+
+        function addSelectedDSRItems() {
+            // Use the tracked selections instead of just visible checkboxes
+            if (selectedDSRItems.size === 0) {
+                showToast('Please select items to import', 'warning');
+                return;
+            }
+
+            let addedCount = 0;
+            const addedParents = new Set(); // Track added parent categories
+
+            // Process all selected items from the tracking set
+            selectedDSRItems.forEach(index => {
+                const dsrItem = dsrData[index];
+                
+                if (dsrItem) {
+                    // Add all required parent hierarchy for this item
+                    addParentHierarchy(dsrItem.srNo, addedParents);
+                    
+                    // Add the actual selected item (only if it has a rate or is a parent)
+                    if (dsrItem.rate > 0 || dsrItem.isParent) {
+                        const newItem = {
+                            srNo: dsrItem.srNo,
+                            description: dsrItem.description,
+                            unit: dsrItem.unit,
+                            qty: dsrItem.isParent ? 0 : 1,
+                            rate: dsrItem.rate,
+                            remarks: 'Imported from DSR',
+                            isParent: dsrItem.isParent,
+                            level: dsrItem.srNo.split('.').length - 1
+                        };
+                        currentEstimate.items.push(newItem);
+                        addedCount++;
+                    }
+                }
+            });
+
+            // Sort items to maintain hierarchy (natural DSR order, parents first)
+            currentEstimate.items.sort((a, b) => compareDsrNo(a.srNo, b.srNo));
+
+            renderItemsTable();
+            recalcTotals();
+            
+            // Clear selections after successful import
+            selectedDSRItems.clear();
+            
+            closeDSRModal();
+            showToast(`${addedCount} item(s) imported with complete hierarchy`, 'success');
+        }
+
+        // Helper function to add all required parent hierarchy
+        function addParentHierarchy(dsrNo, addedParents) {
+            const parts = dsrNo.split('.');
+            
+            // Build hierarchy from top to bottom, but skip the actual selected item
+            for (let i = 1; i < parts.length; i++) {
+                const parentDsrNo = parts.slice(0, i).join('.');
+                
+                // Skip if already added
+                if (addedParents.has(parentDsrNo)) continue;
+                
+                // Check if parent already exists in current estimate
+                const parentExists = currentEstimate.items.some(item => 
+                    item.srNo === parentDsrNo
+                );
+                
+                if (!parentExists) {
+                    // Find parent item in DSR data or create appropriate parent
+                    let parentItem = dsrData.find(item => item.srNo === parentDsrNo);
+                    
+                    // If parent not found in DSR, create a generic parent
+                    if (!parentItem) {
+                        // Create parent description based on main category
+                        const mainCategory = parts[0];
+                        const parentCategories = {
+                            '1': 'Carriage of Materials',
+                            '2': 'EARTHWORK',
+                            '3': 'MORTAR',
+                            '4': 'CEMENT CONCRETE (CAST IN SITU)',
+                            '5': 'REINFORCED CEMENT CONCRETE',
+                            '6': 'MASONRY WORK',
+                            '7': 'STONE WORK',
+                            '8': 'CLADDING WORK',
+                            '9': 'WOOD AND P. V. C. WORK',
+                            '10': 'STEEL WORK',
+                            '11': 'FLOORING',
+                            '12': 'ROOFING',
+                            '13': 'FINISHING',
+                            '14': 'REPAIRS TO BUILDING',
+                            '15': 'Dismantling and Demolishing',
+                            '16': 'ROAD WORK',
+                            '17': 'SANITARY INSTALLATIONS',
+                            '18': 'WATER SUPPLY',
+                            '19': 'DRAINAGE',
+                            '20': 'PILE WORK',
+                            '21': 'ALUMINIUM WORK',
+                            '22': 'WATER PROOFING',
+                            '23': 'RAIN WATER HARVESTING & TUBEWELLS',
+                            '24': 'CONSERVATION OF HERITAGE BUILDINGS',
+                            '25': 'STRUCTURAL GLAZING ALUMMINIUM COMPOSITE PANEL',
+                            '26': 'NEW TECHNOLOGIES AND MATERIALS'
+                        };
+                        
+                        parentItem = {
+                            srNo: parentDsrNo,
+                            description: i === 1 ? (parentCategories[mainCategory] || `Category ${mainCategory}`) : `Sub-category ${parentDsrNo}`,
+                            unit: '',
+                            rate: 0
+                        };
+                    }
+                    
+                    // Add parent item (always as header - no input fields)
+                    const newParent = {
+                        srNo: parentItem.srNo,
+                        description: parentItem.description,
+                        unit: '',
+                        qty: 0,
+                        rate: 0,
+                        remarks: 'Parent Category',
+                        isParent: true,
+                        level: i - 1
+                    };
+                    currentEstimate.items.push(newParent);
+                    addedParents.add(parentDsrNo);
+                } else {
+                    addedParents.add(parentDsrNo); // Mark as handled
+                }
+            }
+        }
+
+        function updateSelectionCounter() {
+            const counter = document.getElementById('selectionCounter');
+            if (counter) {
+                counter.textContent = `📋 Selected: ${selectedDSRItems.size} items`;
+            }
+        }
+
+        function clearAllSelections() {
+            selectedDSRItems.clear();
+            
+            // Update all visible checkboxes
+            const checkboxes = document.querySelectorAll('#dsrTableBody input[type="checkbox"]');
+            checkboxes.forEach(checkbox => {
+                checkbox.checked = false;
+                const row = checkbox.closest('tr');
+                if (row) {
+                    row.style.backgroundColor = '';
+                }
+            });
+            
+            updateSelectionCounter();
+            showToast('All selections cleared', 'info');
+        }
+
+        function closeDSRModal() {
+            document.getElementById('dsrModal').classList.remove('show');
+            document.getElementById('dsrSearch').value = '';
+            
+            // Reset category filter to "All Categories"
+            selectedCategory = 'all';
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.category === 'all') {
+                    btn.classList.add('active');
+                }
+            });
+        }
+
+        function clearAll() {
+            if (confirm('Are you sure you want to clear all items? This action cannot be undone.')) {
+                currentEstimate.items = [];
+                renderItemsTable();
+                recalcTotals();
+                showToast('All items cleared', 'success');
+            }
+        }
+
+        function updateItem(input, field) {
+            const row = input.closest('tr');
+            const index = Array.from(row.parentNode.children).indexOf(row);
+            
+            if (index < currentEstimate.items.length) {
+                let value = input.value;
+                
+                if (field === 'qty' || field === 'rate') {
+                    value = parseFloat(value) || 0;
+                }
+
+                currentEstimate.items[index][field] = value;
+
+                // Fast auto-fill from DSR using index
+                if (field === 'srNo' && value) {
+                    const dsrItem = dsrMap[value]; // O(1) lookup
+                    if (dsrItem && !Array.isArray(dsrItem)) {
+                        currentEstimate.items[index].description = dsrItem.description;
+                        currentEstimate.items[index].unit = dsrItem.unit;
+                        currentEstimate.items[index].rate = dsrItem.rate;
+                        
+                        // Update the row instantly
+                        row.querySelector('textarea').value = dsrItem.description;
+                        row.querySelector('.col-unit input').value = dsrItem.unit;
+                        row.querySelector('.col-rate input').value = dsrItem.rate;
+                        
+                        // Update amount
+                        const qtyInput = row.querySelector('.col-qty input');
+                        const qty = parseFloat(qtyInput.value) || 1;
+                        const amount = qty * dsrItem.rate;
+                        row.querySelector('.col-amount').textContent = formatCurrency(amount);
+                        
+                        showToast(`✅ Auto-filled: ${dsrItem.srNo}`, 'success');
+                        recalcTotals();
+                    }
+                }
+
+                liveCalculation(input);
+            }
+        }
+
+        function handleCellKeydown(event) {
+            if (event.key === 'Enter') {
+                event.preventDefault();
+                
+                const cell = event.target.closest('td');
+                const row = cell.closest('tr');
+                const tbody = row.parentNode;
+                const allRows = Array.from(tbody.children);
+                const currentIndex = allRows.indexOf(row);
+                
+                if (cell.classList.contains('col-qty')) {
+                    // From qty field, go to next row's qty field
+                    let nextRowIndex = currentIndex + 1;
+                    
+                    // Skip parent rows to find next regular item
+                    while (nextRowIndex < allRows.length) {
+                        const nextRow = allRows[nextRowIndex];
+                        const nextQtyInput = nextRow.querySelector('.col-qty input');
+                        if (nextQtyInput) {
+                            nextQtyInput.focus();
+                            nextQtyInput.select();
+                            return;
+                        }
+                        nextRowIndex++;
+                    }
+                    
+                    // If no next row found, stay in current field
+                    return;
+                    
+                } else if (cell.classList.contains('col-rate')) {
+                    // From rate field, go to next row's rate field
+                    let nextRowIndex = currentIndex + 1;
+                    
+                    // Skip parent rows to find next regular item
+                    while (nextRowIndex < allRows.length) {
+                        const nextRow = allRows[nextRowIndex];
+                        const nextRateInput = nextRow.querySelector('.col-rate input');
+                        if (nextRateInput) {
+                            nextRateInput.focus();
+                            nextRateInput.select();
+                            return;
+                        }
+                        nextRowIndex++;
+                    }
+                    
+                    // If no next row found, stay in current field
+                    return;
+                    
+                } else {
+                    // For other fields, move to next cell in same row
+                    const nextCell = cell.nextElementSibling;
+                    if (nextCell && nextCell.querySelector('input, textarea')) {
+                        const input = nextCell.querySelector('input, textarea');
+                        input.focus();
+                        if (input.type === 'number') {
+                            input.select();
+                        }
+                    }
+                }
+            }
+        }
+
+        function showAutocomplete(input) {
+            if (!isDataLoaded) return;
+            
+            clearTimeout(debounceTimer);
+            
+            debounceTimer = setTimeout(() => {
+                const autocompleteList = input.nextElementSibling;
+                const searchTerm = input.value.toLowerCase().trim();
+                
+                if (searchTerm.length < 2) {
+                    autocompleteList.style.display = 'none';
+                    return;
+                }
+
+                // Fast lookup using index
+                let matches = [];
+                
+                // Direct Sr. No. match (fastest)
+                if (dsrMap[searchTerm]) {
+                    matches.push(dsrMap[searchTerm]);
+                }
+                
+                // Search by Sr. No. prefix
+                Object.keys(dsrMap).forEach(key => {
+                    if (key.toLowerCase().startsWith(searchTerm) && matches.length < 10) {
+                        const item = dsrMap[key];
+                        if (item && !Array.isArray(item) && !matches.includes(item)) {
+                            matches.push(item);
+                        }
+                    }
+                });
+                
+                // Search in description if not enough matches
+                if (matches.length < 8) {
+                    dsrData.forEach(item => {
+                        if (matches.length >= 8) return;
+                        if (item.description.toLowerCase().includes(searchTerm) && !matches.includes(item)) {
+                            matches.push(item);
+                        }
+                    });
+                }
+
+                if (matches.length > 0) {
+                    autocompleteList.innerHTML = matches.slice(0, 8).map(item => 
+                        `<div class="autocomplete-item" onclick="selectAutocomplete('${item.srNo}', this)">
+                            <strong>${item.srNo}</strong> - ${item.description.substring(0, 50)}${item.description.length > 50 ? '...' : ''}
+                            <br><small>${item.unit} @ ${formatCurrency(item.rate)}</small>
+                        </div>`
+                    ).join('');
+                    autocompleteList.style.display = 'block';
+                } else {
+                    autocompleteList.style.display = 'none';
+                }
+            }, 200); // 200ms debounce
+        }
+
+        function hideAutocomplete(input) {
+            setTimeout(() => {
+                input.nextElementSibling.style.display = 'none';
+            }, 200);
+        }
+
+        function selectAutocomplete(srNo, element) {
+            const input = element.closest('.autocomplete').querySelector('input');
+            input.value = srNo;
+            updateItem(input, 'srNo');
+            element.parentElement.style.display = 'none';
+        }
+
+        function toggleRowSelection(checkbox) {
+            const row = checkbox.closest('tr');
+            row.style.backgroundColor = checkbox.checked ? 'rgba(30, 64, 175, 0.1)' : '';
+        }
+
+        function recalcTotals() {
+            let subtotal = 0;
+
+            currentEstimate.items.forEach(item => {
+                // Only calculate amounts for non-parent items
+                if (!item.isParent) {
+                    const amount = (item.qty || 0) * (item.rate || 0);
+                    subtotal += amount;
+                }
+            });
+
+            const costIndexPercent = parseFloat(document.getElementById('costIndexPercent').value) || 0;
+            const contingencyPercent = parseFloat(document.getElementById('contingencyPercent').value) || 0;
+
+            // Step 1: Total
+            document.getElementById('subtotal').textContent = formatCurrency(subtotal);
+
+            // Step 2: Less Cost Index on DSR item
+            const costIndexAmount = subtotal * (costIndexPercent / 100);
+            document.getElementById('costIndexAmount').textContent = formatCurrency(costIndexAmount);
+
+            // Step 3: Total after cost index
+            const afterCostIndex = subtotal + costIndexAmount;
+            document.getElementById('afterCostIndex').textContent = formatCurrency(afterCostIndex);
+
+            // Step 4: Modified cost with correction factor 0.973
+            const modifiedCost = afterCostIndex * 0.973;
+            document.getElementById('modifiedCost').textContent = formatCurrency(modifiedCost);
+
+            // Step 5: Total after modification
+            document.getElementById('afterModification').textContent = formatCurrency(modifiedCost);
+
+            // Step 6: Add Contingency
+            const contingencyAmount = modifiedCost * (contingencyPercent / 100);
+            document.getElementById('contingencyAmount').textContent = formatCurrency(contingencyAmount);
+
+            // Step 7: Grand Total
+            const grandTotal = modifiedCost + contingencyAmount;
+            document.getElementById('grandTotal').textContent = formatCurrency(grandTotal);
+        }
+
+        function formatCurrency(amount) {
+            return '\u20B9' + new Intl.NumberFormat('en-IN', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            }).format(amount);
+        }
+
+        function formatCurrencyForPrint(amount) {
+            const formattedNumber = new Intl.NumberFormat('en-IN', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            }).format(amount);
+            return `₹ ${formattedNumber}`;
+        }
+
+        function filterItems() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const rows = document.querySelectorAll('#itemsTableBody tr');
+
+            rows.forEach(row => {
+                const text = row.textContent.toLowerCase();
+                row.style.display = text.includes(searchTerm) ? '' : 'none';
+            });
+        }
+
+        function newEstimate() {
+            if (currentEstimate.items.length > 0 && !confirm('Create new estimate? Current work will be lost if not saved.')) {
+                return;
+            }
+            
+            // Reset form
+            document.getElementById('newEstimateId').value = '';
+            document.getElementById('newWorkName').value = '';
+            document.getElementById('newDivision').value = '';
+            document.getElementById('newSubDivision').value = '';
+            
+            // Clear current estimate
+            currentEstimate = { id: '', name: '', division: '', subDivision: '', items: [] };
+            
+            // Show create form
+            showCreateForm();
+            validateCreateForm();
+        }
+
+        function save() {
+            const estimateData = {
+                ...currentEstimate,
+                lastSaved: new Date().toISOString()
+            };
+
+            localStorage.setItem('currentEstimate', JSON.stringify(estimateData));
+            showToast('Estimate saved successfully', 'success');
+        }
+
+        function exportCSV() {
+            // Create workbook and worksheet
+            const workbook = XLSX.utils.book_new();
+            
+            // Create header data with estimate info
+            const headerData = [
+                ['DETAILED ESTIMATE'],
+                [''],
+                [`Division: ${currentEstimate.division}`, '', '', '', '', '', `Sub-Division: ${currentEstimate.subDivision}`],
+                [''],
+                [`Name of Work: ${currentEstimate.name}`],
+                [''],
+                ['Item No.', 'DSR No.', 'Description', 'Qty', 'Unit', 'Rate', 'Amount']
+            ];
+            
+            // Add items data
+            const itemsData = currentEstimate.items.map((item, index) => {
+                const amount = (item.qty || 0) * (item.rate || 0);
+                const itemNumber = (index + 1).toString();
+                
+                if (item.isParent) {
+                    // Parent row - only show Item No, DSR No, and Description
+                    return [
+                        itemNumber,
+                        item.srNo || '',
+                        item.description || '',
+                        '',
+                        '',
+                        '',
+                        ''
+                    ];
+                } else {
+                    // Regular item row
+                    return [
+                        itemNumber,
+                        item.srNo || '',
+                        item.description || '',
+                        item.qty || 0,
+                        item.unit || '',
+                        item.rate || 0,
+                        amount
+                    ];
+                }
+            });
+            
+            // Add summary rows
+            const summaryData = [
+                ['', '', '', '', '', 'Total:', parseFloat(document.getElementById('subtotal').textContent.replace(/₹|₹|,/g, ''))],
+                ['', '', '', '', '', `Cost Index on DSR item (${document.getElementById('costIndexPercent').value}%):`, parseFloat(document.getElementById('costIndexAmount').textContent.replace(/₹|₹|,/g, ''))],
+                ['', '', '', '', '', 'Total:', parseFloat(document.getElementById('afterCostIndex').textContent.replace(/₹|₹|,/g, ''))],
+                ['', '', '', '', '', 'Modified Estimated cost after using correction factor on DSR 2023 on account of GST @ 0.973:', parseFloat(document.getElementById('modifiedCost').textContent.replace(/₹|₹|,/g, ''))],
+                ['', '', '', '', '', 'Total:', parseFloat(document.getElementById('afterModification').textContent.replace(/₹|₹|,/g, ''))],
+                ['', '', '', '', '', `Add Contingency (${document.getElementById('contingencyPercent').value}%):`, parseFloat(document.getElementById('contingencyAmount').textContent.replace(/₹|₹|,/g, ''))],
+                ['', '', '', '', '', 'Grand Total:', parseFloat(document.getElementById('grandTotal').textContent.replace(/₹|₹|,/g, ''))]
+            ];
+            
+            // Combine all data
+            const allData = [...headerData, ...itemsData, ...summaryData];
+            
+            // Create worksheet
+            const worksheet = XLSX.utils.aoa_to_sheet(allData);
+            
+            // Set column widths
+            worksheet['!cols'] = [
+                { wch: 10 },  // Item No.
+                { wch: 15 },  // DSR No.
+                { wch: 50 },  // Description
+                { wch: 12 },  // Qty
+                { wch: 10 },  // Unit
+                { wch: 15 },  // Rate
+                { wch: 15 }   // Amount
+            ];
+            
+            // Apply formatting
+            const range = XLSX.utils.decode_range(worksheet['!ref']);
+            
+            // Format header rows
+            for (let row = 0; row <= 6; row++) {
+                for (let col = 0; col <= 6; col++) {
+                    const cellAddress = XLSX.utils.encode_cell({ r: row, c: col });
+                    if (!worksheet[cellAddress]) continue;
+                    
+                    worksheet[cellAddress].s = {
+                        font: { bold: true, sz: row === 0 ? 16 : 12 },
+                        alignment: { horizontal: row === 0 ? 'center' : 'left', vertical: 'center' },
+                        border: row === 6 ? {
+                            top: { style: 'thin' },
+                            bottom: { style: 'thin' },
+                            left: { style: 'thin' },
+                            right: { style: 'thin' }
+                        } : undefined,
+                        fill: row === 6 ? { fgColor: { rgb: 'F0F0F0' } } : undefined
+                    };
+                }
+            }
+            
+            // Format data rows
+            const dataStartRow = 7;
+            const dataEndRow = dataStartRow + currentEstimate.items.length - 1;
+            
+            for (let row = dataStartRow; row <= dataEndRow; row++) {
+                const itemIndex = row - dataStartRow;
+                const item = currentEstimate.items[itemIndex];
+                
+                for (let col = 0; col <= 6; col++) {
+                    const cellAddress = XLSX.utils.encode_cell({ r: row, c: col });
+                    if (!worksheet[cellAddress]) continue;
+                    
+                    // Parent row styling
+                    if (item && item.isParent) {
+                        worksheet[cellAddress].s = {
+                            font: { bold: true },
+                            fill: { fgColor: { rgb: 'F0F8FF' } },
+                            border: {
+                                top: { style: 'thin' },
+                                bottom: { style: 'thin' },
+                                left: col === 0 ? { style: 'thick', color: { rgb: '1E40AF' } } : { style: 'thin' },
+                                right: { style: 'thin' }
+                            },
+                            alignment: { 
+                                horizontal: col === 2 ? 'left' : 'center', 
+                                vertical: 'center',
+                                wrapText: col === 2
+                            }
+                        };
+                    } else {
+                        // Regular row styling
+                        worksheet[cellAddress].s = {
+                            border: {
+                                top: { style: 'thin' },
+                                bottom: { style: 'thin' },
+                                left: { style: 'thin' },
+                                right: { style: 'thin' }
+                            },
+                            alignment: { 
+                                horizontal: col === 2 ? 'justify' : (col >= 3 && col <= 6 ? 'right' : 'center'),
+                                vertical: 'center',
+                                wrapText: col === 2
+                            },
+                            numFmt: (col === 5 || col === 6) ? '₹#,##0.00' : undefined
+                        };
+                    }
+                }
+            }
+            
+            // Format summary rows
+            const summaryStartRow = dataEndRow + 1;
+            const summaryEndRow = summaryStartRow + summaryData.length - 1;
+            
+            for (let row = summaryStartRow; row <= summaryEndRow; row++) {
+                for (let col = 0; col <= 6; col++) {
+                    const cellAddress = XLSX.utils.encode_cell({ r: row, c: col });
+                    if (!worksheet[cellAddress]) continue;
+                    
+                    const isGrandTotal = row === summaryEndRow;
+                    const isTotalRow = worksheet[cellAddress].v === 'Total:' || worksheet[cellAddress].v === 'Grand Total:';
+                    
+                    worksheet[cellAddress].s = {
+                        font: { bold: isTotalRow || isGrandTotal },
+                        border: {
+                            top: { style: 'thin' },
+                            bottom: { style: 'thin' },
+                            left: { style: 'thin' },
+                            right: { style: 'thin' }
+                        },
+                        alignment: { 
+                            horizontal: col === 6 ? 'right' : (col >= 5 ? 'right' : 'left'),
+                            vertical: 'center'
+                        },
+                        fill: (isTotalRow || isGrandTotal) ? { fgColor: { rgb: 'F8F9FA' } } : undefined,
+                        numFmt: col === 6 ? '₹#,##0.00' : undefined
+                    };
+                }
+            }
+            
+            // Add worksheet to workbook
+            XLSX.utils.book_append_sheet(workbook, worksheet, 'Detailed Estimate');
+            
+            // Download Excel file
+            const fileName = `${currentEstimate.name.replace(/[^a-zA-Z0-9]/g, '_')}_detailed_estimate.xlsx`;
+            XLSX.writeFile(workbook, fileName);
+            showToast('📊 Detailed Excel estimate exported successfully!', 'success');
+        }
+
+        function exportBOQ() {
+            // Create workbook for BOQ
+            const workbook = XLSX.utils.book_new();
+            
+            // Create BOQ header data
+            const boqHeaderData = [
+                ['BILL OF QUANTITIES (BOQ)'],
+                [''],
+                [`Estimate ID: ${currentEstimate.id}`, '', '', '', '', '', `Division: ${currentEstimate.division}`],
+                [''],
+                [`Name of Work: ${currentEstimate.name}`],
+                [''],
+                [`Sub-Division: ${currentEstimate.subDivision}`],
+                [''],
+                ['Item No.', 'DSR No.', 'Description', 'Qty', 'Unit', 'Rate', 'Amount']
+            ];
+            
+            // Add BOQ items data (only non-parent items with quantities)
+            const boqItemsData = [];
+            let boqItemNumber = 1;
+            
+            currentEstimate.items.forEach((item, index) => {
+                if (!item.isParent && (item.qty > 0 || item.rate > 0)) {
+                    const amount = (item.qty || 0) * (item.rate || 0);
+                    boqItemsData.push([
+                        boqItemNumber.toString(),
+                        item.srNo || '',
+                        item.description || '',
+                        item.qty || 0,
+                        item.unit || '',
+                        item.rate || 0,
+                        amount
+                    ]);
+                    boqItemNumber++;
+                }
+            });
+            
+            // Add BOQ summary
+            const boqSummaryData = [
+                ['', '', '', '', '', '', ''],
+                ['', '', '', '', '', 'Sub Total:', parseFloat(document.getElementById('subtotal').textContent.replace(/₹|₹|,/g, ''))],
+                ['', '', '', '', '', `Cost Index (${document.getElementById('costIndexPercent').value}%):`, parseFloat(document.getElementById('costIndexAmount').textContent.replace(/₹|₹|,/g, ''))],
+                ['', '', '', '', '', 'After Cost Index:', parseFloat(document.getElementById('afterCostIndex').textContent.replace(/₹|₹|,/g, ''))],
+                ['', '', '', '', '', 'GST Correction Factor (0.973):', parseFloat(document.getElementById('modifiedCost').textContent.replace(/₹|₹|,/g, ''))],
+                ['', '', '', '', '', `Contingency (${document.getElementById('contingencyPercent').value}%):`, parseFloat(document.getElementById('contingencyAmount').textContent.replace(/₹|₹|,/g, ''))],
+                ['', '', '', '', '', 'TOTAL BOQ VALUE:', parseFloat(document.getElementById('grandTotal').textContent.replace(/₹|₹|,/g, ''))]
+            ];
+            
+            // Combine BOQ data
+            const allBOQData = [...boqHeaderData, ...boqItemsData, ...boqSummaryData];
+            
+            // Create BOQ worksheet
+            const boqWorksheet = XLSX.utils.aoa_to_sheet(allBOQData);
+            
+            // Set BOQ column widths
+            boqWorksheet['!cols'] = [
+                { wch: 10 },  // Item No.
+                { wch: 15 },  // DSR No.
+                { wch: 55 },  // Description
+                { wch: 12 },  // Qty
+                { wch: 10 },  // Unit
+                { wch: 15 },  // Rate
+                { wch: 18 }   // Amount
+            ];
+            
+            // Apply BOQ formatting
+            const boqRange = XLSX.utils.decode_range(boqWorksheet['!ref']);
+            
+            // Format BOQ header rows
+            for (let row = 0; row <= 8; row++) {
+                for (let col = 0; col <= 6; col++) {
+                    const cellAddress = XLSX.utils.encode_cell({ r: row, c: col });
+                    if (!boqWorksheet[cellAddress]) continue;
+                    
+                    boqWorksheet[cellAddress].s = {
+                        font: { bold: true, sz: row === 0 ? 16 : 12 },
+                        alignment: { horizontal: row === 0 ? 'center' : 'left', vertical: 'center' },
+                        border: row === 8 ? {
+                            top: { style: 'medium' },
+                            bottom: { style: 'medium' },
+                            left: { style: 'medium' },
+                            right: { style: 'medium' }
+                        } : undefined,
+                        fill: row === 8 ? { fgColor: { rgb: 'E6F3FF' } } : undefined
+                    };
+                }
+            }
+            
+            // Format BOQ data rows
+            const boqDataStartRow = 9;
+            const boqDataEndRow = boqDataStartRow + boqItemsData.length - 1;
+            
+            for (let row = boqDataStartRow; row <= boqDataEndRow; row++) {
+                for (let col = 0; col <= 6; col++) {
+                    const cellAddress = XLSX.utils.encode_cell({ r: row, c: col });
+                    if (!boqWorksheet[cellAddress]) continue;
+                    
+                    boqWorksheet[cellAddress].s = {
+                        border: {
+                            top: { style: 'thin' },
+                            bottom: { style: 'thin' },
+                            left: { style: 'medium' },
+                            right: { style: 'medium' }
+                        },
+                        alignment: { 
+                            horizontal: col === 2 ? 'justify' : (col >= 3 && col <= 6 ? 'right' : 'center'),
+                            vertical: 'center',
+                            wrapText: col === 2
+                        },
+                        numFmt: (col === 5 || col === 6) ? '₹#,##0.00' : undefined
+                    };
+                }
+            }
+            
+            // Format BOQ summary rows
+            const boqSummaryStartRow = boqDataEndRow + 1;
+            const boqSummaryEndRow = boqSummaryStartRow + boqSummaryData.length - 1;
+            
+            for (let row = boqSummaryStartRow; row <= boqSummaryEndRow; row++) {
+                for (let col = 0; col <= 6; col++) {
+                    const cellAddress = XLSX.utils.encode_cell({ r: row, c: col });
+                    if (!boqWorksheet[cellAddress]) continue;
+                    
+                    const isTotalBOQ = row === boqSummaryEndRow;
+                    const isSummaryRow = col >= 5;
+                    
+                    boqWorksheet[cellAddress].s = {
+                        font: { bold: isTotalBOQ || isSummaryRow, sz: isTotalBOQ ? 14 : 11 },
+                        border: {
+                            top: { style: isTotalBOQ ? 'medium' : 'thin' },
+                            bottom: { style: isTotalBOQ ? 'medium' : 'thin' },
+                            left: { style: 'medium' },
+                            right: { style: 'medium' }
+                        },
+                        alignment: { 
+                            horizontal: col === 6 ? 'right' : (col >= 5 ? 'right' : 'left'),
+                            vertical: 'center'
+                        },
+                        fill: isTotalBOQ ? { fgColor: { rgb: 'FFE6CC' } } : (isSummaryRow ? { fgColor: { rgb: 'F0F8FF' } } : undefined),
+                        numFmt: col === 6 ? '₹#,##0.00' : undefined
+                    };
+                }
+            }
+            
+            // Add BOQ worksheet to workbook
+            XLSX.utils.book_append_sheet(workbook, boqWorksheet, 'Bill of Quantities');
+            
+            // Download BOQ Excel file
+            const boqFileName = `${currentEstimate.id}_BOQ.xlsx`;
+            XLSX.writeFile(workbook, boqFileName);
+            showToast('📋 Professional BOQ exported successfully!', 'success');
+        }
+
+        function printDetailed() {
+            const printWindow = window.open('', '_blank');
+            const printContent = generatePrintContent();
+            
+            printWindow.document.write(printContent);
+            printWindow.document.close();
+            printWindow.print();
+            
+            showToast('Opening detailed estimate for printing', 'info');
+        }
+
+        function generatePrintContent() {
+            return `
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <title>Detailed Estimate</title>
+                    <style>
+                        @page { 
+                            margin: 8mm 10mm 12mm 10mm; 
+                            size: A4;
+                        }
+                        body { 
+                            font-family: Arial, sans-serif; 
+                            font-size: 9pt; 
+                            margin: 0; 
+                            padding: 0;
+                            line-height: 1.2;
+                        }
+                        .header { margin-bottom: 15px; }
+                        .header h1 { 
+                            font-size: 14pt; 
+                            font-weight: bold; 
+                            margin: 0 0 10px 0; 
+                            text-align: center; 
+                        }
+                        .header-info { 
+                            display: flex; 
+                            justify-content: space-between; 
+                            margin: 10px 0; 
+                            font-size: 10pt; 
+                        }
+                        .header-left { text-align: left; width: 45%; }
+                        .header-right { text-align: right; width: 45%; }
+                        .work-name { 
+                            margin: 10px 0; 
+                            font-size: 11pt; 
+                            font-weight: bold; 
+                            text-align: justify; 
+                            line-height: 1.3; 
+                        }
+                        table { 
+                            width: 100%; 
+                            border-collapse: collapse; 
+                            margin-bottom: 15px; 
+                            font-size: 9pt; 
+                        }
+                        th, td { 
+                            border: 1px solid #000; 
+                            padding: 4px; 
+                            text-align: left; 
+                            vertical-align: top; 
+                            line-height: 1.2;
+                        }
+                        th { 
+                            background-color: #f0f0f0; 
+                            font-weight: bold; 
+                            text-align: center; 
+                            font-size: 8pt;
+                            padding: 3px;
+                        }
+                        th.description-header { text-align: left; }
+                        .amount { text-align: right; }
+                        .center { text-align: center; }
+                        .description { 
+                            text-align: justify; 
+                            font-size: 8pt;
+                            line-height: 1.1;
+                        }
+                        .total-row { 
+                            font-weight: bold; 
+                            background-color: #f8f9fa;
+                        }
+
+                        @media print {
+                            body { 
+                                -webkit-print-color-adjust: exact;
+                                print-color-adjust: exact;
+                            }
+
+                            table { page-break-inside: auto; }
+                            tr { page-break-inside: avoid; page-break-after: auto; }
+                            thead { display: table-header-group; }
+                            tfoot { display: table-footer-group; }
+                        }
+                        /* Hierarchical styling for print */
+                        .parent-row {
+                            background-color: #f0f8ff !important;
+                            font-weight: bold;
+                            border-left: 3px solid #1e40af;
+                        }
+                        .child-row {
+                            padding-left: 10px;
+                        }
+                    </style>
+                </head>
+                <body>
+                    <div class="header">
+                        <h1>DETAILED ESTIMATE</h1>
+                        <div class="header-info">
+                            <div class="header-left">
+                                <strong>Division:</strong> ${currentEstimate.division}
+                            </div>
+                            <div class="header-right">
+                                <strong>Sub-Division:</strong> ${currentEstimate.subDivision}
+                            </div>
+                        </div>
+                        <div class="work-name">
+                            <strong>Name of Work:</strong> ${currentEstimate.name}
+                        </div>
+                    </div>
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 8%;">Item No.</th>
+                                <th style="width: 12%;">DSR No.</th>
+                                <th class="description-header" style="width: 40%;">Description</th>
+                                <th style="width: 10%;">Qty</th>
+                                <th style="width: 8%;">Unit</th>
+                                <th style="width: 12%;">Rate</th>
+                                <th style="width: 10%;">Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${currentEstimate.items.map((item, index) => {
+                                const amount = (item.qty || 0) * (item.rate || 0);
+                                const itemNumber = calculateHierarchicalNumber(index);
+                                
+                                if (item.isParent) {
+                                    // Parent item row - only show Sr No and Description
+                                    return `
+                                        <tr class="parent-row">
+                                            <td class="center">${itemNumber}</td>
+                                            <td class="center">${item.srNo || ''}</td>
+                                            <td class="description">${item.description || ''}</td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                        </tr>
+                                    `;
+                                } else {
+                                    // Regular item row with separated currency
+                                    const rateFormatted = formatCurrencyForPrint(item.rate || 0);
+                                    const amountFormatted = formatCurrencyForPrint(amount);
+                                    
+                                    // Determine indentation based on DSR level
+                                    const dsrParts = item.srNo.split('.');
+                                    const indentClass = dsrParts.length > 2 ? 'child-row' : '';
+                                    
+                                    return `
+                                        <tr class="${indentClass}">
+                                            <td class="center">${itemNumber}</td>
+                                            <td class="center">${item.srNo || ''}</td>
+                                            <td class="description">${item.description || ''}</td>
+                                            <td class="center">${item.qty || 0}</td>
+                                            <td class="center">${item.unit || ''}</td>
+                                            <td class="amount">${rateFormatted}</td>
+                                            <td class="amount">${amountFormatted}</td>
+                                        </tr>
+                                    `;
+                                }
+                            }).join('')}
+                            <tr><td colspan="6" style="text-align: right; font-weight: bold;">Total:</td><td class="amount total-row">${formatCurrencyForPrint(parseFloat(document.getElementById('subtotal').textContent.replace(/₹|₹|,/g, '')))}</td></tr>
+                            <tr><td colspan="6" style="text-align: right;">Cost Index on DSR item (${document.getElementById('costIndexPercent').value}%):</td><td class="amount">${formatCurrencyForPrint(parseFloat(document.getElementById('costIndexAmount').textContent.replace(/₹|₹|,/g, '')))}</td></tr>
+                            <tr><td colspan="6" style="text-align: right; font-weight: bold;">Total:</td><td class="amount total-row">${formatCurrencyForPrint(parseFloat(document.getElementById('afterCostIndex').textContent.replace(/₹|₹|,/g, '')))}</td></tr>
+                            <tr><td colspan="6" style="text-align: right; font-size: 8pt;">Modified Estimated cost after using correction factor on DSR 2023 on account of GST @ 0.973:</td><td class="amount">${formatCurrencyForPrint(parseFloat(document.getElementById('modifiedCost').textContent.replace(/₹|₹|,/g, '')))}</td></tr>
+                            <tr><td colspan="6" style="text-align: right; font-weight: bold;">Total:</td><td class="amount total-row">${formatCurrencyForPrint(parseFloat(document.getElementById('afterModification').textContent.replace(/₹|₹|,/g, '')))}</td></tr>
+                            <tr><td colspan="6" style="text-align: right;">Add Contingency (${document.getElementById('contingencyPercent').value}%):</td><td class="amount">${formatCurrencyForPrint(parseFloat(document.getElementById('contingencyAmount').textContent.replace(/₹|₹|,/g, '')))}</td></tr>
+                            <tr><td colspan="6" style="text-align: right; font-weight: bold; font-size: 12pt;">Grand Total:</td><td class="amount total-row" style="font-size: 12pt;">${formatCurrencyForPrint(parseFloat(document.getElementById('grandTotal').textContent.replace(/₹|₹|,/g, '')))}</td></tr>
+                        </tbody>
+                    </table>
+
+
+                </body>
+                </html>
+            `;
+        }
+
+        function startAutoSave() {
+            autoSaveInterval = setInterval(() => {
+                if (currentEstimate.items.length > 0) {
+                    save();
+                }
+            }, 30000); // Auto-save every 30 seconds
+        }
+
+        function handleKeyboardShortcuts(event) {
+            if (event.ctrlKey || event.metaKey) {
+                switch (event.key) {
+                    case 's':
+                        event.preventDefault();
+                        save();
+                        break;
+                    case 'f':
+                        event.preventDefault();
+                        document.getElementById('searchInput').focus();
+                        break;
+                }
+            }
+        }
+
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            
+            const toggle = event.target;
+            toggle.innerHTML = newTheme === 'dark' ? '☀️ Theme' : '🌙 Theme';
+            showToast(`Switched to ${newTheme} theme`, 'success');
+        }
+
+        function downloadFile(content, filename, contentType) {
+            const blob = new Blob([content], { type: contentType });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = filename;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        }
+
+        function showToast(message, type = 'info') {
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                    <span>${getToastIcon(type)}</span>
+                    <span>${message}</span>
+                </div>
+            `;
+
+            const container = document.getElementById('toastContainer');
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.remove();
+            }, 4000);
+        }
+
+        // Make showToast available globally for Firebase
+        window.showToast = showToast;
+
+        function getToastIcon(type) {
+            switch (type) {
+                case 'success': return '✅';
+                case 'error': return '❌';
+                case 'warning': return '⚠️';
+                default: return 'ℹ️';
+            }
+        }
+
+        // Cleanup on page unload
+        window.addEventListener('beforeunload', function() {
+            if (autoSaveInterval) {
+                clearInterval(autoSaveInterval);
+            }
+            if (currentEstimate.items.length > 0) {
+                save();
+            }
+        });
+
+        // Pagination controls
+        window.changePage = changePage;
+        
+        // Make functions globally accessible
+        window.selectCategory = selectCategory;
+        window.clearAllSelections = clearAllSelections;
+        window.updateSelectionCounter = updateSelectionCounter;
+    </script>
+</body>
+</html>
