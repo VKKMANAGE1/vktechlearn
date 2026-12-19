@@ -3489,6 +3489,13 @@
                 
                 const displayRate = item.rate > 0 ? formatCurrency(item.rate) : 'No Rate';
                 const displayUnit = item.unit || '-';
+                const canSelect = item.rate > 0;
+
+                // Only items with a rate can be selected; head/category rows stay non-selectable
+                if (!canSelect) {
+                    row.style.cursor = 'default';
+                    row.onclick = null;
+                }
                 
                 // Check if this item was previously selected
                 const isSelected = selectedDSRItems.has(actualIndex);
@@ -3499,7 +3506,7 @@
                     <td>${displayUnit}</td>
                     <td style="text-align: right;">${displayRate}</td>
                     <td style="text-align: center;">
-                        <input type="checkbox" data-index="${actualIndex}" style="transform: scale(1.2);" onclick="toggleDSRRowSelection(this)" ${isSelected ? 'checked' : ''}>
+                        ${canSelect ? `<input type="checkbox" data-index="${actualIndex}" style="transform: scale(1.2);" onclick="toggleDSRRowSelection(this)" ${isSelected ? 'checked' : ''}>` : ''}
                     </td>
                 `;
                 
@@ -3548,6 +3555,12 @@
             const selectedItem = dsrData[index];
             
             if (!selectedItem) return;
+
+            // Head/category rows have no rate, so they cannot be selected
+            if (!(selectedItem.rate > 0)) {
+                checkbox.checked = false;
+                return;
+            }
             
             // Update selection tracking
             if (checkbox.checked) {
@@ -3626,6 +3639,13 @@
                 
                 const displayRate = item.rate > 0 ? formatCurrency(item.rate) : 'No Rate';
                 const displayUnit = item.unit || '-';
+                const canSelect = item.rate > 0;
+
+                // Only items with a rate can be selected; head/category rows stay non-selectable
+                if (!canSelect) {
+                    row.style.cursor = 'default';
+                    row.onclick = null;
+                }
                 
                 // Check if this item was previously selected
                 const isSelected = selectedDSRItems.has(actualIndex);
@@ -3636,7 +3656,7 @@
                     <td>${displayUnit}</td>
                     <td style="text-align: right;">${displayRate}</td>
                     <td style="text-align: center;">
-                        <input type="checkbox" data-index="${actualIndex}" style="transform: scale(1.2);" onclick="toggleDSRRowSelection(this)" ${isSelected ? 'checked' : ''}>
+                        ${canSelect ? `<input type="checkbox" data-index="${actualIndex}" style="transform: scale(1.2);" onclick="toggleDSRRowSelection(this)" ${isSelected ? 'checked' : ''}>` : ''}
                     </td>
                 `;
                 
@@ -4607,11 +4627,10 @@
                                 word-break: break-word;
                             }
                         }
-                        /* Hierarchical styling for print */
+                        /* Hierarchical styling for print - keep the same border on every row */
                         .parent-row {
                             background-color: #f0f8ff !important;
                             font-weight: bold;
-                            border-left: 3px solid #1e40af;
                         }
                         .child-row {
                             padding-left: 10px;
