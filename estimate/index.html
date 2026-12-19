@@ -2031,6 +2031,224 @@
             }
         }
 
+        /* ================= Full-screen DSR Browser ================= */
+        #dsrModal {
+            padding: 0;
+            align-items: stretch;
+            justify-content: stretch;
+        }
+
+        #dsrModal .modal-content.dsr-fullpage {
+            width: 100%;
+            max-width: none;
+            height: 100vh;
+            height: 100dvh;
+            max-height: none;
+            border-radius: 0;
+            border-top: none;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: none;
+        }
+
+        .dsr-header {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+            flex-wrap: wrap;
+            padding: 0.85rem 1.25rem;
+            border-top: 5px solid var(--accent);
+            border-bottom: 1px solid var(--border-color);
+            background: var(--bg-primary);
+            flex: 0 0 auto;
+        }
+
+        .dsr-header .modal-title {
+            margin: 0;
+            white-space: nowrap;
+            font-size: 1.2rem;
+        }
+
+        .dsr-search-wrap {
+            flex: 1 1 320px;
+            min-width: 220px;
+        }
+
+        .dsr-search-wrap input {
+            width: 100%;
+            padding: 0.65rem 1rem;
+            border: 1.5px solid var(--border-color);
+            border-radius: 10px;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-size: 0.95rem;
+        }
+
+        .dsr-search-wrap input:focus {
+            outline: none;
+            border-color: var(--accent-strong);
+            box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.16);
+        }
+
+        .dsr-header .dsr-top-actions {
+            margin-bottom: 0;
+            flex-wrap: nowrap;
+            gap: 0.5rem;
+        }
+
+        .dsr-header .close-btn {
+            margin-left: 0.25rem;
+        }
+
+        .dsr-body {
+            display: flex;
+            flex: 1 1 auto;
+            min-height: 0;
+            background: var(--bg-primary);
+        }
+
+        .dsr-sidebar {
+            width: 270px;
+            flex: 0 0 270px;
+            border-right: 1px solid var(--border-color);
+            background: var(--bg-secondary);
+            overflow-y: auto;
+            padding: 0.75rem 0.6rem;
+        }
+
+        .dsr-sidebar-title {
+            font-weight: 700;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: var(--text-secondary);
+            margin: 0.2rem 0.4rem 0.55rem;
+        }
+
+        .dsr-category-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+
+        .dsr-sidebar .category-btn {
+            width: 100%;
+            text-align: left;
+            padding: 0.5rem 0.65rem;
+            font-size: 0.85rem;
+            line-height: 1.25;
+            white-space: normal;
+            cursor: pointer;
+        }
+
+        .dsr-main {
+            flex: 1 1 auto;
+            min-width: 0;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            padding: 0.85rem 1rem;
+            overflow: hidden;
+        }
+
+        #dsrModal .dsr-grid {
+            flex: 1 1 auto;
+            min-height: 0;
+            max-height: none;
+            overflow: auto;
+            margin-top: 0;
+        }
+
+        #dsrModal .dsr-table th,
+        #dsrModal .dsr-table td {
+            padding: 0.7rem 0.85rem;
+            vertical-align: top;
+        }
+
+        #dsrModal .dsr-table th {
+            z-index: 2;
+            white-space: nowrap;
+        }
+
+        #dsrModal .dsr-table th:nth-child(1) { width: 105px; }
+        #dsrModal .dsr-table th:nth-child(3) { width: 80px; }
+        #dsrModal .dsr-table th:nth-child(4) { width: 140px; }
+        #dsrModal .dsr-table th:nth-child(5) { width: 80px; }
+
+        .dsr-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem 1rem;
+            flex-wrap: wrap;
+            padding-top: 0.15rem;
+            flex: 0 0 auto;
+        }
+
+        .dsr-footer #selectionCounter {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .dsr-footer-actions {
+            display: flex;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 900px) {
+            .dsr-body {
+                flex-direction: column;
+            }
+
+            .dsr-sidebar {
+                width: 100%;
+                flex: 0 0 auto;
+                max-height: 130px;
+                border-right: none;
+                border-bottom: 1px solid var(--border-color);
+                padding: 0.5rem;
+            }
+
+            .dsr-category-list {
+                flex-direction: row;
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                gap: 0.35rem;
+                padding-bottom: 0.2rem;
+            }
+
+            .dsr-sidebar .category-btn {
+                width: auto;
+                flex: 0 0 auto;
+                white-space: nowrap;
+                padding: 0.4rem 0.65rem;
+                font-size: 0.8rem;
+            }
+
+            .dsr-header {
+                padding: 0.75rem;
+                gap: 0.6rem;
+            }
+
+            .dsr-header .modal-title {
+                font-size: 1.05rem;
+            }
+
+            .dsr-header .dsr-top-actions .btn,
+            .dsr-header .dsr-top-actions .btn-sm {
+                padding: 0.45rem 0.7rem;
+                font-size: 0.8rem;
+            }
+
+            .dsr-main {
+                padding: 0.6rem;
+            }
+        }
+
         @media print {
             .construction-strip {
                 display: none !important;
@@ -2444,22 +2662,22 @@
 
     <!-- DSR Import Modal -->
     <div class="modal" id="dsrModal">
-        <div class="modal-content">
-            <div class="modal-header">
+        <div class="modal-content dsr-fullpage">
+            <div class="dsr-header">
                 <h3 class="modal-title">📊 DSR Items Browser</h3>
-                <button class="close-btn" onclick="closeDSRModal()">&times;</button>
-            </div>
-            <div class="dsr-top-actions">
-                <button class="btn btn-primary" onclick="addSelectedDSRItems()">Add Selected Items</button>
-                <button class="btn-sm" onclick="closeDSRModal()">Cancel</button>
-            </div>
-            <div style="margin-bottom: 1rem;">
-                <div class="form-group" style="margin-bottom: 1rem;">
-                    <input type="text" id="dsrSearch" class="form-control" placeholder="Search by DSR No. or description...">
+                <div class="dsr-search-wrap">
+                    <input type="text" id="dsrSearch" class="form-control" placeholder="Search by DSR No. or description... (e.g. 25.2, cement, steel)">
                 </div>
-                <div class="form-group">
-                    <label style="font-weight: 600; margin-bottom: 0.5rem; display: block;">Filter by Category:</label>
-                    <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; max-height: 150px; overflow-y: auto; padding: 1rem; border: 2px solid var(--border-color); border-radius: 8px; background: var(--bg-primary); width: 100%;">
+                <div class="dsr-top-actions">
+                    <button class="btn btn-primary" onclick="addSelectedDSRItems()">Add Selected Items</button>
+                    <button class="btn-sm" onclick="closeDSRModal()">Cancel</button>
+                    <button class="close-btn" onclick="closeDSRModal()" title="Close">&times;</button>
+                </div>
+            </div>
+            <div class="dsr-body">
+                <aside class="dsr-sidebar">
+                    <div class="dsr-sidebar-title">Categories</div>
+                    <div class="dsr-category-list">
                         <button class="category-btn active" data-category="all" onclick="selectCategory(this, 'all')">All Categories</button>
                         <button class="category-btn" data-category="1" onclick="selectCategory(this, '1')">1 - Carriage of Materials</button>
                         <button class="category-btn" data-category="2" onclick="selectCategory(this, '2')">2 - Earth Work</button>
@@ -2481,39 +2699,41 @@
                         <button class="category-btn" data-category="18" onclick="selectCategory(this, '18')">18 - Water Supply</button>
                         <button class="category-btn" data-category="19" onclick="selectCategory(this, '19')">19 - Drainage</button>
                         <button class="category-btn" data-category="20" onclick="selectCategory(this, '20')">20 - Pile Work</button>
-                        <button class="category-btn" data-category="21" onclick="selectCategory(this, '21')">21 - Aluminium</button>
+                        <button class="category-btn" data-category="21" onclick="selectCategory(this, '21')">21 - Aluminium Work</button>
                         <button class="category-btn" data-category="22" onclick="selectCategory(this, '22')">22 - Waterproofing</button>
-                        <button class="category-btn" data-category="23" onclick="selectCategory(this, '23')">23 - Rain Water Harvesting & Tubewells</button>
+                        <button class="category-btn" data-category="23" onclick="selectCategory(this, '23')">23 - Rain Water Harvesting &amp; Tubewells</button>
                         <button class="category-btn" data-category="24" onclick="selectCategory(this, '24')">24 - Conservation of Heritage Buildings</button>
                         <button class="category-btn" data-category="25" onclick="selectCategory(this, '25')">25 - Structural Glazing Aluminium Composite Panel</button>
                         <button class="category-btn" data-category="26" onclick="selectCategory(this, '26')">26 - New Technologies and Materials</button>
                     </div>
-                </div>
-            </div>
-            <div class="dsr-grid">
-                <table class="dsr-table">
-                    <thead>
-                        <tr>
-                            <th>DSR No.</th>
-                            <th>Description</th>
-                            <th>Unit</th>
-                            <th>Rate (₹)</th>
-                            <th>Select</th>
-                        </tr>
-                    </thead>
-                    <tbody id="dsrTableBody">
-                        <!-- DSR items will be populated by JavaScript -->
-                    </tbody>
-                </table>
-            </div>
-            <div style="margin-top: 1.5rem; display: flex; gap: 1rem; justify-content: space-between; align-items: center;">
-                <div id="selectionCounter" style="font-weight: 600; color: var(--primary-color);">
-                    📋 Selected: 0 items
-                </div>
-                <div style="display: flex; gap: 1rem;">
-                    <button class="btn btn-primary" onclick="addSelectedDSRItems()">Add Selected Items</button>
-                    <button class="btn-sm" onclick="clearAllSelections()">Clear Selections</button>
-                    <button class="btn-sm" onclick="closeDSRModal()">Cancel</button>
+                </aside>
+                <div class="dsr-main">
+                    <div class="dsr-grid">
+                        <table class="dsr-table">
+                            <thead>
+                                <tr>
+                                    <th>DSR No.</th>
+                                    <th>Description</th>
+                                    <th>Unit</th>
+                                    <th>Rate (₹)</th>
+                                    <th>Select</th>
+                                </tr>
+                            </thead>
+                            <tbody id="dsrTableBody">
+                                <!-- DSR items will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="dsr-footer">
+                        <div id="selectionCounter">
+                            📋 Selected: 0 items
+                        </div>
+                        <div class="dsr-footer-actions">
+                            <button class="btn btn-primary" onclick="addSelectedDSRItems()">Add Selected Items</button>
+                            <button class="btn-sm" onclick="clearAllSelections()">Clear Selections</button>
+                            <button class="btn-sm" onclick="closeDSRModal()">Cancel</button>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -3161,6 +3381,7 @@
             // Always allow opening since we have fallback data
             populateDSRModal();
             document.getElementById('dsrModal').classList.add('show');
+            document.body.style.overflow = 'hidden';
         }
 
         function renderItemsTable() {
@@ -4042,6 +4263,7 @@
 
         function closeDSRModal() {
             document.getElementById('dsrModal').classList.remove('show');
+            document.body.style.overflow = '';
             document.getElementById('dsrSearch').value = '';
             
             // Reset category filter to "All Categories"
