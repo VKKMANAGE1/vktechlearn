@@ -2199,11 +2199,7 @@
                         <div class="summary-row factor-row factor-off" id="epfEsicRow">
                             <span>Add EPF &amp; ESIC:</span>
                             <div class="factor-controls">
-                                <span>EPF</span>
-                                <input type="number" id="epfPercent" class="summary-input" value="12" min="0" max="100" step="0.01" title="EPF %">
-                                <span>%</span>
-                                <span>ESIC</span>
-                                <input type="number" id="esicPercent" class="summary-input" value="3.25" min="0" max="100" step="0.01" title="ESIC %">
+                                <input type="number" id="epfEsicPercent" class="summary-input" value="4.25" min="0" max="100" step="0.01" title="EPF + ESIC %">
                                 <span>%</span>
                                 <select id="epfEsicPlacement" class="summary-select" title="Apply EPF &amp; ESIC on">
                                     <option value="base">on DSR Total</option>
@@ -3013,7 +3009,7 @@
             document.getElementById('searchInput').addEventListener('input', filterItems);
 
             // Summary inputs
-            ['contingencyPercent', 'costIndexPercent', 'gstFactor', 'epfPercent', 'esicPercent'].forEach(id => {
+            ['contingencyPercent', 'costIndexPercent', 'gstFactor', 'epfEsicPercent'].forEach(id => {
                 document.getElementById(id).addEventListener('input', recalcTotals);
             });
             ['costIndexEnabled', 'gstFactorEnabled', 'contingencyEnabled', 'epfEsicEnabled', 'epfEsicPlacement'].forEach(id => {
@@ -4295,8 +4291,7 @@
             const contingencyOn = el('contingencyEnabled').checked;
             const contingencyPercent = parseFloat(el('contingencyPercent').value) || 0;
             const epfEsicOn = el('epfEsicEnabled').checked;
-            const epfPercent = parseFloat(el('epfPercent').value) || 0;
-            const esicPercent = parseFloat(el('esicPercent').value) || 0;
+            const epfEsicPercent = parseFloat(el('epfEsicPercent').value) || 0;
             const epfEsicPlacement = el('epfEsicPlacement').value;
 
             // Step 1: Total
@@ -4330,7 +4325,7 @@
                 return afterContingency;
             };
             const epfEsicBase = baseFor(epfEsicPlacement);
-            const epfEsicAmount = epfEsicOn ? epfEsicBase * ((epfPercent + esicPercent) / 100) : 0;
+            const epfEsicAmount = epfEsicOn ? epfEsicBase * (epfEsicPercent / 100) : 0;
             el('epfEsicAmount').textContent = epfEsicOn ? formatCurrency(epfEsicAmount) : '—';
 
             // Dim rows of factors that are not included
@@ -4464,7 +4459,7 @@
             }
             summaryData.push(['', '', '', '', '', 'Total:', summaryValue('afterModification')]);
             if (document.getElementById('epfEsicEnabled').checked) {
-                summaryData.push(['', '', '', '', '', `Add EPF & ESIC (EPF ${document.getElementById('epfPercent').value}% + ESIC ${document.getElementById('esicPercent').value}%, ${factorBaseLabel(document.getElementById('epfEsicPlacement').value)}):`, summaryValue('epfEsicAmount')]);
+                summaryData.push(['', '', '', '', '', `Add EPF & ESIC (${document.getElementById('epfEsicPercent').value}%, ${factorBaseLabel(document.getElementById('epfEsicPlacement').value)}):`, summaryValue('epfEsicAmount')]);
             }
             if (document.getElementById('contingencyEnabled').checked) {
                 summaryData.push(['', '', '', '', '', `Add Contingency (${document.getElementById('contingencyPercent').value}%):`, summaryValue('contingencyAmount')]);
@@ -4651,7 +4646,7 @@
             }
             boqSummaryData.push(['', '', '', '', '', 'After Modification:', boqValue('afterModification')]);
             if (document.getElementById('epfEsicEnabled').checked) {
-                boqSummaryData.push(['', '', '', '', '', `EPF & ESIC (EPF ${document.getElementById('epfPercent').value}% + ESIC ${document.getElementById('esicPercent').value}%, ${factorBaseLabel(document.getElementById('epfEsicPlacement').value)}):`, boqValue('epfEsicAmount')]);
+                boqSummaryData.push(['', '', '', '', '', `EPF & ESIC (${document.getElementById('epfEsicPercent').value}%, ${factorBaseLabel(document.getElementById('epfEsicPlacement').value)}):`, boqValue('epfEsicAmount')]);
             }
             if (document.getElementById('contingencyEnabled').checked) {
                 boqSummaryData.push(['', '', '', '', '', `Contingency (${document.getElementById('contingencyPercent').value}%):`, boqValue('contingencyAmount')]);
@@ -4978,7 +4973,7 @@
                             <tr><td colspan="6" style="text-align: right; font-weight: bold;">Total:</td><td class="amount total-row">${moneyCell(pv('afterCostIndex'))}</td></tr>
                             ${document.getElementById('gstFactorEnabled').checked ? `<tr><td colspan="6" style="text-align: right; font-size: 8pt;">Modified Estimated cost after using correction factor on DSR 2023 on account of GST @ ${document.getElementById('gstFactor').value}:</td><td class="amount">${moneyCell(pv('modifiedCost'))}</td></tr>` : ''}
                             <tr><td colspan="6" style="text-align: right; font-weight: bold;">Total:</td><td class="amount total-row">${moneyCell(pv('afterModification'))}</td></tr>
-                            ${document.getElementById('epfEsicEnabled').checked ? `<tr><td colspan="6" style="text-align: right;">Add EPF &amp; ESIC (EPF ${document.getElementById('epfPercent').value}% + ESIC ${document.getElementById('esicPercent').value}%, ${factorBaseLabel(document.getElementById('epfEsicPlacement').value)}):</td><td class="amount">${moneyCell(pv('epfEsicAmount'))}</td></tr>` : ''}
+                            ${document.getElementById('epfEsicEnabled').checked ? `<tr><td colspan="6" style="text-align: right;">Add EPF &amp; ESIC (${document.getElementById('epfEsicPercent').value}%, ${factorBaseLabel(document.getElementById('epfEsicPlacement').value)}):</td><td class="amount">${moneyCell(pv('epfEsicAmount'))}</td></tr>` : ''}
                             ${document.getElementById('contingencyEnabled').checked ? `<tr><td colspan="6" style="text-align: right;">Add Contingency (${document.getElementById('contingencyPercent').value}%):</td><td class="amount">${moneyCell(pv('contingencyAmount'))}</td></tr>` : ''}
                             <tr class="total-row"><td colspan="6" style="text-align: right; font-weight: bold;">Grand Total:</td><td class="amount total-row">${moneyCell(pv('grandTotal'), 0)}</td></tr>
                         </tbody>
