@@ -4510,10 +4510,20 @@
                                 print-color-adjust: exact;
                             }
 
-                            table { page-break-inside: auto; }
-                            tr { page-break-inside: avoid; page-break-after: auto; }
+                            table { page-break-inside: auto; break-inside: auto; }
                             thead { display: table-header-group; }
                             tfoot { display: table-footer-group; }
+                            /* Normal rows stay together on one page. */
+                            tr { page-break-inside: avoid; break-inside: avoid; page-break-after: auto; }
+                            /* Long descriptions may continue on the next page instead of pushing the whole item down. */
+                            tr.splittable,
+                            tr.splittable td { page-break-inside: auto; break-inside: auto; }
+                            td.description {
+                                orphans: 3;
+                                widows: 3;
+                                overflow-wrap: break-word;
+                                word-break: break-word;
+                            }
                         }
                         /* Hierarchical styling for print */
                         .parent-row {
@@ -4559,10 +4569,13 @@
                                 const amount = (item.qty || 0) * (item.rate || 0);
                                 const itemNumber = calculateHierarchicalNumber(index);
                                 
+                                const descLength = (item.description || '').length;
+                                const isLongDesc = descLength > 160;
+
                                 if (item.isParent) {
                                     // Parent item row - only show Sr No and Description
                                     return `
-                                        <tr class="parent-row">
+                                        <tr class="parent-row${isLongDesc ? ' splittable' : ''}">
                                             <td class="center">${itemNumber}</td>
                                             <td class="center">${item.srNo || ''}</td>
                                             <td class="description">${item.description || ''}</td>
@@ -4582,7 +4595,7 @@
                                     const indentClass = dsrParts.length > 2 ? 'child-row' : '';
                                     
                                     return `
-                                        <tr class="${indentClass}">
+                                        <tr class="${indentClass}${isLongDesc ? ' splittable' : ''}">
                                             <td class="center">${itemNumber}</td>
                                             <td class="center">${item.srNo || ''}</td>
                                             <td class="description">${item.description || ''}</td>
