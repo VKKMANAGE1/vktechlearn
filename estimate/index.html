@@ -1085,15 +1085,15 @@
 
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background-color: var(--bg-secondary);
-            background-image: radial-gradient(rgba(120, 105, 80, 0.14) 1px, transparent 1px);
-            background-size: 22px 22px;
+            background-color: #f1e7d8;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='40'%3E%3Crect width='80' height='40' fill='%23f1e7d8'/%3E%3Cpath d='M0 1h80M0 21h80M1 0v20M41 0v20M21 20v20M61 20v20' stroke='%23d8c3a6' stroke-width='2'/%3E%3C/svg%3E");
+            background-size: 80px 40px;
         }
 
         [data-theme="dark"] body {
-            background-color: var(--bg-secondary);
-            background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
-            background-size: 22px 22px;
+            background-color: #0b1219;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='40'%3E%3Crect width='80' height='40' fill='%23101b25'/%3E%3Cpath d='M0 1h80M0 21h80M1 0v20M41 0v20M21 20v20M61 20v20' stroke='%231d3040' stroke-width='2'/%3E%3C/svg%3E");
+            background-size: 80px 40px;
         }
 
         /* Header: blueprint blue with safety stripe */
@@ -2173,7 +2173,7 @@
                         <div class="summary-row factor-row" id="costIndexRow">
                             <span>Cost Index on DSR item:</span>
                             <div class="factor-controls">
-                                <input type="number" id="costIndexPercent" class="summary-input" value="-1" min="-100" max="100" step="0.1">
+                                <input type="number" id="costIndexPercent" class="summary-input" value="" placeholder="-1" min="-100" max="100" step="0.1">
                                 <span>%</span>
                                 <span id="costIndexAmount">—</span>
                                 <label class="factor-toggle" title="Include Cost Index in total"><input type="checkbox" id="costIndexEnabled" checked> Include</label>
@@ -2187,7 +2187,7 @@
                             <span style="font-size: 0.9rem;">Modified Estimated cost after using correction factor on DSR 2023 on account of GST:</span>
                             <div class="factor-controls">
                                 <span>@</span>
-                                <input type="number" id="gstFactor" class="summary-input" value="0.973" min="0.001" max="2" step="0.001">
+                                <input type="number" id="gstFactor" class="summary-input" value="" placeholder="0.973" min="0.001" max="2" step="0.001">
                                 <span id="modifiedCost">—</span>
                                 <label class="factor-toggle" title="Include GST correction factor in total"><input type="checkbox" id="gstFactorEnabled" checked> Include</label>
                             </div>
@@ -2199,7 +2199,7 @@
                         <div class="summary-row factor-row factor-off" id="epfEsicRow">
                             <span>Add EPF &amp; ESIC:</span>
                             <div class="factor-controls">
-                                <input type="number" id="epfEsicPercent" class="summary-input" value="4.25" min="0" max="100" step="0.01" title="EPF + ESIC %">
+                                <input type="number" id="epfEsicPercent" class="summary-input" value="" placeholder="4.25" min="0" max="100" step="0.01" title="EPF + ESIC %">
                                 <span>%</span>
                                 <select id="epfEsicPlacement" class="summary-select" title="Apply EPF &amp; ESIC on">
                                     <option value="base">on DSR Total</option>
@@ -2214,7 +2214,7 @@
                         <div class="summary-row factor-row" id="contingencyRow">
                             <span>Add Contingency:</span>
                             <div class="factor-controls">
-                                <input type="number" id="contingencyPercent" class="summary-input" value="3" min="0" max="100" step="0.1">
+                                <input type="number" id="contingencyPercent" class="summary-input" value="" placeholder="3" min="0" max="100" step="0.1">
                                 <span>%</span>
                                 <span id="contingencyAmount">—</span>
                                 <label class="factor-toggle" title="Include Contingency in total"><input type="checkbox" id="contingencyEnabled" checked> Include</label>
@@ -4451,18 +4451,18 @@
                 ['', '', '', '', '', 'Total:', summaryValue('subtotal')]
             ];
             if (document.getElementById('costIndexEnabled').checked) {
-                summaryData.push(['', '', '', '', '', `Cost Index on DSR item (${document.getElementById('costIndexPercent').value}%):`, summaryValue('costIndexAmount')]);
+                summaryData.push(['', '', '', '', '', `Cost Index on DSR item (${document.getElementById('costIndexPercent').value || 0}%):`, summaryValue('costIndexAmount')]);
             }
             summaryData.push(['', '', '', '', '', 'Total:', summaryValue('afterCostIndex')]);
             if (document.getElementById('gstFactorEnabled').checked) {
-                summaryData.push(['', '', '', '', '', `Modified Estimated cost after using correction factor on DSR 2023 on account of GST @ ${document.getElementById('gstFactor').value}:`, summaryValue('modifiedCost')]);
+                summaryData.push(['', '', '', '', '', `Modified Estimated cost after using correction factor on DSR 2023 on account of GST @ ${document.getElementById('gstFactor').value || 1}:`, summaryValue('modifiedCost')]);
             }
             summaryData.push(['', '', '', '', '', 'Total:', summaryValue('afterModification')]);
             if (document.getElementById('epfEsicEnabled').checked) {
-                summaryData.push(['', '', '', '', '', `Add EPF & ESIC (${document.getElementById('epfEsicPercent').value}%, ${factorBaseLabel(document.getElementById('epfEsicPlacement').value)}):`, summaryValue('epfEsicAmount')]);
+                summaryData.push(['', '', '', '', '', `Add EPF & ESIC (${document.getElementById('epfEsicPercent').value || 0}%, ${factorBaseLabel(document.getElementById('epfEsicPlacement').value)}):`, summaryValue('epfEsicAmount')]);
             }
             if (document.getElementById('contingencyEnabled').checked) {
-                summaryData.push(['', '', '', '', '', `Add Contingency (${document.getElementById('contingencyPercent').value}%):`, summaryValue('contingencyAmount')]);
+                summaryData.push(['', '', '', '', '', `Add Contingency (${document.getElementById('contingencyPercent').value || 0}%):`, summaryValue('contingencyAmount')]);
             }
             summaryData.push(['', '', '', '', '', 'Grand Total:', summaryValue('grandTotal')]);
             
@@ -4638,18 +4638,18 @@
                 ['', '', '', '', '', 'Sub Total:', boqValue('subtotal')]
             ];
             if (document.getElementById('costIndexEnabled').checked) {
-                boqSummaryData.push(['', '', '', '', '', `Cost Index (${document.getElementById('costIndexPercent').value}%):`, boqValue('costIndexAmount')]);
+                boqSummaryData.push(['', '', '', '', '', `Cost Index (${document.getElementById('costIndexPercent').value || 0}%):`, boqValue('costIndexAmount')]);
             }
             boqSummaryData.push(['', '', '', '', '', 'After Cost Index:', boqValue('afterCostIndex')]);
             if (document.getElementById('gstFactorEnabled').checked) {
-                boqSummaryData.push(['', '', '', '', '', `GST Correction Factor (${document.getElementById('gstFactor').value}):`, boqValue('modifiedCost')]);
+                boqSummaryData.push(['', '', '', '', '', `GST Correction Factor (${document.getElementById('gstFactor').value || 1}):`, boqValue('modifiedCost')]);
             }
             boqSummaryData.push(['', '', '', '', '', 'After Modification:', boqValue('afterModification')]);
             if (document.getElementById('epfEsicEnabled').checked) {
-                boqSummaryData.push(['', '', '', '', '', `EPF & ESIC (${document.getElementById('epfEsicPercent').value}%, ${factorBaseLabel(document.getElementById('epfEsicPlacement').value)}):`, boqValue('epfEsicAmount')]);
+                boqSummaryData.push(['', '', '', '', '', `EPF & ESIC (${document.getElementById('epfEsicPercent').value || 0}%, ${factorBaseLabel(document.getElementById('epfEsicPlacement').value)}):`, boqValue('epfEsicAmount')]);
             }
             if (document.getElementById('contingencyEnabled').checked) {
-                boqSummaryData.push(['', '', '', '', '', `Contingency (${document.getElementById('contingencyPercent').value}%):`, boqValue('contingencyAmount')]);
+                boqSummaryData.push(['', '', '', '', '', `Contingency (${document.getElementById('contingencyPercent').value || 0}%):`, boqValue('contingencyAmount')]);
             }
             boqSummaryData.push(['', '', '', '', '', 'TOTAL BOQ VALUE:', boqValue('grandTotal')]);
             
@@ -4969,12 +4969,12 @@
                                 }
                             }).join('')}
                             <tr><td colspan="6" style="text-align: right; font-weight: bold;">Total:</td><td class="amount total-row">${moneyCell(pv('subtotal'))}</td></tr>
-                            ${document.getElementById('costIndexEnabled').checked ? `<tr><td colspan="6" style="text-align: right;">Cost Index on DSR item (${document.getElementById('costIndexPercent').value}%):</td><td class="amount">${moneyCell(pv('costIndexAmount'))}</td></tr>` : ''}
+                            ${document.getElementById('costIndexEnabled').checked ? `<tr><td colspan="6" style="text-align: right;">Cost Index on DSR item (${document.getElementById('costIndexPercent').value || 0}%):</td><td class="amount">${moneyCell(pv('costIndexAmount'))}</td></tr>` : ''}
                             <tr><td colspan="6" style="text-align: right; font-weight: bold;">Total:</td><td class="amount total-row">${moneyCell(pv('afterCostIndex'))}</td></tr>
-                            ${document.getElementById('gstFactorEnabled').checked ? `<tr><td colspan="6" style="text-align: right; font-size: 8pt;">Modified Estimated cost after using correction factor on DSR 2023 on account of GST @ ${document.getElementById('gstFactor').value}:</td><td class="amount">${moneyCell(pv('modifiedCost'))}</td></tr>` : ''}
+                            ${document.getElementById('gstFactorEnabled').checked ? `<tr><td colspan="6" style="text-align: right; font-size: 8pt;">Modified Estimated cost after using correction factor on DSR 2023 on account of GST @ ${document.getElementById('gstFactor').value || 1}:</td><td class="amount">${moneyCell(pv('modifiedCost'))}</td></tr>` : ''}
                             <tr><td colspan="6" style="text-align: right; font-weight: bold;">Total:</td><td class="amount total-row">${moneyCell(pv('afterModification'))}</td></tr>
-                            ${document.getElementById('epfEsicEnabled').checked ? `<tr><td colspan="6" style="text-align: right;">Add EPF &amp; ESIC (${document.getElementById('epfEsicPercent').value}%, ${factorBaseLabel(document.getElementById('epfEsicPlacement').value)}):</td><td class="amount">${moneyCell(pv('epfEsicAmount'))}</td></tr>` : ''}
-                            ${document.getElementById('contingencyEnabled').checked ? `<tr><td colspan="6" style="text-align: right;">Add Contingency (${document.getElementById('contingencyPercent').value}%):</td><td class="amount">${moneyCell(pv('contingencyAmount'))}</td></tr>` : ''}
+                            ${document.getElementById('epfEsicEnabled').checked ? `<tr><td colspan="6" style="text-align: right;">Add EPF &amp; ESIC (${document.getElementById('epfEsicPercent').value || 0}%, ${factorBaseLabel(document.getElementById('epfEsicPlacement').value)}):</td><td class="amount">${moneyCell(pv('epfEsicAmount'))}</td></tr>` : ''}
+                            ${document.getElementById('contingencyEnabled').checked ? `<tr><td colspan="6" style="text-align: right;">Add Contingency (${document.getElementById('contingencyPercent').value || 0}%):</td><td class="amount">${moneyCell(pv('contingencyAmount'))}</td></tr>` : ''}
                             <tr class="total-row"><td colspan="6" style="text-align: right; font-weight: bold;">Grand Total:</td><td class="amount total-row">${moneyCell(pv('grandTotal'), 0)}</td></tr>
                         </tbody>
                     </table>
