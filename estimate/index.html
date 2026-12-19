@@ -1279,8 +1279,8 @@
         /* Main app and cards */
         .main-app {
             background: transparent;
-            padding: 2rem clamp(1rem, 3vw, 2.5rem);
-            max-width: 1500px;
+            padding: 1rem clamp(0.5rem, 1.5vw, 1.25rem);
+            max-width: 100%;
         }
 
         .controls-bar,
@@ -1911,6 +1911,126 @@
             }
         }
 
+        /* ================= Workspace layout: items left, A5 summary right ================= */
+        .workspace-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 380px;
+            gap: 1rem;
+            align-items: start;
+        }
+
+        .workspace-grid .items-section {
+            margin-bottom: 0;
+            min-width: 0;
+        }
+
+        .workspace-grid .items-table th,
+        .workspace-grid .items-table td {
+            padding: 0.6rem 0.5rem;
+        }
+
+        .workspace-grid .col-sno { width: 64px; }
+        .workspace-grid .col-code { width: 96px; }
+        .workspace-grid .col-qty { width: 84px; }
+        .workspace-grid .col-unit { width: 72px; }
+        .workspace-grid .col-rate { width: 104px; }
+        .workspace-grid .col-amount { width: 126px; }
+        .workspace-grid .col-select { width: 66px; }
+
+        .summary-section {
+            margin-bottom: 0;
+            position: sticky;
+            top: 1rem;
+            align-self: start;
+            width: 100%;
+            max-width: 380px;
+            max-height: calc(100vh - 2rem);
+            overflow-y: auto;
+            padding: 1rem;
+            border-left: 4px solid var(--accent);
+        }
+
+        .summary-section .summary-title {
+            font-size: 1.05rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .summary-section .summary-grid {
+            grid-template-columns: 1fr;
+            gap: 0.85rem;
+        }
+
+        .summary-section .summary-calculations {
+            padding: 0.85rem;
+            border-radius: 12px;
+        }
+
+        .summary-section .summary-row,
+        .summary-section .summary-row.total {
+            font-size: 0.9rem;
+            padding: 0.4rem 0;
+            margin-bottom: 0.45rem;
+            gap: 0.35rem;
+            flex-wrap: wrap;
+        }
+
+        .summary-section .summary-row.factor-row {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .summary-section .summary-row .factor-controls {
+            width: 100%;
+            justify-content: flex-start;
+            gap: 0.3rem;
+        }
+
+        .summary-section .summary-input {
+            width: 62px;
+            padding: 0.35rem;
+            font-size: 0.8rem;
+        }
+
+        .summary-section .summary-select {
+            max-width: 132px;
+            font-size: 0.75rem;
+            padding: 0.35rem;
+        }
+
+        .summary-section #gstFactorRow > span {
+            font-size: 0.82rem !important;
+        }
+
+        .summary-section .action-buttons {
+            gap: 0.55rem;
+        }
+
+        .summary-section .action-buttons .btn {
+            padding: 0.65rem 0.85rem;
+            font-size: 0.85rem;
+        }
+
+        @media (min-width: 1101px) {
+            .workspace-grid .items-table {
+                table-layout: fixed;
+                width: 100%;
+                min-width: 0;
+            }
+        }
+
+        @media (max-width: 1100px) {
+            .workspace-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .summary-section {
+                position: static;
+                max-width: none;
+                max-height: none;
+                overflow: visible;
+            }
+        }
+
         @media print {
             .construction-strip {
                 display: none !important;
@@ -2006,6 +2126,7 @@
             </div>
         </div>
 
+        <div class="workspace-grid">
         <!-- Items Section -->
         <div class="items-section">
             <div class="items-area">
@@ -2039,7 +2160,7 @@
             </div>
         </div>
 
-        <!-- Summary Section - Full Width at Bottom -->
+        <!-- Estimate Summary - A5 side panel -->
         <div class="summary-section">
             <div class="summary-content">
                 <h3 class="summary-title">Estimate Summary</h3>
@@ -2049,7 +2170,7 @@
                             <span>Total:</span>
                             <span id="subtotal">₹0.00</span>
                         </div>
-                        <div class="summary-row" id="costIndexRow">
+                        <div class="summary-row factor-row" id="costIndexRow">
                             <span>Cost Index on DSR item:</span>
                             <div class="factor-controls">
                                 <input type="number" id="costIndexPercent" class="summary-input" value="-1" min="-100" max="100" step="0.1">
@@ -2062,7 +2183,7 @@
                             <span>Total:</span>
                             <span id="afterCostIndex">₹0.00</span>
                         </div>
-                        <div class="summary-row" id="gstFactorRow">
+                        <div class="summary-row factor-row" id="gstFactorRow">
                             <span style="font-size: 0.9rem;">Modified Estimated cost after using correction factor on DSR 2023 on account of GST:</span>
                             <div class="factor-controls">
                                 <span>@</span>
@@ -2075,7 +2196,7 @@
                             <span>Total:</span>
                             <span id="afterModification">₹0.00</span>
                         </div>
-                        <div class="summary-row factor-off" id="epfEsicRow">
+                        <div class="summary-row factor-row factor-off" id="epfEsicRow">
                             <span>Add EPF &amp; ESIC:</span>
                             <div class="factor-controls">
                                 <span>EPF</span>
@@ -2094,7 +2215,7 @@
                                 <label class="factor-toggle" title="Include EPF &amp; ESIC in total"><input type="checkbox" id="epfEsicEnabled"> Include</label>
                             </div>
                         </div>
-                        <div class="summary-row" id="contingencyRow">
+                        <div class="summary-row factor-row" id="contingencyRow">
                             <span>Add Contingency:</span>
                             <div class="factor-controls">
                                 <input type="number" id="contingencyPercent" class="summary-input" value="3" min="0" max="100" step="0.1">
@@ -2118,6 +2239,7 @@
                     </div>
                 </div>
             </div>
+        </div>
         </div>
     </div>
 
