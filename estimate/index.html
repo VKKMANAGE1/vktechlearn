@@ -480,6 +480,56 @@
             color: rgba(255, 255, 255, 0.7);
         }
 
+        .factor-controls {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+        }
+
+        .summary-select {
+            padding: 0.45rem 0.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.12);
+            color: #fff;
+            font-size: 0.85rem;
+            max-width: 175px;
+        }
+
+        .summary-select option {
+            color: #111;
+            background: #fff;
+        }
+
+        .factor-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            font-size: 0.8rem;
+            white-space: nowrap;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .factor-toggle input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            margin: 0;
+            accent-color: #fbbf24;
+            cursor: pointer;
+            transform: none;
+        }
+
+        .summary-row.factor-off {
+            opacity: 0.72;
+        }
+
+        .summary-row.factor-off .factor-toggle {
+            opacity: 1;
+        }
+
         .action-buttons {
             display: flex;
             flex-direction: column;
@@ -1999,32 +2049,69 @@
                             <span>Total:</span>
                             <span id="subtotal">₹0.00</span>
                         </div>
-                        <div class="summary-row">
+                        <div class="summary-row" id="costIndexRow">
                             <span>Cost Index on DSR item:</span>
-                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                            <div class="factor-controls">
                                 <input type="number" id="costIndexPercent" class="summary-input" value="-1" min="-100" max="100" step="0.1">
                                 <span>%</span>
-                                <span id="costIndexAmount">₹0.00</span>
+                                <span id="costIndexAmount">—</span>
+                                <label class="factor-toggle" title="Include Cost Index in total"><input type="checkbox" id="costIndexEnabled" checked> Include</label>
                             </div>
                         </div>
                         <div class="summary-row">
                             <span>Total:</span>
                             <span id="afterCostIndex">₹0.00</span>
                         </div>
-                        <div class="summary-row">
-                            <span style="font-size: 0.9rem;">Modified Estimated cost after using correction factor on DSR 2023 on account of GST @ 0.973:</span>
-                            <span id="modifiedCost">₹0.00</span>
+                        <div class="summary-row" id="gstFactorRow">
+                            <span style="font-size: 0.9rem;">Modified Estimated cost after using correction factor on DSR 2023 on account of GST:</span>
+                            <div class="factor-controls">
+                                <span>@</span>
+                                <input type="number" id="gstFactor" class="summary-input" value="0.973" min="0.001" max="2" step="0.001">
+                                <span id="modifiedCost">—</span>
+                                <label class="factor-toggle" title="Include GST correction factor in total"><input type="checkbox" id="gstFactorEnabled" checked> Include</label>
+                            </div>
                         </div>
                         <div class="summary-row">
                             <span>Total:</span>
                             <span id="afterModification">₹0.00</span>
                         </div>
-                        <div class="summary-row">
+                        <div class="summary-row" id="contingencyRow">
                             <span>Add Contingency:</span>
-                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                            <div class="factor-controls">
                                 <input type="number" id="contingencyPercent" class="summary-input" value="3" min="0" max="100" step="0.1">
                                 <span>%</span>
-                                <span id="contingencyAmount">₹0.00</span>
+                                <span id="contingencyAmount">—</span>
+                                <label class="factor-toggle" title="Include Contingency in total"><input type="checkbox" id="contingencyEnabled" checked> Include</label>
+                            </div>
+                        </div>
+                        <div class="summary-row factor-off" id="epfRow">
+                            <span>Add EPF:</span>
+                            <div class="factor-controls">
+                                <input type="number" id="epfPercent" class="summary-input" value="12" min="0" max="100" step="0.01">
+                                <span>%</span>
+                                <select id="epfPlacement" class="summary-select" title="Apply EPF on">
+                                    <option value="base">on DSR Total</option>
+                                    <option value="costIndex">after Cost Index</option>
+                                    <option value="gst">after GST Factor</option>
+                                    <option value="contingency" selected>after Contingency</option>
+                                </select>
+                                <span id="epfAmount">—</span>
+                                <label class="factor-toggle" title="Include EPF in total"><input type="checkbox" id="epfEnabled"> Include</label>
+                            </div>
+                        </div>
+                        <div class="summary-row factor-off" id="esicRow">
+                            <span>Add ESIC:</span>
+                            <div class="factor-controls">
+                                <input type="number" id="esicPercent" class="summary-input" value="3.25" min="0" max="100" step="0.01">
+                                <span>%</span>
+                                <select id="esicPlacement" class="summary-select" title="Apply ESIC on">
+                                    <option value="base">on DSR Total</option>
+                                    <option value="costIndex">after Cost Index</option>
+                                    <option value="gst">after GST Factor</option>
+                                    <option value="contingency" selected>after Contingency</option>
+                                </select>
+                                <span id="esicAmount">—</span>
+                                <label class="factor-toggle" title="Include ESIC in total"><input type="checkbox" id="esicEnabled"> Include</label>
                             </div>
                         </div>
                         <div class="summary-row total">
@@ -2815,8 +2902,11 @@
             document.getElementById('searchInput').addEventListener('input', filterItems);
 
             // Summary inputs
-            ['contingencyPercent', 'costIndexPercent'].forEach(id => {
+            ['contingencyPercent', 'costIndexPercent', 'gstFactor', 'epfPercent', 'esicPercent'].forEach(id => {
                 document.getElementById(id).addEventListener('input', recalcTotals);
+            });
+            ['costIndexEnabled', 'gstFactorEnabled', 'contingencyEnabled', 'epfEnabled', 'esicEnabled', 'epfPlacement', 'esicPlacement'].forEach(id => {
+                document.getElementById(id).addEventListener('change', recalcTotals);
             });
 
             // DSR search
@@ -4067,6 +4157,13 @@
             row.style.backgroundColor = checkbox.checked ? 'rgba(30, 64, 175, 0.1)' : '';
         }
 
+        function factorBaseLabel(placement) {
+            if (placement === 'base') return 'on DSR Total';
+            if (placement === 'costIndex') return 'after Cost Index';
+            if (placement === 'gst') return 'after GST Factor';
+            return 'after Contingency';
+        }
+
         function recalcTotals() {
             let subtotal = 0;
 
@@ -4078,34 +4175,66 @@
                 }
             });
 
-            const costIndexPercent = parseFloat(document.getElementById('costIndexPercent').value) || 0;
-            const contingencyPercent = parseFloat(document.getElementById('contingencyPercent').value) || 0;
+            const el = id => document.getElementById(id);
+            const costIndexOn = el('costIndexEnabled').checked;
+            const costIndexPercent = parseFloat(el('costIndexPercent').value) || 0;
+            const gstOn = el('gstFactorEnabled').checked;
+            let gstFactor = parseFloat(el('gstFactor').value);
+            if (!isFinite(gstFactor) || gstFactor <= 0) gstFactor = 1;
+            const contingencyOn = el('contingencyEnabled').checked;
+            const contingencyPercent = parseFloat(el('contingencyPercent').value) || 0;
+            const epfOn = el('epfEnabled').checked;
+            const epfPercent = parseFloat(el('epfPercent').value) || 0;
+            const esicOn = el('esicEnabled').checked;
+            const esicPercent = parseFloat(el('esicPercent').value) || 0;
+            const epfPlacement = el('epfPlacement').value;
+            const esicPlacement = el('esicPlacement').value;
 
             // Step 1: Total
-            document.getElementById('subtotal').textContent = formatCurrency(subtotal);
+            el('subtotal').textContent = formatCurrency(subtotal);
 
-            // Step 2: Less Cost Index on DSR item
-            const costIndexAmount = subtotal * (costIndexPercent / 100);
-            document.getElementById('costIndexAmount').textContent = formatCurrency(costIndexAmount);
+            // Step 2: Cost Index on DSR item (only when included)
+            const costIndexAmount = costIndexOn ? subtotal * (costIndexPercent / 100) : 0;
+            el('costIndexAmount').textContent = costIndexOn ? formatCurrency(costIndexAmount) : '—';
 
             // Step 3: Total after cost index
             const afterCostIndex = subtotal + costIndexAmount;
-            document.getElementById('afterCostIndex').textContent = formatCurrency(afterCostIndex);
+            el('afterCostIndex').textContent = formatCurrency(afterCostIndex);
 
-            // Step 4: Modified cost with correction factor 0.973
-            const modifiedCost = afterCostIndex * 0.973;
-            document.getElementById('modifiedCost').textContent = formatCurrency(modifiedCost);
+            // Step 4: Modified cost with GST correction factor (only when included)
+            const modifiedCost = gstOn ? afterCostIndex * gstFactor : afterCostIndex;
+            el('modifiedCost').textContent = gstOn ? formatCurrency(modifiedCost) : '—';
 
             // Step 5: Total after modification
-            document.getElementById('afterModification').textContent = formatCurrency(modifiedCost);
+            el('afterModification').textContent = formatCurrency(modifiedCost);
 
-            // Step 6: Add Contingency
-            const contingencyAmount = modifiedCost * (contingencyPercent / 100);
-            document.getElementById('contingencyAmount').textContent = formatCurrency(contingencyAmount);
+            // Step 6: Add Contingency (only when included)
+            const contingencyAmount = contingencyOn ? modifiedCost * (contingencyPercent / 100) : 0;
+            el('contingencyAmount').textContent = contingencyOn ? formatCurrency(contingencyAmount) : '—';
+            const afterContingency = modifiedCost + contingencyAmount;
 
-            // Step 7: Grand Total (rounded to whole rupees)
-            const grandTotal = modifiedCost + contingencyAmount;
-            document.getElementById('grandTotal').textContent = formatCurrencyWhole(grandTotal);
+            // Step 7: EPF and ESIC on the selected base total
+            const baseFor = (placement) => {
+                if (placement === 'base') return subtotal;
+                if (placement === 'costIndex') return afterCostIndex;
+                if (placement === 'gst') return modifiedCost;
+                return afterContingency;
+            };
+            const epfAmount = epfOn ? baseFor(epfPlacement) * (epfPercent / 100) : 0;
+            const esicAmount = esicOn ? baseFor(esicPlacement) * (esicPercent / 100) : 0;
+            el('epfAmount').textContent = epfOn ? formatCurrency(epfAmount) : '—';
+            el('esicAmount').textContent = esicOn ? formatCurrency(esicAmount) : '—';
+
+            // Dim rows of factors that are not included
+            el('costIndexRow').classList.toggle('factor-off', !costIndexOn);
+            el('gstFactorRow').classList.toggle('factor-off', !gstOn);
+            el('contingencyRow').classList.toggle('factor-off', !contingencyOn);
+            el('epfRow').classList.toggle('factor-off', !epfOn);
+            el('esicRow').classList.toggle('factor-off', !esicOn);
+
+            // Step 8: Grand Total (rounded to whole rupees)
+            const grandTotal = afterContingency + epfAmount + esicAmount;
+            el('grandTotal').textContent = formatCurrencyWhole(grandTotal);
         }
 
         function formatCurrencyWhole(amount) {
@@ -4214,16 +4343,29 @@
                 }
             });
             
-            // Add summary rows
+            // Add summary rows (only factors that are included)
+            const summaryValue = id => parseFloat(document.getElementById(id).textContent.replace(/₹|₹|,/g, '')) || 0;
             const summaryData = [
-                ['', '', '', '', '', 'Total:', parseFloat(document.getElementById('subtotal').textContent.replace(/₹|₹|,/g, ''))],
-                ['', '', '', '', '', `Cost Index on DSR item (${document.getElementById('costIndexPercent').value}%):`, parseFloat(document.getElementById('costIndexAmount').textContent.replace(/₹|₹|,/g, ''))],
-                ['', '', '', '', '', 'Total:', parseFloat(document.getElementById('afterCostIndex').textContent.replace(/₹|₹|,/g, ''))],
-                ['', '', '', '', '', 'Modified Estimated cost after using correction factor on DSR 2023 on account of GST @ 0.973:', parseFloat(document.getElementById('modifiedCost').textContent.replace(/₹|₹|,/g, ''))],
-                ['', '', '', '', '', 'Total:', parseFloat(document.getElementById('afterModification').textContent.replace(/₹|₹|,/g, ''))],
-                ['', '', '', '', '', `Add Contingency (${document.getElementById('contingencyPercent').value}%):`, parseFloat(document.getElementById('contingencyAmount').textContent.replace(/₹|₹|,/g, ''))],
-                ['', '', '', '', '', 'Grand Total:', parseFloat(document.getElementById('grandTotal').textContent.replace(/₹|₹|,/g, ''))]
+                ['', '', '', '', '', 'Total:', summaryValue('subtotal')]
             ];
+            if (document.getElementById('costIndexEnabled').checked) {
+                summaryData.push(['', '', '', '', '', `Cost Index on DSR item (${document.getElementById('costIndexPercent').value}%):`, summaryValue('costIndexAmount')]);
+            }
+            summaryData.push(['', '', '', '', '', 'Total:', summaryValue('afterCostIndex')]);
+            if (document.getElementById('gstFactorEnabled').checked) {
+                summaryData.push(['', '', '', '', '', `Modified Estimated cost after using correction factor on DSR 2023 on account of GST @ ${document.getElementById('gstFactor').value}:`, summaryValue('modifiedCost')]);
+            }
+            summaryData.push(['', '', '', '', '', 'Total:', summaryValue('afterModification')]);
+            if (document.getElementById('contingencyEnabled').checked) {
+                summaryData.push(['', '', '', '', '', `Add Contingency (${document.getElementById('contingencyPercent').value}%):`, summaryValue('contingencyAmount')]);
+            }
+            if (document.getElementById('epfEnabled').checked) {
+                summaryData.push(['', '', '', '', '', `Add EPF (${document.getElementById('epfPercent').value}%, ${factorBaseLabel(document.getElementById('epfPlacement').value)}):`, summaryValue('epfAmount')]);
+            }
+            if (document.getElementById('esicEnabled').checked) {
+                summaryData.push(['', '', '', '', '', `Add ESIC (${document.getElementById('esicPercent').value}%, ${factorBaseLabel(document.getElementById('esicPlacement').value)}):`, summaryValue('esicAmount')]);
+            }
+            summaryData.push(['', '', '', '', '', 'Grand Total:', summaryValue('grandTotal')]);
             
             // Combine all data
             const allData = [...headerData, ...itemsData, ...summaryData];
@@ -4390,16 +4532,30 @@
                 }
             });
             
-            // Add BOQ summary
+            // Add BOQ summary (only factors that are included)
+            const boqValue = id => parseFloat(document.getElementById(id).textContent.replace(/₹|₹|,/g, '')) || 0;
             const boqSummaryData = [
                 ['', '', '', '', '', '', ''],
-                ['', '', '', '', '', 'Sub Total:', parseFloat(document.getElementById('subtotal').textContent.replace(/₹|₹|,/g, ''))],
-                ['', '', '', '', '', `Cost Index (${document.getElementById('costIndexPercent').value}%):`, parseFloat(document.getElementById('costIndexAmount').textContent.replace(/₹|₹|,/g, ''))],
-                ['', '', '', '', '', 'After Cost Index:', parseFloat(document.getElementById('afterCostIndex').textContent.replace(/₹|₹|,/g, ''))],
-                ['', '', '', '', '', 'GST Correction Factor (0.973):', parseFloat(document.getElementById('modifiedCost').textContent.replace(/₹|₹|,/g, ''))],
-                ['', '', '', '', '', `Contingency (${document.getElementById('contingencyPercent').value}%):`, parseFloat(document.getElementById('contingencyAmount').textContent.replace(/₹|₹|,/g, ''))],
-                ['', '', '', '', '', 'TOTAL BOQ VALUE:', parseFloat(document.getElementById('grandTotal').textContent.replace(/₹|₹|,/g, ''))]
+                ['', '', '', '', '', 'Sub Total:', boqValue('subtotal')]
             ];
+            if (document.getElementById('costIndexEnabled').checked) {
+                boqSummaryData.push(['', '', '', '', '', `Cost Index (${document.getElementById('costIndexPercent').value}%):`, boqValue('costIndexAmount')]);
+            }
+            boqSummaryData.push(['', '', '', '', '', 'After Cost Index:', boqValue('afterCostIndex')]);
+            if (document.getElementById('gstFactorEnabled').checked) {
+                boqSummaryData.push(['', '', '', '', '', `GST Correction Factor (${document.getElementById('gstFactor').value}):`, boqValue('modifiedCost')]);
+            }
+            boqSummaryData.push(['', '', '', '', '', 'After Modification:', boqValue('afterModification')]);
+            if (document.getElementById('contingencyEnabled').checked) {
+                boqSummaryData.push(['', '', '', '', '', `Contingency (${document.getElementById('contingencyPercent').value}%):`, boqValue('contingencyAmount')]);
+            }
+            if (document.getElementById('epfEnabled').checked) {
+                boqSummaryData.push(['', '', '', '', '', `EPF (${document.getElementById('epfPercent').value}%, ${factorBaseLabel(document.getElementById('epfPlacement').value)}):`, boqValue('epfAmount')]);
+            }
+            if (document.getElementById('esicEnabled').checked) {
+                boqSummaryData.push(['', '', '', '', '', `ESIC (${document.getElementById('esicPercent').value}%, ${factorBaseLabel(document.getElementById('esicPlacement').value)}):`, boqValue('esicAmount')]);
+            }
+            boqSummaryData.push(['', '', '', '', '', 'TOTAL BOQ VALUE:', boqValue('grandTotal')]);
             
             // Combine BOQ data
             const allBOQData = [...boqHeaderData, ...boqItemsData, ...boqSummaryData];
@@ -4527,6 +4683,7 @@
         }
 
         function generatePrintContent() {
+            const pv = id => parseFloat(document.getElementById(id).textContent.replace(/₹|₹|,/g, '')) || 0;
             return `
                 <!DOCTYPE html>
                 <html>
@@ -4715,13 +4872,15 @@
                                     `;
                                 }
                             }).join('')}
-                            <tr><td colspan="6" style="text-align: right; font-weight: bold;">Total:</td><td class="amount total-row">${moneyCell(parseFloat(document.getElementById('subtotal').textContent.replace(/₹|₹|,/g, '')))}</td></tr>
-                            <tr><td colspan="6" style="text-align: right;">Cost Index on DSR item (${document.getElementById('costIndexPercent').value}%):</td><td class="amount">${moneyCell(parseFloat(document.getElementById('costIndexAmount').textContent.replace(/₹|₹|,/g, '')))}</td></tr>
-                            <tr><td colspan="6" style="text-align: right; font-weight: bold;">Total:</td><td class="amount total-row">${moneyCell(parseFloat(document.getElementById('afterCostIndex').textContent.replace(/₹|₹|,/g, '')))}</td></tr>
-                            <tr><td colspan="6" style="text-align: right; font-size: 8pt;">Modified Estimated cost after using correction factor on DSR 2023 on account of GST @ 0.973:</td><td class="amount">${moneyCell(parseFloat(document.getElementById('modifiedCost').textContent.replace(/₹|₹|,/g, '')))}</td></tr>
-                            <tr><td colspan="6" style="text-align: right; font-weight: bold;">Total:</td><td class="amount total-row">${moneyCell(parseFloat(document.getElementById('afterModification').textContent.replace(/₹|₹|,/g, '')))}</td></tr>
-                            <tr><td colspan="6" style="text-align: right;">Add Contingency (${document.getElementById('contingencyPercent').value}%):</td><td class="amount">${moneyCell(parseFloat(document.getElementById('contingencyAmount').textContent.replace(/₹|₹|,/g, '')))}</td></tr>
-                            <tr class="total-row"><td colspan="6" style="text-align: right; font-weight: bold;">Grand Total:</td><td class="amount total-row">${moneyCell(parseFloat(document.getElementById('grandTotal').textContent.replace(/₹|₹|,/g, '')), 0)}</td></tr>
+                            <tr><td colspan="6" style="text-align: right; font-weight: bold;">Total:</td><td class="amount total-row">${moneyCell(pv('subtotal'))}</td></tr>
+                            ${document.getElementById('costIndexEnabled').checked ? `<tr><td colspan="6" style="text-align: right;">Cost Index on DSR item (${document.getElementById('costIndexPercent').value}%):</td><td class="amount">${moneyCell(pv('costIndexAmount'))}</td></tr>` : ''}
+                            <tr><td colspan="6" style="text-align: right; font-weight: bold;">Total:</td><td class="amount total-row">${moneyCell(pv('afterCostIndex'))}</td></tr>
+                            ${document.getElementById('gstFactorEnabled').checked ? `<tr><td colspan="6" style="text-align: right; font-size: 8pt;">Modified Estimated cost after using correction factor on DSR 2023 on account of GST @ ${document.getElementById('gstFactor').value}:</td><td class="amount">${moneyCell(pv('modifiedCost'))}</td></tr>` : ''}
+                            <tr><td colspan="6" style="text-align: right; font-weight: bold;">Total:</td><td class="amount total-row">${moneyCell(pv('afterModification'))}</td></tr>
+                            ${document.getElementById('contingencyEnabled').checked ? `<tr><td colspan="6" style="text-align: right;">Add Contingency (${document.getElementById('contingencyPercent').value}%):</td><td class="amount">${moneyCell(pv('contingencyAmount'))}</td></tr>` : ''}
+                            ${document.getElementById('epfEnabled').checked ? `<tr><td colspan="6" style="text-align: right;">Add EPF (${document.getElementById('epfPercent').value}%, ${factorBaseLabel(document.getElementById('epfPlacement').value)}):</td><td class="amount">${moneyCell(pv('epfAmount'))}</td></tr>` : ''}
+                            ${document.getElementById('esicEnabled').checked ? `<tr><td colspan="6" style="text-align: right;">Add ESIC (${document.getElementById('esicPercent').value}%, ${factorBaseLabel(document.getElementById('esicPlacement').value)}):</td><td class="amount">${moneyCell(pv('esicAmount'))}</td></tr>` : ''}
+                            <tr class="total-row"><td colspan="6" style="text-align: right; font-weight: bold;">Grand Total:</td><td class="amount total-row">${moneyCell(pv('grandTotal'), 0)}</td></tr>
                         </tbody>
                     </table>
 
