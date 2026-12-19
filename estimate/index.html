@@ -3382,6 +3382,7 @@
             populateDSRModal();
             document.getElementById('dsrModal').classList.add('show');
             document.body.style.overflow = 'hidden';
+            resetDSRScroll();
         }
 
         function renderItemsTable() {
@@ -3865,10 +3866,18 @@
                         </td>
                     </tr>
                 `;
+                resetDSRScroll();
                 return;
             }
 
             showPaginatedData();
+            resetDSRScroll();
+        }
+
+        // Always start a category/search list from the top
+        function resetDSRScroll() {
+            const grid = document.querySelector('#dsrModal .dsr-grid');
+            if (grid) grid.scrollTop = 0;
         }
 
         function showPaginatedData() {
@@ -3965,6 +3974,7 @@
             
             currentPage = newPage;
             showPaginatedData();
+            resetDSRScroll();
         }
 
         function toggleDSRRowSelection(checkbox) {
