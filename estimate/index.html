@@ -1625,6 +1625,248 @@
             }
         }
 
+        /* ================= Animated construction strip ================= */
+        .construction-strip {
+            --cs-sky-top: #dbe7f1;
+            --cs-sky-bottom: #f6f0e2;
+            --cs-bld-far: #a9bdcc;
+            --cs-bld: #2e4d69;
+            --cs-bld-alt: #3d6385;
+            --cs-roof: #1e3a52;
+            --cs-window: #fbbf24;
+            --cs-door: #16293a;
+            --cs-scaffold: #d97706;
+            --cs-ground: #232f3b;
+            --cs-ground-line: #f59e0b;
+            --cs-dash: rgba(255, 255, 255, 0.35);
+            --cs-crane: #1e3d5c;
+            --cs-crane-dark: #12263a;
+            --cs-tie: #f59e0b;
+            --cs-chassis: #1e293b;
+            --cs-tyre: #1f2937;
+            --cs-hub: #f59e0b;
+            --cs-spoke: #cbd5e1;
+            --cs-cab: #f59e0b;
+            --cs-window-blue: #bfe3ff;
+            --cs-drum: #f8fafc;
+            --cs-drum-stripe: #d97706;
+            --cs-drum-line: #475569;
+            --cs-jcb: #f5b301;
+            --cs-arm: #eab308;
+            --cs-arm-dark: #a16207;
+            --cs-bucket: #475569;
+            --cs-bag: #b08968;
+            --cs-bag-line: #7c5c3f;
+            --cs-sand: #d6b26e;
+            --cs-pan: #64748b;
+            --cs-mortar: #a8a29e;
+            --cs-skin: #c68642;
+            --cs-helmet: #fbbf24;
+            --cs-worker: #2563eb;
+            --cs-leg: #1e3a8a;
+            --cs-shovel: #94a3b8;
+            position: relative;
+            height: 140px;
+            overflow: hidden;
+            border-top: 4px solid var(--border-color);
+            background: linear-gradient(180deg, var(--cs-sky-top) 0%, var(--cs-sky-bottom) 100%);
+            direction: ltr;
+        }
+
+        .construction-strip::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(30, 61, 92, 0.08) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(30, 61, 92, 0.08) 1px, transparent 1px);
+            background-size: 26px 26px;
+            pointer-events: none;
+        }
+
+        [data-theme="dark"] .construction-strip {
+            --cs-sky-top: #0c1723;
+            --cs-sky-bottom: #14283b;
+            --cs-bld-far: #223a52;
+            --cs-bld: #36597a;
+            --cs-bld-alt: #437093;
+            --cs-roof: #f59e0b;
+            --cs-window: #fbbf24;
+            --cs-door: #0f1d2b;
+            --cs-scaffold: #fbbf24;
+            --cs-ground: #0b141d;
+            --cs-ground-line: #f59e0b;
+            --cs-dash: rgba(255, 255, 255, 0.28);
+            --cs-crane: #3c6488;
+            --cs-crane-dark: #f59e0b;
+            --cs-tie: #fbbf24;
+            --cs-drum-line: #94a3b8;
+            --cs-pan: #94a3b8;
+        }
+
+        .cs-track {
+            display: flex;
+            width: max-content;
+            height: 100%;
+            animation: csScroll 42s linear infinite;
+            will-change: transform;
+        }
+
+        .construction-strip:hover .cs-track {
+            animation-play-state: paused;
+        }
+
+        .cs-scene {
+            width: 1200px;
+            height: 140px;
+            flex: none;
+            display: block;
+        }
+
+        @keyframes csScroll {
+            from { transform: translateX(0); }
+            to { transform: translateX(-1200px); }
+        }
+
+        .cs-bld rect { fill: var(--cs-bld); }
+        .cs-bld-alt rect { fill: var(--cs-bld-alt); }
+        .cs-bld-far rect { fill: var(--cs-bld-far); }
+        .cs-bld .cs-roof, .cs-bld-alt .cs-roof { fill: var(--cs-roof); }
+        .cs-win {
+            stroke: var(--cs-window);
+            stroke-width: 5;
+            stroke-dasharray: 5 6;
+            stroke-linecap: butt;
+        }
+        .cs-door { fill: var(--cs-door); }
+
+        .cs-scaffold line {
+            stroke: var(--cs-scaffold);
+            stroke-width: 1.6;
+            opacity: 0.9;
+        }
+
+        .cs-shed rect { fill: var(--cs-bld-alt); }
+        .cs-shed polygon { fill: var(--cs-roof); }
+
+        .cs-crane-frame { fill: var(--cs-crane); }
+        .cs-crane-lattice { stroke: var(--cs-crane-dark); stroke-width: 1.4; }
+        .cs-crane-tie { stroke: var(--cs-tie); stroke-width: 1.4; }
+        .cs-crane-weight { fill: var(--cs-crane-dark); }
+        .cs-cab rect, .cs-cab { fill: var(--cs-cab); }
+        .cs-hook-block { fill: var(--cs-chassis); }
+        .cs-hook { animation: csBoom 5.5s ease-in-out infinite alternate; }
+        .cs-hook .cs-bag { fill: var(--cs-bag); }
+        .cs-hook .cs-bag-line { stroke: var(--cs-bag-line); stroke-width: 1.4; }
+
+        @keyframes csBoom {
+            from { transform: translateY(-7px); }
+            to { transform: translateY(9px); }
+        }
+
+        .cs-mixer .cs-chassis { fill: var(--cs-chassis); }
+        .cs-mixer .cs-tyre,
+        .cs-jcb .cs-tyre { fill: var(--cs-tyre); }
+        .cs-mixer .cs-hub,
+        .cs-jcb .cs-hub { fill: var(--cs-hub); }
+        .cs-mixer .cs-spoke,
+        .cs-jcb .cs-spoke { stroke: var(--cs-spoke); stroke-width: 1.6; }
+        .cs-mixer .cs-cab { fill: var(--cs-cab); }
+        .cs-mixer .cs-window { fill: var(--cs-window-blue); }
+        .cs-drum { animation: csSpin 3.4s linear infinite; }
+        .cs-drum .cs-drum-body { fill: var(--cs-drum); }
+        .cs-drum .cs-drum-stripe { fill: var(--cs-drum-stripe); }
+        .cs-drum .cs-drum-line { stroke: var(--cs-drum-line); stroke-width: 2.4; }
+        .cs-mixer .cs-wheel { animation: csSpin 1.8s linear infinite; }
+
+        @keyframes csSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .cs-jcb .cs-jcb-body { fill: var(--cs-jcb); }
+        .cs-jcb .cs-cab-dark { fill: var(--cs-chassis); }
+        .cs-jcb .cs-window-blue { fill: var(--cs-window-blue); }
+        .cs-jcb .cs-arm-line { fill: none; stroke: var(--cs-arm); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+        .cs-jcb .cs-bucket { fill: var(--cs-bucket); }
+        .cs-jcb .cs-beacon { fill: var(--cs-window); animation: csBeacon 1s steps(2, start) infinite; }
+        .cs-jcb .cs-arm { animation: csArm 3.6s ease-in-out infinite alternate; }
+        .cs-jcb .cs-wheel { animation: csSpin 2.2s linear infinite; }
+
+        @keyframes csArm {
+            from { transform: rotate(-3deg); }
+            to { transform: rotate(4deg); }
+        }
+
+        @keyframes csBeacon {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0.25; }
+        }
+
+        .cs-site .cs-bag { fill: var(--cs-bag); }
+        .cs-site .cs-bag-line { stroke: var(--cs-bag-line); stroke-width: 1.4; }
+        .cs-site .cs-sand { fill: var(--cs-sand); }
+        .cs-site .cs-pan-body { fill: var(--cs-pan); }
+        .cs-site .cs-pan { fill: var(--cs-pan); }
+        .cs-site .cs-mortar { fill: var(--cs-mortar); }
+        .cs-site .cs-skin { fill: var(--cs-skin); }
+        .cs-site .cs-helmet { fill: var(--cs-helmet); }
+        .cs-site .cs-worker-body { fill: var(--cs-worker); }
+        .cs-site .cs-leg { stroke: var(--cs-leg); stroke-width: 4; stroke-linecap: round; }
+        .cs-site .cs-arm { stroke: var(--cs-skin); stroke-width: 3.4; stroke-linecap: round; }
+        .cs-site .cs-shovel-handle { stroke: var(--cs-bag-line); stroke-width: 3; stroke-linecap: round; }
+        .cs-site .cs-shovel { fill: var(--cs-shovel); }
+
+        .cs-ground { fill: var(--cs-ground); }
+        .cs-ground-line { stroke: var(--cs-ground-line); stroke-width: 3; }
+        .cs-road-dash {
+            stroke: var(--cs-dash);
+            stroke-width: 2.4;
+            stroke-dasharray: 26 22;
+            animation: csDash 2.4s linear infinite;
+        }
+
+        @keyframes csDash {
+            from { stroke-dashoffset: 0; }
+            to { stroke-dashoffset: -48; }
+        }
+
+        @media (max-width: 768px) {
+            .construction-strip {
+                height: 112px;
+            }
+            .cs-scene {
+                height: 112px;
+                width: 960px;
+            }
+            .cs-track {
+                animation-duration: 34s;
+            }
+            @keyframes csScroll {
+                from { transform: translateX(0); }
+                to { transform: translateX(-960px); }
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .cs-track,
+            .cs-hook,
+            .cs-drum,
+            .cs-jcb .cs-arm,
+            .cs-jcb .cs-wheel,
+            .cs-mixer .cs-wheel,
+            .cs-beacon,
+            .cs-road-dash {
+                animation: none !important;
+            }
+        }
+
+        @media print {
+            .construction-strip {
+                display: none !important;
+            }
+        }
+
     </style>
 </head>
 <body>
@@ -1802,6 +2044,209 @@
             </div>
         </div>
     </div>
+
+    <!-- Animated Construction Strip -->
+    <div class="construction-strip" id="constructionStrip" aria-hidden="true">
+        <div class="cs-track">
+            <svg class="cs-scene" viewBox="0 0 1200 140" xmlns="http://www.w3.org/2000/svg">
+                <!-- Far city silhouette -->
+                <g class="cs-bld-far">
+                    <rect x="0" y="78" width="40" height="40"/>
+                    <rect x="46" y="60" width="34" height="58"/>
+                    <rect x="86" y="84" width="46" height="34"/>
+                    <rect x="650" y="70" width="40" height="48"/>
+                    <rect x="700" y="84" width="56" height="34"/>
+                    <rect x="760" y="62" width="36" height="56"/>
+                    <rect x="1090" y="72" width="46" height="46"/>
+                    <rect x="1140" y="58" width="40" height="60"/>
+                    <rect x="1184" y="82" width="16" height="36"/>
+                </g>
+
+                <!-- Building 1 -->
+                <g class="cs-bld">
+                    <rect x="20" y="56" width="62" height="62"/>
+                    <rect x="24" y="50" width="54" height="6" class="cs-roof"/>
+                    <line x1="28" y1="70" x2="76" y2="70" class="cs-win"/>
+                    <line x1="28" y1="82" x2="76" y2="82" class="cs-win"/>
+                    <line x1="28" y1="94" x2="76" y2="94" class="cs-win"/>
+                    <line x1="28" y1="106" x2="76" y2="106" class="cs-win"/>
+                </g>
+
+                <!-- Building 2 -->
+                <g class="cs-bld-alt">
+                    <rect x="92" y="30" width="80" height="88"/>
+                    <rect x="88" y="24" width="88" height="7" class="cs-roof"/>
+                    <line x1="100" y1="44" x2="164" y2="44" class="cs-win"/>
+                    <line x1="100" y1="56" x2="164" y2="56" class="cs-win"/>
+                    <line x1="100" y1="68" x2="164" y2="68" class="cs-win"/>
+                    <line x1="100" y1="80" x2="164" y2="80" class="cs-win"/>
+                    <line x1="100" y1="92" x2="164" y2="92" class="cs-win"/>
+                    <rect x="120" y="106" width="18" height="12" class="cs-door"/>
+                </g>
+
+                <!-- Building 3 under construction with scaffolding -->
+                <g class="cs-bld">
+                    <rect x="184" y="46" width="70" height="72"/>
+                    <rect x="180" y="40" width="78" height="6" class="cs-roof"/>
+                    <line x1="192" y1="58" x2="246" y2="58" class="cs-win"/>
+                    <line x1="192" y1="70" x2="246" y2="70" class="cs-win"/>
+                    <line x1="192" y1="82" x2="246" y2="82" class="cs-win"/>
+                    <line x1="192" y1="94" x2="246" y2="94" class="cs-win"/>
+                </g>
+                <g class="cs-scaffold">
+                    <line x1="262" y1="38" x2="262" y2="118"/>
+                    <line x1="282" y1="38" x2="282" y2="118"/>
+                    <line x1="262" y1="52" x2="282" y2="52"/>
+                    <line x1="262" y1="74" x2="282" y2="74"/>
+                    <line x1="262" y1="96" x2="282" y2="96"/>
+                    <line x1="262" y1="38" x2="282" y2="52"/>
+                    <line x1="262" y1="74" x2="282" y2="88"/>
+                </g>
+
+                <!-- Building 4 -->
+                <g class="cs-bld-alt">
+                    <rect x="292" y="66" width="48" height="52"/>
+                    <line x1="300" y1="78" x2="332" y2="78" class="cs-win"/>
+                    <line x1="300" y1="90" x2="332" y2="90" class="cs-win"/>
+                    <line x1="300" y1="102" x2="332" y2="102" class="cs-win"/>
+                </g>
+
+                <!-- Building 5 -->
+                <g class="cs-bld">
+                    <rect x="350" y="42" width="76" height="76"/>
+                    <rect x="346" y="36" width="84" height="6" class="cs-roof"/>
+                    <line x1="358" y1="54" x2="418" y2="54" class="cs-win"/>
+                    <line x1="358" y1="66" x2="418" y2="66" class="cs-win"/>
+                    <line x1="358" y1="78" x2="418" y2="78" class="cs-win"/>
+                    <line x1="358" y1="90" x2="418" y2="90" class="cs-win"/>
+                    <rect x="378" y="104" width="20" height="14" class="cs-door"/>
+                </g>
+
+                <!-- Site shed -->
+                <g class="cs-shed">
+                    <rect x="432" y="96" width="46" height="22"/>
+                    <polygon points="428,96 455,84 482,96"/>
+                    <rect x="444" y="104" width="10" height="14" class="cs-door"/>
+                    <line x1="462" y1="102" x2="474" y2="102" class="cs-win"/>
+                </g>
+
+                <!-- Tower crane with moving hook -->
+                <g class="cs-crane">
+                    <rect x="540" y="18" width="14" height="100" class="cs-crane-frame"/>
+                    <line x1="542" y1="26" x2="552" y2="38" class="cs-crane-lattice"/>
+                    <line x1="552" y1="38" x2="542" y2="50" class="cs-crane-lattice"/>
+                    <line x1="542" y1="50" x2="552" y2="62" class="cs-crane-lattice"/>
+                    <line x1="552" y1="62" x2="542" y2="74" class="cs-crane-lattice"/>
+                    <line x1="542" y1="74" x2="552" y2="86" class="cs-crane-lattice"/>
+                    <line x1="552" y1="86" x2="542" y2="98" class="cs-crane-lattice"/>
+                    <rect x="530" y="112" width="34" height="6" class="cs-crane-frame"/>
+                    <rect x="468" y="16" width="252" height="7" class="cs-crane-frame"/>
+                    <rect x="468" y="23" width="24" height="16" class="cs-crane-weight"/>
+                    <rect x="558" y="23" width="22" height="17" class="cs-cab"/>
+                    <line x1="547" y1="16" x2="547" y2="2" class="cs-crane-frame"/>
+                    <line x1="547" y1="2" x2="710" y2="16" class="cs-crane-tie"/>
+                    <line x1="547" y1="2" x2="480" y2="16" class="cs-crane-tie"/>
+                    <g class="cs-hook">
+                        <rect x="650" y="20" width="18" height="6" class="cs-crane-frame"/>
+                        <line x1="659" y1="26" x2="659" y2="66" class="cs-crane-tie"/>
+                        <rect x="645" y="66" width="28" height="17" rx="3" class="cs-bag"/>
+                        <line x1="650" y1="73" x2="668" y2="73" class="cs-bag-line"/>
+                        <line x1="650" y1="78" x2="668" y2="78" class="cs-bag-line"/>
+                    </g>
+                </g>
+
+                <!-- Cement mixer truck -->
+                <g class="cs-mixer">
+                    <rect x="788" y="96" width="128" height="12" class="cs-chassis"/>
+                    <rect x="884" y="72" width="38" height="36" rx="4" class="cs-cab"/>
+                    <rect x="892" y="78" width="20" height="12" rx="2" class="cs-window"/>
+                    <rect x="798" y="88" width="8" height="12" class="cs-chassis"/>
+                    <g class="cs-drum" style="transform-origin: 836px 82px;">
+                        <ellipse cx="836" cy="82" rx="34" ry="20" class="cs-drum-body"/>
+                        <path d="M806 74 q30 -18 60 0 l-6 6 q-24 -12 -48 0 z" class="cs-drum-stripe"/>
+                        <line x1="816" y1="66" x2="820" y2="98" class="cs-drum-line"/>
+                        <line x1="830" y1="63" x2="832" y2="101" class="cs-drum-line"/>
+                        <line x1="844" y1="64" x2="848" y2="100" class="cs-drum-line"/>
+                        <line x1="856" y1="68" x2="860" y2="96" class="cs-drum-line"/>
+                    </g>
+                    <g class="cs-wheel" style="transform-origin: 816px 112px;">
+                        <circle cx="816" cy="112" r="11" class="cs-tyre"/>
+                        <circle cx="816" cy="112" r="4.5" class="cs-hub"/>
+                        <line x1="816" y1="103" x2="816" y2="121" class="cs-spoke"/>
+                        <line x1="807" y1="112" x2="825" y2="112" class="cs-spoke"/>
+                    </g>
+                    <g class="cs-wheel" style="transform-origin: 900px 112px;">
+                        <circle cx="900" cy="112" r="11" class="cs-tyre"/>
+                        <circle cx="900" cy="112" r="4.5" class="cs-hub"/>
+                        <line x1="900" y1="103" x2="900" y2="121" class="cs-spoke"/>
+                        <line x1="891" y1="112" x2="909" y2="112" class="cs-spoke"/>
+                    </g>
+                </g>
+
+                <!-- JCB excavator -->
+                <g class="cs-jcb">
+                    <g class="cs-arm" style="transform-origin: 1000px 86px;">
+                        <path d="M1000 86 L958 70 L940 84" class="cs-arm-line"/>
+                        <path d="M940 84 l-14 3 l6 16 l16 -5 z" class="cs-bucket"/>
+                    </g>
+                    <path d="M990 104 l5 -22 h32 l14 14 h22 v16 h-73 z" class="cs-jcb-body"/>
+                    <rect x="1008" y="68" width="30" height="26" rx="3" class="cs-cab-dark"/>
+                    <rect x="1013" y="73" width="20" height="12" rx="2" class="cs-window-blue"/>
+                    <rect x="1020" y="62" width="7" height="6" rx="2" class="cs-beacon"/>
+                    <g class="cs-wheel" style="transform-origin: 1012px 112px;">
+                        <circle cx="1012" cy="112" r="13" class="cs-tyre"/>
+                        <circle cx="1012" cy="112" r="5" class="cs-hub"/>
+                        <line x1="1012" y1="102" x2="1012" y2="122" class="cs-spoke"/>
+                        <line x1="1002" y1="112" x2="1022" y2="112" class="cs-spoke"/>
+                    </g>
+                    <g class="cs-wheel" style="transform-origin: 1064px 112px;">
+                        <circle cx="1064" cy="112" r="13" class="cs-tyre"/>
+                        <circle cx="1064" cy="112" r="5" class="cs-hub"/>
+                        <line x1="1064" y1="102" x2="1064" y2="122" class="cs-spoke"/>
+                        <line x1="1054" y1="112" x2="1074" y2="112" class="cs-spoke"/>
+                    </g>
+                </g>
+
+                <!-- Worker with tasla, cement bags and favda in sand heap -->
+                <g class="cs-site">
+                    <rect x="1104" y="108" width="30" height="10" rx="2" class="cs-bag"/>
+                    <rect x="1110" y="98" width="30" height="10" rx="2" class="cs-bag"/>
+                    <line x1="1108" y1="113" x2="1128" y2="113" class="cs-bag-line"/>
+                    <line x1="1114" y1="103" x2="1134" y2="103" class="cs-bag-line"/>
+                    <path d="M1144 118 q14 -22 28 0 z" class="cs-sand"/>
+                    <line x1="1156" y1="108" x2="1168" y2="74" class="cs-shovel-handle"/>
+                    <path d="M1150 106 l12 -4 l2 12 l-12 2 z" class="cs-shovel"/>
+                    <path d="M1080 115 q0 10 14 10 q14 0 14 -10 z" class="cs-pan-body"/>
+                    <ellipse cx="1094" cy="115" rx="14" ry="4" class="cs-pan"/>
+                    <ellipse cx="1094" cy="114" rx="10" ry="2.6" class="cs-mortar"/>
+                    <circle cx="1068" cy="82" r="7" class="cs-skin"/>
+                    <path d="M1060 80 a8 8 0 0 1 16 0 z" class="cs-helmet"/>
+                    <rect x="1060" y="89" width="16" height="20" rx="3" class="cs-worker-body"/>
+                    <line x1="1062" y1="108" x2="1060" y2="118" class="cs-leg"/>
+                    <line x1="1074" y1="108" x2="1076" y2="118" class="cs-leg"/>
+                    <line x1="1060" y1="94" x2="1047" y2="103" class="cs-arm"/>
+                    <line x1="1076" y1="94" x2="1089" y2="102" class="cs-arm"/>
+                </g>
+
+                <!-- Ground -->
+                <rect x="0" y="118" width="1200" height="22" class="cs-ground"/>
+                <line x1="0" y1="118" x2="1200" y2="118" class="cs-ground-line"/>
+                <line x1="0" y1="130" x2="1200" y2="130" class="cs-road-dash"/>
+            </svg>
+        </div>
+    </div>
+    <script>
+        (function () {
+            var track = document.querySelector('#constructionStrip .cs-track');
+            if (!track) return;
+            var scene = track.querySelector('.cs-scene');
+            for (var i = 0; i < 4; i++) {
+                var copy = scene.cloneNode(true);
+                copy.setAttribute('aria-hidden', 'true');
+                track.appendChild(copy);
+            }
+        })();
+    </script>
 
     <!-- DSR Import Modal -->
     <div class="modal" id="dsrModal">
