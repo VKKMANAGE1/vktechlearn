@@ -1413,7 +1413,7 @@
         .summary-row.total {
             border-top: 2px solid var(--accent);
             color: #fde68a;
-            font-size: 1.25rem;
+            font-size: 0.95rem; /* same size as other rows, bold only */
         }
 
         .summary-input {
@@ -2976,6 +2976,34 @@
             });
         }
 
+        // Show "MDSR" in front of the DSR No. when rate or description is changed
+        function displaySrNo(item) {
+            if (!item) return '';
+            const sr = item.srNo || '';
+            return item.isModified && sr ? `MDSR ${sr}` : sr;
+        }
+
+        function updateRowDsrDisplay(row, item) {
+            const srInput = row.querySelector('.col-code input');
+            if (srInput) srInput.value = displaySrNo(item);
+        }
+
+        function markItemModified(item, field) {
+            const dsrItem = dsrMap[item.srNo];
+            let changed = true;
+            if (dsrItem && !Array.isArray(dsrItem)) {
+                if (field === 'rate') {
+                    changed = Number(item.rate || 0) !== Number(dsrItem.rate || 0);
+                } else if (field === 'description') {
+                    changed = String(item.description || '').trim() !== String(dsrItem.description || '').trim();
+                }
+            }
+            const promptKey = field === 'rate' ? 'mdsrRatePromptShown' : 'mdsrDescPromptShown';
+            const shouldPrompt = changed && !item[promptKey];
+            item.isModified = changed;
+            return shouldPrompt;
+        }
+
         function createItemRow(item, index) {
             const row = document.createElement('tr');
             const amount = (item.qty || 0) * (item.rate || 0);
@@ -2989,7 +3017,7 @@
                 row.className = 'parent-row';
                 row.innerHTML = `
                     <td class="col-sno" style="font-weight: bold; text-align: center;">${itemNumber}</td>
-                    <td class="col-code" style="font-weight: bold; text-align: center;">${item.srNo || ''}</td>
+                    <td class="col-code" style="font-weight: bold; text-align: center;">${displaySrNo(item)}</td>
                     <td class="col-description" style="font-weight: bold; text-align: justify; padding: 12px; line-height: 1.4; word-wrap: break-word; max-width: 350px;">${item.description || ''}</td>
                     <td class="col-qty"></td>
                     <td class="col-unit"></td>
@@ -3005,7 +3033,7 @@
                     <td class="col-sno" style="text-align: center;">${itemNumber}</td>
                     <td class="col-code" style="text-align: center;">
                         <div class="autocomplete">
-                            <input type="text" value="${item.srNo || ''}" 
+                            <input type="text" value="${displaySrNo(item)}" 
                                    onchange="updateItem(this, 'srNo')" 
                                    onfocus="showAutocomplete(this)"
                                    onblur="hideAutocomplete(this)"
@@ -3523,6 +3551,18 @@
             
             // Update selection tracking
             if (checkbox.checked) {
+                // Do not allow the same DSR item twice in one estimate
+                const alreadySelected = currentEstimate.items.some(item =>
+                    String(item.srNo || '').trim() === String(selectedItem.srNo || '').trim()
+                );
+                if (alreadySelected) {
+                    checkbox.checked = false;
+                    selectedDSRItems.delete(index);
+                    row.style.backgroundColor = '';
+                    updateSelectionCounter();
+                    showToast(`Already selected: DSR item ${selectedItem.srNo} is already in the estimate.`, 'error');
+                    return;
+                }
                 selectedDSRItems.add(index);
                 row.style.backgroundColor = 'rgba(30, 64, 175, 0.1)';
             } else {
@@ -3620,6 +3660,7 @@
             }
 
             let addedCount = 0;
+            let skippedCount = 0;
             const addedParents = new Set(); // Track added parent categories
 
             // Process all selected items from the tracking set
@@ -3627,6 +3668,15 @@
                 const dsrItem = dsrData[index];
                 
                 if (dsrItem) {
+                    // Skip items that are already in the estimate
+                    const alreadyExists = currentEstimate.items.some(item =>
+                        String(item.srNo || '').trim() === String(dsrItem.srNo || '').trim()
+                    );
+                    if (alreadyExists) {
+                        skippedCount++;
+                        return;
+                    }
+
                     // Add all required parent hierarchy for this item
                     addParentHierarchy(dsrItem.srNo, addedParents);
                     
@@ -3656,9 +3706,17 @@
             
             // Clear selections after successful import
             selectedDSRItems.clear();
+            updateSelectionCounter();
+
+            if (addedCount === 0 && skippedCount > 0) {
+                populateDSRModal();
+                showToast('Already selected: the chosen DSR item(s) are already in the estimate.', 'error');
+                return;
+            }
             
             closeDSRModal();
-            showToast(`${addedCount} item(s) imported with complete hierarchy`, 'success');
+            const skippedNote = skippedCount > 0 ? ` (${skippedCount} already selected skipped)` : '';
+            showToast(`${addedCount} item(s) imported with complete hierarchy${skippedNote}`, skippedCount > 0 ? 'warning' : 'success');
         }
 
         // Helper function to add all required parent hierarchy
@@ -3799,6 +3857,15 @@
                     value = parseFloat(value) || 0;
                 }
 
+                if (field === 'srNo') {
+                    // Allow the field to show "MDSR 25.2" but store only the real DSR No.
+                    value = String(value || '').replace(/^MDSR\s+/i, '').trim();
+                    input.value = value;
+                    currentEstimate.items[index].isModified = false;
+                    currentEstimate.items[index].mdsrRatePromptShown = false;
+                    currentEstimate.items[index].mdsrDescPromptShown = false;
+                }
+
                 currentEstimate.items[index][field] = value;
 
                 // Fast auto-fill from DSR using index
@@ -3808,6 +3875,9 @@
                         currentEstimate.items[index].description = dsrItem.description;
                         currentEstimate.items[index].unit = dsrItem.unit;
                         currentEstimate.items[index].rate = dsrItem.rate;
+                        currentEstimate.items[index].isModified = false;
+                        currentEstimate.items[index].mdsrRatePromptShown = false;
+                        currentEstimate.items[index].mdsrDescPromptShown = false;
                         
                         // Update the row instantly
                         row.querySelector('textarea').value = dsrItem.description;
@@ -3822,6 +3892,18 @@
                         
                         showToast(`✅ Auto-filled: ${dsrItem.srNo}`, 'success');
                         recalcTotals();
+                    }
+                }
+
+                // Rate or description edit -> tag the item as Modified DSR (MDSR)
+                if (field === 'rate' || field === 'description') {
+                    const item = currentEstimate.items[index];
+                    const shouldPrompt = markItemModified(item, field);
+                    updateRowDsrDisplay(row, item);
+                    if (shouldPrompt) {
+                        item[field === 'rate' ? 'mdsrRatePromptShown' : 'mdsrDescPromptShown'] = true;
+                        const label = field === 'rate' ? 'rate' : 'description';
+                        alert(`You are changing the ${label} of DSR item ${item.srNo}.\nThis item will be treated as Modified DSR (${displaySrNo(item)}).`);
                     }
                 }
 
@@ -3898,7 +3980,7 @@
             
             debounceTimer = setTimeout(() => {
                 const autocompleteList = input.nextElementSibling;
-                const searchTerm = input.value.toLowerCase().trim();
+                const searchTerm = input.value.toLowerCase().replace(/^mdsr\s+/i, '').trim();
                 
                 if (searchTerm.length < 2) {
                     autocompleteList.style.display = 'none';
@@ -4084,7 +4166,7 @@
                     // Parent row - only show Item No, DSR No, and Description
                     return [
                         itemNumber,
-                        item.srNo || '',
+                        displaySrNo(item),
                         item.description || '',
                         '',
                         '',
@@ -4095,7 +4177,7 @@
                     // Regular item row
                     return [
                         itemNumber,
-                        item.srNo || '',
+                        displaySrNo(item),
                         item.description || '',
                         item.qty || 0,
                         item.unit || '',
@@ -4270,7 +4352,7 @@
                     const amount = (item.qty || 0) * (item.rate || 0);
                     boqItemsData.push([
                         boqItemNumber.toString(),
-                        item.srNo || '',
+                        displaySrNo(item),
                         item.description || '',
                         item.qty || 0,
                         item.unit || '',
@@ -4577,7 +4659,7 @@
                                     return `
                                         <tr class="parent-row${isLongDesc ? ' splittable' : ''}">
                                             <td class="center">${itemNumber}</td>
-                                            <td class="center">${item.srNo || ''}</td>
+                                            <td class="center">${displaySrNo(item)}</td>
                                             <td class="description">${item.description || ''}</td>
                                             <td></td>
                                             <td></td>
@@ -4597,7 +4679,7 @@
                                     return `
                                         <tr class="${indentClass}${isLongDesc ? ' splittable' : ''}">
                                             <td class="center">${itemNumber}</td>
-                                            <td class="center">${item.srNo || ''}</td>
+                                            <td class="center">${displaySrNo(item)}</td>
                                             <td class="description">${item.description || ''}</td>
                                             <td class="center">${item.qty || 0}</td>
                                             <td class="center">${item.unit || ''}</td>
@@ -4613,7 +4695,7 @@
                             <tr><td colspan="6" style="text-align: right; font-size: 8pt;">Modified Estimated cost after using correction factor on DSR 2023 on account of GST @ 0.973:</td><td class="amount">${moneyCell(parseFloat(document.getElementById('modifiedCost').textContent.replace(/₹|₹|,/g, '')))}</td></tr>
                             <tr><td colspan="6" style="text-align: right; font-weight: bold;">Total:</td><td class="amount total-row">${moneyCell(parseFloat(document.getElementById('afterModification').textContent.replace(/₹|₹|,/g, '')))}</td></tr>
                             <tr><td colspan="6" style="text-align: right;">Add Contingency (${document.getElementById('contingencyPercent').value}%):</td><td class="amount">${moneyCell(parseFloat(document.getElementById('contingencyAmount').textContent.replace(/₹|₹|,/g, '')))}</td></tr>
-                            <tr><td colspan="6" style="text-align: right; font-weight: bold; font-size: 12pt;">Grand Total:</td><td class="amount total-row" style="font-size: 12pt;">${moneyCell(parseFloat(document.getElementById('grandTotal').textContent.replace(/₹|₹|,/g, '')))}</td></tr>
+                            <tr class="total-row"><td colspan="6" style="text-align: right; font-weight: bold;">Grand Total:</td><td class="amount total-row">${moneyCell(parseFloat(document.getElementById('grandTotal').textContent.replace(/₹|₹|,/g, '')))}</td></tr>
                         </tbody>
                     </table>
 
