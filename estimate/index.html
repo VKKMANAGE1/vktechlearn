@@ -3400,6 +3400,17 @@
             });
         }
 
+        // Recompute the Item No. column after a DSR No. edit, so the table
+        // matches the print layout without rebuilding the rows (keeps focus).
+        function refreshItemNumbers() {
+            const tbody = document.getElementById('itemsTableBody');
+            if (!tbody) return;
+            Array.from(tbody.children).forEach((row, index) => {
+                const cell = row.querySelector('.col-sno');
+                if (cell) cell.textContent = calculateHierarchicalNumber(index);
+            });
+        }
+
         // Show "MDSR" in front of the DSR No. when rate or description is changed
         function displaySrNo(item) {
             if (!item) return '';
@@ -4362,6 +4373,10 @@
                 }
 
                 liveCalculation(input);
+
+                if (field === 'srNo') {
+                    refreshItemNumbers();
+                }
             }
         }
 
