@@ -1,0 +1,140 @@
+<p>AI developers और students के लिए आज की बड़ी खबर यह है कि Google ने 18 दिसंबर 2026 को <strong>Gemini Helium</strong> launch किया। यह कंपनी का नया model है, जिसे खास तौर पर उन कामों के लिए बनाया गया है जहाँ AI को बार-बार और बड़े पैमाने पर चलाना पड़ता है — जैसे coding, documents की जाँच, video processing और एक साथ कई subagents को काम देना। Google के मुताबिक Helium अब Gemini 4 Hydrogen की जगह लेता है।</p>
+
+<p>अगर आप Gemini app रोज़ इस्तेमाल करते हैं, Gemini API पर कोई tool बना रहे हैं, या AI agents के बारे में सीख रहे हैं, तो यह launch आपके लिए सीधे काम की है। इस पोस्ट में मैं Helium के features, कीमत, coding में इसके फायदे और भारत के developers के लिए इसका मतलब आसान भाषा में समझाऊँगा।</p>
+
+<blockquote>
+<p><strong>छोटा जवाब:</strong> Gemini Helium Google का नया lightweight model है, जो 18 दिसंबर 2026 से Gemini 4 Hydrogen की जगह आया है। default thinking setting पर यह Hydrogen के top intelligence score को match करता है, पर output tokens में 40% से ज़्यादा की बचत करता है। इसका context window 1 million tokens का है और कीमत $1.50 प्रति million input tokens तथा $7.50 प्रति million output tokens है — वही दाम जो Hydrogen का था। यह Gemini API, AI Studio, Antigravity और Gemini app में उपलब्ध है।</p>
+</blockquote>
+
+<h2>Gemini Helium क्या है और यह Hydrogen की जगह क्यों आया?</h2>
+
+<p>Google ने 18 दिसंबर 2026 को अपने official blog पर Gemini Helium की घोषणा की। कंपनी के मुताबिक यह model उन कामों के लिए बनाया गया है जहाँ एक ही समय में बहुत सारी requests चलती हैं और हर request में कम से कम समय और कम पैसा लगना चाहिए। इसे high-volume agent orchestration और coding के लिए खास तौर पर तैयार किया गया है।</p>
+
+<h3>"Hydrogen की जगह" का क्या मतलब है?</h3>
+
+<p>Google के पास पहले से Gemini 4 Hydrogen नाम का model था, जिसका इस्तेमाल developers और Gemini app दोनों में होता था। अब Helium उसकी जगह लेता है। यानी जहाँ पहले Hydrogen काम करता था, वहाँ अब Helium काम करेगा। कंपनी का कहना है कि Helium वही intelligence देता है, पर काम को पूरा करने में कम tokens और कम समय लगता है।</p>
+
+<h3>High-volume कामों से क्या मतलब है?</h3>
+
+<p>High-volume का मतलब है ऐसे काम जिनमें AI को एक बार नहीं, बल्कि सौ या हजार बार चलाना पड़ता है। उदाहरण के लिए, किसी company को रोज़ हज़ार documents का सारांश निकलवाना है, या एक coding agent को एक बड़े project में सौ छोटे-छोटे बदलाव करने हैं। ऐसे कामों में हर बार थोड़ा-सा पैसा और समय बचने से कुल खर्च बहुत कम हो जाता है। Helium इसी ज़रूरत को ध्यान में रखकर बनाया गया है।</p>
+
+<h2>Gemini Helium के मुख्य features</h2>
+
+<p>Google ने Helium की घोषणा के साथ कुछ आँकड़े भी दिए हैं, जो बताते हैं कि यह model अपने पुराने version से कैसे अलग है। इन्हें समझना ज़रूरी है, क्योंकि यही तय करता है कि आपके लिए Helium कितना फायदेमंद है।</p>
+
+<h3>Intelligence वही, output tokens 40% से ज़्यादा कम</h3>
+
+<p>Google के मुताबिक default thinking setting पर Helium, Hydrogen के top intelligence score को match करता है। यानी जवाब की गुणवत्ता में कोई बड़ी गिरावट नहीं आई है। इसके बावजूद यह output tokens में 40% से ज़्यादा की बचत करता है। Output tokens वे शब्द या हिस्से हैं जो AI अपना जवाब लिखते समय बनाता है, और बिलिंग में यही सबसे महंगा हिस्सा होता है। कम tokens का मतलब है कम खर्च और तेज़ जवाब।</p>
+
+<h3>1 million tokens का context और "minimal" thinking level</h3>
+
+<p>Helium का context window 1 million tokens का है। Context window का मतलब है कि एक बार में AI को कितनी जानकारी दी जा सकती है — बड़ी files, लंबे documents या पूरा codebase। 1 million tokens की क्षमता से आप एक ही request में बहुत बड़ा document या कई files दे सकते हैं। इसके अलावा Google ने इसमें developers के लिए "minimal" thinking level वापस लाया है, ताकि जिन कामों में ज़्यादा सोच-विचार की ज़रूरत नहीं है, उन्हें बहुत कम latency यानी कम इंतज़ार के साथ पूरा किया जा सके।</p>
+
+<h3>Parallel subagents के साथ काम करने की क्षमता</h3>
+
+<p>Helium को इस तरह बनाया गया है कि यह बड़े models के नीचे worker subagent की तरह काम कर सके। Google के मुताबिक Gemini Neon या Carbon जैसे बड़े models plan बनाते हैं और कई Helium agents उस plan के अलग-अलग हिस्सों को एक साथ पूरा करते हैं। इसे आसान भाषा में ऐसे समझें: एक manager काम बाँटता है और कई workers उसे साथ-साथ करते हैं। इस तरीके से बड़े काम कम समय में पूरे हो सकते हैं।</p>
+
+<figure>
+<img src="../img/posts/gemini-helium-app.jpg" alt="Google Gemini Helium — Gemini app का home screen, जहाँ नए agent को Helium जैसे तेज़ models से चलाया जाता है" width="1000" height="562" loading="lazy" decoding="async">
+<figcaption>Gemini app में नया agent Helium जैसे तेज़ models का इस्तेमाल करता है; तस्वीर में Gemini app का home screen दिख रहा है। (Screenshot: Google, public domain, via Wikimedia Commons)</figcaption>
+</figure>
+
+<h2>Coding agents के लिए Helium क्यों खास है?</h2>
+
+<p>Google ने Helium को खास तौर पर coding के लिए ज़रूरी कामों में आज़माया है। कंपनी का कहना है कि coding agents के लिए बनाए गए आम problems पर Helium अच्छा प्रदर्शन करता है — जैसे छोटे-छोटे targeted code edits, bug fixes, UI changes और codebase की जाँच।</p>
+
+<h3>बार-बार बदलाव रद्द करने की ज़रूरत कम</h3>
+
+<p>Google के मुताबिक Helium के साथ developers द्वारा edits cancel या revert करने की दर 40% कम हुई और बार-बार files पढ़ने की ज़रूरत 54% घटी। यह आँकड़ा उन लोगों के लिए खास है जो coding में AI की मदद लेते हैं। अक्सर AI coding agent गलत file खोलता है, बार-बार वही code पढ़ता है या ऐसा बदलाव कर देता है जिसे उपयोगकर्ता को हटाना पड़ता है। अगर यह समस्या कम होती है, तो काम जल्दी पूरा होता है और developer का समय बचता है।</p>
+
+<h3>तेज़ coding turns और कम खर्च</h3>
+
+<p>Google की internal live coding tests में medium thinking पर estimated cost 20% से 30% तक कम हुआ, और xhigh setting पर coding turns दो गुना तक तेज़ पूरे हुए। यानी जब AI को ज़्यादा सोचना पड़ता है, तब भी Helium पहले से तेज़ नतीजे देता है। जो लोग रोज़ AI के साथ code लिखते हैं, उनके लिए यह सीधा समय की बचत है।</p>
+
+<h3>किन कामों में यह सबसे अच्छा है?</h3>
+
+<ul>
+<li><strong>छोटे code changes:</strong> किसी एक function में bug ठीक करना, नया button जोड़ना या form की validation सुधारना।</li>
+<li><strong>Codebase की जाँच:</strong> बड़े project में यह ढूँढ़ना कि कोई feature कहाँ लिखा है और उसे कहाँ बदलना है।</li>
+<li><strong>Parallel subagents:</strong> एक बड़े model के नीचे कई Helium agents को अलग-अलग files या tasks देना।</li>
+<li><strong>Documents और business workflows:</strong> लंबे documents पढ़ना, legal due diligence की तरह कई steps वाले काम और अलग-अलग लंबाई के videos का विश्लेषण।</li>
+</ul>
+
+<p>AI coding agents को बेहतर ढंग से इस्तेमाल करने के तरीके हमारी <a href="/posts/ai-coding-agents-hindi.html">AI coding agents वाली गाइड</a> में विस्तार से दिए गए हैं।</p>
+
+<h2>Gemini Helium की कीमत और असली खर्च</h2>
+
+<p>Helium की कीमत $1.50 प्रति million input tokens और $7.50 प्रति million output tokens है। यह दाम Hydrogen के मुकाबले वही रखा गया है। यानी प्रति token की कीमत नहीं घटी, पर कंपनी का दावा है कि कम tokens और तेज़ execution की वजह से कुल खर्च घटता है।</p>
+
+<h3>प्रति token दाम और प्रति काम खर्च में फर्क</h3>
+
+<p>AI की कीमत समझने के लिए सिर्फ़ प्रति token दाम देखना काफी नहीं है। मान लीजिए आपका coding agent एक ही bug ठीक करने के लिए पहले 10 हजार tokens खर्च करता था और अब वही काम 7 हजार tokens में हो जाता है। प्रति token दाम वही रहने पर भी कुल खर्च कम हो जाएगा। Google के मुताबिक Helium output tokens में 40% से ज़्यादा की बचत करता है, इसलिए असल फायदा यहीं मिलता है।</p>
+
+<h3>किन लोगों के लिए कीमत सबसे ज़्यादा मायने रखती है?</h3>
+
+<p>जो लोग छोटे-छोटे tools बनाते हैं या अपने project में AI को बार-बार चलाते हैं, उनके लिए यह कीमत अहम है। एक बार का इस्तेमाल महंगा नहीं लगता, पर महीने में लाखों requests होने पर छोटी-सी बचत भी बड़ी रकम बन जाती है। इसलिए शुरुआती developers और छोटी companies के लिए Helium एक किफ़ायती विकल्प है।</p>
+
+<h2>Gemini Helium कहाँ-कहाँ इस्तेमाल किया जा सकता है?</h2>
+
+<p>Google के मुताबिक Helium 18 दिसंबर 2026 से कई जगहों पर उपलब्ध है — Gemini API, Google AI Studio, Antigravity और Gemini app। हर जगह इसका इस्तेमाल अलग तरीके से होता है।</p>
+
+<h3>Gemini app में</h3>
+
+<p>Google ने Helium को अपने नए Gemini agent का default model बनाया है। Free users को यह auto model selection के ज़रिए मिलेगा, यानी जब आपके prompt के लिए Helium सही model होगा, तब app खुद उसे चुन लेगा। AI Mode in Search में यह Google AI Pro और Ultra subscribers के लिए उपलब्ध है।</p>
+
+<h3>Developers के लिए</h3>
+
+<p>अगर आप Gemini API या Google AI Studio पर कोई tool बना रहे हैं, तो Helium को सीधे चुनकर इस्तेमाल कर सकते हैं। 1 million-token context की वजह से बड़ी files या लंबे documents एक ही request में दिए जा सकते हैं। कीमत प्रति token कम है, इसलिए छोटे developers भी ऐसे models चला सकते हैं जो कुछ साल पहले बहुत महंगे थे। AI Studio में आप बिना कोई setup किए model को आज़माकर देख सकते हैं।</p>
+
+<h3>AI agents बनाने वालों के लिए</h3>
+
+<p>जो लोग AI agents बनाना सीख रहे हैं, उनके लिए सबसे काम की बात यह है कि एक बड़ा model हर छोटा काम करने के लिए महंगा पड़ता है। इसलिए बड़े model से plan बनवाकर छोटे model से काम करवाना आज का practical तरीका बन रहा है। Helium इसी तरीके के लिए बनाया गया है — बड़े models के नीचे काम करने वाला तेज़ worker। AI agents की बुनियादी बातें हमारी <a href="/posts/ai-agents-kya-hain-hindi-guide.html">AI agents वाली गाइड</a> में पढ़ें।</p>
+
+<h2>भारत के students और developers के लिए क्या मतलब है?</h2>
+
+<p>भारत में AI coding और agent development सीखने वालों की संख्या तेज़ी से बढ़ रही है। Helium जैसे सस्ते और तेज़ models इस बदलाव को और आसान बनाते हैं, क्योंकि अब एक student भी अपने laptop से ऐसा tool बना सकता है जिसे चलाने में ज़्यादा खर्च न लगे।</p>
+
+<h3>शुरुआत कैसे करें?</h3>
+
+<ol>
+<li><strong>Google AI Studio खोलें:</strong> यह बिना setup के model आज़माने की जगह है, जहाँ आप Helium पर छोटे prompts चलाकर देख सकते हैं।</li>
+<li><strong>अपने काम से तुलना करें:</strong> एक ही काम को दो बार करवाएँ — एक बार सोच-विचार वाले level पर और एक बार minimal level पर — और देखें कि कहाँ समय बचता है।</li>
+<li><strong>Tokens का हिसाब समझें:</strong> लंबे documents देने से context भर जाता है, इसलिए ज़रूरी हिस्सा ही दें। Tokens और context window की जानकारी हमारी <a href="/posts/llm-tokens-context-window-hindi-guide.html">tokens और context window वाली गाइड</a> में है।</li>
+<li><strong>छोटे project से शुरू करें:</strong> जैसे किसी form की validation ठीक करना या नोट्स का सारांश बनाने वाला tool।</li>
+</ol>
+
+<p>Google के पिछले cybersecurity model के बारे में हमने <a href="/posts/gemini-titanium-cybersecurity-ai-model.html">Gemini Titanium पर अलग पोस्ट</a> में लिखा है।</p>
+
+<figure>
+<img src="../img/posts/gemini-helium-campus.jpg" alt="Google Gemini Helium — Google का Mountain View campus, जहाँ से Gemini models की launch होती है" width="1000" height="562" loading="lazy" decoding="async">
+<figcaption>Gemini Helium को Google द्वारा 18 दिसंबर 2026 को लॉन्च किया गया; तस्वीर में Google का Mountain View campus दिख रहा है। (Photo: Austin McKinley, CC BY 3.0, via Wikimedia Commons)</figcaption>
+</figure>
+
+<h2>मेरी राय: असली मुकाबला अब "प्रति काम" की कीमत पर है</h2>
+
+<p>Gemini Helium की launch को देखकर मुझे एक बात साफ़ लगी। अब AI कंपनियों की लड़ाई सिर्फ़ "किसका model सबसे चालाक है" से आगे बढ़ गई है। सवाल अब यह है कि एक काम को पूरा करने में कितना समय और कितना पैसा लगता है। Helium की कीमत प्रति token वही है जो Hydrogen की थी, पर कंपनी का पूरा ज़ोर इस बात पर है कि काम कम tokens में पूरा हो। यही सोच आगे AI को आम लोगों के लिए सस्ता बनाएगी।</p>
+
+<p>दूसरी बात मुझे multi-model तरीके में दिलचस्प लगी। एक बड़ा model plan बनाए और कई छोटे Helium models उसे अंजाम दें — यह वैसा ही है जैसे किसी office में senior engineer design तय करता है और junior engineers उसे अलग-अलग हिस्सों में लागू करते हैं। जो developers यह तरीका सीख लेंगे, वे कम खर्च में ज़्यादा काम कर पाएँगे।</p>
+
+<p>भारत के students के लिए मेरी सलाह है कि नए model के आने पर सिर्फ़ खबर पढ़कर न रुकें। Google AI Studio खोलकर एक छोटा-सा काम Helium से करवाकर देखें। जब आप खुद देखेंगे कि कौन सा level किस काम में सही है, तब model की कीमत और speed का मतलब आपको सच में समझ आएगा।</p>
+
+<h2>अक्सर पूछे जाने वाले सवाल</h2>
+
+<h3>Gemini Helium कब launch हुआ?</h3>
+<p>Google ने Gemini Helium को 18 दिसंबर 2026 को launch किया। यह Gemini 4 Hydrogen की जगह लेता है और उसी दिन से Gemini API, AI Studio, Antigravity और Gemini app में उपलब्ध है।</p>
+
+<h3>Gemini Helium की कीमत कितनी है?</h3>
+<p>इसकी कीमत $1.50 प्रति million input tokens और $7.50 प्रति million output tokens है, जो Hydrogen के दाम के बराबर है।</p>
+
+<h3>Gemini app पर free users Helium इस्तेमाल कर सकते हैं?</h3>
+<p>हाँ। Google के मुताबिक free users को Helium auto model selection के ज़रिए मिलेगा, जब वह prompt के लिए सही model होगा। AI Mode in Search में यह Google AI Pro और Ultra subscribers के लिए है।</p>
+
+<h3>क्या Helium सिर्फ़ coding के लिए है?</h3>
+<p>नहीं। Coding इसका बड़ा इस्तेमाल है, पर यह लंबे documents की जाँच, business workflows, video analysis और subagents जैसे कामों के लिए भी बनाया गया है।</p>
+
+<h3>क्या Helium का context window 1 million tokens का है?</h3>
+<p>हाँ, Google के मुताबिक Helium का context window 1 million tokens का है, यानी एक ही request में बहुत बड़ी जानकारी दी जा सकती है।</p>
+
+<p><strong>स्रोत:</strong> <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/" target="_blank" rel="noopener nofollow">Google Blog — Introducing Gemini Helium</a> (18 दिसंबर 2026: कीमत, context window, performance, availability और coding के आँकड़े)।</p>
+
+<p><em>यह पोस्ट 20 दिसंबर 2026 तक की official जानकारी और भरोसेमंद news reports पर आधारित है। कीमतें, model के features और availability बदल सकते हैं, इसलिए इस्तेमाल से पहले Google की official जानकारी ज़रूर देखें।</em></p>

@@ -1,0 +1,11 @@
+{
+  "slug": "google-gemini-helium-launch",
+  "title": "Google Gemini Helium: New Cheaper Model Replaces Hydrogen",
+  "description": "Google launched Gemini Helium on 18 December to replace Gemini 4 Hydrogen, with 1 million context and $1.50 per million input tokens. Here is what it means.",
+  "published": "2026-12-20T10:30:00+05:30",
+  "labels": ["Tech News", "Google Gemini", "AI", "Developers"],
+  "hero": "img/posts/tech-news-dec-20-gemini.jpg",
+  "hero_width": 720,
+  "hero_height": 405,
+  "hero_caption": "Gemini Helium is available in Gemini API, AI Studio, Antigravity and the Gemini app from 18 December 2026. (Logo: Google, public domain text logo, via Wikimedia Commons)"
+}

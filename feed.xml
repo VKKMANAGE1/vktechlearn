@@ -5,14 +5,42 @@
     <link>https://vktechlearn.site/</link>
     <description>Tech News, Computer सीखें और Free Tools — आसान हिंदी में।</description>
     <language>hi</language>
-    <lastBuildDate>Sun, 20 Dec 2026 04:18:28 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 05:48:02 +0000</lastBuildDate>
     <atom:link href="https://vktechlearn.site/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
-      <title>Tech News 20 Dec: WhatsApp AI Policy, SIM Rule, Xiaomi 18 Pro Max</title>
-      <link>https://vktechlearn.site/posts/tech-news-20-december-2026.html</link>
-      <guid isPermaLink="true">https://vktechlearn.site/posts/tech-news-20-december-2026.html</guid>
+      <title>WhatsApp SIM-Binding Rule 1 January 2027 Se: Kya Badlega?</title>
+      <link>https://vktechlearn.site/posts/whatsapp-sim-binding-rule-january-2027.html</link>
+      <guid isPermaLink="true">https://vktechlearn.site/posts/whatsapp-sim-binding-rule-january-2027.html</guid>
+      <pubDate>Sun, 20 Dec 2026 11:30:00 +0530</pubDate>
+      <description>DoT ke naye niyam ke hisaab se 1 January 2027 se naye WhatsApp accounts SIM-binding ke bina nahi banenge. Jaaniye purane accounts par kya asar padega.</description>
+    </item>
+    <item>
+      <title>Semicon 2.0 Design Pillar: ₹15 Crore Seed Funding, 200 Companies</title>
+      <link>https://vktechlearn.site/posts/semicon-2-0-design-pillar.html</link>
+      <guid isPermaLink="true">https://vktechlearn.site/posts/semicon-2-0-design-pillar.html</guid>
+      <pubDate>Sun, 20 Dec 2026 11:00:00 +0530</pubDate>
+      <description>Semicon 2.0 Design Pillar launch: 2032 tak 200 chip design companies, global design workforce ka 40% India me, aur startups ko ₹15 crore tak seed funding.</description>
+    </item>
+    <item>
+      <title>Google Gemini Helium Launch: Hydrogen Ki Jagah Naya Sasta Model</title>
+      <link>https://vktechlearn.site/posts/google-gemini-helium-launch.html</link>
+      <guid isPermaLink="true">https://vktechlearn.site/posts/google-gemini-helium-launch.html</guid>
+      <pubDate>Sun, 20 Dec 2026 10:30:00 +0530</pubDate>
+      <description>Google ne 18 December ko Gemini Helium launch kiya — Gemini 4 Hydrogen ki jagah, 1 million context aur $1.50 per million input tokens. Jaaniye khaas baatein.</description>
+    </item>
+    <item>
+      <title>Xiaomi 18 Pro Max Global Launch: Specs, Camera Aur India Date</title>
+      <link>https://vktechlearn.site/posts/xiaomi-18-pro-max-global-launch.html</link>
+      <guid isPermaLink="true">https://vktechlearn.site/posts/xiaomi-18-pro-max-global-launch.html</guid>
+      <pubDate>Sun, 20 Dec 2026 10:00:00 +0530</pubDate>
+      <description>Xiaomi 18 Pro Max global launch ho chuka hai — 6.9-inch display, 2.9-inch back screen, 200MP Leica cameras aur 7,050mAh battery. India me 18 Pro 7 Jan ko.</description>
+    </item>
+    <item>
+      <title>WhatsApp AI Policy: Sarkar Meta Se Kya Poochegi? Poori Baat</title>
+      <link>https://vktechlearn.site/posts/meta-whatsapp-ai-policy-india.html</link>
+      <guid isPermaLink="true">https://vktechlearn.site/posts/meta-whatsapp-ai-policy-india.html</guid>
       <pubDate>Sun, 20 Dec 2026 09:30:00 +0530</pubDate>
-      <description>Tech News 20 December 2026: WhatsApp AI policy par Meta se sawal, SIM-binding rule, Xiaomi 18 Pro Max launch, Gemini Helium aur Semicon 2.0 design funding.</description>
+      <description>WhatsApp AI policy par IT minister Ashwini Vaishnaw ne kaha sarkar Meta ko bulakar poochegi ki third-party AI assistants kyun block kiye gaye. Jaaniye baat.</description>
     </item>
     <item>
       <title>Gemini Titanium: Google ka Cybersecurity AI aur 100+ Zero-Day</title>
@@ -153,34 +181,6 @@
       <guid isPermaLink="true">https://vktechlearn.site/posts/pandas-llm-data-analysis-hindi.html</guid>
       <pubDate>Fri, 27 Nov 2026 22:30:00 +0530</pubDate>
       <description>Pandas और LLM से data analysis का practical workflow: data cleaning, groupby, LLM से code और summary, number verification और report — आसान हिंदी guide।</description>
-    </item>
-    <item>
-      <title>AI Chatbot कैसे बनाएँ: No-Code से API तक पूरी Practical Guide</title>
-      <link>https://vktechlearn.site/posts/ai-chatbot-kaise-banayein-hindi.html</link>
-      <guid isPermaLink="true">https://vktechlearn.site/posts/ai-chatbot-kaise-banayein-hindi.html</guid>
-      <pubDate>Fri, 27 Nov 2026 22:00:00 +0530</pubDate>
-      <description>AI chatbot बनाने का पूरा तरीका: no-code tools, system prompt, RAG, API integration, cost और testing के साथ छोटी teams के लिए आसान हिंदी guide — आसान rules.</description>
-    </item>
-    <item>
-      <title>AI Ethics और Bias: छोटी team के लिए 7 Practical Checks की गाइड</title>
-      <link>https://vktechlearn.site/posts/ai-ethics-bias-hindi.html</link>
-      <guid isPermaLink="true">https://vktechlearn.site/posts/ai-ethics-bias-hindi.html</guid>
-      <pubDate>Fri, 27 Nov 2026 21:50:00 +0530</pubDate>
-      <description>AI bias के पाँच source, सात practical checks, fairness metrics का सच और DPDP Act का context — छोटी team के लिए आसान ethics guide, साथ में audit template।</description>
-    </item>
-    <item>
-      <title>AI Model Evaluation: सिर्फ़ accuracy से आगे क्या देखें, पूरी गाइड</title>
-      <link>https://vktechlearn.site/posts/ai-model-evaluation-hindi.html</link>
-      <guid isPermaLink="true">https://vktechlearn.site/posts/ai-model-evaluation-hindi.html</guid>
-      <pubDate>Fri, 27 Nov 2026 21:40:00 +0530</pubDate>
-      <description>AI model evaluation: accuracy का धोखा, precision-recall और F1, LLM के लिए golden dataset, और production metrics — practical हिंदी गाइड, बिना भारी शब्दजाल।</description>
-    </item>
-    <item>
-      <title>LLM Hallucination: क्यों होती है और इसे कैसे कम करें? पूरी गाइड</title>
-      <link>https://vktechlearn.site/posts/llm-hallucination-hindi.html</link>
-      <guid isPermaLink="true">https://vktechlearn.site/posts/llm-hallucination-hindi.html</guid>
-      <pubDate>Fri, 27 Nov 2026 21:30:00 +0530</pubDate>
-      <description>LLM hallucination क्यों होती है, किन पाँच patterns में दिखती है, और RAG, citations और verification से इसे कैसे कम करें — practical हिंदी गाइड, असली तजुर्बा।</description>
     </item>
   </channel>
 </rss>
