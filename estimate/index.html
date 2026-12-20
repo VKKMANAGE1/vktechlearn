@@ -3395,7 +3395,7 @@
             tbody.innerHTML = '';
 
             currentEstimate.items.forEach((item, index) => {
-                const row = createItemRow(item, index + 1);
+                const row = createItemRow(item, index);
                 tbody.appendChild(row);
             });
         }
@@ -4655,7 +4655,7 @@
             // Add items data
             const itemsData = currentEstimate.items.map((item, index) => {
                 const amount = (item.qty || 0) * (item.rate || 0);
-                const itemNumber = (index + 1).toString();
+                const itemNumber = calculateHierarchicalNumber(index);
                 
                 if (item.isParent) {
                     // Parent row - only show Item No, DSR No, and Description
