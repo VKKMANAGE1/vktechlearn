@@ -3793,10 +3793,15 @@
                     const dsrParts = dsrNo.split('.');
                     const depth = dsrParts.length;
                     
+                    // A sub-item can exist without its parent row (e.g. only 2.1 added),
+                    // so make sure the root counter exists before any depth-2+ lookup.
+                    if (!levelCounters[parentItemCounter]) {
+                        levelCounters[parentItemCounter] = {};
+                    }
+                    
                     if (depth === 1) {
                         // Parent Head Rule: DSR 15 → Item 1
                         groupHierarchy[dsrNo] = parentItemCounter.toString();
-                        levelCounters[parentItemCounter] = {};
                         
                     } else {
                         // Build parent path for hierarchy
