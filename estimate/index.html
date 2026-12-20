@@ -4941,6 +4941,10 @@
                 console.warn('Local save failed', e);
             }
 
+            // Do not re-upload an estimate that was just deleted from the cloud on auto-save.
+            if (silent && currentEstimate.cloudDetached) return;
+            if (!silent) currentEstimate.cloudDetached = false;
+
             if (!window.firebaseUser) {
                 if (!silent) showToast('Please login to save in the cloud.', 'error');
                 return;
@@ -5073,6 +5077,9 @@
             if (!confirm(`Delete estimate "${est.id || key}" from the cloud?`)) return;
             try {
                 await window.cloudDeleteEstimate(key);
+                // Keep the deleted estimate on screen, but stop auto-save from
+                // uploading it again. Pressing "Save to Cloud" uploads it again.
+                if (currentEstimate.cloudKey === key) currentEstimate.cloudDetached = true;
                 showToast('Estimate deleted from cloud', 'success');
                 loadMyEstimates();
             } catch (err) {
