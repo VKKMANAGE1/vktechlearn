@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - CPWD Estimation Tool</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #1e40af;
+            --primary-hover: #1d4ed8;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --border-color: #cbd5e1;
+            --success: #047857;
+            --error: #b91c1c;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        /* Custom pickaxe cursor (mirrored, bold) */
+        html, body, body * {
+            cursor: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAFLElEQVR42r3Xe2xTVRwH8O959F26sbC1k/kKarToohIVE0JjMAqYaIw2URNJQMhU4kJEp5lo3TQxRmPwMTURUQgRtQo+/1FRy8DhEBWo3Rg423Xr2nVr1971tr2v4x8wo//o1g7PXzf35tzf5/zOub97DjD7RgCAEAIA9r/f+z8aAUC9Xp+zvumSzzc89NjJrrd2XwYAgUCA/g/BfZwSAltd0xcvdm0XQxMlsbHt2SgApxCCnOVM+DghALUveKJlU7uQVKF88GW30vbMK6LOc6EfAHw+H5/tW2eYNj8jJKQJ4VixbNmyZzo7ntRPnhri2ckcqalxCaerxlvpsGYipgRB3WqtW9h00cW7n3/+OTDGSLhvgFBKoaka0TRFVAqg//k8EMAVzc0O7nR92v5Ee/1VV15q/HK0j2ayOZhMJshyAVNTcupsACgCAZDOTmMwMflRIPDUkjvvuFWLxsbYH7FhMMZAKCXpsRQKkpQCgFCoQcwVgIIQg3R2Giane3dra+vKlpa1WjYr8V+P96NUVsAYE6qist9PnlD04sSR092CcwHwcUJgLLn6Frt9/sLPHn5k811tbZs1KS/zo8f7kUpPgHMGzk1GNjuBWDTaCyB+pg4YVS5CHydkvyYs8889EQt/+HRHx9KWlnWaJMn82G/9GIwNw2w2QdM02B0O9Pb8IEYSiTcB0I5IhFSzBgjgZ5Ts1wS137Bo0UU9W7e+tPSB+9dpuZzEf/oljIFTMZjNJui6DrvNJobjcXpw/z652ZHtBmD4g8GKFiE7U70EpX0CtgWPX798+Tuvd71Wu/Lm5XpsKMV7fw5jZDT1V3Cz2YRyWSG7dr4rVjYmLZNF5SZB2N4eWc37ARYBxGwBcLubHYbZ9PGaNWsefKPrVeJpdIsfD4fZr+ETyEtTMJk4DEOHzWoTpZJCtm1/F7edN0I2XGcxHFaTe2C0uKrWxPeEZFWaLYJ5vV6zbGifbHlyy+r29kfVWDxBDxw6QoeGExBCgHMmODcZVqsVI6OjdNeO7cbtFyTIlnsWI5XXSKO1rHlqLe5wori6EgRLp9O2u+9d+/TG1k01337fIwajw8IwhOFwOAyLxQohQLPZDP3um6/IR+/vlFcvHDOvv9ZipPIaOefcRpRUQd0WpWIEAYAXXn7bOxgfCTpdLu885zzouo5CYQqp0QSifwzm40PRH5LJ1HuXu8YPOqyWz+9aWu+97gKrZqlr4J6mRiSHR1HOpLXDsSLfFhqLFAr6ikhaTvoBFgT0/wIQnJaa53nOv9HlrGlWVZUV5alhKZNLQM+HAYxOd6i32z0XNrBv7vM1LL7mfJtmqauvCsGmNxPd3d1aWZo8KWVSBwq58W5Fzh+FKA8SgqlAIEBDoQbqR4QeVlWpxsT3hBPF1Z5ai9ttUbSSalBPUyNKqjHr6SD/uPb7qW9sjABACABCDQIIGvhb5+kReevtHoeD7Vvva/BWk4mKqtdcIlglgAgg/AALyapUW+V0sEr/43OFqBhQLeJMbFEVoFIE53xvTlbzAGjVgNkhTpftU8niKpvVHMxMKcU5AcwUUdYIbXJoit3CPOGhgjEmqV/PGeDfEWWtrBNqtpgwmcnBZWPi0KCkxTPKjjk/TgUB3Q+wSFpOFgr6im2hsUhvrMT13LiSjg/rtQ6mRscVJhWNvqq/gplkwsX53v5kcZXdwjzzrJweixf5+4fGk1lZuW+ioOfO6ql2uvItaXQuUKnY5LLxq6WSPlBS1a0nUuXozE9m1TX6b1uBPwE3vl4JTk6jpAAAAABJRU5ErkJggg==") 8 8, auto !important;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 45%, #0f766e 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.25rem;
+            color: var(--text-primary);
+            line-height: 1.5;
+        }
+
+        .login-card {
+            background: #ffffff;
+            width: 100%;
+            max-width: 430px;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+        }
+
+        .brand { text-align: center; margin-bottom: 1.35rem; }
+        .brand h1 {
+            font-family: 'Sora', sans-serif;
+            font-size: 1.45rem;
+            color: var(--primary-color);
+            letter-spacing: 0.4px;
+        }
+        .brand p { font-size: 0.86rem; color: var(--text-secondary); margin-top: 0.3rem; }
+
+        .tabs {
+            display: flex;
+            background: #f1f5f9;
+            border-radius: 12px;
+            padding: 4px;
+            margin-bottom: 1.25rem;
+        }
+        .tab {
+            flex: 1;
+            border: none;
+            background: transparent;
+            padding: 0.65rem;
+            border-radius: 9px;
+            font-weight: 600;
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .tab.active {
+            background: #ffffff;
+            color: var(--primary-color);
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+        }
+
+        .field { margin-bottom: 0.95rem; }
+        .field label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 600;
+            margin-bottom: 0.35rem;
+            color: #334155;
+        }
+        .field input {
+            width: 100%;
+            padding: 0.75rem 0.9rem;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            outline: none;
+            color: var(--text-primary);
+        }
+        .field input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.15);
+        }
+
+        .forgot-row { text-align: right; margin: -0.2rem 0 0.85rem; }
+        .link-btn {
+            background: none;
+            border: none;
+            color: var(--primary-color);
+            font-size: 0.86rem;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            padding: 0;
+        }
+        .link-btn:hover { text-decoration: underline; }
+
+        .submit-btn {
+            width: 100%;
+            padding: 0.85rem;
+            border: none;
+            border-radius: 12px;
+            background: var(--primary-color);
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 0.98rem;
+            cursor: pointer;
+            font-family: inherit;
+            transition: background 0.2s ease;
+        }
+        .submit-btn:hover { background: var(--primary-hover); }
+        .submit-btn:disabled { opacity: 0.7; cursor: wait; }
+
+        .msg {
+            display: none;
+            margin-bottom: 0.95rem;
+            padding: 0.7rem 0.85rem;
+            border-radius: 10px;
+            font-size: 0.86rem;
+            line-height: 1.45;
+            word-break: break-word;
+        }
+        .msg.show { display: block; }
+        .msg.error { background: #fef2f2; color: var(--error); border: 1px solid #fecaca; }
+        .msg.success { background: #ecfdf5; color: var(--success); border: 1px solid #a7f3d0; }
+        .msg.info { background: #eff6ff; color: var(--primary-color); border: 1px solid #bfdbfe; }
+
+        .footer-links {
+            margin-top: 1.3rem;
+            padding-top: 1rem;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+        }
+        .footer-links a { color: var(--primary-color); text-decoration: none; font-weight: 600; }
+        .footer-links a:hover { text-decoration: underline; }
+
+        .byline {
+            text-align: center;
+            margin-top: 0.9rem;
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+        }
+
+        @media (max-width: 480px) {
+            .login-card { padding: 1.5rem 1.25rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-card">
+        <div class="brand">
+            <h1>CPWD Estimation Tool</h1>
+            <p>Login to save your estimates in the cloud</p>
+        </div>
+
+        <div class="tabs" role="tablist">
+            <button type="button" class="tab active" id="tabSignin" role="tab">Sign in</button>
+            <button type="button" class="tab" id="tabSignup" role="tab">Create account</button>
+        </div>
+
+        <div id="msg" class="msg" role="alert"></div>
+
+        <form id="loginForm" novalidate>
+            <div class="field">
+                <label for="email">Email</label>
+                <input type="email" id="email" autocomplete="email" placeholder="you@example.com" required>
+            </div>
+            <div class="field">
+                <label for="password">Password</label>
+                <input type="password" id="password" autocomplete="current-password" placeholder="At least 6 characters" required>
+            </div>
+            <div class="field" id="confirmField" style="display: none;">
+                <label for="confirmPassword">Confirm password</label>
+                <input type="password" id="confirmPassword" autocomplete="new-password" placeholder="Type password again">
+            </div>
+            <div class="forgot-row" id="forgotRow">
+                <button type="button" class="link-btn" id="forgotBtn">Forgot password?</button>
+            </div>
+            <button type="submit" class="submit-btn" id="submitBtn">Sign in</button>
+        </form>
+
+        <div class="footer-links">
+            <a href="../">← VK Tech Learn</a>
+            <a href="./">Estimate tool</a>
+        </div>
+        <div class="byline">by Vïnâý Kúshwâhå</div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import {
+            getAuth,
+            onAuthStateChanged,
+            setPersistence,
+            browserLocalPersistence,
+            signInWithEmailAndPassword,
+            createUserWithEmailAndPassword,
+            sendPasswordResetEmail
+        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+        // Same Firebase project as the estimate tool.
+        const firebaseConfig = {
+            apiKey: "AIzaSyDqxt93CuXJG0uu6XG71JkHVYiOVxkG_CA",
+            authDomain: "dsr-2023-ae55e.firebaseapp.com",
+            databaseURL: "https://dsr-2023-ae55e-default-rtdb.firebaseio.com",
+            projectId: "dsr-2023-ae55e",
+            storageBucket: "dsr-2023-ae55e.firebasestorage.app",
+            messagingSenderId: "682396727459",
+            appId: "1:682396727459:web:a0bd958030ef4b180e2716",
+            measurementId: "G-1MPPEGVGY4"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        setPersistence(auth, browserLocalPersistence).catch(() => {});
+
+        const form = document.getElementById('loginForm');
+        const emailInput = document.getElementById('email');
+        const passwordInput = document.getElementById('password');
+        const confirmInput = document.getElementById('confirmPassword');
+        const confirmField = document.getElementById('confirmField');
+        const forgotRow = document.getElementById('forgotRow');
+        const submitBtn = document.getElementById('submitBtn');
+        const msgEl = document.getElementById('msg');
+        const tabSignin = document.getElementById('tabSignin');
+        const tabSignup = document.getElementById('tabSignup');
+
+        let mode = 'signin';
+        let redirecting = false;
+
+        function goToApp() {
+            if (redirecting) return;
+            redirecting = true;
+            window.location.replace('./');
+        }
+
+        onAuthStateChanged(auth, (user) => {
+            if (user) goToApp();
+        });
+
+        function showMsg(text, type) {
+            msgEl.textContent = text;
+            msgEl.className = 'msg show ' + (type || 'info');
+        }
+
+        function hideMsg() {
+            msgEl.className = 'msg';
+            msgEl.textContent = '';
+        }
+
+        function setBusy(busy) {
+            submitBtn.disabled = busy;
+            submitBtn.textContent = busy
+                ? (mode === 'signup' ? 'Creating account…' : 'Signing in…')
+                : (mode === 'signup' ? 'Create account' : 'Sign in');
+        }
+
+        function setMode(nextMode) {
+            mode = nextMode;
+            hideMsg();
+            const isSignup = mode === 'signup';
+            tabSignin.classList.toggle('active', !isSignup);
+            tabSignup.classList.toggle('active', isSignup);
+            confirmField.style.display = isSignup ? 'block' : 'none';
+            forgotRow.style.display = isSignup ? 'none' : 'block';
+            passwordInput.setAttribute('autocomplete', isSignup ? 'new-password' : 'current-password');
+            confirmInput.value = '';
+            setBusy(false);
+        }
+
+        tabSignin.addEventListener('click', () => setMode('signin'));
+        tabSignup.addEventListener('click', () => setMode('signup'));
+
+        function authErrorMessage(err) {
+            const code = (err && err.code) || '';
+            if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found' || code === 'auth/invalid-login-credentials') {
+                return 'Wrong email or password.';
+            }
+            if (code === 'auth/invalid-email') return 'Email address is not valid.';
+            if (code === 'auth/email-already-in-use') return 'This email is already registered. Please sign in instead.';
+            if (code === 'auth/weak-password') return 'Password is too weak. Use at least 6 characters.';
+            if (code === 'auth/too-many-requests') return 'Too many attempts. Please wait a few minutes and try again.';
+            if (code === 'auth/network-request-failed') return 'Internet connection problem. Check your connection and try again.';
+            if (code === 'auth/operation-not-allowed') return 'Email/Password login is not enabled yet in Firebase Console.';
+            return 'Something went wrong. Please try again. (' + ((err && err.message) || code) + ')';
+        }
+
+        form.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            hideMsg();
+
+            const email = emailInput.value.trim();
+            const password = passwordInput.value;
+            const confirm = confirmInput.value;
+
+            if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                showMsg('Please enter a valid email address.', 'error');
+                emailInput.focus();
+                return;
+            }
+            if (!password) {
+                showMsg('Please enter your password.', 'error');
+                passwordInput.focus();
+                return;
+            }
+            if (mode === 'signup') {
+                if (password.length < 6) {
+                    showMsg('Password must be at least 6 characters.', 'error');
+                    passwordInput.focus();
+                    return;
+                }
+                if (password !== confirm) {
+                    showMsg('Passwords do not match.', 'error');
+                    confirmInput.focus();
+                    return;
+                }
+            }
+
+            setBusy(true);
+            try {
+                if (mode === 'signup') {
+                    await createUserWithEmailAndPassword(auth, email, password);
+                } else {
+                    await signInWithEmailAndPassword(auth, email, password);
+                }
+                goToApp();
+            } catch (err) {
+                console.error('Auth error:', err);
+                showMsg(authErrorMessage(err), 'error');
+                setBusy(false);
+            }
+        });
+
+        document.getElementById('forgotBtn').addEventListener('click', async () => {
+            hideMsg();
+            const email = emailInput.value.trim();
+            if (!email) {
+                showMsg('Enter your email above first, then click Forgot password.', 'info');
+                emailInput.focus();
+                return;
+            }
+            try {
+                await sendPasswordResetEmail(auth, email);
+                showMsg('Password reset link sent to ' + email + '. Check your inbox and spam folder.', 'success');
+            } catch (err) {
+                console.error('Reset error:', err);
+                showMsg(authErrorMessage(err), 'error');
+            }
+        });
+    </script>
+</body>
+</html>

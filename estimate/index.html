@@ -106,6 +106,69 @@
             font-style: italic;
         }
 
+        /* Account bar & cloud status */
+        .account-bar {
+            display: none;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-top: 0.75rem;
+        }
+        .account-email {
+            font-size: 0.86rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+        .cloud-status {
+            font-size: 0.8rem;
+            color: var(--success-color);
+            font-weight: 600;
+        }
+
+        /* Auth gate shown while login state is checked */
+        .auth-gate {
+            position: fixed;
+            inset: 0;
+            z-index: 5000;
+            background: var(--bg-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+        .auth-gate.hide { display: none; }
+        .auth-gate-box {
+            text-align: center;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+        .auth-gate-link {
+            display: inline-block;
+            margin-top: 0.75rem;
+            color: var(--primary-color);
+            font-weight: 700;
+            text-decoration: underline;
+        }
+
+        /* My cloud estimates list */
+        .my-est-list { display: flex; flex-direction: column; gap: 0.75rem; }
+        .my-est-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            padding: 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            background: var(--bg-secondary);
+        }
+        .my-est-name { font-weight: 700; color: var(--text-primary); }
+        .my-est-meta { font-size: 0.84rem; color: var(--text-secondary); margin-top: 0.15rem; }
+        .my-est-actions { display: flex; gap: 0.5rem; }
+        .my-est-empty { color: var(--text-secondary); padding: 0.5rem 0; }
+
         /* Create Estimate Form */
         .create-estimate-container {
             display: flex;
@@ -2263,6 +2326,14 @@
     </style>
 </head>
 <body>
+    <!-- Login check gate -->
+    <div class="auth-gate" id="authGate">
+        <div class="auth-gate-box">
+            <p id="authGateText">🔄 Checking login…</p>
+            <a class="auth-gate-link" href="login.html">Go to login page</a>
+        </div>
+    </div>
+
     <!-- Connection Status -->
     <div class="connection-status loading" id="connectionStatus">
         🔄 Connecting to Firebase...
@@ -2275,6 +2346,14 @@
         <h1>CPWD ESTIMATION TOOL</h1>
         <p class="subtitle">by <a href="https://vktechlearn.site/" target="_blank" class="author-link">Vïnâý Kúshwâhå</a></p>
         <p class="tagline">"Building Tomorrow's Infrastructure with Precision & Excellence"</p>
+
+        <!-- Account bar -->
+        <div class="account-bar" id="accountBar">
+            <span class="account-email" id="accountEmail"></span>
+            <span class="cloud-status" id="cloudStatus"></span>
+            <button class="btn-sm" onclick="openMyEstimates()" title="Open saved cloud estimates">☁️ My Estimates</button>
+            <button class="btn-sm" onclick="logout()" title="Logout">Logout</button>
+        </div>
         
         <!-- Disclaimer Scroll Section -->
         <div class="disclaimer-container">
@@ -2451,7 +2530,7 @@
                     
                     <div class="action-buttons">
                       <p style="color:gray; font-size:14px;">⚙️ Some buttons are still under development. Please check back soon.</p>
-                        <button class="btn" onclick="save()">💾 Save (Ctrl+S)“Under Development”</button>
+                        <button class="btn" onclick="save()">☁️ Save to Cloud (Ctrl+S)</button>
                         <button class="btn" onclick="exportCSV()">📊 Export Excel</button>
                         <button class="btn" onclick="exportBOQ()">📋 Export BOQ</button>
                         <button class="btn" onclick="printDetailed()">🖨️ Print Estimate</button>
@@ -2744,6 +2823,17 @@
         </div>
     </div>
 
+    <!-- My Cloud Estimates Modal -->
+    <div class="modal" id="myEstimatesModal">
+        <div class="modal-content" style="max-width: 760px;">
+            <div class="modal-header">
+                <h3 class="modal-title">☁️ My Cloud Estimates</h3>
+                <button class="close-btn" onclick="closeMyEstimates()" title="Close">&times;</button>
+            </div>
+            <div id="myEstimatesBody"></div>
+        </div>
+    </div>
+
     <!-- Toast Container -->
     <div class="toast-container" id="toastContainer"></div>
 
@@ -2781,7 +2871,8 @@
     <script type="module">
         // Import Firebase SDK - using working version 10.12.2
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-        import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+        import { getDatabase, ref, onValue, get, set, remove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+        import { getAuth, onAuthStateChanged, setPersistence, browserLocalPersistence, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 
         // Firebase config - your exact configuration
@@ -2799,6 +2890,45 @@
         // Initialize Firebase
         const app = initializeApp(firebaseConfig);
         const db = getDatabase(app);
+
+        // ---- Email/Password login state (estimate tool only) ----
+        const auth = getAuth(app);
+        setPersistence(auth, browserLocalPersistence).catch(() => {});
+        window.firebaseAuth = auth;
+        window.firebaseUser = null;
+        let authResolve;
+        window.authStatePromise = new Promise((resolve) => { authResolve = resolve; });
+        let authResolved = false;
+        onAuthStateChanged(auth, (user) => {
+            window.firebaseUser = user;
+            if (!authResolved) {
+                authResolved = true;
+                authResolve(user);
+            } else if (typeof window.handleAuthChange === 'function') {
+                window.handleAuthChange(user);
+            }
+        });
+
+        // ---- Cloud save (per user: users/<uid>/estimates/<key>) ----
+        function requireUser() {
+            const user = auth.currentUser;
+            if (!user) throw new Error('Not logged in');
+            return user;
+        }
+        window.cloudSaveEstimate = async (key, data) => {
+            const user = requireUser();
+            await set(ref(db, `users/${user.uid}/estimates/${key}`), data);
+        };
+        window.cloudLoadEstimates = async () => {
+            const user = requireUser();
+            const snap = await get(ref(db, `users/${user.uid}/estimates`));
+            return snap.exists() ? (snap.val() || {}) : {};
+        };
+        window.cloudDeleteEstimate = async (key) => {
+            const user = requireUser();
+            await remove(ref(db, `users/${user.uid}/estimates/${key}`));
+        };
+        window.firebaseSignOut = () => signOut(auth);
 
         // Global variables for Firebase data
         window.firebaseData = [];
@@ -3088,12 +3218,8 @@
 
         // Expose Firebase functions to global scope
         window.reloadFirebaseData = loadFirebaseData;
-        
-        // Auto-start Firebase loading
-        setTimeout(() => {
-            console.log('Starting Firebase data load...');
-            loadFirebaseData();
-        }, 500);
+
+        // DSR data is loaded after the login check (see initAuthGate in the app script).
         
         // Debug function to inspect raw data
         window.inspectFirebaseData = () => {
@@ -3188,6 +3314,9 @@
         let autoSaveInterval;
         let debounceTimer;
         let isDataLoaded = false;
+        let isAuthed = false;
+        let cloudSaving = false;
+        let cloudSaveQueued = false;
 
         // Pagination variables
         let currentPage = 1;
@@ -3206,12 +3335,69 @@
         document.addEventListener('DOMContentLoaded', function() {
             initializeAppSettings();
             setupEventListeners();
-            
-            // Load Firebase data immediately
-            setTimeout(() => {
-                loadFirebaseData();
-            }, 1000); // Give Firebase SDK time to initialize
+            initAuthGate();
         });
+
+        // Wait for Firebase Auth state. Only logged-in users can use the estimate tool.
+        async function initAuthGate() {
+            const gateText = document.getElementById('authGateText');
+            if (!window.authStatePromise) {
+                if (gateText) gateText.textContent = 'Login check failed. Please reload the page.';
+                return;
+            }
+            let user = null;
+            try {
+                user = await window.authStatePromise;
+            } catch (e) {
+                console.error('Auth check failed:', e);
+            }
+            if (!user) {
+                window.location.replace('login.html');
+                return;
+            }
+            onUserReady(user);
+        }
+
+        function onUserReady(user) {
+            isAuthed = true;
+            window.isAuthed = true;
+            const bar = document.getElementById('accountBar');
+            if (bar) bar.style.display = 'flex';
+            const emailEl = document.getElementById('accountEmail');
+            if (emailEl) emailEl.textContent = user.email || '';
+            const gate = document.getElementById('authGate');
+            if (gate) gate.classList.add('hide');
+            setCloudStatus('ready');
+            // Load DSR items only after login.
+            if (typeof window.reloadFirebaseData === 'function') {
+                window.reloadFirebaseData();
+            }
+        }
+
+        window.handleAuthChange = function(user) {
+            if (!user && isAuthed && !window.loggingOut) {
+                window.location.replace('login.html');
+            }
+        };
+
+        function logout() {
+            window.loggingOut = true;
+            const finish = () => {
+                if (typeof window.firebaseSignOut === 'function') {
+                    window.firebaseSignOut().catch(() => {}).finally(() => window.location.replace('login.html'));
+                } else {
+                    window.location.replace('login.html');
+                }
+            };
+            if (currentEstimate.id && currentEstimate.items.length > 0 && window.firebaseUser) {
+                Promise.race([
+                    Promise.resolve(save(true)),
+                    new Promise((resolve) => setTimeout(resolve, 2500))
+                ]).finally(finish);
+            } else {
+                finish();
+            }
+        }
 
 
 
@@ -3349,7 +3535,8 @@
                 name: workName,
                 division: division,
                 subDivision: subDivision,
-                items: []
+                items: [],
+                cloudKey: cloudKeyFor(estimateId)
             };
 
             // Show main app immediately
@@ -4654,20 +4841,239 @@
             
             // Clear current estimate
             currentEstimate = { id: '', name: '', division: '', subDivision: '', items: [] };
+            applyEstimateSettings(null);
             
             // Show create form
             showCreateForm();
             validateCreateForm();
         }
 
-        function save() {
-            const estimateData = {
-                ...currentEstimate,
+        // Realtime Database keys cannot contain . # $ [ ] / or spaces.
+        function cloudKeyFor(id) {
+            const key = String(id || '').trim().replace(/[.#$\[\]\/]/g, '_').replace(/\s+/g, '_');
+            return key || 'estimate';
+        }
+
+        function escHtml(value) {
+            return String(value == null ? '' : value).replace(/[&<>"']/g, (ch) => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[ch]));
+        }
+
+        function getEstimateSettings() {
+            const el = (id) => document.getElementById(id);
+            return {
+                costIndexPercent: el('costIndexPercent').value,
+                costIndexEnabled: el('costIndexEnabled').checked,
+                gstFactor: el('gstFactor').value,
+                gstFactorEnabled: el('gstFactorEnabled').checked,
+                epfEsicPercent: el('epfEsicPercent').value,
+                epfEsicPlacement: el('epfEsicPlacement').value,
+                epfEsicEnabled: el('epfEsicEnabled').checked,
+                contingencyPercent: el('contingencyPercent').value,
+                contingencyEnabled: el('contingencyEnabled').checked
+            };
+        }
+
+        function applyEstimateSettings(settings) {
+            const el = (id) => document.getElementById(id);
+            if (!el('costIndexPercent')) return;
+            const s = settings || {};
+            const has = (k) => Object.prototype.hasOwnProperty.call(s, k);
+            el('costIndexPercent').value = has('costIndexPercent') ? s.costIndexPercent : '';
+            el('costIndexEnabled').checked = has('costIndexEnabled') ? !!s.costIndexEnabled : true;
+            el('gstFactor').value = has('gstFactor') ? s.gstFactor : '';
+            el('gstFactorEnabled').checked = has('gstFactorEnabled') ? !!s.gstFactorEnabled : true;
+            el('epfEsicPercent').value = has('epfEsicPercent') ? s.epfEsicPercent : '';
+            el('epfEsicPlacement').value = has('epfEsicPlacement') ? s.epfEsicPlacement : 'gst';
+            el('epfEsicEnabled').checked = has('epfEsicEnabled') ? !!s.epfEsicEnabled : false;
+            el('contingencyPercent').value = has('contingencyPercent') ? s.contingencyPercent : '';
+            el('contingencyEnabled').checked = has('contingencyEnabled') ? !!s.contingencyEnabled : true;
+        }
+
+        function getEstimateData() {
+            return {
+                id: currentEstimate.id,
+                name: currentEstimate.name,
+                division: currentEstimate.division,
+                subDivision: currentEstimate.subDivision,
+                items: currentEstimate.items,
+                settings: getEstimateSettings(),
+                cloudKey: currentEstimate.cloudKey || cloudKeyFor(currentEstimate.id),
                 lastSaved: new Date().toISOString()
             };
+        }
 
-            localStorage.setItem('currentEstimate', JSON.stringify(estimateData));
-            showToast('Estimate saved successfully', 'success');
+        function setCloudStatus(state) {
+            const statusEl = document.getElementById('cloudStatus');
+            if (!statusEl) return;
+            if (state === 'saving') statusEl.textContent = '⏳ Saving to cloud…';
+            else if (state === 'saved') statusEl.textContent = '☁️ Saved to cloud';
+            else if (state === 'error') statusEl.textContent = '⚠️ Cloud save failed';
+            else if (state === 'loading') statusEl.textContent = '⏳ Loading…';
+            else statusEl.textContent = '';
+        }
+
+        function friendlyCloudError(err) {
+            const msg = String((err && (err.message || err.code)) || '');
+            if (/permission|PERMISSION_DENIED/i.test(msg)) return 'permission denied. Check the Firebase database rules.';
+            if (/not logged in/i.test(msg)) return 'please login again.';
+            if (/network|offline|timeout/i.test(msg)) return 'internet connection problem.';
+            return msg || 'please try again.';
+        }
+
+        function save(silent) {
+            if (!currentEstimate.id) {
+                if (!silent) showToast('Create an estimate first.', 'error');
+                return;
+            }
+            const estimateData = getEstimateData();
+            currentEstimate.cloudKey = estimateData.cloudKey;
+            currentEstimate.lastSaved = estimateData.lastSaved;
+            try {
+                localStorage.setItem('currentEstimate', JSON.stringify(estimateData));
+            } catch (e) {
+                console.warn('Local save failed', e);
+            }
+
+            if (!window.firebaseUser) {
+                if (!silent) showToast('Please login to save in the cloud.', 'error');
+                return;
+            }
+            if (cloudSaving) {
+                cloudSaveQueued = true;
+                return;
+            }
+            const key = estimateData.cloudKey;
+            const payload = {
+                id: estimateData.id,
+                name: estimateData.name,
+                division: estimateData.division,
+                subDivision: estimateData.subDivision,
+                items: estimateData.items,
+                settings: estimateData.settings,
+                lastSaved: estimateData.lastSaved,
+                ownerEmail: window.firebaseUser.email || ''
+            };
+            cloudSaving = true;
+            setCloudStatus('saving');
+            return window.cloudSaveEstimate(key, payload).then(() => {
+                setCloudStatus('saved');
+                if (!silent) showToast('Estimate saved to cloud ☁️', 'success');
+            }).catch((err) => {
+                console.error('Cloud save error:', err);
+                setCloudStatus('error');
+                if (!silent) showToast('Cloud save failed: ' + friendlyCloudError(err), 'error');
+            }).finally(() => {
+                cloudSaving = false;
+                if (cloudSaveQueued) {
+                    cloudSaveQueued = false;
+                    save(true);
+                }
+            });
+        }
+
+        // ---- My cloud estimates ----
+        function openMyEstimates() {
+            const modal = document.getElementById('myEstimatesModal');
+            const body = document.getElementById('myEstimatesBody');
+            if (!modal || !body) return;
+            body.innerHTML = '<div class="my-est-empty">⏳ Loading cloud estimates…</div>';
+            modal.classList.add('show');
+            loadMyEstimates();
+        }
+
+        function closeMyEstimates() {
+            const modal = document.getElementById('myEstimatesModal');
+            if (modal) modal.classList.remove('show');
+        }
+
+        async function loadMyEstimates() {
+            const body = document.getElementById('myEstimatesBody');
+            if (!body) return;
+            try {
+                if (typeof window.cloudLoadEstimates !== 'function') throw new Error('Not logged in');
+                const raw = await window.cloudLoadEstimates();
+                window._cloudEstimates = raw || {};
+                const entries = Object.entries(window._cloudEstimates).sort((a, b) =>
+                    String((b[1] && b[1].lastSaved) || '').localeCompare(String((a[1] && a[1].lastSaved) || ''))
+                );
+                if (!entries.length) {
+                    body.innerHTML = '<div class="my-est-empty">No cloud estimates yet. Create an estimate and press “Save to Cloud”.</div>';
+                    return;
+                }
+                body.innerHTML = `<div class="my-est-list">${entries.map(([key, est]) => {
+                    const items = Array.isArray(est.items) ? est.items : Object.values(est.items || {});
+                    const count = items.filter((it) => it && !it.isParent).length;
+                    const saved = est.lastSaved
+                        ? new Date(est.lastSaved).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })
+                        : '—';
+                    return `<div class="my-est-item">
+                        <div>
+                            <div class="my-est-name">${escHtml(est.id || key)} — ${escHtml(est.name || '')}</div>
+                            <div class="my-est-meta">${escHtml(est.division || '')} • ${escHtml(est.subDivision || '')} • ${count} item${count === 1 ? '' : 's'}</div>
+                            <div class="my-est-meta">Last saved: ${escHtml(saved)}</div>
+                        </div>
+                        <div class="my-est-actions">
+                            <button class="btn-sm btn-primary" data-open-key="${escHtml(key)}">Open</button>
+                            <button class="btn-sm btn-danger" data-del-key="${escHtml(key)}">Delete</button>
+                        </div>
+                    </div>`;
+                }).join('')}</div>`;
+                body.querySelectorAll('[data-open-key]').forEach((btn) => {
+                    btn.addEventListener('click', () => openCloudEstimate(btn.dataset.openKey));
+                });
+                body.querySelectorAll('[data-del-key]').forEach((btn) => {
+                    btn.addEventListener('click', () => deleteCloudEstimate(btn.dataset.delKey));
+                });
+            } catch (err) {
+                console.error('Load cloud estimates error:', err);
+                body.innerHTML = `<div class="my-est-empty">Could not load cloud estimates: ${escHtml(friendlyCloudError(err))}</div>`;
+            }
+        }
+
+        function applyCloudEstimate(est, key) {
+            if (!est) return;
+            const items = Array.isArray(est.items) ? est.items : Object.values(est.items || {});
+            currentEstimate = {
+                id: est.id || '',
+                name: est.name || '',
+                division: est.division || '',
+                subDivision: est.subDivision || '',
+                items,
+                cloudKey: key || cloudKeyFor(est.id),
+                lastSaved: est.lastSaved || ''
+            };
+            applyEstimateSettings(est.settings || null);
+            showMainApp();
+            updateEstimateDisplay();
+            renderItemsTable();
+            recalcTotals();
+            setCloudStatus('saved');
+            showToast('Estimate loaded from cloud ☁️', 'success');
+        }
+
+        function openCloudEstimate(key) {
+            const est = (window._cloudEstimates || {})[key];
+            if (!est) return;
+            if (currentEstimate.items.length > 0 && !confirm('Open this cloud estimate? Unsaved changes to the current estimate will be lost.')) {
+                return;
+            }
+            closeMyEstimates();
+            applyCloudEstimate(est, key);
+        }
+
+        async function deleteCloudEstimate(key) {
+            const est = (window._cloudEstimates || {})[key] || {};
+            if (!confirm(`Delete estimate "${est.id || key}" from the cloud?`)) return;
+            try {
+                await window.cloudDeleteEstimate(key);
+                showToast('Estimate deleted from cloud', 'success');
+                loadMyEstimates();
+            } catch (err) {
+                console.error('Cloud delete error:', err);
+                showToast('Delete failed: ' + friendlyCloudError(err), 'error');
+            }
         }
 
         // ---- Excel export helpers (xlsx-js-style applies cell styles) ----
@@ -5171,9 +5577,10 @@
         }
 
         function startAutoSave() {
+            if (autoSaveInterval) clearInterval(autoSaveInterval);
             autoSaveInterval = setInterval(() => {
-                if (currentEstimate.items.length > 0) {
-                    save();
+                if (isAuthed && currentEstimate.id && currentEstimate.items.length > 0) {
+                    save(true);
                 }
             }, 30000); // Auto-save every 30 seconds
         }
@@ -5247,13 +5654,15 @@
             }
         }
 
-        // Cleanup on page unload
+        // Cleanup on page unload (local copy only; cloud saves happen on save/auto-save)
         window.addEventListener('beforeunload', function() {
             if (autoSaveInterval) {
                 clearInterval(autoSaveInterval);
             }
-            if (currentEstimate.items.length > 0) {
-                save();
+            if (currentEstimate.id) {
+                try {
+                    localStorage.setItem('currentEstimate', JSON.stringify(getEstimateData()));
+                } catch (e) { /* ignore */ }
             }
         });
 
