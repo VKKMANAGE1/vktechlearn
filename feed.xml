@@ -5,8 +5,15 @@
     <link>https://vktechlearn.site/</link>
     <description>Tech News, Computer सीखें और Free Tools — आसान हिंदी में।</description>
     <language>hi</language>
-    <lastBuildDate>Fri, 18 Dec 2026 04:08:49 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 04:18:28 +0000</lastBuildDate>
     <atom:link href="https://vktechlearn.site/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Tech News 20 Dec: WhatsApp AI Policy, SIM Rule, Xiaomi 18 Pro Max</title>
+      <link>https://vktechlearn.site/posts/tech-news-20-december-2026.html</link>
+      <guid isPermaLink="true">https://vktechlearn.site/posts/tech-news-20-december-2026.html</guid>
+      <pubDate>Sun, 20 Dec 2026 09:30:00 +0530</pubDate>
+      <description>Tech News 20 December 2026: WhatsApp AI policy par Meta se sawal, SIM-binding rule, Xiaomi 18 Pro Max launch, Gemini Helium aur Semicon 2.0 design funding.</description>
+    </item>
     <item>
       <title>Gemini Titanium: Google ka Cybersecurity AI aur 100+ Zero-Day</title>
       <link>https://vktechlearn.site/posts/gemini-titanium-cybersecurity-ai-model.html</link>
@@ -174,13 +181,6 @@
       <guid isPermaLink="true">https://vktechlearn.site/posts/llm-hallucination-hindi.html</guid>
       <pubDate>Fri, 27 Nov 2026 21:30:00 +0530</pubDate>
       <description>LLM hallucination क्यों होती है, किन पाँच patterns में दिखती है, और RAG, citations और verification से इसे कैसे कम करें — practical हिंदी गाइड, असली तजुर्बा।</description>
-    </item>
-    <item>
-      <title>Embeddings क्या हैं? वेक्टर सर्च आसान भाषा में पूरी गाइड</title>
-      <link>https://vktechlearn.site/posts/embeddings-vector-search-hindi.html</link>
-      <guid isPermaLink="true">https://vktechlearn.site/posts/embeddings-vector-search-hindi.html</guid>
-      <pubDate>Fri, 27 Nov 2026 21:20:00 +0530</pubDate>
-      <description>Embeddings क्या हैं, text से vector कैसे बनता है, similarity और vector database का पूरा हिसाब, और RAG में इसका role — code example के साथ आसान practical गाइड।</description>
     </item>
   </channel>
 </rss>
