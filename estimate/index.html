@@ -4882,14 +4882,14 @@
             ];
             
             // Add BOQ items data (only non-parent items with quantities)
+            // Item No. uses the same DSR hierarchy as the screen and print layout.
             const boqItemsData = [];
-            let boqItemNumber = 1;
             
             currentEstimate.items.forEach((item, index) => {
                 if (!item.isParent && (item.qty > 0 || item.rate > 0)) {
                     const amount = (item.qty || 0) * (item.rate || 0);
                     boqItemsData.push([
-                        boqItemNumber.toString(),
+                        calculateHierarchicalNumber(index),
                         displaySrNo(item),
                         item.description || '',
                         item.qty || 0,
@@ -4897,7 +4897,6 @@
                         item.rate || 0,
                         amount
                     ]);
-                    boqItemNumber++;
                 }
             });
             
