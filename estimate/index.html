@@ -3405,10 +3405,25 @@
         function refreshItemNumbers() {
             const tbody = document.getElementById('itemsTableBody');
             if (!tbody) return;
+            const hierarchy = buildAdvancedDSRHierarchy();
             Array.from(tbody.children).forEach((row, index) => {
                 const cell = row.querySelector('.col-sno');
-                if (cell) cell.textContent = calculateHierarchicalNumber(index);
+                if (!cell) return;
+                const item = currentEstimate.items[index];
+                cell.textContent = item && item.srNo ? (hierarchy[item.srNo] || '') : '';
             });
+        }
+
+        // Preview the Item No. while the DSR No. is being typed, before blur.
+        function previewItemNumber(input) {
+            const row = input.closest('tr');
+            const index = Array.from(row.parentNode.children).indexOf(row);
+            if (index >= currentEstimate.items.length) return;
+            const raw = String(input.value || '').replace(/^MDSR\s+/i, '').trim();
+            if (!raw || /^\d[A-Za-z0-9]*(?:\.[A-Za-z0-9]+)*$/.test(raw)) {
+                currentEstimate.items[index].srNo = raw;
+            }
+            refreshItemNumbers();
         }
 
         // Show "MDSR" in front of the DSR No. when rate or description is changed
@@ -3470,6 +3485,7 @@
                         <div class="autocomplete">
                             <input type="text" value="${displaySrNo(item)}" 
                                    onchange="updateItem(this, 'srNo')" 
+                                   oninput="previewItemNumber(this)"
                                    onfocus="showAutocomplete(this)"
                                    onblur="hideAutocomplete(this)"
                                    placeholder="DSR No."
@@ -3524,15 +3540,17 @@
         function calculateHierarchicalNumber(currentIndex) {
             const item = currentEstimate.items[currentIndex];
             
+            // Item No. comes only from the DSR hierarchy; a row without a DSR No.
+            // stays blank instead of falling back to the row count.
             if (!item || !item.srNo) {
-                return (currentIndex + 1).toString();
+                return '';
             }
             
             // Create DSR hierarchy mapping for all items
             const dsrHierarchy = buildAdvancedDSRHierarchy();
             
             // Get the item number from the hierarchy mapping
-            return dsrHierarchy[item.srNo] || (currentIndex + 1).toString();
+            return dsrHierarchy[item.srNo] || '';
         }
 
         // Build complete DSR to Item Number hierarchy mapping with all advanced rules
