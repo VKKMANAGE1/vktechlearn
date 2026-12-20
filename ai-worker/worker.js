@@ -63,7 +63,7 @@ function rateLimited(ip) {
 }
 
 function allowedOrigins(env) {
-  return (env.ALLOWED_ORIGINS || "https://vktechlearn.online,https://www.vktechlearn.online,https://vktechlearn.site,https://www.vktechlearn.site")
+  return (env.ALLOWED_ORIGINS || "https://vktechlearn.online,https://www.vktechlearn.online")
     .split(",")
     .map((value) => value.trim())
     .filter(Boolean);
@@ -737,7 +737,7 @@ function ytRedirect(url) {
 function isReturnUrl(value) {
   const text = String(value || "");
   return (
-    /^https:\/\/(vktechlearn\.(?:site|online)|www\.vktechlearn\.(?:site|online)|[a-z0-9-]+\.style\.dev|[a-z0-9-]+\.freebuff\.page)\//i.test(text) ||
+    /^https:\/\/(vktechlearn\.online|www\.vktechlearn\.online|[a-z0-9-]+\.style\.dev|[a-z0-9-]+\.freebuff\.page)\//i.test(text) ||
     /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//i.test(text)
   );
 }

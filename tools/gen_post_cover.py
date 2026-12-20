@@ -161,7 +161,7 @@ def render(spec):
     base = top + len(lines) * line_h + 26 * S
     d.rounded_rectangle([72 * S, base, 240 * S, base + 5 * S], radius=3 * S, fill=CYAN + (200,))
 
-    tracked(d, (72 * S, (H - 78) * S), "VKTECHLEARN.SITE", font("lat", 15), MUTED, tracking=3 * S)
+    tracked(d, (72 * S, (H - 78) * S), "VKTECHLEARN.ONLINE", font("lat", 15), MUTED, tracking=3 * S)
     return img.convert("RGB").resize((W, H), Image.LANCZOS)
 
 
