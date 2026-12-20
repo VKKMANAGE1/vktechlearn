@@ -26,7 +26,7 @@ NAV = """    <header class="top">
           <a href="/pdf/merge.html">Merge</a>
           <a href="/pdf/protect.html">Protect</a>
           <a href="/img/">Image tools</a>
-          <a href="https://vktechlearn.site/">Main site</a>
+          <a href="https://vktechlearn.online/">Main site</a>
         </nav>
       </div>
     </header>"""
@@ -154,7 +154,7 @@ def page(tool):
 <link rel="icon" type="image/png" href="../img/favicon.png">
 <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
 <meta name="description" content="{tool['meta']}">
-<link rel="canonical" href="https://vktechlearn.site/pdf/{tool['slug']}.html">
+<link rel="canonical" href="https://vktechlearn.online/pdf/{tool['slug']}.html">
 <link rel="stylesheet" href="/pdf/style.min.css">
 <script src="/pdf/app.min.js"></script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6586397768938605"
@@ -218,7 +218,7 @@ HUB = """<!DOCTYPE html>
 <link rel="icon" type="image/png" href="../img/favicon.png">
 <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
 <meta name="description" content="Merge, split, compress, rotate, watermark, sign, annotate, protect and inspect PDFs free. Every tool runs inside your browser — your files never leave your device.">
-<link rel="canonical" href="https://vktechlearn.site/pdf/">
+<link rel="canonical" href="https://vktechlearn.online/pdf/">
 <link rel="stylesheet" href="/pdf/style.min.css">
 <script src="/pdf/app.min.js"></script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6586397768938605"

@@ -2,7 +2,7 @@
 
 Static site: `index.html` (homepage), `posts/<slug>.html` (89 post pages generated from the
 Blogger feed), shared `post.css`, generator `tools/build_posts.py`.
-Live domain: https://vktechlearn.site (GitHub Pages, `main` branch → Actions → Pages).
+Live domain: https://vktechlearn.online (GitHub Pages, `main` branch → Actions → Pages).
 Blogger blog id: 994118461602418597 — posts are written on Blogger, then synced.
 
 ## Post writing rules (apply to every new post, unless the user says otherwise)

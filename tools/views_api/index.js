@@ -11,8 +11,8 @@
  */
 
 const ALLOWED_ORIGINS = [
-  "https://vktechlearn.site",
-  "https://www.vktechlearn.site",
+  "https://vktechlearn.online",
+  "https://www.vktechlearn.online",
   "https://vktechlearn.freebuff.page",
   "http://localhost:3000",
   "http://127.0.0.1:3000",

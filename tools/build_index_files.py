@@ -17,7 +17,7 @@ from datetime import datetime, timezone
 from xml.sax.saxutils import escape
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SITE = "https://vktechlearn.site"
+SITE = "https://vktechlearn.online"
 POSTS = os.path.join(ROOT, "posts")
 POSTS_EN = os.path.join(POSTS, "en")
 TOOLKIT = os.path.join(ROOT, "toolkit")

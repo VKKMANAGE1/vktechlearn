@@ -1,4 +1,4 @@
-"""Shavi AI — the chatbot behind vktechlearn.site.
+"""Shavi AI — the chatbot behind vktechlearn.online.
 
 A small FastAPI service that talks to any OpenAI-compatible chat API and streams
 the answer back to the browser. The site itself is static (GitHub Pages), so this
@@ -60,7 +60,7 @@ ALLOWED_ORIGINS = [
     origin.strip()
     for origin in os.getenv(
         "AI_ALLOWED_ORIGINS",
-        "https://vktechlearn.site,https://www.vktechlearn.site,"
+        "https://vktechlearn.online,https://www.vktechlearn.online,"
         "http://localhost:3000,http://127.0.0.1:3000,http://localhost:8000",
     ).split(",")
     if origin.strip()
@@ -162,8 +162,8 @@ DEMO_REPLY = (
     "अभी सेवा डेमो मोड में है, यानी सर्वर पर `AI_API_KEY` सेट नहीं है, इसलिए सच्चा जवाब नहीं दे पा रहा। "
     "चाबी लगते ही मैं कोड लिखना, समझाना, अनुवाद, सारांश और वेब सर्च — सब करने लगूँगा।\n\n"
     "तब तक साइट के मुफ़्त टूल्स काम आ सकते हैं:\n\n"
-    "- [PDF टूल्स](https://vktechlearn.site/pdf/)\n"
-    "- [इमेज टूल्स](https://vktechlearn.site/img/)\n\n"
+    "- [PDF टूल्स](https://vktechlearn.online/pdf/)\n"
+    "- [इमेज टूल्स](https://vktechlearn.online/img/)\n\n"
     "आपने पूछा: "
 )
 

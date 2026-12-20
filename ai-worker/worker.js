@@ -63,7 +63,7 @@ function rateLimited(ip) {
 }
 
 function allowedOrigins(env) {
-  return (env.ALLOWED_ORIGINS || "https://vktechlearn.site,https://www.vktechlearn.site")
+  return (env.ALLOWED_ORIGINS || "https://vktechlearn.online,https://www.vktechlearn.online,https://vktechlearn.site,https://www.vktechlearn.site")
     .split(",")
     .map((value) => value.trim())
     .filter(Boolean);
@@ -382,7 +382,7 @@ async function resolveChannelId(input) {
     target = raw.startsWith("@") ? `https://www.youtube.com/${raw}` : `https://www.youtube.com/@${raw}`;
   }
   const res = await fetch(target, {
-    headers: { "User-Agent": "Mozilla/5.0 (compatible; ShaviAi/1.0; +https://vktechlearn.site)" },
+    headers: { "User-Agent": "Mozilla/5.0 (compatible; ShaviAi/1.0; +https://vktechlearn.online)" },
   });
   if (!res.ok) throw new Error(`channel page ने ${res.status} लौटाया`);
   const html = await res.text();
@@ -404,7 +404,7 @@ async function readChannel(channelId) {
   if (cached && Date.now() - cached.at < CHANNEL_TTL) return cached.data;
 
   const res = await fetch(`https://www.youtube.com/feeds/videos.xml?channel_id=${channelId}`, {
-    headers: { "User-Agent": "Mozilla/5.0 (compatible; ShaviAi/1.0; +https://vktechlearn.site)" },
+    headers: { "User-Agent": "Mozilla/5.0 (compatible; ShaviAi/1.0; +https://vktechlearn.online)" },
   });
   if (!res.ok) throw new Error(`RSS ने ${res.status} लौटाया`);
   const xml = await res.text();
@@ -737,7 +737,7 @@ function ytRedirect(url) {
 function isReturnUrl(value) {
   const text = String(value || "");
   return (
-    /^https:\/\/(vktechlearn\.site|www\.vktechlearn\.site|[a-z0-9-]+\.style\.dev|[a-z0-9-]+\.freebuff\.page)\//i.test(text) ||
+    /^https:\/\/(vktechlearn\.(?:site|online)|www\.vktechlearn\.(?:site|online)|[a-z0-9-]+\.style\.dev|[a-z0-9-]+\.freebuff\.page)\//i.test(text) ||
     /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//i.test(text)
   );
 }
@@ -1134,7 +1134,7 @@ export default {
      * दिया जाता है जिसे page /api/auth/session से token में बदलता है.
      */
     if (url.pathname === "/api/auth/google/start") {
-      const fallback = "https://vktechlearn.site/youtube/";
+      const fallback = "https://vktechlearn.online/youtube/";
       const requested = url.searchParams.get("return") || fallback;
       const returnUrl = isReturnUrl(requested) ? requested : fallback;
       const mode = url.searchParams.get("mode") === "signup" ? "signup" : "login";
@@ -1320,7 +1320,7 @@ export default {
         body = {};
       }
       const requested = String(body.return || "");
-      const returnUrl = isReturnUrl(requested) ? requested : "https://vktechlearn.site/youtube/";
+      const returnUrl = isReturnUrl(requested) ? requested : "https://vktechlearn.online/youtube/";
       try {
         const db = await ytDb(env);
         const now = new Date().toISOString();
@@ -1361,7 +1361,7 @@ export default {
           { status: 503, headers },
         );
       }
-      const fallback = "https://vktechlearn.site/youtube/";
+      const fallback = "https://vktechlearn.online/youtube/";
       const requested = url.searchParams.get("return") || fallback;
       const returnUrl = isReturnUrl(requested) ? requested : fallback;
       const state = await signState(env, { r: returnUrl, s: keys.source === "browser" ? keys.sid : "", u: ticketUid || keys.uid || "" });
@@ -1384,7 +1384,7 @@ export default {
       } catch (error) {
         return Response.json({ error: String(error.message || error) }, { status: 400, headers });
       }
-      const returnUrl = isReturnUrl(state.r) ? state.r : "https://vktechlearn.site/youtube/";
+      const returnUrl = isReturnUrl(state.r) ? state.r : "https://vktechlearn.online/youtube/";
       const denied = url.searchParams.get("error");
       if (denied) {
         return new Response(null, { status: 302, headers: { Location: `${returnUrl}${returnUrl.includes("?") ? "&" : "?"}yt=denied` } });

@@ -15,4 +15,4 @@ services:
       - key: AI_MODEL
         value: llama-3.3-70b-versatile
       - key: AI_ALLOWED_ORIGINS
-        value: https://vktechlearn.site,https://www.vktechlearn.site
+        value: https://vktechlearn.online,https://www.vktechlearn.online

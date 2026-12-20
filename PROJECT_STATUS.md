@@ -1,13 +1,13 @@
 # PROJECT_STATUS — ShâVì Ai
 
 **Milestone:** M13d — YouTube Studio + Auto Publish. Static studio at
-<https://vktechlearn.site/youtube/> (Python tools in-browser via Pyodide, model via the existing Worker);
+<https://vktechlearn.online/youtube/> (Python tools in-browser via Pyodide, model via the existing Worker);
 **M13d** adds one-time channel connect (OAuth in the Worker, token in D1) and a scheduled clip-and-publish
 pipeline in GitHub Actions. The Docker/subdomain variant is configured but not deployed.
 M12 E2E **22/22**, M11 **39/39**. M12 deployment open items still stand. M05 still unaudited)
 **Date:** 2026-11-20
 **Audited by:** evidence collected from source, live worker HTTP calls, and browser runs on
-`https://vktechlearn.site/shavi-ai/` (see §7 test log)
+`https://vktechlearn.online/shavi-ai/` (see §7 test log)
 
 ---
 
@@ -600,7 +600,7 @@ PASS no provider key is present in the panel responses
    so, otherwise a monitor watching status codes will miss abuse.
 3. The admin panel runs on its own port (4127) and is not yet exposed through the site's reverse proxy or protected
    beyond the LibreChat login + `access:admin` capability. Before production it needs a host/route decision
-   (e.g. `admin.vktechlearn.site`) and `ADMIN_PANEL_URL` set so LibreChat's Settings → Admin panel link points to it.
+   (e.g. `admin.vktechlearn.online`) and `ADMIN_PANEL_URL` set so LibreChat's Settings → Admin panel link points to it.
 4. The panel UI was verified by asset serving + every endpoint it calls, **not** by clicking through it in a browser;
    a screenshot run is still owed.
 5. Rate-limit counters are in-memory per backend process (`USE_REDIS` is off): a restart resets them and multiple
@@ -732,7 +732,7 @@ user/hash in `.env`, then `docker compose up -d --build`.
 4. No conversation history: each answer replaces the previous one in the pane. The skill output is copy-paste
    material, not a saved project.
 
-### M13b — same pack, live on the site (`https://vktechlearn.site/youtube/`)
+### M13b — same pack, live on the site (`https://vktechlearn.online/youtube/`)
 
 GitHub Pages cannot run the Node service from §1m, so the pack was re-shipped as a **static page**
 that needs no server of ours:
@@ -741,9 +741,9 @@ that needs no server of ours:
 | --- | --- | --- |
 | Six Python tools | run **unmodified** in the visitor's browser via Pyodide 0.26.4 (CDN); scripts are fetched from `youtube/skills/*.py` and executed with `runpy`, `sys.argv`, real cwd — including `chapters.py`/`retention.py` importing `deadair` | hookscore (verdict 41 “WEAK”), title (`score 76`), deadair (EDL with cuts), chapters (`valid:true`) and retention (`hook_leak 48`), swipe (`multiple 16`) all executed on the **live** page in a browser |
 | Eleven skills | `SKILL.md` fetched per skill, frontmatter parsed for the sidebar, body injected into the prompt | sidebar shows all 11 with their descriptions |
-| Model | the **existing** `ai-worker` (`/api/chat`, same backend as `/shavi-ai/`), already CORS-allowed for `vktechlearn.site` | live run streamed a real answer from the production origin (`# YouTube Packaging — 3 Free AI Tools…`); worker’s 30 questions/hour limit applies |
+| Model | the **existing** `ai-worker` (`/api/chat`, same backend as `/shavi-ai/`), already CORS-allowed for `vktechlearn.online` | live run streamed a real answer from the production origin (`# YouTube Packaging — 3 Free AI Tools…`); worker’s 30 questions/hour limit applies |
 | voice.md | `localStorage` (per browser, no account) | "मेरी आवाज़" dialog loads the template, saves locally |
-| Entry point | homepage nav → Tools → **YouTube Studio** (`index.html`) | `curl https://vktechlearn.site/` shows `href="/youtube/"`, and `GET /youtube/` → 200 with `app.js`, `SKILL.md`, `hookscore.py` all 200 |
+| Entry point | homepage nav → Tools → **YouTube Studio** (`index.html`) | `curl https://vktechlearn.online/` shows `href="/youtube/"`, and `GET /youtube/` → 200 with `app.js`, `SKILL.md`, `hookscore.py` all 200 |
 
 Pushed to `main`; GitHub Actions deployed it (404 → 200 on the second poll). Nothing on the existing site
 changed apart from one nav item. The Node studio from §1m still exists for the Docker path (basic auth,
@@ -941,7 +941,7 @@ No feature work will start until you pick one.
 
 ```
 GET  /health                     200  {"demo":false,"search":true,"news":"gdelt+rss","exa":false,"tavily":false}
-OPTIONS /api/chat (CORS)         200  allow-origin: https://vktechlearn.site, allow-headers: Content-Type
+OPTIONS /api/chat (CORS)         200  allow-origin: https://vktechlearn.online, allow-headers: Content-Type
 POST /api/chat {}                400  {"error":"कृपया पहले कुछ लिखें।"}
 POST /api/ocr {"images":[]}      200  {"texts":[]}
 POST /api/ocr bad json           400  {"error":"इमेज भेजें।"}
@@ -1161,7 +1161,7 @@ foreign origin → 403; बिना client → 409; keys पहले सेव
 **Live**: preview + production deploy `succeeded`; `/api/yt/status` में `loginClientId` field,
 `/api/auth/client` और `/api/auth/google/idtoken` live.
 
-**Not verified**: असली Google popup (Google Cloud में client ID + `https://vktechlearn.site`
+**Not verified**: असली Google popup (Google Cloud में client ID + `https://vktechlearn.online`
 origin चाहिए) और studio gate का browser में असली redirect.
 
 ### M13i — site-level Google Client ID सेव + जाँच का रास्ता खुला
@@ -1169,10 +1169,10 @@ origin चाहिए) और studio gate का browser में असली
 - `POST /api/auth/client` से असली (public) client ID production में सेव हो गया, इसलिए अब हर
   browser में login page पर Google बटन अपने आप बनता है — status: `loginClientId` भरा हुआ,
   `googleLogin: true`, `loggedIn: false`.
-- Live `https://vktechlearn.site/youtube/login.html` पर GIS script + बटन iframe 200, कोई console
+- Live `https://vktechlearn.online/youtube/login.html` पर GIS script + बटन iframe 200, कोई console
   error नहीं. headless cloud browser में बटन का FedCM popup नहीं खुला (native UI), इसलिए
   **असली sign-in अब भी unverified** — Google Cloud में उसी OAuth client की
-  “Authorized JavaScript origins” में `https://vktechlearn.site` (और `https://www.vktechlearn.site`)
+  “Authorized JavaScript origins” में `https://vktechlearn.online` (और `https://www.vktechlearn.online`)
   जोड़ना ज़रूरी है.
 - Login page: client ID सेव होने के बाद भी सेटअप card **बंद हालत में** दिखता रहता है (client ID
   पहले से भरा), ताकि `origin_mismatch` जैसी गलती वहीं से ठीक हो सके. `login.js?v=4`.

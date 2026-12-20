@@ -44,7 +44,7 @@ YouTube पर #Shorts  →  worker ledger में हिसाब (वही 
 2. **D1 database** — उसी Sites project में `DB` नाम से D1 जोड़ा हुआ है (हर user की keys, token + history).
    नया environment बनाएँ तो उसे भी जोड़ना होगा.
 
-3. **Connect** — [vktechlearn.site/youtube/](https://vktechlearn.site/youtube/) खोलिए,
+3. **Connect** — [vktechlearn.online/youtube/](https://vktechlearn.online/youtube/) खोलिए,
    keys सेव कीजिए, फिर *Channel connect करें* दबाइए, Google से वही channel चुनिए जिस पर post करना है,
    और सारी permissions Allow कीजिए. वापस आकर panel में channel का नाम दिख जाएगा — उसके बाद page
    खोलने पर आपका channel अपने आप दिखता रहेगा (signed login cookie).

@@ -21,7 +21,7 @@ NAV = """    <header class="top">
           <a href="/img/resize.html">Resize</a>
           <a href="/img/crop.html">Crop</a>
           <a href="/pdf/">PDF tools</a>
-          <a href="https://vktechlearn.site/">Main site</a>
+          <a href="https://vktechlearn.online/">Main site</a>
         </nav>
       </div>
     </header>"""
@@ -51,7 +51,7 @@ def page(tool):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{tool['name']} — Free Online Image Tool | VK Tech Learn</title>
 <meta name="description" content="{tool['meta']}">
-<link rel="canonical" href="https://vktechlearn.site/img/{tool['slug']}.html">
+<link rel="canonical" href="https://vktechlearn.online/img/{tool['slug']}.html">
 <link rel="stylesheet" href="/pdf/style.min.css">
 <script src="/img/app.min.js"></script>
 </head>
@@ -103,7 +103,7 @@ HUB = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Image Toolbox — Compress, Resize, Crop & Convert Images Free | VK Tech Learn</title>
 <meta name="description" content="Compress, resize, crop, rotate, convert and watermark images free. Every tool runs in your browser, so your photos never leave your device.">
-<link rel="canonical" href="https://vktechlearn.site/img/">
+<link rel="canonical" href="https://vktechlearn.online/img/">
 <link rel="stylesheet" href="/pdf/style.min.css">
 <script src="/img/app.min.js"></script>
 </head>
@@ -989,7 +989,7 @@ runBtn.addEventListener('click', async () => {
         "body": FILE_ONE + """      <div class="row-3">
         <div class="field">
           <label for="text">Watermark text</label>
-          <input type="text" id="text" value="vktechlearn.site">
+          <input type="text" id="text" value="vktechlearn.online">
         </div>
         <div class="field">
           <label for="size">Size (% of width)</label>
@@ -1041,7 +1041,7 @@ runBtn.addEventListener('click', async () => {
     URL.revokeObjectURL(url);
     const canvas = imageToCanvas(img);
     const ctx = canvas.getContext('2d');
-    const text = document.getElementById('text').value.trim() || 'vktechlearn.site';
+    const text = document.getElementById('text').value.trim() || 'vktechlearn.online';
     const size = Math.max(8, (parseFloat(document.getElementById('size').value) || 6) / 100 * canvas.width);
     const alpha = Math.max(0.05, (parseInt(document.getElementById('opacity').value, 10) || 30) / 100);
     const color = document.getElementById('color').value;

@@ -10,7 +10,7 @@ pinned: false
 
 # Shavi AI (Python backend)
 
-`vktechlearn.site` is a static site on GitHub Pages, so it cannot run Python itself.
+`vktechlearn.online` is a static site on GitHub Pages, so it cannot run Python itself.
 This folder is the small FastAPI service behind **Shavi AI**: it keeps the API key on
 the server, streams answers to the browser and serves the chat page too.
 
@@ -65,14 +65,14 @@ message may take ~30s to wake up).
    Space builds straight away.
 3. **Settings → Variables and secrets → New secret**: name `AI_API_KEY`, value = your Groq key.
    (Optional variables: `AI_BASE_URL=https://api.groq.com/openai/v1`,
-   `AI_MODEL=llama-3.3-70b-versatile`, `AI_ALLOWED_ORIGINS=https://vktechlearn.site,https://www.vktechlearn.site`.)
+   `AI_MODEL=llama-3.3-70b-versatile`, `AI_ALLOWED_ORIGINS=https://vktechlearn.online,https://www.vktechlearn.online`.)
 4. Wait for the build to finish; the app opens at `https://<your-username>-shavi-ai.hf.space`.
 5. Check `https://<your-username>-shavi-ai.hf.space/health` — it should say `"demo": false`.
 6. Send that URL to be wired into the site's Shavi AI links (nav, quick links, footer, tool list).
 
 After the service is live, point the site at it: open `index.html`, find
 `shavi-ai.lovable.app` and replace the three links with your new URL, or serve the chat
-from `ai/static/index.html` at `https://vktechlearn.site/shavi-ai/` and keep `/api/chat`
+from `ai/static/index.html` at `https://vktechlearn.online/shavi-ai/` and keep `/api/chat`
 on the hosted service (set `API_BASE` there).
 
 ## Safety
@@ -103,7 +103,7 @@ Space के **Settings → Variables and secrets** में ये डाल�
 | `AI_API_KEY` | Groq key, या NVIDIA key (`nvapi-…`) |
 | `AI_BASE_URL` | `https://api.groq.com/openai/v1` या `https://integrate.api.nvidia.com/v1` |
 | `AI_MODEL` | `llama-3.3-70b-versatile` या `nvidia/nemotron-3-ultra-550b-a55b` |
-| `AI_ALLOWED_ORIGINS` | `https://vktechlearn.site,https://www.vktechlearn.site` |
+| `AI_ALLOWED_ORIGINS` | `https://vktechlearn.online,https://www.vktechlearn.online` |
 | `AI_MAX_TOKENS` | जवाब की लंबाई, डिफ़ॉल्ट `3000` (कोड/लंबे जवाब के लिए) |
 | `EXA_API_KEY` | *(वैकल्पिक, सुझाया गया)* Exa key — AI के लिए बनी वेब सर्च, हर महीने $10 फ्री credits |
 | `SEARCH_API_KEY` | *(वैकल्पिक)* Tavily key — "आज की खबरें खोजो" जैसे सवालों के लिए असली वेब सर्च |

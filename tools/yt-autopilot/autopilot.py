@@ -38,7 +38,7 @@ HERE = Path(__file__).resolve().parent
 DEFAULT_WORKER = "https://site-d28594350583452e987524c38e89b7a9.freebuff.page"
 WORKER = os.environ.get("SHAVI_WORKER_URL", DEFAULT_WORKER).rstrip("/")
 YT_API = "https://www.googleapis.com/youtube/v3"
-UA = "ShaviAutopilot/1.0 (+https://vktechlearn.site/youtube/)"
+UA = "ShaviAutopilot/1.0 (+https://vktechlearn.online/youtube/)"
 
 
 # --------------------------------------------------------------------- helpers

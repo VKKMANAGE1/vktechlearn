@@ -1,7 +1,7 @@
-# YouTube Studio को vktechlearn.site पर live करना
+# YouTube Studio को vktechlearn.online पर live करना
 
 अभी studio **सिर्फ़ इस VM पर** चल रहा है (`http://127.0.0.1:3000`, right-side Browser panel) और code
-`shavi-youtube/` में है। `vktechlearn.site` GitHub Pages है — वहाँ Node/Python नहीं चल सकता, इसलिए
+`shavi-youtube/` में है। `vktechlearn.online` GitHub Pages है — वहाँ Node/Python नहीं चल सकता, इसलिए
 live करने के लिए एक **Docker host + subdomain** चाहिए। यही रास्ता नीचे है और सारी configuration
 इस repo में पहले से जुड़ी हुई है (`docker-compose.yml`, `Caddyfile`, `.env.example`).
 
@@ -10,7 +10,7 @@ live करने के लिए एक **Docker host + subdomain** चाह�
 | चीज़ | विवरण |
 | --- | --- |
 | Docker host | 2 vCPU / 4 GB RAM से ठीक, root या sudo, ports **80 + 443** खुले |
-| DNS access | `vktechlearn.site` के DNS provider का login (GitHub Pages के repo से नहीं होता) |
+| DNS access | `vktechlearn.online` के DNS provider का login (GitHub Pages के repo से नहीं होता) |
 | Repo | यही repo host पर clone, और LibreChat v0.8.9 का patched tree (`librechat/`) — compose उसी से api image बनाता है |
 
 ## 1. DNS
@@ -23,7 +23,7 @@ chat      A   <host-ip>     # LibreChat (जब deploy करें)
 admin     A   <host-ip>     # admin panel (जब deploy करें)
 ```
 
-`youtube.vktechlearn.site` resolve होने से पहले deploy न करें — Caddy का ACME challenge fail होगा।
+`youtube.vktechlearn.online` resolve होने से पहले deploy न करें — Caddy का ACME challenge fail होगा।
 
 ## 2. `.env`
 
@@ -58,10 +58,10 @@ docker compose logs -f youtube        # "SHAVI YouTube Studio on http://0.0.0.0:
 ## 4. Verify (deploy के बाद यही चलाएँ)
 
 ```bash
-curl -sI https://youtube.vktechlearn.site/            # 401 (basic auth लागू है)
-curl -su shavi:'पासवर्ड' https://youtube.vktechlearn.site/health
+curl -sI https://youtube.vktechlearn.online/            # 401 (basic auth लागू है)
+curl -su shavi:'पासवर्ड' https://youtube.vktechlearn.online/health
 #   -> {"status":"ok","skills":11,"key":true,"python":"Python 3.12.3"}
-curl -su shavi:'पासवर्ड' -X POST https://youtube.vktechlearn.site/api/tool \
+curl -su shavi:'पासवर्ड' -X POST https://youtube.vktechlearn.online/api/tool \
   -H 'Content-Type: application/json' \
   -d '{"skill":"yt-package","text":"AI ne mera thumbnail bana diya","thumb":"AI RAN IT"}'
 #   -> title.py का JSON (score, issues, good)
@@ -74,7 +74,7 @@ Browser में खोलकर एक skill चलाएँ (`yt-package` स
 `index.html` के Tools dropdown में एक line जोड़ें (nav लगभग line 625):
 
 ```html
-<li><a class="hot" href="https://youtube.vktechlearn.site" target="_blank" rel="noopener noreferrer"
+<li><a class="hot" href="https://youtube.vktechlearn.online" target="_blank" rel="noopener noreferrer"
        data-en="YouTube Studio" data-hi="YouTube Studio">YouTube Studio</a></li>
 ```
 

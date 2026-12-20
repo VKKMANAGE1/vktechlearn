@@ -17,7 +17,7 @@ import adsense
 import analytics
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SITE = "https://vktechlearn.site"
+SITE = "https://vktechlearn.online"
 AUTHOR = "Vïnâý Kúshwâhå"
 UPDATED = "2026-11-28"
 

@@ -34,7 +34,7 @@ function returnUrl() {
     const target = new URL(raw, location.href);
     const own =
       target.origin === location.origin ||
-      /^https:\/\/(www\.)?vktechlearn\.site$/.test(target.origin) ||
+      /^https:\/\/(www\.)?vktechlearn\.(?:site|online)$/.test(target.origin) ||
       /\.(freebuff\.page|style\.dev)$/.test(target.hostname) ||
       /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(target.origin);
     if (own) return target.toString();

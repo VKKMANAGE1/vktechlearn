@@ -79,7 +79,7 @@
       "why": "कोई भी बैंक ईमेल या कॉल से OTP/पासवर्ड नहीं माँगता।"
     },
     {
-      "q": "URL में https:// के बाद आने वाला vktechlearn.site क्या है?",
+      "q": "URL में https:// के बाद आने वाला vktechlearn.online क्या है?",
       "options": ["Path", "Domain", "Query", "Protocol"],
       "answer": 1,
       "why": "Domain वेबसाइट का नाम है; उसके बाद path (/posts/...) आता है।"
@@ -100,7 +100,7 @@
       "q": "किसी एक साइट के अंदर खोजने के लिए क्या लिखते हैं?",
       "options": ["site:", "filetype:", "inurl:", "cache:"],
       "answer": 0,
-      "why": "site:vktechlearn.site excel से सिर्फ़ उसी साइट के नतीजे मिलते हैं।"
+      "why": "site:vktechlearn.online excel से सिर्फ़ उसी साइट के नतीजे मिलते हैं।"
     },
     {
       "q": "Browser का cache clear करने का शॉर्टकट क्या है?",

@@ -13,7 +13,7 @@ import json
 import os
 import re
 
-SITE_URL = os.environ.get("SITE_URL", "https://vktechlearn.site").rstrip("/")
+SITE_URL = os.environ.get("SITE_URL", "https://vktechlearn.online").rstrip("/")
 SITE_NAME = "VK Tech Learn"
 AUTHOR = "V\u00efn\u00e2\u00fd K\u00fashw\u00e2h\u00e5"
 PUBLISHER_LOGO = "/img/posts/publisher-logo.png"

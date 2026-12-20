@@ -1,4 +1,4 @@
-<p>आप फ़ोन में <code>vktechlearn.site</code> टाइप करते हैं और दो सेकंड में पेज खुल जाता है। इस बीच आपके फ़ोन से लेकर किसी दूसरे शहर के server तक कम से कम छह अलग-अलग चीज़ें काम करती हैं — और उनमें से एक भी रुक जाए तो पेज नहीं खुलता। ज़्यादातर लोग इंटरनेट को "हवा में तैरता जादू" समझते हैं, पर असल में यह तार, router, और छोटे-छोटे packets का एक बहुत बड़ा network है।</p>
+<p>आप फ़ोन में <code>vktechlearn.online</code> टाइप करते हैं और दो सेकंड में पेज खुल जाता है। इस बीच आपके फ़ोन से लेकर किसी दूसरे शहर के server तक कम से कम छह अलग-अलग चीज़ें काम करती हैं — और उनमें से एक भी रुक जाए तो पेज नहीं खुलता। ज़्यादातर लोग इंटरनेट को "हवा में तैरता जादू" समझते हैं, पर असल में यह तार, router, और छोटे-छोटे packets का एक बहुत बड़ा network है।</p>
 
 <p>इस guide में मैं वही सफ़र शुरू से खोलूँगा — internet असल में क्या है, data छोटे टुकड़ों में क्यों जाता है, IP address क्या होता है, DNS नाम को address में कैसे बदलता है, HTTP browser और server की भाषा कैसे बनता है, और एक page load में असल में क्या-क्या होता है। बीच में वे पाँच कारण भी आएँगे जिनकी वजह से कोई site नहीं खुलती।</p>
 
@@ -37,7 +37,7 @@
 
 <h2>DNS: naam se address tak</h2>
 
-<p>इंसान नाम याद रखता है, machine address. DNS वही अनुवाद करता है — <code>vktechlearn.site</code> जैसे नाम को किसी IP address में बदल देता है। इसे internet की phonebook कहना ठीक है, बस यह phonebook किसी एक जगह नहीं रहती; यह दुनिया भर में फैली हुई है और हर level पर अलग server है।</p>
+<p>इंसान नाम याद रखता है, machine address. DNS वही अनुवाद करता है — <code>vktechlearn.online</code> जैसे नाम को किसी IP address में बदल देता है। इसे internet की phonebook कहना ठीक है, बस यह phonebook किसी एक जगह नहीं रहती; यह दुनिया भर में फैली हुई है और हर level पर अलग server है।</p>
 
 <figure>
 <img src="../img/posts/dns-lookup-hindi.jpg" alt="DNS lookup का क्रम — browser cache, resolver, root, TLD और authoritative server" width="1392" height="752" loading="lazy" decoding="async">
@@ -55,7 +55,7 @@
 <p>Address मिल जाने के बाद browser उस IP पर एक HTTP request भेजता है। HTTP एक text-based protocol है — यानी request असल में कुछ lines का text होता है जिसमें method, path, headers और कभी-कभी body होती है। सबसे आम method है <code>GET</code>, जो कहता है "यह चीज़ दो"।</p>
 
 <pre><code>GET /posts/internet-kaise-kaam-karta-hai-hindi.html HTTP/2
-Host: vktechlearn.site
+Host: vktechlearn.online
 Accept: text/html
 User-Agent: Mozilla/5.0</code></pre>
 

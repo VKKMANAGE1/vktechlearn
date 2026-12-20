@@ -87,10 +87,10 @@ interface:
   landingFooter: true
   modelSelect: true
   privacyPolicy:
-    externalUrl: "https://vktechlearn.site/privacy-policy.html"
+    externalUrl: "https://vktechlearn.online/privacy-policy.html"
     openNewTab: true
   termsOfService:
-    externalUrl: "https://vktechlearn.site/terms-conditions.html"
+    externalUrl: "https://vktechlearn.online/terms-conditions.html"
     openNewTab: true
 
 registration:

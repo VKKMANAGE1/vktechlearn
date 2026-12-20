@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" href="../img/favicon.png">
 <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
 <meta name="description" content="Watermark images free. Add text over a photo, choose opacity, colour and position or tile it across the image.">
-<link rel="canonical" href="https://vktechlearn.site/img/watermark.html">
+<link rel="canonical" href="https://vktechlearn.online/img/watermark.html">
 <link rel="stylesheet" href="/pdf/style.min.css">
 <script src="/img/app.min.js"></script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6586397768938605"
@@ -34,7 +34,7 @@
           <a href="/img/resize.html">Resize</a>
           <a href="/img/crop.html">Crop</a>
           <a href="/pdf/">PDF tools</a>
-          <a href="https://vktechlearn.site/">Main site</a>
+          <a href="https://vktechlearn.online/">Main site</a>
         </nav>
       </div>
     </header>
@@ -57,7 +57,7 @@
       </div>      <div class="row-3">
         <div class="field">
           <label for="text">Watermark text</label>
-          <input type="text" id="text" value="vktechlearn.site">
+          <input type="text" id="text" value="vktechlearn.online">
         </div>
         <div class="field">
           <label for="size">Size (% of width)</label>
@@ -137,7 +137,7 @@ runBtn.addEventListener('click', async () => {
     URL.revokeObjectURL(url);
     const canvas = imageToCanvas(img);
     const ctx = canvas.getContext('2d');
-    const text = document.getElementById('text').value.trim() || 'vktechlearn.site';
+    const text = document.getElementById('text').value.trim() || 'vktechlearn.online';
     const size = Math.max(8, (parseFloat(document.getElementById('size').value) || 6) / 100 * canvas.width);
     const alpha = Math.max(0.05, (parseInt(document.getElementById('opacity').value, 10) || 30) / 100);
     const color = document.getElementById('color').value;

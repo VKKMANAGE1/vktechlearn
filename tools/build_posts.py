@@ -23,7 +23,7 @@ import post_seo  # noqa: E402  (shared SEO head + hero images)
 import share  # noqa: E402  (WhatsApp/Facebook/X/Telegram/LinkedIn share bars)
 
 FEED_URL = os.environ.get("FEED_URL", "https://www.blogger.com/feeds/994118461602418597/posts/default?alt=json&max-results=500")
-SITE_URL = os.environ.get("SITE_URL", "https://vktechlearn.site").rstrip("/")
+SITE_URL = os.environ.get("SITE_URL", "https://vktechlearn.online").rstrip("/")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AUTHOR = "Vïnâý Kúshwâhå"
 OUT_DIR = os.path.join(ROOT, "posts")
@@ -489,7 +489,7 @@ def localize_og(page, slug):
     """Point social/JSON-LD images at the local branded cover, not the source site."""
     if not os.path.exists(os.path.join(ROOT, "img", "posts", f"{slug}-cover.jpg")):
         return page
-    local = f"https://vktechlearn.site/img/posts/{slug}-cover.jpg"
+    local = f"https://vktechlearn.online/img/posts/{slug}-cover.jpg"
     match = re.search(r'property="og:image" content="([^"]*)"', page)
     if not match or match.group(1) == local:
         return _localize_jsonld(page, local)
@@ -607,7 +607,7 @@ def fix_site_links(body):
     """Point old Blogger pages at the local pages the site serves now."""
     for old, new in SITE_PAGE_LINKS.items():
         body = re.sub(
-            r'href="https?://(?:www\.)?vktechlearn\.site' + re.escape(old) + r'"',
+            r'href="https?://(?:www\.)?vktechlearn\.(?:site|online)' + re.escape(old) + r'"',
             'href="' + new + '"',
             body,
             flags=re.I,
@@ -680,11 +680,11 @@ def clean_content(raw, url_to_slug, title=""):
         return normalized_map.get(normalize(target), target)
 
     for pattern in (
-        r"href=\"(https?://(?:www\.)?vktechlearn\.site/\d{4}/\d{2}/[^\"]+\.html)\"",
-        r"href=\"(https?://(?:www\.)?vktechlearn\.site/\d{4}/\d{2}/[^\"]+\.html)\?[^\"]*\"",
+        r"href=\"(https?://(?:www\.)?vktechlearn\.(?:site|online)/\d{4}/\d{2}/[^\"]+\.html)\"",
+        r"href=\"(https?://(?:www\.)?vktechlearn\.(?:site|online)/\d{4}/\d{2}/[^\"]+\.html)\?[^\"]*\"",
     ):
         body = re.sub(pattern, lambda m: 'href="' + local_link(m) + '"', body)
-    body = re.sub(r"https?://(?:www\.)?vktechlearn\.online", "https://vktechlearn.site", body, flags=re.I)
+    body = re.sub(r"https?://(?:www\.)?vktechlearn\.(?:site|online)", "https://vktechlearn.online", body, flags=re.I)
     body = re.sub(r"<p>(?:&nbsp;|\s)*</p>\s*", "", body, count=1, flags=re.I)
     body = unwrap_paragraph_headings(body)
     body = re.sub(r"(</(?:h[1-4]|p|li|ul|ol|div|table|tr|td|blockquote)>)[>]+", r"\1", body, flags=re.I)
