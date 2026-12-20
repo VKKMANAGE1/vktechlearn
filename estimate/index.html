@@ -7,8 +7,8 @@
     <meta name="description" content="Free CPWD estimation tool: build DSR-based building estimates with 4,000+ CPWD items, cost index, contingency, BOQ and Excel export.">
     <link rel="canonical" href="https://vktechlearn.site/estimate/">
     <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
-    <!-- SheetJS for Excel export -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <!-- xlsx-js-style (SheetJS fork with cell styles) for styled Excel export -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
     <style>
         :root {
             --primary-color: #1e40af;
@@ -4670,194 +4670,177 @@
             showToast('Estimate saved successfully', 'success');
         }
 
+        // ---- Excel export helpers (xlsx-js-style applies cell styles) ----
+        function xlBorder(style = 'thin') {
+            const side = { style, color: { rgb: '000000' } };
+            return { top: { ...side }, bottom: { ...side }, left: { ...side }, right: { ...side } };
+        }
+
+        function xlEnsureCell(ws, r, c) {
+            const addr = XLSX.utils.encode_cell({ r, c });
+            if (!ws[addr]) ws[addr] = { t: 's', v: '' };
+            return ws[addr];
+        }
+
+        function xlHeaderBlock(ws, rows, merges) {
+            // Row 0: title
+            ws['A1'].s = {
+                font: { name: 'Arial', sz: 16, bold: true, color: { rgb: '000000' } },
+                alignment: { horizontal: 'center', vertical: 'center' }
+            };
+            // Row 2: left info (A2:C2) and right info (D2:G2)
+            ws['A3'].s = {
+                font: { name: 'Arial', sz: 10, bold: true, color: { rgb: '000000' } },
+                alignment: { horizontal: 'left', vertical: 'center' }
+            };
+            ws['D3'].s = {
+                font: { name: 'Arial', sz: 10, bold: true, color: { rgb: '000000' } },
+                alignment: { horizontal: 'right', vertical: 'center' }
+            };
+            // Row 4: name of work
+            ws['A5'].s = {
+                font: { name: 'Arial', sz: 11, bold: true, color: { rgb: '000000' } },
+                alignment: { horizontal: 'left', vertical: 'center', wrapText: true }
+            };
+        }
+
+        function xlStyleHeaderRow(ws, r) {
+            const labels = ['Item No.', 'DSR No.', 'Description', 'Qty', 'Unit', 'Rate', 'Amount'];
+            for (let c = 0; c < 7; c++) {
+                const cell = xlEnsureCell(ws, r, c);
+                cell.v = labels[c];
+                cell.t = 's';
+                cell.s = {
+                    font: { name: 'Arial', sz: 10, bold: true, color: { rgb: '000000' } },
+                    fill: { fgColor: { rgb: 'F0F0F0' } },
+                    border: xlBorder('thin'),
+                    alignment: { horizontal: c === 2 ? 'left' : 'center', vertical: 'center', wrapText: true }
+                };
+            }
+        }
+
+        function xlStyleItemRow(ws, r, isParent) {
+            for (let c = 0; c < 7; c++) {
+                const cell = xlEnsureCell(ws, r, c);
+                const isMoney = (c === 5 || c === 6) && !isParent;
+                if (isMoney && typeof cell.v === 'number') {
+                    cell.z = '\u20B9#,##0.00';
+                }
+                cell.s = {
+                    font: { name: 'Arial', sz: 10, bold: !!isParent, color: { rgb: '000000' } },
+                    fill: isParent ? { fgColor: { rgb: 'F0F8FF' } } : undefined,
+                    border: xlBorder('thin'),
+                    alignment: {
+                        horizontal: (c === 0 || c === 1 || c === 4) ? 'center' : (c === 2 ? 'left' : 'right'),
+                        vertical: 'top',
+                        wrapText: c === 2
+                    },
+                    numFmt: isMoney ? '\u20B9#,##0.00' : undefined
+                };
+            }
+        }
+
+        function xlStyleSummaryRow(ws, r, value, opts) {
+            for (let c = 0; c < 7; c++) {
+                const cell = xlEnsureCell(ws, r, c);
+                cell.s = {
+                    font: { name: 'Arial', sz: opts.bold ? 11 : 10, bold: !!opts.bold, color: { rgb: '000000' } },
+                    fill: opts.fill ? { fgColor: { rgb: opts.fill } } : undefined,
+                    border: xlBorder('thin'),
+                    alignment: { horizontal: c < 6 ? 'right' : 'right', vertical: 'center' },
+                    numFmt: c === 6 ? (opts.whole ? '\u20B9#,##0' : '\u20B9#,##0.00') : undefined
+                };
+            }
+        }
+
         function exportCSV() {
             // Create workbook and worksheet
             const workbook = XLSX.utils.book_new();
-            
-            // Create header data with estimate info
-            const headerData = [
-                ['DETAILED ESTIMATE'],
-                [''],
-                [`Division: ${currentEstimate.division}`, '', '', '', '', '', `Sub-Division: ${currentEstimate.subDivision}`],
-                [''],
-                [`Name of Work: ${currentEstimate.name}`],
-                [''],
-                ['Item No.', 'DSR No.', 'Description', 'Qty', 'Unit', 'Rate', 'Amount']
-            ];
-            
+            const rows = [];
+            const merges = [];
+            const rowHeights = [];
+            const pushRow = (cells, hpt) => { rows.push(cells); rowHeights.push(hpt || 20); return rows.length - 1; };
+
+            // Header block, same layout as the print sheet
+            pushRow(['DETAILED ESTIMATE', '', '', '', '', '', ''], 28);
+            merges.push({ s: { r: 0, c: 0 }, e: { r: 0, c: 6 } });
+            pushRow(['', '', '', '', '', '', ''], 8);
+            pushRow([`Division: ${currentEstimate.division}`, '', '', `Sub-Division: ${currentEstimate.subDivision}`, '', '', ''], 20);
+            merges.push({ s: { r: 2, c: 0 }, e: { r: 2, c: 2 } });
+            merges.push({ s: { r: 2, c: 3 }, e: { r: 2, c: 6 } });
+            pushRow(['', '', '', '', '', '', ''], 8);
+            const nameLines = Math.max(1, Math.ceil(String(currentEstimate.name || '').length / 95));
+            pushRow([`Name of Work: ${currentEstimate.name}`, '', '', '', '', '', ''], Math.max(22, nameLines * 15 + 6));
+            merges.push({ s: { r: 4, c: 0 }, e: { r: 4, c: 6 } });
+            pushRow(['', '', '', '', '', '', ''], 10);
+
+            const headerRow = pushRow(['Item No.', 'DSR No.', 'Description', 'Qty', 'Unit', 'Rate', 'Amount'], 24);
+
             // Add items data
-            const itemsData = currentEstimate.items.map((item, index) => {
+            const firstItemRow = rows.length;
+            currentEstimate.items.forEach((item, index) => {
                 const amount = (item.qty || 0) * (item.rate || 0);
                 const itemNumber = calculateHierarchicalNumber(index);
-                
+                const desc = item.description || '';
+                const descLines = Math.max(1, String(desc).split('\n').reduce((n, part) => n + Math.max(1, Math.ceil(part.length / 56)), 0));
+                const hpt = Math.max(22, descLines * 14 + 8);
                 if (item.isParent) {
-                    // Parent row - only show Item No, DSR No, and Description
-                    return [
-                        itemNumber,
-                        displaySrNo(item),
-                        item.description || '',
-                        '',
-                        '',
-                        '',
-                        ''
-                    ];
+                    pushRow([itemNumber, displaySrNo(item), desc, '', '', '', ''], hpt);
                 } else {
-                    // Regular item row
-                    return [
-                        itemNumber,
-                        displaySrNo(item),
-                        item.description || '',
-                        item.qty || 0,
-                        item.unit || '',
-                        item.rate || 0,
-                        amount
-                    ];
+                    pushRow([itemNumber, displaySrNo(item), desc, item.qty || 0, item.unit || '', item.rate || 0, amount], hpt);
                 }
             });
-            
-            // Add summary rows (only factors that are included)
+            const lastItemRow = rows.length - 1;
+
+            // Summary rows, same lines as the print sheet
             const summaryValue = id => parseFloat(document.getElementById(id).textContent.replace(/₹|₹|,/g, '')) || 0;
-            const summaryData = [
-                ['', '', '', '', '', 'Total:', summaryValue('subtotal')]
-            ];
+            const summaryRows = [];
+            const addSummary = (label, value, opts = {}) => {
+                const r = pushRow([label, '', '', '', '', '', value], 22);
+                merges.push({ s: { r, c: 0 }, e: { r, c: 5 } });
+                summaryRows.push({ r, opts });
+            };
+            addSummary('Total:', summaryValue('subtotal'), { bold: true, fill: 'F8F9FA' });
             if (document.getElementById('costIndexEnabled').checked) {
-                summaryData.push(['', '', '', '', '', `Cost Index on DSR item (${document.getElementById('costIndexPercent').value || 0}%):`, summaryValue('costIndexAmount')]);
+                addSummary(`Cost Index on DSR item (${document.getElementById('costIndexPercent').value || 0}%):`, summaryValue('costIndexAmount'));
             }
-            summaryData.push(['', '', '', '', '', 'Total:', summaryValue('afterCostIndex')]);
+            addSummary('Total:', summaryValue('afterCostIndex'), { bold: true, fill: 'F8F9FA' });
             if (document.getElementById('gstFactorEnabled').checked) {
-                summaryData.push(['', '', '', '', '', `Modified Estimated cost after using correction factor on DSR 2023 on account of GST @ ${document.getElementById('gstFactor').value || 1}:`, summaryValue('modifiedCost')]);
+                addSummary(`Modified Estimated cost after using correction factor on DSR 2023 on account of GST @ ${document.getElementById('gstFactor').value || 1}:`, summaryValue('modifiedCost'));
             }
-            summaryData.push(['', '', '', '', '', 'Total:', summaryValue('afterModification')]);
+            addSummary('Total:', summaryValue('afterModification'), { bold: true, fill: 'F8F9FA' });
             if (document.getElementById('epfEsicEnabled').checked) {
-                summaryData.push(['', '', '', '', '', `Add EPF & ESIC (${document.getElementById('epfEsicPercent').value || 0}%, ${factorBaseLabel(document.getElementById('epfEsicPlacement').value)}):`, summaryValue('epfEsicAmount')]);
+                addSummary(`Add EPF & ESIC (${document.getElementById('epfEsicPercent').value || 0}%, ${factorBaseLabel(document.getElementById('epfEsicPlacement').value)}):`, summaryValue('epfEsicAmount'));
             }
             if (document.getElementById('contingencyEnabled').checked) {
-                summaryData.push(['', '', '', '', '', `Add Contingency (${document.getElementById('contingencyPercent').value || 0}%):`, summaryValue('contingencyAmount')]);
+                addSummary(`Add Contingency (${document.getElementById('contingencyPercent').value || 0}%):`, summaryValue('contingencyAmount'));
             }
-            summaryData.push(['', '', '', '', '', 'Grand Total:', summaryValue('grandTotal')]);
-            
-            // Combine all data
-            const allData = [...headerData, ...itemsData, ...summaryData];
-            
+            addSummary('Grand Total:', summaryValue('grandTotal'), { bold: true, fill: 'F8F9FA', whole: true });
+
             // Create worksheet
-            const worksheet = XLSX.utils.aoa_to_sheet(allData);
-            
-            // Set column widths
+            const worksheet = XLSX.utils.aoa_to_sheet(rows);
+            worksheet['!merges'] = merges;
             worksheet['!cols'] = [
                 { wch: 10 },  // Item No.
-                { wch: 15 },  // DSR No.
-                { wch: 50 },  // Description
-                { wch: 12 },  // Qty
-                { wch: 10 },  // Unit
+                { wch: 14 },  // DSR No.
+                { wch: 54 },  // Description
+                { wch: 11 },  // Qty
+                { wch: 9 },   // Unit
                 { wch: 15 },  // Rate
-                { wch: 15 }   // Amount
+                { wch: 18 }   // Amount
             ];
-            
-            // Apply formatting
-            const range = XLSX.utils.decode_range(worksheet['!ref']);
-            
-            // Format header rows
-            for (let row = 0; row <= 6; row++) {
-                for (let col = 0; col <= 6; col++) {
-                    const cellAddress = XLSX.utils.encode_cell({ r: row, c: col });
-                    if (!worksheet[cellAddress]) continue;
-                    
-                    worksheet[cellAddress].s = {
-                        font: { bold: true, sz: row === 0 ? 16 : 12 },
-                        alignment: { horizontal: row === 0 ? 'center' : 'left', vertical: 'center' },
-                        border: row === 6 ? {
-                            top: { style: 'thin' },
-                            bottom: { style: 'thin' },
-                            left: { style: 'thin' },
-                            right: { style: 'thin' }
-                        } : undefined,
-                        fill: row === 6 ? { fgColor: { rgb: 'F0F0F0' } } : undefined
-                    };
-                }
+            worksheet['!rows'] = rowHeights.map(h => ({ hpt: h }));
+
+            xlHeaderBlock(worksheet, rows, merges);
+            xlStyleHeaderRow(worksheet, headerRow);
+            for (let r = firstItemRow; r <= lastItemRow; r++) {
+                xlStyleItemRow(worksheet, r, !!(currentEstimate.items[r - firstItemRow] && currentEstimate.items[r - firstItemRow].isParent));
             }
-            
-            // Format data rows
-            const dataStartRow = 7;
-            const dataEndRow = dataStartRow + currentEstimate.items.length - 1;
-            
-            for (let row = dataStartRow; row <= dataEndRow; row++) {
-                const itemIndex = row - dataStartRow;
-                const item = currentEstimate.items[itemIndex];
-                
-                for (let col = 0; col <= 6; col++) {
-                    const cellAddress = XLSX.utils.encode_cell({ r: row, c: col });
-                    if (!worksheet[cellAddress]) continue;
-                    
-                    // Parent row styling
-                    if (item && item.isParent) {
-                        worksheet[cellAddress].s = {
-                            font: { bold: true },
-                            fill: { fgColor: { rgb: 'F0F8FF' } },
-                            border: {
-                                top: { style: 'thin' },
-                                bottom: { style: 'thin' },
-                                left: col === 0 ? { style: 'thick', color: { rgb: '1E40AF' } } : { style: 'thin' },
-                                right: { style: 'thin' }
-                            },
-                            alignment: { 
-                                horizontal: col === 2 ? 'left' : 'center', 
-                                vertical: 'center',
-                                wrapText: col === 2
-                            }
-                        };
-                    } else {
-                        // Regular row styling
-                        worksheet[cellAddress].s = {
-                            border: {
-                                top: { style: 'thin' },
-                                bottom: { style: 'thin' },
-                                left: { style: 'thin' },
-                                right: { style: 'thin' }
-                            },
-                            alignment: { 
-                                horizontal: col === 2 ? 'justify' : (col >= 3 && col <= 6 ? 'right' : 'center'),
-                                vertical: 'center',
-                                wrapText: col === 2
-                            },
-                            numFmt: (col === 5 || col === 6) ? '₹#,##0.00' : undefined
-                        };
-                    }
-                }
-            }
-            
-            // Format summary rows
-            const summaryStartRow = dataEndRow + 1;
-            const summaryEndRow = summaryStartRow + summaryData.length - 1;
-            
-            for (let row = summaryStartRow; row <= summaryEndRow; row++) {
-                for (let col = 0; col <= 6; col++) {
-                    const cellAddress = XLSX.utils.encode_cell({ r: row, c: col });
-                    if (!worksheet[cellAddress]) continue;
-                    
-                    const isGrandTotal = row === summaryEndRow;
-                    const isTotalRow = worksheet[cellAddress].v === 'Total:' || worksheet[cellAddress].v === 'Grand Total:';
-                    
-                    worksheet[cellAddress].s = {
-                        font: { bold: isTotalRow || isGrandTotal },
-                        border: {
-                            top: { style: 'thin' },
-                            bottom: { style: 'thin' },
-                            left: { style: 'thin' },
-                            right: { style: 'thin' }
-                        },
-                        alignment: { 
-                            horizontal: col === 6 ? 'right' : (col >= 5 ? 'right' : 'left'),
-                            vertical: 'center'
-                        },
-                        fill: (isTotalRow || isGrandTotal) ? { fgColor: { rgb: 'F8F9FA' } } : undefined,
-                        numFmt: col === 6 ? '₹#,##0.00' : undefined
-                    };
-                }
-            }
-            
+            summaryRows.forEach(({ r, opts }) => xlStyleSummaryRow(worksheet, r, rows[r][6], opts));
+
             // Add worksheet to workbook
             XLSX.utils.book_append_sheet(workbook, worksheet, 'Detailed Estimate');
-            
+
             // Download Excel file
             const fileName = `${currentEstimate.name.replace(/[^a-zA-Z0-9]/g, '_')}_detailed_estimate.xlsx`;
             XLSX.writeFile(workbook, fileName);
@@ -4867,160 +4850,93 @@
         function exportBOQ() {
             // Create workbook for BOQ
             const workbook = XLSX.utils.book_new();
-            
-            // Create BOQ header data
-            const boqHeaderData = [
-                ['BILL OF QUANTITIES (BOQ)'],
-                [''],
-                [`Estimate ID: ${currentEstimate.id}`, '', '', '', '', '', `Division: ${currentEstimate.division}`],
-                [''],
-                [`Name of Work: ${currentEstimate.name}`],
-                [''],
-                [`Sub-Division: ${currentEstimate.subDivision}`],
-                [''],
-                ['Item No.', 'DSR No.', 'Description', 'Qty', 'Unit', 'Rate', 'Amount']
-            ];
-            
-            // Add BOQ items data (only non-parent items with quantities)
-            // Item No. uses the same DSR hierarchy as the screen and print layout.
-            const boqItemsData = [];
-            
+            const rows = [];
+            const merges = [];
+            const rowHeights = [];
+            const pushRow = (cells, hpt) => { rows.push(cells); rowHeights.push(hpt || 20); return rows.length - 1; };
+
+            // Header block, same look as the detailed estimate
+            pushRow(['BILL OF QUANTITIES (BOQ)', '', '', '', '', '', ''], 28);
+            merges.push({ s: { r: 0, c: 0 }, e: { r: 0, c: 6 } });
+            pushRow(['', '', '', '', '', '', ''], 8);
+            pushRow([`Estimate ID: ${currentEstimate.id}`, '', '', `Division: ${currentEstimate.division}`, '', '', ''], 20);
+            merges.push({ s: { r: 2, c: 0 }, e: { r: 2, c: 2 } });
+            merges.push({ s: { r: 2, c: 3 }, e: { r: 2, c: 6 } });
+            pushRow(['', '', '', '', '', '', ''], 8);
+            const nameLines = Math.max(1, Math.ceil(String(currentEstimate.name || '').length / 95));
+            pushRow([`Name of Work: ${currentEstimate.name}`, '', '', '', '', '', ''], Math.max(22, nameLines * 15 + 6));
+            merges.push({ s: { r: 4, c: 0 }, e: { r: 4, c: 6 } });
+            pushRow(['', '', '', '', '', '', ''], 8);
+            pushRow([`Sub-Division: ${currentEstimate.subDivision}`, '', '', '', '', '', ''], 20);
+            merges.push({ s: { r: 6, c: 0 }, e: { r: 6, c: 6 } });
+            pushRow(['', '', '', '', '', '', ''], 10);
+
+            const headerRow = pushRow(['Item No.', 'DSR No.', 'Description', 'Qty', 'Unit', 'Rate', 'Amount'], 24);
+
+            // BOQ items: only non-parent items with quantities; Item No. uses the same DSR hierarchy as the screen and print
+            const firstItemRow = rows.length;
             currentEstimate.items.forEach((item, index) => {
                 if (!item.isParent && (item.qty > 0 || item.rate > 0)) {
                     const amount = (item.qty || 0) * (item.rate || 0);
-                    boqItemsData.push([
-                        calculateHierarchicalNumber(index),
-                        displaySrNo(item),
-                        item.description || '',
-                        item.qty || 0,
-                        item.unit || '',
-                        item.rate || 0,
-                        amount
-                    ]);
+                    const desc = item.description || '';
+                    const descLines = Math.max(1, String(desc).split('\n').reduce((n, part) => n + Math.max(1, Math.ceil(part.length / 56)), 0));
+                    const hpt = Math.max(22, descLines * 14 + 8);
+                    pushRow([calculateHierarchicalNumber(index), displaySrNo(item), desc, item.qty || 0, item.unit || '', item.rate || 0, amount], hpt);
                 }
             });
-            
-            // Add BOQ summary (only factors that are included)
+            const lastItemRow = rows.length - 1;
+
+            // Summary rows
             const boqValue = id => parseFloat(document.getElementById(id).textContent.replace(/₹|₹|,/g, '')) || 0;
-            const boqSummaryData = [
-                ['', '', '', '', '', '', ''],
-                ['', '', '', '', '', 'Sub Total:', boqValue('subtotal')]
-            ];
+            const summaryRows = [];
+            const addSummary = (label, value, opts = {}) => {
+                const r = pushRow([label, '', '', '', '', '', value], 22);
+                merges.push({ s: { r, c: 0 }, e: { r, c: 5 } });
+                summaryRows.push({ r, opts });
+            };
+            addSummary('Sub Total:', boqValue('subtotal'), { bold: true, fill: 'F8F9FA' });
             if (document.getElementById('costIndexEnabled').checked) {
-                boqSummaryData.push(['', '', '', '', '', `Cost Index (${document.getElementById('costIndexPercent').value || 0}%):`, boqValue('costIndexAmount')]);
+                addSummary(`Cost Index (${document.getElementById('costIndexPercent').value || 0}%):`, boqValue('costIndexAmount'));
             }
-            boqSummaryData.push(['', '', '', '', '', 'After Cost Index:', boqValue('afterCostIndex')]);
+            addSummary('After Cost Index:', boqValue('afterCostIndex'), { bold: true, fill: 'F8F9FA' });
             if (document.getElementById('gstFactorEnabled').checked) {
-                boqSummaryData.push(['', '', '', '', '', `GST Correction Factor (${document.getElementById('gstFactor').value || 1}):`, boqValue('modifiedCost')]);
+                addSummary(`GST Correction Factor (${document.getElementById('gstFactor').value || 1}):`, boqValue('modifiedCost'));
             }
-            boqSummaryData.push(['', '', '', '', '', 'After Modification:', boqValue('afterModification')]);
+            addSummary('After Modification:', boqValue('afterModification'), { bold: true, fill: 'F8F9FA' });
             if (document.getElementById('epfEsicEnabled').checked) {
-                boqSummaryData.push(['', '', '', '', '', `EPF & ESIC (${document.getElementById('epfEsicPercent').value || 0}%, ${factorBaseLabel(document.getElementById('epfEsicPlacement').value)}):`, boqValue('epfEsicAmount')]);
+                addSummary(`EPF & ESIC (${document.getElementById('epfEsicPercent').value || 0}%, ${factorBaseLabel(document.getElementById('epfEsicPlacement').value)}):`, boqValue('epfEsicAmount'));
             }
             if (document.getElementById('contingencyEnabled').checked) {
-                boqSummaryData.push(['', '', '', '', '', `Contingency (${document.getElementById('contingencyPercent').value || 0}%):`, boqValue('contingencyAmount')]);
+                addSummary(`Contingency (${document.getElementById('contingencyPercent').value || 0}%):`, boqValue('contingencyAmount'));
             }
-            boqSummaryData.push(['', '', '', '', '', 'TOTAL BOQ VALUE:', boqValue('grandTotal')]);
-            
-            // Combine BOQ data
-            const allBOQData = [...boqHeaderData, ...boqItemsData, ...boqSummaryData];
-            
-            // Create BOQ worksheet
-            const boqWorksheet = XLSX.utils.aoa_to_sheet(allBOQData);
-            
-            // Set BOQ column widths
+            addSummary('TOTAL BOQ VALUE:', boqValue('grandTotal'), { bold: true, fill: 'F8F9FA', whole: true });
+
+            const boqWorksheet = XLSX.utils.aoa_to_sheet(rows);
+            boqWorksheet['!merges'] = merges;
             boqWorksheet['!cols'] = [
                 { wch: 10 },  // Item No.
-                { wch: 15 },  // DSR No.
-                { wch: 55 },  // Description
-                { wch: 12 },  // Qty
-                { wch: 10 },  // Unit
+                { wch: 14 },  // DSR No.
+                { wch: 54 },  // Description
+                { wch: 11 },  // Qty
+                { wch: 9 },   // Unit
                 { wch: 15 },  // Rate
                 { wch: 18 }   // Amount
             ];
-            
-            // Apply BOQ formatting
-            const boqRange = XLSX.utils.decode_range(boqWorksheet['!ref']);
-            
-            // Format BOQ header rows
-            for (let row = 0; row <= 8; row++) {
-                for (let col = 0; col <= 6; col++) {
-                    const cellAddress = XLSX.utils.encode_cell({ r: row, c: col });
-                    if (!boqWorksheet[cellAddress]) continue;
-                    
-                    boqWorksheet[cellAddress].s = {
-                        font: { bold: true, sz: row === 0 ? 16 : 12 },
-                        alignment: { horizontal: row === 0 ? 'center' : 'left', vertical: 'center' },
-                        border: row === 8 ? {
-                            top: { style: 'medium' },
-                            bottom: { style: 'medium' },
-                            left: { style: 'medium' },
-                            right: { style: 'medium' }
-                        } : undefined,
-                        fill: row === 8 ? { fgColor: { rgb: 'E6F3FF' } } : undefined
-                    };
-                }
-            }
-            
-            // Format BOQ data rows
-            const boqDataStartRow = 9;
-            const boqDataEndRow = boqDataStartRow + boqItemsData.length - 1;
-            
-            for (let row = boqDataStartRow; row <= boqDataEndRow; row++) {
-                for (let col = 0; col <= 6; col++) {
-                    const cellAddress = XLSX.utils.encode_cell({ r: row, c: col });
-                    if (!boqWorksheet[cellAddress]) continue;
-                    
-                    boqWorksheet[cellAddress].s = {
-                        border: {
-                            top: { style: 'thin' },
-                            bottom: { style: 'thin' },
-                            left: { style: 'medium' },
-                            right: { style: 'medium' }
-                        },
-                        alignment: { 
-                            horizontal: col === 2 ? 'justify' : (col >= 3 && col <= 6 ? 'right' : 'center'),
-                            vertical: 'center',
-                            wrapText: col === 2
-                        },
-                        numFmt: (col === 5 || col === 6) ? '₹#,##0.00' : undefined
-                    };
-                }
-            }
-            
-            // Format BOQ summary rows
-            const boqSummaryStartRow = boqDataEndRow + 1;
-            const boqSummaryEndRow = boqSummaryStartRow + boqSummaryData.length - 1;
-            
-            for (let row = boqSummaryStartRow; row <= boqSummaryEndRow; row++) {
-                for (let col = 0; col <= 6; col++) {
-                    const cellAddress = XLSX.utils.encode_cell({ r: row, c: col });
-                    if (!boqWorksheet[cellAddress]) continue;
-                    
-                    const isTotalBOQ = row === boqSummaryEndRow;
-                    const isSummaryRow = col >= 5;
-                    
-                    boqWorksheet[cellAddress].s = {
-                        font: { bold: isTotalBOQ || isSummaryRow, sz: isTotalBOQ ? 14 : 11 },
-                        border: {
-                            top: { style: isTotalBOQ ? 'medium' : 'thin' },
-                            bottom: { style: isTotalBOQ ? 'medium' : 'thin' },
-                            left: { style: 'medium' },
-                            right: { style: 'medium' }
-                        },
-                        alignment: { 
-                            horizontal: col === 6 ? 'right' : (col >= 5 ? 'right' : 'left'),
-                            vertical: 'center'
-                        },
-                        fill: isTotalBOQ ? { fgColor: { rgb: 'FFE6CC' } } : (isSummaryRow ? { fgColor: { rgb: 'F0F8FF' } } : undefined),
-                        numFmt: col === 6 ? '₹#,##0.00' : undefined
-                    };
-                }
-            }
-            
+            boqWorksheet['!rows'] = rowHeights.map(h => ({ hpt: h }));
+
+            xlHeaderBlock(boqWorksheet, rows, merges);
+            // Sub-Division sits on its own row (row 6) in the BOQ sheet
+            boqWorksheet['A7'].s = {
+                font: { name: 'Arial', sz: 10, bold: true, color: { rgb: '000000' } },
+                alignment: { horizontal: 'right', vertical: 'center' }
+            };
+            xlStyleHeaderRow(boqWorksheet, headerRow);
+            for (let r = firstItemRow; r <= lastItemRow; r++) xlStyleItemRow(boqWorksheet, r, false);
+            summaryRows.forEach(({ r, opts }) => xlStyleSummaryRow(boqWorksheet, r, rows[r][6], opts));
+
             // Add BOQ worksheet to workbook
             XLSX.utils.book_append_sheet(workbook, boqWorksheet, 'Bill of Quantities');
-            
+
             // Download BOQ Excel file
             const boqFileName = `${currentEstimate.id}_BOQ.xlsx`;
             XLSX.writeFile(workbook, boqFileName);
