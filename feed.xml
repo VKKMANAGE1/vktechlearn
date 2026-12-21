@@ -5,14 +5,28 @@
     <link>https://vktechlearn.online/</link>
     <description>Tech News, Computer सीखें और Free Tools — आसान हिंदी में।</description>
     <language>hi</language>
-    <lastBuildDate>Sun, 20 Dec 2026 05:48:02 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 14:30:46 +0000</lastBuildDate>
     <atom:link href="https://vktechlearn.online/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
-      <title>WhatsApp SIM-Binding Rule 1 January 2027 Se: Kya Badlega?</title>
+      <title>Apple Self Service Repair India Me Launch: Parts, Price, Process</title>
+      <link>https://vktechlearn.online/posts/apple-self-service-repair-india.html</link>
+      <guid isPermaLink="true">https://vktechlearn.online/posts/apple-self-service-repair-india.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:30:00 +0530</pubDate>
+      <description>Apple ne India me Self Service Repair aur Genuine Parts Distributor launch kiya. iPhone, iPad, Mac genuine parts ki keemat, tools, manual aur process jaaniye.</description>
+    </item>
+    <item>
+      <title>India ka Pehla Quantum Chip Debut: Quantum Leap Day Ki Khabar</title>
+      <link>https://vktechlearn.online/posts/india-first-quantum-chip-quantum-leap-day.html</link>
+      <guid isPermaLink="true">https://vktechlearn.online/posts/india-first-quantum-chip-quantum-leap-day.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0530</pubDate>
+      <description>India ka pehla homegrown 10-qubit quantum chip Vijayawada me debut hua. Quantum Leap Day, Bharat Quantum OS, exports aur India ke liye iska matlab jaaniye.</description>
+    </item>
+    <item>
+      <title>WhatsApp SIM-Binding Deadline Hat Gayi: DoT Ka Naya Phased Plan</title>
       <link>https://vktechlearn.online/posts/whatsapp-sim-binding-rule-january-2027.html</link>
       <guid isPermaLink="true">https://vktechlearn.online/posts/whatsapp-sim-binding-rule-january-2027.html</guid>
-      <pubDate>Sun, 20 Dec 2026 11:30:00 +0530</pubDate>
-      <description>DoT ke naye niyam ke hisaab se 1 January 2027 se naye WhatsApp accounts SIM-binding ke bina nahi banenge. Jaaniye purane accounts par kya asar padega.</description>
+      <pubDate>Mon, 21 Dec 2026 11:00:00 +0530</pubDate>
+      <description>DoT ne SIM-binding ki 31 December deadline hata di. Ab apps phased, non-intrusive approach se SIM binding karenge. Purane WhatsApp accounts par kya asar?</description>
     </item>
     <item>
       <title>Semicon 2.0 Design Pillar: ₹15 Crore Seed Funding, 200 Companies</title>
@@ -167,20 +181,6 @@
       <guid isPermaLink="true">https://vktechlearn.online/posts/ai-voice-transcription-tools-hindi.html</guid>
       <pubDate>Sat, 28 Nov 2026 09:30:00 +0530</pubDate>
       <description>AI voice और transcription tools का practical guide: Whisper, meeting notes, subtitles, dubbing, Hinglish accuracy और privacy के practical rules हिंदी में।</description>
-    </item>
-    <item>
-      <title>AI इमेज जनरेशन: प्रॉम्प्ट से पोस्टर तक की पूरी प्रैक्टिकल गाइड</title>
-      <link>https://vktechlearn.online/posts/ai-image-generation-hindi-guide.html</link>
-      <guid isPermaLink="true">https://vktechlearn.online/posts/ai-image-generation-hindi-guide.html</guid>
-      <pubDate>Sat, 28 Nov 2026 09:00:00 +0530</pubDate>
-      <description>AI इमेज जनरेशन का प्रैक्टिकल गाइड: प्रॉम्प्ट के पाँच हिस्से, सही टूल का चुनाव, पोस्टर का 7-स्टेप वर्कफ़्लो, टेक्स्ट और licensing की दिक्कतें, असली तजुर्बा।</description>
-    </item>
-    <item>
-      <title>Pandas + LLM से Data Analysis: Practical Workflow Guide</title>
-      <link>https://vktechlearn.online/posts/pandas-llm-data-analysis-hindi.html</link>
-      <guid isPermaLink="true">https://vktechlearn.online/posts/pandas-llm-data-analysis-hindi.html</guid>
-      <pubDate>Fri, 27 Nov 2026 22:30:00 +0530</pubDate>
-      <description>Pandas और LLM से data analysis का practical workflow: data cleaning, groupby, LLM से code और summary, number verification और report — आसान हिंदी guide।</description>
     </item>
   </channel>
 </rss>

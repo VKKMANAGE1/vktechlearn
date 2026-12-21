@@ -1,11 +1,11 @@
 {
   "slug": "whatsapp-sim-binding-rule-january-2027",
-  "title": "WhatsApp SIM-Binding Rule: What Changes On 1 January 2027",
-  "description": "Under the new DoT rule, new WhatsApp accounts will need SIM-binding from 1 January 2027. Here is what changes for existing accounts and what you should do.",
-  "published": "2026-12-20T11:30:00+05:30",
+  "title": "WhatsApp SIM-Binding Deadline Dropped: DoT's New Phased Plan",
+  "description": "DoT has dropped the 31 December SIM-binding deadline for existing users. Here is what the new phased plan means for your WhatsApp account and what to do now.",
+  "published": "2026-12-21T11:00:00+05:30",
   "labels": ["Tech News", "WhatsApp", "SIM Binding", "Cyber Security"],
   "hero": "img/posts/tech-news-dec-20-sim.jpg",
   "hero_width": 1000,
   "hero_height": 750,
-  "hero_caption": "From 1 January 2027, new accounts on messaging apps will need SIM-binding and existing accounts will go through automated checks. (Photo: BwDraco, CC BY-SA 3.0, via Wikimedia Commons)"
+  "hero_caption": "On 10 December 2026, DoT asked messaging apps to take a phased approach to SIM-binding; from 1 January 2027, SIM-binding stays compulsory for new accounts only. (Photo: BwDraco, CC BY-SA 3.0, via Wikimedia Commons)"
 }
