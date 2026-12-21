@@ -2922,6 +2922,11 @@
             const snap = await get(ref(db, `users/${user.uid}/estimates`));
             return snap.exists() ? (snap.val() || {}) : {};
         };
+        window.cloudGetEstimate = async (key) => {
+            const user = requireUser();
+            const snap = await get(ref(db, `users/${user.uid}/estimates/${key}`));
+            return snap.exists() ? (snap.val() || null) : null;
+        };
         window.cloudDeleteEstimate = async (key) => {
             const user = requireUser();
             await remove(ref(db, `users/${user.uid}/estimates/${key}`));
@@ -3490,7 +3495,7 @@
             }
         }
 
-        function createEstimate() {
+        async function createEstimate() {
             console.log('Create Estimate button clicked!'); // Debug log
             
             // Get form values
@@ -3522,9 +3527,34 @@
             }
 
             const btn = document.getElementById('createEstimateBtn');
-            
+            const cloudKey = cloudKeyFor(estimateId);
+
             // Disable button to prevent double clicks
             btn.disabled = true;
+            btn.innerHTML = '<span class="loading"></span> Checking VK Cloud...';
+
+            // Check whether this ID already exists in VK Cloud before overwriting it
+            let existing = null;
+            try {
+                if (typeof window.cloudGetEstimate === 'function') {
+                    existing = await window.cloudGetEstimate(cloudKey);
+                }
+            } catch (err) {
+                console.error('Check existing cloud estimate error:', err);
+                showToast('Could not check VK Cloud: ' + friendlyCloudError(err), 'error');
+                btn.disabled = false;
+                btn.innerHTML = 'Create Estimate';
+                return;
+            }
+            if (existing) {
+                const existingName = existing.name ? ` (${existing.name})` : '';
+                const ok = confirm(`Estimate ID "${estimateId}" already exists in VK Cloud${existingName}. Create a new estimate with this ID and overwrite the saved one?`);
+                if (!ok) {
+                    btn.disabled = false;
+                    btn.innerHTML = 'Create Estimate';
+                    return;
+                }
+            }
             btn.innerHTML = '<span class="loading"></span> Creating...';
 
             // Set current estimate data
@@ -3534,7 +3564,7 @@
                 division: division,
                 subDivision: subDivision,
                 items: [],
-                cloudKey: cloudKeyFor(estimateId),
+                cloudKey: cloudKey,
                 cloudDetached: false
             };
 
@@ -3653,15 +3683,17 @@
             
             // Calculate hierarchical item number
             const itemNumber = calculateHierarchicalNumber(index);
+            const safeDesc = escHtml(item.description || '');
+            const safeSrNo = escHtml(displaySrNo(item));
 
             // Check if this is a parent item
             if (item.isParent) {
                 // Parent item row - only show Sr No and Description, no input fields
                 row.className = 'parent-row';
                 row.innerHTML = `
-                    <td class="col-sno" style="font-weight: bold; text-align: center;">${itemNumber}</td>
-                    <td class="col-code" style="font-weight: bold; text-align: center;">${displaySrNo(item)}</td>
-                    <td class="col-description" style="font-weight: bold; text-align: justify; padding: 12px; line-height: 1.4; word-wrap: break-word; max-width: 350px;">${item.description || ''}</td>
+                    <td class="col-sno" style="font-weight: bold; text-align: center;">${escHtml(itemNumber)}</td>
+                    <td class="col-code" style="font-weight: bold; text-align: center;">${safeSrNo}</td>
+                    <td class="col-description" style="font-weight: bold; text-align: justify; padding: 12px; line-height: 1.4; word-wrap: break-word; max-width: 350px;">${safeDesc}</td>
                     <td class="col-qty"></td>
                     <td class="col-unit"></td>
                     <td class="col-rate"></td>
@@ -3673,10 +3705,10 @@
             } else {
                 // Regular item row with all input fields
                 row.innerHTML = `
-                    <td class="col-sno" style="text-align: center;">${itemNumber}</td>
+                    <td class="col-sno" style="text-align: center;">${escHtml(itemNumber)}</td>
                     <td class="col-code" style="text-align: center;">
                         <div class="autocomplete">
-                            <input type="text" value="${displaySrNo(item)}" 
+                            <input type="text" value="${safeSrNo}" 
                                    onchange="updateItem(this, 'srNo')" 
                                    oninput="previewItemNumber(this)"
                                    onfocus="showAutocomplete(this)"
@@ -3687,18 +3719,18 @@
                         </div>
                     </td>
                     <td class="col-description">
-                        <textarea rows="4" onchange="updateItem(this, 'description')" placeholder="Description" style="text-align: justify; resize: vertical; width: 100%; min-height: 80px; line-height: 1.4; word-wrap: break-word; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">${item.description || ''}</textarea>
+                        <textarea rows="4" onchange="updateItem(this, 'description')" placeholder="Description" style="text-align: justify; resize: vertical; width: 100%; min-height: 80px; line-height: 1.4; word-wrap: break-word; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">${safeDesc}</textarea>
                     </td>
                     <td class="col-qty" style="text-align: right;">
-                        <input type="number" value="${item.qty === 0 ? '' : item.qty}" min="0" step="0.01" 
+                        <input type="number" value="${item.qty === 0 ? '' : escHtml(item.qty)}" min="0" step="0.01" 
                                onchange="updateItem(this, 'qty')" onkeydown="handleCellKeydown(event)" 
                                oninput="liveCalculation(this)" onfocus="this.select()" placeholder="0" style="text-align: right;">
                     </td>
                     <td class="col-unit" style="text-align: center;">
-                        <input type="text" value="${item.unit || ''}" onchange="updateItem(this, 'unit')" placeholder="Unit" style="text-align: center;">
+                        <input type="text" value="${escHtml(item.unit || '')}" onchange="updateItem(this, 'unit')" placeholder="Unit" style="text-align: center;">
                     </td>
                     <td class="col-rate" style="text-align: right;">
-                        <input type="number" value="${item.rate || ''}" min="0" step="0.01" 
+                        <input type="number" value="${escHtml(item.rate || '')}" min="0" step="0.01" 
                                onchange="updateItem(this, 'rate')" onkeydown="handleCellKeydown(event)"
                                oninput="liveCalculation(this)" placeholder="0.00" style="text-align: right;">
                     </td>
@@ -4160,9 +4192,9 @@
                 const isSelected = selectedDSRItems.has(actualIndex);
                 
                 row.innerHTML = `
-                    <td><strong>${item.srNo}</strong></td>
-                    <td>${item.description}</td>
-                    <td>${displayUnit}</td>
+                    <td><strong>${escHtml(item.srNo)}</strong></td>
+                    <td>${escHtml(item.description)}</td>
+                    <td>${escHtml(displayUnit)}</td>
                     <td style="text-align: right;">${displayRate}</td>
                     <td style="text-align: center;">
                         ${canSelect ? `<input type="checkbox" data-index="${actualIndex}" style="transform: scale(1.2);" onclick="toggleDSRRowSelection(this)" ${isSelected ? 'checked' : ''}>` : ''}
@@ -4267,7 +4299,7 @@
             const infoRow = document.createElement('tr');
             infoRow.innerHTML = `
                 <td colspan="5" style="text-align: center; padding: 1rem; background: #f0f8ff;">
-                    <p><strong>🔍 Search Results for "${searchTerm}"</strong></p>
+                    <p><strong>🔍 Search Results for "${escHtml(searchTerm)}"</strong></p>
                     <p>Found ${filteredDSRData.length} items. Showing ${startIndex + 1}-${Math.min(endIndex, filteredDSRData.length)}</p>
                 </td>
             `;
@@ -4287,15 +4319,9 @@
                     }
                 };
                 
-                // Highlight search term
-                const highlightedSrNo = item.srNo.replace(
-                    new RegExp(searchTerm, 'gi'), 
-                    `<mark style="background: yellow; padding: 2px;">$&</mark>`
-                );
-                const highlightedDesc = item.description.replace(
-                    new RegExp(searchTerm, 'gi'), 
-                    `<mark style="background: yellow; padding: 2px;">$&</mark>`
-                );
+                // Escape first, then highlight the search term safely
+                const highlightedSrNo = highlightText(item.srNo, searchTerm);
+                const highlightedDesc = highlightText(item.description, searchTerm);
                 
                 const displayRate = item.rate > 0 ? formatCurrency(item.rate) : 'No Rate';
                 const displayUnit = item.unit || '-';
@@ -4313,7 +4339,7 @@
                 row.innerHTML = `
                     <td><strong>${highlightedSrNo}</strong></td>
                     <td>${highlightedDesc}</td>
-                    <td>${displayUnit}</td>
+                    <td>${escHtml(displayUnit)}</td>
                     <td style="text-align: right;">${displayRate}</td>
                     <td style="text-align: center;">
                         ${canSelect ? `<input type="checkbox" data-index="${actualIndex}" style="transform: scale(1.2);" onclick="toggleDSRRowSelection(this)" ${isSelected ? 'checked' : ''}>` : ''}
@@ -4701,12 +4727,13 @@
                 }
 
                 if (matches.length > 0) {
-                    autocompleteList.innerHTML = matches.slice(0, 8).map(item => 
-                        `<div class="autocomplete-item" onclick="selectAutocomplete('${item.srNo}', this)">
-                            <strong>${item.srNo}</strong> - ${item.description.substring(0, 50)}${item.description.length > 50 ? '...' : ''}
-                            <br><small>${item.unit} @ ${formatCurrency(item.rate)}</small>
-                        </div>`
-                    ).join('');
+                    autocompleteList.innerHTML = matches.slice(0, 8).map(item => {
+                        const desc = String(item.description || '');
+                        return `<div class="autocomplete-item" data-srno="${escHtml(item.srNo)}" onclick="selectAutocomplete(this.dataset.srno, this)">
+                            <strong>${escHtml(item.srNo)}</strong> - ${escHtml(desc.substring(0, 50))}${desc.length > 50 ? '...' : ''}
+                            <br><small>${escHtml(item.unit)} @ ${formatCurrency(item.rate)}</small>
+                        </div>`;
+                    }).join('');
                     autocompleteList.style.display = 'block';
                 } else {
                     autocompleteList.style.display = 'none';
@@ -4887,6 +4914,15 @@
             return String(value == null ? '' : value).replace(/[&<>"']/g, (ch) => ({
                 '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
             }[ch]));
+        }
+
+        // Escape HTML and safely highlight a search term (special regex chars are treated as text).
+        function highlightText(text, term) {
+            const safe = escHtml(text == null ? '' : text);
+            const query = String(term || '').trim();
+            if (!query) return safe;
+            const safeQuery = escHtml(query).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            return safe.replace(new RegExp(safeQuery, 'gi'), '<mark style="background: yellow; padding: 2px;">$&</mark>');
         }
 
         function getEstimateSettings() {
@@ -5529,14 +5565,14 @@
                         <h1>DETAILED ESTIMATE</h1>
                         <div class="header-info">
                             <div class="header-left">
-                                <strong>Division:</strong> ${currentEstimate.division}
+                                <strong>Division:</strong> ${escHtml(currentEstimate.division)}
                             </div>
                             <div class="header-right">
-                                <strong>Sub-Division:</strong> ${currentEstimate.subDivision}
+                                <strong>Sub-Division:</strong> ${escHtml(currentEstimate.subDivision)}
                             </div>
                         </div>
                         <div class="work-name">
-                            <strong>Name of Work:</strong> ${currentEstimate.name}
+                            <strong>Name of Work:</strong> ${escHtml(currentEstimate.name)}
                         </div>
                     </div>
 
@@ -5564,9 +5600,9 @@
                                     // Parent item row - only show Sr No and Description
                                     return `
                                         <tr class="parent-row${isLongDesc ? ' splittable' : ''}">
-                                            <td class="center">${itemNumber}</td>
-                                            <td class="center">${displaySrNo(item)}</td>
-                                            <td class="description">${item.description || ''}</td>
+                                            <td class="center">${escHtml(itemNumber)}</td>
+                                            <td class="center">${escHtml(displaySrNo(item))}</td>
+                                            <td class="description">${escHtml(item.description || '')}</td>
                                             <td></td>
                                             <td></td>
                                             <td></td>
@@ -5579,16 +5615,16 @@
                                     const amountFormatted = moneyCell(amount);
                                     
                                     // Determine indentation based on DSR level
-                                    const dsrParts = item.srNo.split('.');
+                                    const dsrParts = String(item.srNo || '').split('.');
                                     const indentClass = dsrParts.length > 2 ? 'child-row' : '';
                                     
                                     return `
                                         <tr class="${indentClass}${isLongDesc ? ' splittable' : ''}">
-                                            <td class="center">${itemNumber}</td>
-                                            <td class="center">${displaySrNo(item)}</td>
-                                            <td class="description">${item.description || ''}</td>
-                                            <td class="center">${item.qty || 0}</td>
-                                            <td class="center">${item.unit || ''}</td>
+                                            <td class="center">${escHtml(itemNumber)}</td>
+                                            <td class="center">${escHtml(displaySrNo(item))}</td>
+                                            <td class="description">${escHtml(item.description || '')}</td>
+                                            <td class="center">${escHtml(item.qty || 0)}</td>
+                                            <td class="center">${escHtml(item.unit || '')}</td>
                                             <td class="amount">${rateFormatted}</td>
                                             <td class="amount">${amountFormatted}</td>
                                         </tr>
@@ -5596,12 +5632,12 @@
                                 }
                             }).join('')}
                             <tr><td colspan="6" style="text-align: right; font-weight: bold;">Total:</td><td class="amount total-row">${moneyCell(pv('subtotal'))}</td></tr>
-                            ${document.getElementById('costIndexEnabled').checked ? `<tr><td colspan="6" style="text-align: right;">Cost Index on DSR item (${document.getElementById('costIndexPercent').value || 0}%):</td><td class="amount">${moneyCell(pv('costIndexAmount'))}</td></tr>` : ''}
+                            ${document.getElementById('costIndexEnabled').checked ? `<tr><td colspan="6" style="text-align: right;">Cost Index on DSR item (${escHtml(document.getElementById('costIndexPercent').value || 0)}%):</td><td class="amount">${moneyCell(pv('costIndexAmount'))}</td></tr>` : ''}
                             <tr><td colspan="6" style="text-align: right; font-weight: bold;">Total:</td><td class="amount total-row">${moneyCell(pv('afterCostIndex'))}</td></tr>
-                            ${document.getElementById('gstFactorEnabled').checked ? `<tr><td colspan="6" style="text-align: right; font-size: 8pt;">Modified Estimated cost after using correction factor on DSR 2023 on account of GST @ ${document.getElementById('gstFactor').value || 1}:</td><td class="amount">${moneyCell(pv('modifiedCost'))}</td></tr>` : ''}
+                            ${document.getElementById('gstFactorEnabled').checked ? `<tr><td colspan="6" style="text-align: right; font-size: 8pt;">Modified Estimated cost after using correction factor on DSR 2023 on account of GST @ ${escHtml(document.getElementById('gstFactor').value || 1)}:</td><td class="amount">${moneyCell(pv('modifiedCost'))}</td></tr>` : ''}
                             <tr><td colspan="6" style="text-align: right; font-weight: bold;">Total:</td><td class="amount total-row">${moneyCell(pv('afterModification'))}</td></tr>
-                            ${document.getElementById('epfEsicEnabled').checked ? `<tr><td colspan="6" style="text-align: right;">Add EPF &amp; ESIC (${document.getElementById('epfEsicPercent').value || 0}%, ${factorBaseLabel(document.getElementById('epfEsicPlacement').value)}):</td><td class="amount">${moneyCell(pv('epfEsicAmount'))}</td></tr>` : ''}
-                            ${document.getElementById('contingencyEnabled').checked ? `<tr><td colspan="6" style="text-align: right;">Add Contingency (${document.getElementById('contingencyPercent').value || 0}%):</td><td class="amount">${moneyCell(pv('contingencyAmount'))}</td></tr>` : ''}
+                            ${document.getElementById('epfEsicEnabled').checked ? `<tr><td colspan="6" style="text-align: right;">Add EPF &amp; ESIC (${escHtml(document.getElementById('epfEsicPercent').value || 0)}%, ${escHtml(factorBaseLabel(document.getElementById('epfEsicPlacement').value))}):</td><td class="amount">${moneyCell(pv('epfEsicAmount'))}</td></tr>` : ''}
+                            ${document.getElementById('contingencyEnabled').checked ? `<tr><td colspan="6" style="text-align: right;">Add Contingency (${escHtml(document.getElementById('contingencyPercent').value || 0)}%):</td><td class="amount">${moneyCell(pv('contingencyAmount'))}</td></tr>` : ''}
                             <tr class="total-row"><td colspan="6" style="text-align: right; font-weight: bold;">Grand Total:</td><td class="amount total-row">${moneyCell(pv('grandTotal'), 0)}</td></tr>
                         </tbody>
                     </table>
@@ -5666,9 +5702,10 @@
             toast.innerHTML = `
                 <div style="display: flex; align-items: center; gap: 0.5rem;">
                     <span>${getToastIcon(type)}</span>
-                    <span>${message}</span>
+                    <span class="toast-msg"></span>
                 </div>
             `;
+            toast.querySelector('.toast-msg').textContent = String(message == null ? '' : message);
 
             const container = document.getElementById('toastContainer');
             container.appendChild(toast);
