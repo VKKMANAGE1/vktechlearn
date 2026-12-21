@@ -2529,10 +2529,8 @@
                     </div>
                     
                     <div class="action-buttons">
-                      <p style="color:gray; font-size:14px;">⚙️ Some buttons are still under development. Please check back soon.</p>
-                        <button class="btn" onclick="save()">☁️ Save to Cloud (Ctrl+S)</button>
+                        <button class="btn" onclick="save()">☁️ Save to VK Cloud (Ctrl+S)</button>
                         <button class="btn" onclick="exportCSV()">📊 Export Excel</button>
-                        <button class="btn" onclick="exportBOQ()">📋 Export BOQ</button>
                         <button class="btn" onclick="printDetailed()">🖨️ Print Estimate</button>
                     </div>
                 </div>
@@ -4832,12 +4830,23 @@
         }
 
         function filterItems() {
-            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const searchTerm = (document.getElementById('searchInput').value || '').trim().toLowerCase();
             const rows = document.querySelectorAll('#itemsTableBody tr');
 
-            rows.forEach(row => {
-                const text = row.textContent.toLowerCase();
-                row.style.display = text.includes(searchTerm) ? '' : 'none';
+            rows.forEach((row, index) => {
+                const item = currentEstimate.items[index] || {};
+                // Row text has the Item No.; inputs (DSR No., description, qty,
+                // rate, unit) are not part of textContent, so read them from the item.
+                const text = [
+                    row.textContent,
+                    item.srNo,
+                    item.description,
+                    item.unit,
+                    item.remarks,
+                    item.qty,
+                    item.rate
+                ].map(v => String(v == null ? '' : v)).join(' ').toLowerCase();
+                row.style.display = !searchTerm || text.includes(searchTerm) ? '' : 'none';
             });
         }
 
@@ -4928,7 +4937,7 @@
             const statusEl = document.getElementById('cloudStatus');
             if (!statusEl) return;
             if (state === 'saving') statusEl.textContent = '⏳ Saving to cloud…';
-            else if (state === 'saved') statusEl.textContent = '☁️ Saved to cloud';
+            else if (state === 'saved') statusEl.textContent = '☁️ Saved to VK Cloud';
             else if (state === 'error') statusEl.textContent = '⚠️ Cloud save failed';
             else if (state === 'loading') statusEl.textContent = '⏳ Loading…';
             else statusEl.textContent = '';
@@ -4983,7 +4992,7 @@
             setCloudStatus('saving');
             return window.cloudSaveEstimate(key, payload).then(() => {
                 setCloudStatus('saved');
-                if (!silent) showToast('Estimate saved to cloud ☁️', 'success');
+                if (!silent) showToast('Estimate saved to VK Cloud ☁️', 'success');
             }).catch((err) => {
                 console.error('Cloud save error:', err);
                 setCloudStatus('error');
@@ -5023,7 +5032,7 @@
                     String((b[1] && b[1].lastSaved) || '').localeCompare(String((a[1] && a[1].lastSaved) || ''))
                 );
                 if (!entries.length) {
-                    body.innerHTML = '<div class="my-est-empty">No cloud estimates yet. Create an estimate and press “Save to Cloud”.</div>';
+                    body.innerHTML = '<div class="my-est-empty">No cloud estimates yet. Create an estimate and press “Save to VK Cloud”.</div>';
                     return;
                 }
                 body.innerHTML = `<div class="my-est-list">${entries.map(([key, est]) => {
