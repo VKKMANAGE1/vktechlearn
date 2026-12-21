@@ -168,6 +168,39 @@
         .my-est-meta { font-size: 0.84rem; color: var(--text-secondary); margin-top: 0.15rem; }
         .my-est-actions { display: flex; gap: 0.5rem; }
         .my-est-empty { color: var(--text-secondary); padding: 0.5rem 0; }
+        .est-tabs {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+            padding-bottom: 0.6rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .est-tab {
+            border: 1px solid var(--border-color);
+            background: var(--bg-secondary);
+            color: var(--text-secondary);
+            padding: 0.5rem 0.9rem;
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: 0.88rem;
+            cursor: pointer;
+        }
+        .est-tab.active {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+            color: #ffffff;
+        }
+        .trash-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin-bottom: 0.75rem;
+            font-size: 0.84rem;
+            color: var(--text-secondary);
+        }
 
         /* Create Estimate Form */
         .create-estimate-container {
@@ -2825,8 +2858,12 @@
     <div class="modal" id="myEstimatesModal">
         <div class="modal-content" style="max-width: 760px;">
             <div class="modal-header">
-                <h3 class="modal-title">☁️ My Cloud Estimates</h3>
+                <h3 class="modal-title">☁️ My VK Cloud Estimates</h3>
                 <button class="close-btn" onclick="closeMyEstimates()" title="Close">&times;</button>
+            </div>
+            <div class="est-tabs">
+                <button type="button" class="est-tab active" id="estTabSaved" onclick="switchEstimatesTab('estimates')">☁️ My Estimates</button>
+                <button type="button" class="est-tab" id="estTabTrash" onclick="switchEstimatesTab('trash')">🗑️ Recycle Bin</button>
             </div>
             <div id="myEstimatesBody"></div>
         </div>
@@ -2930,6 +2967,36 @@
         window.cloudDeleteEstimate = async (key) => {
             const user = requireUser();
             await remove(ref(db, `users/${user.uid}/estimates/${key}`));
+        };
+        // ---- Recycle Bin (users/<uid>/trash/<key>) ----
+        window.cloudMoveEstimateToTrash = async (key, data) => {
+            const user = requireUser();
+            const entry = Object.assign({}, data || {}, { deletedAt: new Date().toISOString() });
+            await set(ref(db, `users/${user.uid}/trash/${key}`), entry);
+            await remove(ref(db, `users/${user.uid}/estimates/${key}`));
+        };
+        window.cloudLoadTrash = async () => {
+            const user = requireUser();
+            const snap = await get(ref(db, `users/${user.uid}/trash`));
+            return snap.exists() ? (snap.val() || {}) : {};
+        };
+        window.cloudRestoreEstimate = async (key) => {
+            const user = requireUser();
+            const trashRef = ref(db, `users/${user.uid}/trash/${key}`);
+            const snap = await get(trashRef);
+            if (!snap.exists()) throw new Error('Estimate is no longer in Recycle Bin');
+            const data = snap.val() || {};
+            delete data.deletedAt;
+            await set(ref(db, `users/${user.uid}/estimates/${key}`), data);
+            await remove(trashRef);
+        };
+        window.cloudDeleteTrashEstimate = async (key) => {
+            const user = requireUser();
+            await remove(ref(db, `users/${user.uid}/trash/${key}`));
+        };
+        window.cloudEmptyTrash = async () => {
+            const user = requireUser();
+            await remove(ref(db, `users/${user.uid}/trash`));
         };
         window.firebaseSignOut = () => signOut(auth);
 
@@ -5042,11 +5109,15 @@
             });
         }
 
-        // ---- My cloud estimates ----
+        // ---- My cloud estimates + Recycle Bin ----
+        let myEstimatesTab = 'estimates';
+
         function openMyEstimates() {
             const modal = document.getElementById('myEstimatesModal');
             const body = document.getElementById('myEstimatesBody');
             if (!modal || !body) return;
+            myEstimatesTab = 'estimates';
+            updateEstimatesTabs();
             body.innerHTML = '<div class="my-est-empty">⏳ Loading cloud estimates…</div>';
             modal.classList.add('show');
             loadMyEstimates();
@@ -5057,7 +5128,35 @@
             if (modal) modal.classList.remove('show');
         }
 
+        function updateEstimatesTabs() {
+            const savedTab = document.getElementById('estTabSaved');
+            const trashTab = document.getElementById('estTabTrash');
+            if (savedTab) savedTab.classList.toggle('active', myEstimatesTab === 'estimates');
+            if (trashTab) trashTab.classList.toggle('active', myEstimatesTab === 'trash');
+        }
+
+        function switchEstimatesTab(tab) {
+            myEstimatesTab = tab === 'trash' ? 'trash' : 'estimates';
+            updateEstimatesTabs();
+            const body = document.getElementById('myEstimatesBody');
+            if (body) body.innerHTML = '<div class="my-est-empty">⏳ Loading…</div>';
+            if (myEstimatesTab === 'trash') loadTrashEstimates();
+            else loadMyEstimates();
+        }
+
+        function estimateItemCount(est) {
+            const items = Array.isArray(est.items) ? est.items : Object.values(est.items || {});
+            return items.filter((it) => it && !it.isParent).length;
+        }
+
+        function formatEstimateTime(value) {
+            return value
+                ? new Date(value).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })
+                : '—';
+        }
+
         async function loadMyEstimates() {
+            if (myEstimatesTab !== 'estimates') return;
             const body = document.getElementById('myEstimatesBody');
             if (!body) return;
             try {
@@ -5072,20 +5171,16 @@
                     return;
                 }
                 body.innerHTML = `<div class="my-est-list">${entries.map(([key, est]) => {
-                    const items = Array.isArray(est.items) ? est.items : Object.values(est.items || {});
-                    const count = items.filter((it) => it && !it.isParent).length;
-                    const saved = est.lastSaved
-                        ? new Date(est.lastSaved).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })
-                        : '—';
+                    const count = estimateItemCount(est);
                     return `<div class="my-est-item">
                         <div>
                             <div class="my-est-name">${escHtml(est.id || key)} — ${escHtml(est.name || '')}</div>
                             <div class="my-est-meta">${escHtml(est.division || '')} • ${escHtml(est.subDivision || '')} • ${count} item${count === 1 ? '' : 's'}</div>
-                            <div class="my-est-meta">Last saved: ${escHtml(saved)}</div>
+                            <div class="my-est-meta">Last saved: ${escHtml(formatEstimateTime(est.lastSaved))}</div>
                         </div>
                         <div class="my-est-actions">
                             <button class="btn-sm btn-primary" data-open-key="${escHtml(key)}">Open</button>
-                            <button class="btn-sm btn-danger" data-del-key="${escHtml(key)}">Delete</button>
+                            <button class="btn-sm btn-danger" data-del-key="${escHtml(key)}">🗑️ Move to Bin</button>
                         </div>
                     </div>`;
                 }).join('')}</div>`;
@@ -5098,6 +5193,53 @@
             } catch (err) {
                 console.error('Load cloud estimates error:', err);
                 body.innerHTML = `<div class="my-est-empty">Could not load cloud estimates: ${escHtml(friendlyCloudError(err))}</div>`;
+            }
+        }
+
+        async function loadTrashEstimates() {
+            if (myEstimatesTab !== 'trash') return;
+            const body = document.getElementById('myEstimatesBody');
+            if (!body) return;
+            try {
+                if (typeof window.cloudLoadTrash !== 'function') throw new Error('Not logged in');
+                const raw = await window.cloudLoadTrash();
+                window._cloudTrash = raw || {};
+                const entries = Object.entries(window._cloudTrash).sort((a, b) =>
+                    String((b[1] && b[1].deletedAt) || '').localeCompare(String((a[1] && a[1].deletedAt) || ''))
+                );
+                if (!entries.length) {
+                    body.innerHTML = '<div class="my-est-empty">🗑️ Recycle Bin is empty. Deleted estimates will appear here.</div>';
+                    return;
+                }
+                body.innerHTML = `<div class="trash-bar">
+                        <span>Deleted estimates stay here until you delete them forever.</span>
+                        <button class="btn-sm btn-danger" id="emptyTrashBtn">🗑️ Empty Recycle Bin</button>
+                    </div>
+                    <div class="my-est-list">${entries.map(([key, est]) => {
+                    const count = estimateItemCount(est);
+                    return `<div class="my-est-item">
+                        <div>
+                            <div class="my-est-name">${escHtml(est.id || key)} — ${escHtml(est.name || '')}</div>
+                            <div class="my-est-meta">${escHtml(est.division || '')} • ${escHtml(est.subDivision || '')} • ${count} item${count === 1 ? '' : 's'}</div>
+                            <div class="my-est-meta">Deleted: ${escHtml(formatEstimateTime(est.deletedAt))}</div>
+                        </div>
+                        <div class="my-est-actions">
+                            <button class="btn-sm btn-primary" data-restore-key="${escHtml(key)}">♻️ Restore</button>
+                            <button class="btn-sm btn-danger" data-purge-key="${escHtml(key)}">Delete Forever</button>
+                        </div>
+                    </div>`;
+                }).join('')}</div>`;
+                const emptyBtn = document.getElementById('emptyTrashBtn');
+                if (emptyBtn) emptyBtn.addEventListener('click', emptyRecycleBin);
+                body.querySelectorAll('[data-restore-key]').forEach((btn) => {
+                    btn.addEventListener('click', () => restoreTrashEstimate(btn.dataset.restoreKey));
+                });
+                body.querySelectorAll('[data-purge-key]').forEach((btn) => {
+                    btn.addEventListener('click', () => deleteTrashForever(btn.dataset.purgeKey));
+                });
+            } catch (err) {
+                console.error('Load recycle bin error:', err);
+                body.innerHTML = `<div class="my-est-empty">Could not load Recycle Bin: ${escHtml(friendlyCloudError(err))}</div>`;
             }
         }
 
@@ -5134,17 +5276,59 @@
 
         async function deleteCloudEstimate(key) {
             const est = (window._cloudEstimates || {})[key] || {};
-            if (!confirm(`Delete estimate "${est.id || key}" from the cloud?`)) return;
+            if (!confirm(`Move estimate "${est.id || key}" to Recycle Bin? You can restore it later.`)) return;
             try {
-                await window.cloudDeleteEstimate(key);
-                // Keep the deleted estimate on screen, but stop auto-save from
-                // uploading it again. Pressing "Save to Cloud" uploads it again.
+                await window.cloudMoveEstimateToTrash(key, est);
+                // Keep the estimate on screen, but stop auto-save from
+                // uploading it again. Pressing "Save to VK Cloud" uploads it again.
                 if (currentEstimate.cloudKey === key) currentEstimate.cloudDetached = true;
-                showToast('Estimate deleted from cloud', 'success');
+                showToast('Estimate moved to Recycle Bin 🗑️', 'success');
                 loadMyEstimates();
             } catch (err) {
-                console.error('Cloud delete error:', err);
+                console.error('Move to Recycle Bin error:', err);
+                showToast('Could not move to Recycle Bin: ' + friendlyCloudError(err), 'error');
+            }
+        }
+
+        async function restoreTrashEstimate(key) {
+            const est = (window._cloudTrash || {})[key] || {};
+            try {
+                const existing = await window.cloudGetEstimate(key);
+                if (existing) {
+                    const ok = confirm(`An estimate with ID "${est.id || key}" already exists in VK Cloud. Restore and overwrite it?`);
+                    if (!ok) return;
+                }
+                await window.cloudRestoreEstimate(key);
+                showToast('Estimate restored to My Estimates ♻️', 'success');
+                loadTrashEstimates();
+            } catch (err) {
+                console.error('Restore error:', err);
+                showToast('Restore failed: ' + friendlyCloudError(err), 'error');
+            }
+        }
+
+        async function deleteTrashForever(key) {
+            const est = (window._cloudTrash || {})[key] || {};
+            if (!confirm(`Permanently delete estimate "${est.id || key}"? This cannot be undone.`)) return;
+            try {
+                await window.cloudDeleteTrashEstimate(key);
+                showToast('Estimate deleted forever', 'success');
+                loadTrashEstimates();
+            } catch (err) {
+                console.error('Permanent delete error:', err);
                 showToast('Delete failed: ' + friendlyCloudError(err), 'error');
+            }
+        }
+
+        async function emptyRecycleBin() {
+            if (!confirm('Permanently delete all estimates in Recycle Bin? This cannot be undone.')) return;
+            try {
+                await window.cloudEmptyTrash();
+                showToast('Recycle Bin emptied', 'success');
+                loadTrashEstimates();
+            } catch (err) {
+                console.error('Empty Recycle Bin error:', err);
+                showToast('Could not empty Recycle Bin: ' + friendlyCloudError(err), 'error');
             }
         }
 
