@@ -3536,8 +3536,16 @@
                 division: division,
                 subDivision: subDivision,
                 items: [],
-                cloudKey: cloudKeyFor(estimateId)
+                cloudKey: cloudKeyFor(estimateId),
+                cloudDetached: false
             };
+
+            // Clear any old table rows and totals before showing the new estimate
+            const searchInput = document.getElementById('searchInput');
+            if (searchInput) searchInput.value = '';
+            renderItemsTable();
+            recalcTotals();
+            setCloudStatus('ready');
 
             // Show main app immediately
             showMainApp();
@@ -4845,8 +4853,15 @@
             document.getElementById('newSubDivision').value = '';
             
             // Clear current estimate
-            currentEstimate = { id: '', name: '', division: '', subDivision: '', items: [] };
+            currentEstimate = { id: '', name: '', division: '', subDivision: '', items: [], cloudDetached: false };
             applyEstimateSettings(null);
+
+            // Clear the old estimate from the table and summary right away
+            const searchInput = document.getElementById('searchInput');
+            if (searchInput) searchInput.value = '';
+            renderItemsTable();
+            recalcTotals();
+            setCloudStatus('ready');
             
             // Show create form
             showCreateForm();
