@@ -5294,10 +5294,11 @@
             const est = (window._cloudTrash || {})[key] || {};
             try {
                 const existing = await window.cloudGetEstimate(key);
-                if (existing) {
-                    const ok = confirm(`An estimate with ID "${est.id || key}" already exists in VK Cloud. Restore and overwrite it?`);
-                    if (!ok) return;
-                }
+                const label = est.id || key;
+                const msg = existing
+                    ? `An estimate with ID "${label}" already exists in VK Cloud. Restore and overwrite it?`
+                    : `Restore estimate "${label}" to My Estimates?`;
+                if (!confirm(msg)) return;
                 await window.cloudRestoreEstimate(key);
                 showToast('Estimate restored to My Estimates ♻️', 'success');
                 loadTrashEstimates();
@@ -5507,102 +5508,6 @@
             const fileName = `${currentEstimate.name.replace(/[^a-zA-Z0-9]/g, '_')}_detailed_estimate.xlsx`;
             XLSX.writeFile(workbook, fileName);
             showToast('📊 Detailed Excel estimate exported successfully!', 'success');
-        }
-
-        function exportBOQ() {
-            // Create workbook for BOQ
-            const workbook = XLSX.utils.book_new();
-            const rows = [];
-            const merges = [];
-            const rowHeights = [];
-            const pushRow = (cells, hpt) => { rows.push(cells); rowHeights.push(hpt || 20); return rows.length - 1; };
-
-            // Header block, same look as the detailed estimate
-            pushRow(['BILL OF QUANTITIES (BOQ)', '', '', '', '', '', ''], 28);
-            merges.push({ s: { r: 0, c: 0 }, e: { r: 0, c: 6 } });
-            pushRow(['', '', '', '', '', '', ''], 8);
-            pushRow([`Estimate ID: ${currentEstimate.id}`, '', '', `Division: ${currentEstimate.division}`, '', '', ''], 20);
-            merges.push({ s: { r: 2, c: 0 }, e: { r: 2, c: 2 } });
-            merges.push({ s: { r: 2, c: 3 }, e: { r: 2, c: 6 } });
-            pushRow(['', '', '', '', '', '', ''], 8);
-            const nameLines = Math.max(1, Math.ceil(String(currentEstimate.name || '').length / 95));
-            pushRow([`Name of Work: ${currentEstimate.name}`, '', '', '', '', '', ''], Math.max(22, nameLines * 15 + 6));
-            merges.push({ s: { r: 4, c: 0 }, e: { r: 4, c: 6 } });
-            pushRow(['', '', '', '', '', '', ''], 8);
-            pushRow([`Sub-Division: ${currentEstimate.subDivision}`, '', '', '', '', '', ''], 20);
-            merges.push({ s: { r: 6, c: 0 }, e: { r: 6, c: 6 } });
-            pushRow(['', '', '', '', '', '', ''], 10);
-
-            const headerRow = pushRow(['Item No.', 'DSR No.', 'Description', 'Qty', 'Unit', 'Rate', 'Amount'], 24);
-
-            // BOQ items: only non-parent items with quantities; Item No. uses the same DSR hierarchy as the screen and print
-            const firstItemRow = rows.length;
-            currentEstimate.items.forEach((item, index) => {
-                if (!item.isParent && (item.qty > 0 || item.rate > 0)) {
-                    const amount = (item.qty || 0) * (item.rate || 0);
-                    const desc = item.description || '';
-                    const descLines = Math.max(1, String(desc).split('\n').reduce((n, part) => n + Math.max(1, Math.ceil(part.length / 56)), 0));
-                    const hpt = Math.max(22, descLines * 14 + 8);
-                    pushRow([calculateHierarchicalNumber(index), displaySrNo(item), desc, item.qty || 0, item.unit || '', item.rate || 0, amount], hpt);
-                }
-            });
-            const lastItemRow = rows.length - 1;
-
-            // Summary rows
-            const boqValue = id => parseFloat(document.getElementById(id).textContent.replace(/₹|₹|,/g, '')) || 0;
-            const summaryRows = [];
-            const addSummary = (label, value, opts = {}) => {
-                const r = pushRow([label, '', '', '', '', '', value], 22);
-                merges.push({ s: { r, c: 0 }, e: { r, c: 5 } });
-                summaryRows.push({ r, opts });
-            };
-            addSummary('Sub Total:', boqValue('subtotal'), { bold: true, fill: 'F8F9FA' });
-            if (document.getElementById('costIndexEnabled').checked) {
-                addSummary(`Cost Index (${document.getElementById('costIndexPercent').value || 0}%):`, boqValue('costIndexAmount'));
-            }
-            addSummary('After Cost Index:', boqValue('afterCostIndex'), { bold: true, fill: 'F8F9FA' });
-            if (document.getElementById('gstFactorEnabled').checked) {
-                addSummary(`GST Correction Factor (${document.getElementById('gstFactor').value || 1}):`, boqValue('modifiedCost'));
-            }
-            addSummary('After Modification:', boqValue('afterModification'), { bold: true, fill: 'F8F9FA' });
-            if (document.getElementById('epfEsicEnabled').checked) {
-                addSummary(`EPF & ESIC (${document.getElementById('epfEsicPercent').value || 0}%, ${factorBaseLabel(document.getElementById('epfEsicPlacement').value)}):`, boqValue('epfEsicAmount'));
-            }
-            if (document.getElementById('contingencyEnabled').checked) {
-                addSummary(`Contingency (${document.getElementById('contingencyPercent').value || 0}%):`, boqValue('contingencyAmount'));
-            }
-            addSummary('TOTAL BOQ VALUE:', boqValue('grandTotal'), { bold: true, fill: 'F8F9FA', whole: true });
-
-            const boqWorksheet = XLSX.utils.aoa_to_sheet(rows);
-            boqWorksheet['!merges'] = merges;
-            boqWorksheet['!cols'] = [
-                { wch: 10 },  // Item No.
-                { wch: 14 },  // DSR No.
-                { wch: 54 },  // Description
-                { wch: 11 },  // Qty
-                { wch: 9 },   // Unit
-                { wch: 15 },  // Rate
-                { wch: 18 }   // Amount
-            ];
-            boqWorksheet['!rows'] = rowHeights.map(h => ({ hpt: h }));
-
-            xlHeaderBlock(boqWorksheet, rows, merges);
-            // Sub-Division sits on its own row (row 6) in the BOQ sheet
-            boqWorksheet['A7'].s = {
-                font: { name: 'Arial', sz: 10, bold: true, color: { rgb: '000000' } },
-                alignment: { horizontal: 'right', vertical: 'center' }
-            };
-            xlStyleHeaderRow(boqWorksheet, headerRow);
-            for (let r = firstItemRow; r <= lastItemRow; r++) xlStyleItemRow(boqWorksheet, r, false);
-            summaryRows.forEach(({ r, opts }) => xlStyleSummaryRow(boqWorksheet, r, rows[r][6], opts));
-
-            // Add BOQ worksheet to workbook
-            XLSX.utils.book_append_sheet(workbook, boqWorksheet, 'Bill of Quantities');
-
-            // Download BOQ Excel file
-            const boqFileName = `${currentEstimate.id}_BOQ.xlsx`;
-            XLSX.writeFile(workbook, boqFileName);
-            showToast('📋 Professional BOQ exported successfully!', 'success');
         }
 
         function moneyCell(amount, decimals = 2) {
