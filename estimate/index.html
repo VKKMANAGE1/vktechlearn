@@ -2362,6 +2362,324 @@
             }
         }
 
+        /* ================= Sheet tabs: Measurement, BBS, Steel, Abstract, BOQ ================= */
+        .sheet-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+            margin-bottom: 1rem;
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 0.55rem;
+            box-shadow: var(--shadow-md);
+        }
+
+        .sheet-tab {
+            border: 1.5px solid var(--border-color);
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            font-weight: 600;
+            font-size: 0.85rem;
+            padding: 0.55rem 0.85rem;
+            border-radius: 9px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .sheet-tab:hover {
+            background: var(--bg-tertiary);
+        }
+
+        .sheet-tab.active {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            border-color: #d97706;
+            color: #1c1917;
+        }
+
+        .sheet-tab .tab-badge {
+            background: rgba(0, 0, 0, 0.12);
+            border-radius: 999px;
+            padding: 0 0.45rem;
+            font-size: 0.72rem;
+            line-height: 1.5;
+            min-width: 1.3rem;
+            text-align: center;
+        }
+
+        .sheet-panel {
+            display: none;
+        }
+
+        .sheet-panel.show {
+            display: block;
+        }
+
+        .sheet-card {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            box-shadow: var(--shadow-md);
+            padding: 1.1rem 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .sheet-head {
+            display: flex;
+            justify-content: space-between;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+
+        .sheet-head h3 {
+            font-family: 'Sora', 'Inter', sans-serif;
+            font-size: 1.02rem;
+            color: var(--text-primary);
+        }
+
+        .sheet-note {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.65rem;
+            line-height: 1.5;
+        }
+
+        .sheet-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+
+        .sheet-toolbar select,
+        .sheet-toolbar input {
+            padding: 0.5rem 0.65rem;
+            border: 1.5px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-size: 0.85rem;
+            max-width: 100%;
+        }
+
+        .sheet-table-wrap {
+            overflow-x: auto;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            background: var(--bg-primary);
+        }
+
+        .sheet-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.82rem;
+            min-width: 760px;
+        }
+
+        .sheet-table th {
+            background: linear-gradient(180deg, #1e3d5c, #17324c);
+            color: #fff;
+            padding: 0.55rem 0.45rem;
+            text-align: center;
+            font-size: 0.72rem;
+            letter-spacing: 0.4px;
+            white-space: nowrap;
+        }
+
+        .sheet-table td {
+            border-bottom: 1px solid var(--border-color);
+            padding: 0.4rem;
+            vertical-align: middle;
+        }
+
+        .sheet-table input,
+        .sheet-table select {
+            width: 100%;
+            min-width: 0;
+            padding: 0.38rem 0.42rem;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background: transparent;
+            color: var(--text-primary);
+            font-size: 0.8rem;
+        }
+
+        .sheet-table input:focus,
+        .sheet-table select:focus {
+            outline: none;
+            border-color: var(--accent-strong);
+            background: rgba(245, 158, 11, 0.08);
+        }
+
+        .sheet-table .num {
+            text-align: right;
+        }
+
+        .sheet-table .ctr {
+            text-align: center;
+        }
+
+        .sheet-table .calc {
+            font-weight: 700;
+            color: var(--primary-color);
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        .sheet-group {
+            margin-bottom: 1.1rem;
+        }
+
+        .sheet-group-title {
+            font-weight: 700;
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            margin-bottom: 0.45rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem 0.75rem;
+            align-items: center;
+        }
+
+        .sheet-group-title .sheet-group-desc {
+            font-weight: 500;
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.12rem 0.5rem;
+            border-radius: 999px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            border: 1px solid transparent;
+            white-space: nowrap;
+        }
+
+        .badge-manual {
+            background: var(--bg-tertiary);
+            color: var(--text-secondary);
+            border-color: var(--border-color);
+        }
+
+        .badge-linked {
+            background: #dcfce7;
+            color: #166534;
+            border-color: #86efac;
+        }
+
+        [data-theme="dark"] .badge-linked {
+            background: rgba(22, 163, 74, 0.2);
+            color: #86efac;
+            border-color: #166534;
+        }
+
+        .badge-warn {
+            background: #fef3c7;
+            color: #92400e;
+            border-color: #fcd34d;
+        }
+
+        [data-theme="dark"] .badge-warn {
+            background: rgba(245, 158, 11, 0.18);
+            color: #fcd34d;
+            border-color: #92400e;
+        }
+
+        .sheet-total-row td {
+            font-weight: 700;
+            background: var(--accent-soft);
+            color: var(--text-primary);
+        }
+
+        .sheet-validations {
+            margin: 0.4rem 0 0.7rem;
+            padding: 0.55rem 0.75rem;
+            border-radius: 9px;
+            border: 1px solid #fcd34d;
+            background: #fffbeb;
+            color: #78350f;
+            font-size: 0.8rem;
+            line-height: 1.5;
+        }
+
+        [data-theme="dark"] .sheet-validations {
+            background: rgba(245, 158, 11, 0.12);
+            border-color: #92400e;
+            color: #fde68a;
+        }
+
+        .sheet-validations ul {
+            margin: 0.25rem 0 0 1.1rem;
+        }
+
+        .sheet-empty {
+            padding: 1.25rem;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.88rem;
+        }
+
+        .sheet-actions {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .sheet-summary-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.88rem;
+        }
+
+        .sheet-summary-table td {
+            padding: 0.45rem 0.6rem;
+            border-bottom: 1px dashed var(--border-color);
+        }
+
+        .sheet-summary-table td:last-child {
+            text-align: right;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .sheet-summary-table tr.grand td {
+            font-weight: 800;
+            color: var(--primary-color);
+            border-top: 2px solid var(--accent);
+        }
+
+        .sheet-summary-table tr.bold td {
+            font-weight: 700;
+        }
+
+        .qty-linked-tag {
+            display: block;
+            font-size: 0.62rem;
+            font-weight: 700;
+            color: var(--success-color);
+            margin-top: 2px;
+            letter-spacing: 0.2px;
+        }
+
+        @media (max-width: 640px) {
+            .sheet-tab {
+                font-size: 0.78rem;
+                padding: 0.45rem 0.6rem;
+            }
+
+            .sheet-card {
+                padding: 0.75rem;
+            }
+        }
+
         @media print {
             .construction-strip {
                 display: none !important;
@@ -2474,7 +2792,17 @@
             </div>
         </div>
 
-        <div class="workspace-grid">
+        <!-- Sheet tabs: Estimate stays the default view -->
+        <div class="sheet-tabs" id="sheetTabs" role="tablist" aria-label="Estimate sheets">
+            <button type="button" class="sheet-tab active" data-sheet="estimate" onclick="switchSheetTab('estimate')">📋 Estimate</button>
+            <button type="button" class="sheet-tab" data-sheet="measurement" onclick="switchSheetTab('measurement')">📐 Measurement Sheet <span class="tab-badge" id="badgeMeasurement">0</span></button>
+            <button type="button" class="sheet-tab" data-sheet="bbs" onclick="switchSheetTab('bbs')">🔩 Steel BBS <span class="tab-badge" id="badgeBbs">0</span></button>
+            <button type="button" class="sheet-tab" data-sheet="steel" onclick="switchSheetTab('steel')">🏗️ Structural Steel <span class="tab-badge" id="badgeSteel">0</span></button>
+            <button type="button" class="sheet-tab" data-sheet="abstract" onclick="switchSheetTab('abstract')">📑 Abstract of Cost</button>
+            <button type="button" class="sheet-tab" data-sheet="boq" onclick="switchSheetTab('boq')">📋 Auto BOQ</button>
+        </div>
+
+        <div class="workspace-grid" id="workspaceGrid">
         <!-- Items Section -->
         <div class="items-section">
             <div class="items-area">
@@ -2583,6 +2911,13 @@
             </div>
         </div>
         </div>
+
+        <!-- Sheet panels (rendered by JS) -->
+        <div class="sheet-panel" id="sheetPanel-measurement"></div>
+        <div class="sheet-panel" id="sheetPanel-bbs"></div>
+        <div class="sheet-panel" id="sheetPanel-steel"></div>
+        <div class="sheet-panel" id="sheetPanel-abstract"></div>
+        <div class="sheet-panel" id="sheetPanel-boq"></div>
     </div>
 
     <!-- Animated Construction Strip -->
@@ -3644,6 +3979,9 @@
                 division: division,
                 subDivision: subDivision,
                 items: [],
+                measurements: [],
+                bbs: [],
+                steel: [],
                 cloudKey: cloudKey,
                 cloudDetached: false
             };
@@ -3658,6 +3996,7 @@
             // Show main app immediately
             showMainApp();
             updateEstimateDisplay();
+            switchSheetTab('estimate');
             showToast('Estimate created successfully! 🎉', 'success');
             
             // Reset button state
@@ -3694,6 +4033,7 @@
         }
 
         function renderItemsTable() {
+            ensureSheetData();
             const tbody = document.getElementById('itemsTableBody');
             tbody.innerHTML = '';
 
@@ -3701,6 +4041,7 @@
                 const row = createItemRow(item, index);
                 tbody.appendChild(row);
             });
+            updateSheetBadges();
         }
 
         // Recompute the Item No. column after a DSR No. edit, so the table
@@ -3765,6 +4106,10 @@
             const itemNumber = calculateHierarchicalNumber(index);
             const safeDesc = escHtml(item.description || '');
             const safeSrNo = escHtml(displaySrNo(item));
+            const linkedSource = itemQtySource(item);
+            const qtyLocked = linkedSource !== 'manual';
+            const qtyLockAttr = qtyLocked ? `readonly title="Quantity is linked to ${escHtml(itemSourceLabel(item))}. Edit it in the ${escHtml(itemSourceLabel(item))} tab."` : '';
+            const qtyTag = qtyLocked ? `<span class="qty-linked-tag">${escHtml(itemSourceLabel(item))}</span>` : '';
 
             // Check if this is a parent item
             if (item.isParent) {
@@ -3804,7 +4149,8 @@
                     <td class="col-qty" style="text-align: right;">
                         <input type="number" value="${item.qty === 0 ? '' : escHtml(item.qty)}" min="0" step="0.01" 
                                onchange="updateItem(this, 'qty')" onkeydown="handleCellKeydown(event)" 
-                               oninput="liveCalculation(this)" onfocus="this.select()" placeholder="0" style="text-align: right;">
+                               oninput="liveCalculation(this)" onfocus="this.select()" placeholder="0" style="text-align: right;" ${qtyLockAttr}>
+                        ${qtyTag}
                     </td>
                     <td class="col-unit" style="text-align: center;">
                         <input type="text" value="${escHtml(item.unit || '')}" onchange="updateItem(this, 'unit')" placeholder="Unit" style="text-align: center;">
@@ -4062,12 +4408,16 @@
 
             // Sort in descending order to delete from end to beginning
             indicesToDelete.sort((a, b) => b - a);
+            const removedIds = [];
             indicesToDelete.forEach(index => {
-                currentEstimate.items.splice(index, 1);
+                const removed = currentEstimate.items.splice(index, 1)[0];
+                if (removed && removed.itemId) removedIds.push(removed.itemId);
             });
+            removeLinkedEntriesForItems(removedIds);
 
             renderItemsTable();
             recalcTotals();
+            refreshActiveSheetView();
             showToast(`${checkboxes.length} row(s) deleted`, 'success');
         }
 
@@ -4627,8 +4977,12 @@
         function clearAll() {
             if (confirm('Are you sure you want to clear all items? This action cannot be undone.')) {
                 currentEstimate.items = [];
+                currentEstimate.measurements = [];
+                currentEstimate.bbs = [];
+                currentEstimate.steel = [];
                 renderItemsTable();
                 recalcTotals();
+                refreshActiveSheetView();
                 showToast('All items cleared', 'success');
             }
         }
@@ -4639,6 +4993,11 @@
             
             if (index < currentEstimate.items.length) {
                 let value = input.value;
+
+                if (field === 'qty' && itemQtySource(currentEstimate.items[index]) !== 'manual') {
+                    // Quantity is linked to a sheet; ignore manual edits.
+                    return;
+                }
                 
                 if (field === 'qty' || field === 'rate') {
                     value = parseFloat(value) || 0;
@@ -4670,6 +5029,11 @@
                         row.querySelector('textarea').value = dsrItem.description;
                         row.querySelector('.col-unit input').value = dsrItem.unit;
                         row.querySelector('.col-rate input').value = dsrItem.rate;
+
+                        // If qty is linked to a sheet, re-convert it for the new unit
+                        syncLinkedQtyForItem(currentEstimate.items[index]);
+                        const linkedQtyInput = row.querySelector('.col-qty input');
+                        if (linkedQtyInput) linkedQtyInput.value = currentEstimate.items[index].qty === 0 ? '' : currentEstimate.items[index].qty;
                         
                         // Update amount
                         const qtyInput = row.querySelector('.col-qty input');
@@ -4695,6 +5059,16 @@
                 }
 
                 liveCalculation(input);
+
+                if (field === 'unit') {
+                    const item = currentEstimate.items[index];
+                    syncLinkedQtyForItem(item);
+                    const qtyInput = row.querySelector('.col-qty input');
+                    if (qtyInput) qtyInput.value = item.qty === 0 ? '' : item.qty;
+                    const amountCell = row.querySelector('.col-amount');
+                    if (amountCell) amountCell.textContent = formatCurrency((item.qty || 0) * (item.rate || 0));
+                    recalcTotals();
+                }
 
                 if (field === 'srNo') {
                     refreshItemNumbers();
@@ -4912,6 +5286,11 @@
             // Step 8: Grand Total (rounded to whole rupees)
             const grandTotal = afterContingency + epfEsicAmount;
             el('grandTotal').textContent = formatCurrencyWhole(grandTotal);
+
+            // Keep the derived sheets in sync with the summary factors
+            updateSheetBadges();
+            if (activeSheetTab === 'abstract') renderAbstractSheet();
+            else if (activeSheetTab === 'boq') renderBoqSheet();
         }
 
         function formatCurrencyWhole(amount) {
@@ -4969,7 +5348,7 @@
             document.getElementById('newSubDivision').value = '';
             
             // Clear current estimate
-            currentEstimate = { id: '', name: '', division: '', subDivision: '', items: [], cloudDetached: false };
+            currentEstimate = { id: '', name: '', division: '', subDivision: '', items: [], measurements: [], bbs: [], steel: [], cloudDetached: false };
             applyEstimateSettings(null);
 
             // Clear the old estimate from the table and summary right away
@@ -4982,6 +5361,7 @@
             // Show create form
             showCreateForm();
             validateCreateForm();
+            switchSheetTab('estimate');
         }
 
         // Realtime Database keys cannot contain . # $ [ ] / or spaces.
@@ -5037,12 +5417,16 @@
         }
 
         function getEstimateData() {
+            ensureSheetData();
             return {
                 id: currentEstimate.id,
                 name: currentEstimate.name,
                 division: currentEstimate.division,
                 subDivision: currentEstimate.subDivision,
                 items: currentEstimate.items,
+                measurements: currentEstimate.measurements,
+                bbs: currentEstimate.bbs,
+                steel: currentEstimate.steel,
                 settings: getEstimateSettings(),
                 cloudKey: currentEstimate.cloudKey || cloudKeyFor(currentEstimate.id),
                 lastSaved: new Date().toISOString()
@@ -5100,6 +5484,9 @@
                 division: estimateData.division,
                 subDivision: estimateData.subDivision,
                 items: estimateData.items,
+                measurements: estimateData.measurements,
+                bbs: estimateData.bbs,
+                steel: estimateData.steel,
                 settings: estimateData.settings,
                 lastSaved: estimateData.lastSaved,
                 ownerEmail: window.firebaseUser.email || ''
@@ -5265,14 +5652,17 @@
                 division: est.division || '',
                 subDivision: est.subDivision || '',
                 items,
+                measurements: toSheetArray(est.measurements),
+                bbs: toSheetArray(est.bbs),
+                steel: toSheetArray(est.steel),
                 cloudKey: key || cloudKeyFor(est.id),
                 lastSaved: est.lastSaved || ''
             };
+            ensureSheetData();
             applyEstimateSettings(est.settings || null);
             showMainApp();
             updateEstimateDisplay();
-            renderItemsTable();
-            recalcTotals();
+            switchSheetTab('estimate');
             setCloudStatus('saved');
             showToast('Estimate loaded from cloud ☁️', 'success');
         }
@@ -5517,6 +5907,13 @@
             // Add worksheet to workbook
             XLSX.utils.book_append_sheet(workbook, worksheet, 'Detailed Estimate');
 
+            // Add derived sheets (BOQ, Abstract, Measurement, BBS, Structural Steel)
+            appendBoqSheet(workbook);
+            appendAbstractSheet(workbook);
+            appendMeasurementSheet(workbook);
+            appendBbsSheet(workbook);
+            appendSteelSheet(workbook);
+
             // Download Excel file
             const fileName = `${currentEstimate.name.replace(/[^a-zA-Z0-9]/g, '_')}_detailed_estimate.xlsx`;
             XLSX.writeFile(workbook, fileName);
@@ -5748,6 +6145,1299 @@
                 </body>
                 </html>
             `;
+        }
+
+        // ================= Sheets: Measurement, BBS, Steel, Abstract, BOQ =================
+        const DSR_CATEGORY_NAMES = {
+            '1': 'Carriage of Materials', '2': 'EARTHWORK', '3': 'MORTAR',
+            '4': 'CEMENT CONCRETE (CAST IN SITU)', '5': 'REINFORCED CEMENT CONCRETE',
+            '6': 'MASONRY WORK', '7': 'STONE WORK', '8': 'CLADDING WORK',
+            '9': 'WOOD AND P. V. C. WORK', '10': 'STEEL WORK', '11': 'FLOORING',
+            '12': 'ROOFING', '13': 'FINISHING', '14': 'REPAIRS TO BUILDING',
+            '15': 'Dismantling and Demolishing', '16': 'ROAD WORK', '17': 'SANITARY INSTALLATIONS',
+            '18': 'WATER SUPPLY', '19': 'DRAINAGE', '20': 'PILE WORK', '21': 'ALUMINIUM WORK',
+            '22': 'WATER PROOFING', '23': 'RAIN WATER HARVESTING & TUBEWELLS',
+            '24': 'CONSERVATION OF HERITAGE BUILDINGS',
+            '25': 'STRUCTURAL GLAZING ALUMMINIUM COMPOSITE PANEL',
+            '26': 'NEW TECHNOLOGIES AND MATERIALS'
+        };
+        let activeSheetTab = 'estimate';
+        let bbsSelectedItemId = '';
+        let steelSelectedItemId = '';
+
+        function newSheetId(prefix) {
+            return prefix + '_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+        }
+
+        function roundQty(n) {
+            return Math.round((Number(n) || 0) * 1000) / 1000;
+        }
+
+        function round4(n) {
+            return Math.round((Number(n) || 0) * 10000) / 10000;
+        }
+
+        function numVal(v, fallback) {
+            const n = parseFloat(v);
+            return isFinite(n) ? n : (fallback == null ? 0 : fallback);
+        }
+
+        function toSheetArray(value) {
+            if (Array.isArray(value)) return value.filter(v => v && typeof v === 'object');
+            if (value && typeof value === 'object') return Object.values(value).filter(v => v && typeof v === 'object');
+            return [];
+        }
+
+        function normUnit(unit) {
+            return String(unit || '').trim().toLowerCase().replace(/\s+/g, ' ');
+        }
+
+        function unitKind(unit) {
+            const u = normUnit(unit);
+            if (!u) return 'unknown';
+            if (u === 'kg' || u === 'quintal' || u === 'tonne' || u === 'ton') return 'mass';
+            if (u === 'sqm' || u === 'sq.m' || u === 'sq m' || u === 'sqm.') return 'area';
+            if (u === 'cum' || u === 'cu.m' || u === 'cu m' || u === 'cum.') return 'volume';
+            if (u === 'metre' || u === 'meter' || u === 'm' || u === 'rm' || u === '100 m' || u === '100 metre') return 'length';
+            if (u === 'each' || u === 'nos' || u === 'no' || u === 'no.' || u === 'pair' || u === 'set' || u === 'one set' || u === 'each set' || u === 'each job' || u === 'each cut' || u === 'joint' || u === 'per test' || u === 'per wheel' || u === '1000 nos' || u === '1000 no' || u === '1000') return 'count';
+            return 'other';
+        }
+
+        function isMassUnit(unit) {
+            return unitKind(unit) === 'mass';
+        }
+
+        function massToItemUnit(kg, unit) {
+            const u = normUnit(unit);
+            if (u === 'quintal') return kg / 100;
+            if (u === 'tonne' || u === 'ton') return kg / 1000;
+            return kg;
+        }
+
+        function ensureItemId(item) {
+            if (!item) return '';
+            if (!item.itemId) item.itemId = newSheetId('itm');
+            return item.itemId;
+        }
+
+        function ensureSheetData() {
+            if (!currentEstimate || typeof currentEstimate !== 'object') return;
+            if (!Array.isArray(currentEstimate.items)) currentEstimate.items = toSheetArray(currentEstimate.items);
+            currentEstimate.measurements = toSheetArray(currentEstimate.measurements);
+            currentEstimate.bbs = toSheetArray(currentEstimate.bbs);
+            currentEstimate.steel = toSheetArray(currentEstimate.steel);
+            currentEstimate.items.forEach(item => { if (item) ensureItemId(item); });
+            const ids = new Set(currentEstimate.items.map(it => it && it.itemId).filter(Boolean));
+            ['measurements', 'bbs', 'steel'].forEach(key => {
+                currentEstimate[key] = currentEstimate[key].filter(e => e && ids.has(e.itemId));
+                currentEstimate[key].forEach(e => { if (!e.id) e.id = newSheetId(key === 'measurements' ? 'ms' : key); });
+            });
+        }
+
+        function findSheetItem(itemId) {
+            if (!itemId) return null;
+            return currentEstimate.items.find(it => it && !it.isParent && it.itemId === itemId) || null;
+        }
+
+        function itemQtySource(item) {
+            if (!item) return 'manual';
+            const src = item.qtySource;
+            return (src === 'measurement' || src === 'bbs' || src === 'steel') ? src : 'manual';
+        }
+
+        function itemSourceLabel(item) {
+            const src = itemQtySource(item);
+            if (src === 'measurement') return 'Measurement Sheet';
+            if (src === 'bbs') return 'Steel BBS';
+            if (src === 'steel') return 'Structural Steel';
+            return 'Manual Entry';
+        }
+
+        function measurementBaseProduct(entry) {
+            const has = v => v !== '' && v != null;
+            const any = has(entry.nos) || has(entry.length) || has(entry.breadth) || has(entry.height);
+            if (!any) return 0;
+            const nos = has(entry.nos) ? numVal(entry.nos, 0) : 1;
+            const L = has(entry.length) ? numVal(entry.length, 0) : 1;
+            const B = has(entry.breadth) ? numVal(entry.breadth, 0) : 1;
+            const H = has(entry.height) ? numVal(entry.height, 0) : 1;
+            return nos * L * B * H;
+        }
+
+        function measurementEntryQty(entry, unit) {
+            const base = measurementBaseProduct(entry);
+            const u = normUnit(unit);
+            let factor = 1;
+            if (u === '100 m' || u === '100 metre') factor = 0.01;
+            else if (u === '1000 nos' || u === '1000 no' || u === '1000') factor = 0.001;
+            else if (u === 'quintal') factor = 0.01;
+            else if (u === 'tonne' || u === 'ton') factor = 0.001;
+            return { qty: base * factor, base, factor };
+        }
+
+        function syncMeasurementForItem(itemId) {
+            const item = findSheetItem(itemId);
+            if (!item) return;
+            const entries = currentEstimate.measurements.filter(e => e.itemId === itemId);
+            if (!entries.length) {
+                if (item.qtySource === 'measurement') { item.qty = 0; item.qtySource = ''; }
+                return;
+            }
+            const total = entries.reduce((sum, e) => sum + measurementEntryQty(e, item.unit).qty, 0);
+            item.qty = roundQty(total);
+            item.qtySource = 'measurement';
+        }
+
+        function syncBbsForItem(itemId) {
+            const item = findSheetItem(itemId);
+            if (!item) return;
+            const entries = currentEstimate.bbs.filter(e => e.itemId === itemId);
+            if (!entries.length) {
+                if (item.qtySource === 'bbs') { item.qty = 0; item.qtySource = ''; }
+                return;
+            }
+            if (!isMassUnit(item.unit)) {
+                if (item.qtySource === 'bbs') item.qtySource = '';
+                return;
+            }
+            const totalKg = entries.reduce((sum, e) => sum + bbsEntryWeight(e), 0);
+            item.qty = roundQty(massToItemUnit(totalKg, item.unit));
+            item.qtySource = 'bbs';
+        }
+
+        function syncSteelForItem(itemId) {
+            const item = findSheetItem(itemId);
+            if (!item) return;
+            const entries = currentEstimate.steel.filter(e => e.itemId === itemId);
+            if (!entries.length) {
+                if (item.qtySource === 'steel') { item.qty = 0; item.qtySource = ''; }
+                return;
+            }
+            if (!isMassUnit(item.unit)) {
+                if (item.qtySource === 'steel') item.qtySource = '';
+                return;
+            }
+            const totalKg = entries.reduce((sum, e) => sum + steelEntryWeight(e), 0);
+            item.qty = roundQty(massToItemUnit(totalKg, item.unit));
+            item.qtySource = 'steel';
+        }
+
+        function syncLinkedQtyForItem(item) {
+            if (!item || item.isParent) return;
+            if (item.qtySource === 'measurement') syncMeasurementForItem(item.itemId);
+            else if (item.qtySource === 'bbs') syncBbsForItem(item.itemId);
+            else if (item.qtySource === 'steel') syncSteelForItem(item.itemId);
+        }
+
+        function removeLinkedEntriesForItems(itemIds) {
+            if (!itemIds || !itemIds.length) return;
+            const set = new Set(itemIds);
+            ['measurements', 'bbs', 'steel'].forEach(key => {
+                if (Array.isArray(currentEstimate[key])) {
+                    currentEstimate[key] = currentEstimate[key].filter(e => !set.has(e.itemId));
+                }
+            });
+        }
+
+        function bbsAutoCutLength(entry) {
+            const dia = numVal(entry.dia, 0);
+            const a = numVal(entry.a, 0);
+            const b = numVal(entry.b, 0);
+            const hook = 10 * dia / 1000;
+            switch (entry.shape) {
+                case 'l': return a + b;
+                case 'u': return a + 2 * b;
+                case 'stirrup': return 2 * (a + b) + 2 * hook;
+                case 'ring': return Math.PI * a;
+                case 'cranked': return a + 2 * 0.414 * b;
+                case 'custom': return numVal(entry.cutLength, 0);
+                case 'straight':
+                default: return a;
+            }
+        }
+
+        function bbsBarWeight(entry) {
+            const dia = numVal(entry.dia, 0);
+            const cut = numVal(entry.cutLength, 0);
+            return (dia * dia / 162) * cut;
+        }
+
+        function bbsEntryWeight(entry) {
+            return bbsBarWeight(entry) * numVal(entry.nos, 0);
+        }
+
+        function steelEntryWeight(entry) {
+            return numVal(entry.nos, 0) * numVal(entry.length, 0) * numVal(entry.kgPerM, 0);
+        }
+
+        function fmtQty(n) {
+            return new Intl.NumberFormat('en-IN', { minimumFractionDigits: 0, maximumFractionDigits: 3 }).format(Number(n) || 0);
+        }
+
+        function updateSheetBadges() {
+            const set = (id, value) => { const el = document.getElementById(id); if (el) el.textContent = String(value); };
+            set('badgeMeasurement', currentEstimate && Array.isArray(currentEstimate.measurements) ? currentEstimate.measurements.length : 0);
+            set('badgeBbs', currentEstimate && Array.isArray(currentEstimate.bbs) ? currentEstimate.bbs.length : 0);
+            set('badgeSteel', currentEstimate && Array.isArray(currentEstimate.steel) ? currentEstimate.steel.length : 0);
+        }
+
+        function switchSheetTab(tab) {
+            activeSheetTab = tab;
+            document.querySelectorAll('#sheetTabs .sheet-tab').forEach(btn => btn.classList.toggle('active', btn.dataset.sheet === tab));
+            const grid = document.getElementById('workspaceGrid');
+            if (grid) grid.style.display = (tab === 'estimate') ? '' : 'none';
+            ['measurement', 'bbs', 'steel', 'abstract', 'boq'].forEach(name => {
+                const panel = document.getElementById('sheetPanel-' + name);
+                if (panel) panel.classList.toggle('show', name === tab);
+            });
+            if (tab === 'estimate') { renderItemsTable(); recalcTotals(); }
+            else if (tab === 'measurement') renderMeasurementSheet();
+            else if (tab === 'bbs') renderBbsSheet();
+            else if (tab === 'steel') renderSteelSheet();
+            else if (tab === 'abstract') renderAbstractSheet();
+            else if (tab === 'boq') renderBoqSheet();
+            updateSheetBadges();
+        }
+
+        function refreshActiveSheetView() {
+            updateSheetBadges();
+            if (activeSheetTab === 'measurement') renderMeasurementSheet();
+            else if (activeSheetTab === 'bbs') renderBbsSheet();
+            else if (activeSheetTab === 'steel') renderSteelSheet();
+            else if (activeSheetTab === 'abstract') renderAbstractSheet();
+            else if (activeSheetTab === 'boq') renderBoqSheet();
+        }
+
+        function sheetItemLabel(item) {
+            if (!item) return '';
+            const code = item.srNo ? item.srNo + ' — ' : '';
+            const desc = String(item.description || '').replace(/\s+/g, ' ').trim();
+            const short = desc.length > 70 ? desc.slice(0, 70) + '…' : desc;
+            return `${code}${short} (${item.unit || 'unit'})`;
+        }
+
+        function massItemOptions(selectedId) {
+            return currentEstimate.items
+                .filter(it => it && !it.isParent && isMassUnit(it.unit))
+                .map(it => `<option value="${escHtml(it.itemId)}"${it.itemId === selectedId ? ' selected' : ''}>${escHtml(sheetItemLabel(it))}</option>`)
+                .join('');
+        }
+
+        function bbsShapeOptions(selected) {
+            const shapes = [
+                ['straight', 'Straight'], ['l', 'L-bend'], ['u', 'U-shape'],
+                ['stirrup', 'Rect. stirrup'], ['ring', 'Circular ring'], ['cranked', 'Cranked 45°'], ['custom', 'Custom cut']
+            ];
+            return shapes.map(([v, label]) => `<option value="${v}"${v === selected ? ' selected' : ''}>${label}</option>`).join('');
+        }
+
+        function renderMeasurementSheet() {
+            const panel = document.getElementById('sheetPanel-measurement');
+            if (!panel) return;
+            ensureSheetData();
+            const items = currentEstimate.items.filter(it => it && !it.isParent);
+            const entries = currentEstimate.measurements;
+            const byItem = {};
+            entries.forEach(e => { (byItem[e.itemId] = byItem[e.itemId] || []).push(e); });
+            const warnings = [];
+            entries.forEach(e => {
+                const item = findSheetItem(e.itemId);
+                if (!item) return;
+                const hasAny = ['nos', 'length', 'breadth', 'height'].some(k => e[k] !== '' && e[k] != null);
+                if (!hasAny) warnings.push(`Item ${item.srNo || '(manual)'}: a measurement row has no dimensions yet.`);
+                ['nos', 'length', 'breadth', 'height'].forEach(k => {
+                    if (e[k] !== '' && e[k] != null && !isFinite(parseFloat(e[k]))) warnings.push(`Item ${item.srNo || '(manual)'}: "${k}" is not a number.`);
+                });
+            });
+            let html = `<div class="sheet-card">
+                <div class="sheet-head">
+                    <h3>📐 General Measurement Sheet</h3>
+                    <div class="sheet-actions">
+                        <button class="btn-sm" onclick="printMeasurementSheet()">🖨️ Print Measurement Sheet</button>
+                    </div>
+                </div>
+                <p class="sheet-note">Qty = Nos × Length × Breadth × Height (blank = 1). The measured qty is converted to the item unit: 100 m ÷ 100, 1000 nos ÷ 1000, quintal ÷ 100, tonne ÷ 1000. Items without measurement rows stay as <strong>Manual Entry</strong> and keep their saved qty.</p>`;
+            if (warnings.length) html += `<div class="sheet-validations"><strong>Check these rows:</strong><ul>${warnings.map(w => `<li>${escHtml(w)}</li>`).join('')}</ul></div>`;
+            if (!items.length) {
+                html += `<div class="sheet-empty">No estimate items yet. Add DSR items in the Estimate tab first.</div></div>`;
+                panel.innerHTML = html;
+                updateSheetBadges();
+                return;
+            }
+            items.forEach(item => {
+                const itemEntries = byItem[item.itemId] || [];
+                const index = currentEstimate.items.indexOf(item);
+                const itemNo = calculateHierarchicalNumber(index);
+                const source = itemQtySource(item);
+                const sourceBadge = source === 'manual'
+                    ? `<span class="badge badge-manual">Manual Entry</span>`
+                    : `<span class="badge badge-linked">Linked · ${escHtml(itemSourceLabel(item))}</span>`;
+                const massWarn = isMassUnit(item.unit) ? `<span class="badge badge-warn">Mass unit: use BBS / Structural Steel for kg items</span>` : '';
+                html += `<div class="sheet-group">
+                    <div class="sheet-group-title">
+                        <span>${escHtml(itemNo || '—')} · ${escHtml(item.srNo || 'Manual')}</span>
+                        <span class="sheet-group-desc">${escHtml(String(item.description || '').replace(/\s+/g, ' ').slice(0, 140))}</span>
+                        <span class="badge badge-manual">Unit: ${escHtml(item.unit || '—')}</span>
+                        ${sourceBadge}${massWarn}
+                        <span>Qty: <strong>${escHtml(fmtQty(item.qty || 0))}</strong> ${escHtml(item.unit || '')}</span>
+                        <button class="btn-sm btn-primary" onclick="addMeasurementRow('${escHtml(item.itemId)}')">+ Add Row</button>
+                    </div>`;
+                if (!itemEntries.length) {
+                    html += `<div class="sheet-note" style="margin-bottom:0;">No measurement rows. This item uses its manual quantity.</div>`;
+                } else {
+                    html += `<div class="sheet-table-wrap"><table class="sheet-table">
+                        <thead><tr>
+                            <th style="min-width:180px;">Particulars / Location</th>
+                            <th style="width:80px;">Nos.</th>
+                            <th style="width:90px;">Length (m)</th>
+                            <th style="width:90px;">Breadth (m)</th>
+                            <th style="width:90px;">Height (m)</th>
+                            <th style="width:110px;">Qty (${escHtml(item.unit || 'unit')})</th>
+                            <th style="min-width:120px;">Remark</th>
+                            <th style="width:44px;"></th>
+                        </tr></thead><tbody>`;
+                    itemEntries.forEach(e => {
+                        const q = measurementEntryQty(e, item.unit);
+                        const id = escHtml(e.id);
+                        html += `<tr>
+                            <td><input type="text" value="${escHtml(e.location || '')}" placeholder="Location / member" onchange="updateMeasurementEntry(this,'location','${id}')"></td>
+                            <td><input type="number" class="num" step="0.01" min="0" value="${escHtml(e.nos == null ? '' : e.nos)}" onchange="updateMeasurementEntry(this,'nos','${id}')"></td>
+                            <td><input type="number" class="num" step="0.001" min="0" value="${escHtml(e.length == null ? '' : e.length)}" onchange="updateMeasurementEntry(this,'length','${id}')"></td>
+                            <td><input type="number" class="num" step="0.001" min="0" value="${escHtml(e.breadth == null ? '' : e.breadth)}" onchange="updateMeasurementEntry(this,'breadth','${id}')"></td>
+                            <td><input type="number" class="num" step="0.001" min="0" value="${escHtml(e.height == null ? '' : e.height)}" onchange="updateMeasurementEntry(this,'height','${id}')"></td>
+                            <td class="calc" title="Nos × L × B × H = ${escHtml(fmtQty(q.base))}${q.factor !== 1 ? ' × ' + q.factor : ''}">${escHtml(fmtQty(q.qty))}</td>
+                            <td><input type="text" value="${escHtml(e.remark || '')}" placeholder="Remark" onchange="updateMeasurementEntry(this,'remark','${id}')"></td>
+                            <td class="ctr"><button class="btn-sm btn-danger" title="Delete row" onclick="deleteMeasurementEntry('${id}')">✕</button></td>
+                        </tr>`;
+                    });
+                    const total = itemEntries.reduce((sum, e) => sum + measurementEntryQty(e, item.unit).qty, 0);
+                    html += `<tr class="sheet-total-row"><td colspan="5">Total measured quantity</td><td class="calc">${escHtml(fmtQty(total))}</td><td colspan="2">${escHtml(item.unit || '')}</td></tr>
+                        </tbody></table></div>`;
+                }
+                html += `</div>`;
+            });
+            html += `</div>`;
+            panel.innerHTML = html;
+            updateSheetBadges();
+        }
+
+        function addMeasurementRow(itemId) {
+            ensureSheetData();
+            const item = findSheetItem(itemId);
+            if (!item) { showToast('Item not found', 'error'); return; }
+            if (item.qtySource === 'bbs' || item.qtySource === 'steel') {
+                showToast(`This item's qty is linked to ${itemSourceLabel(item)}. Remove those entries first.`, 'error');
+                return;
+            }
+            const existing = currentEstimate.measurements.filter(e => e.itemId === itemId);
+            if (!existing.length && itemQtySource(item) === 'manual' && Number(item.qty || 0) > 0) {
+                const ok = confirm(`Item ${item.srNo || '(manual)'} has a manual qty of ${item.qty}. Measurement rows will replace it with the measured qty. Continue?`);
+                if (!ok) return;
+            }
+            currentEstimate.measurements.push({ id: newSheetId('ms'), itemId, location: '', nos: '', length: '', breadth: '', height: '', remark: '' });
+            syncMeasurementForItem(itemId);
+            renderMeasurementSheet();
+            recalcTotals();
+            showToast('Measurement row added', 'success');
+        }
+
+        function updateMeasurementEntry(input, field, entryId) {
+            const entry = currentEstimate.measurements.find(e => e.id === entryId);
+            if (!entry) return;
+            entry[field] = input.value;
+            syncMeasurementForItem(entry.itemId);
+            renderMeasurementSheet();
+            recalcTotals();
+        }
+
+        function deleteMeasurementEntry(entryId) {
+            const entry = currentEstimate.measurements.find(e => e.id === entryId);
+            if (!entry) return;
+            currentEstimate.measurements = currentEstimate.measurements.filter(e => e.id !== entryId);
+            syncMeasurementForItem(entry.itemId);
+            renderMeasurementSheet();
+            recalcTotals();
+            showToast('Measurement row deleted', 'success');
+        }
+
+        function renderBbsSheet() {
+            const panel = document.getElementById('sheetPanel-bbs');
+            if (!panel) return;
+            ensureSheetData();
+            const massItems = currentEstimate.items.filter(it => it && !it.isParent && isMassUnit(it.unit));
+            const entries = currentEstimate.bbs;
+            if (bbsSelectedItemId && !massItems.some(it => it.itemId === bbsSelectedItemId)) bbsSelectedItemId = '';
+            if (!bbsSelectedItemId && massItems.length) bbsSelectedItemId = massItems[0].itemId;
+            const byItem = {};
+            entries.forEach(e => { (byItem[e.itemId] = byItem[e.itemId] || []).push(e); });
+            const warnings = [];
+            entries.forEach(e => {
+                const item = findSheetItem(e.itemId);
+                const label = (e.barMark || 'Bar') + (item && item.srNo ? ` (${item.srNo})` : '');
+                if (!(numVal(e.dia, 0) > 0)) warnings.push(`${label}: bar diameter must be more than 0 mm.`);
+                if (!(numVal(e.cutLength, 0) > 0)) warnings.push(`${label}: cut length must be more than 0 m.`);
+                if (!(numVal(e.nos, 0) > 0)) warnings.push(`${label}: number of bars must be more than 0.`);
+                if (item && !isMassUnit(item.unit)) warnings.push(`${label}: linked item unit "${item.unit || '—'}" is not kg/quintal/tonne, so weight is not applied.`);
+            });
+            let html = `<div class="sheet-card">
+                <div class="sheet-head">
+                    <h3>🔩 Steel Bar Bending Schedule (BBS)</h3>
+                    <div class="sheet-actions">
+                        <button class="btn-sm" onclick="printBbsSheet()">🖨️ Print BBS</button>
+                    </div>
+                </div>
+                <p class="sheet-note">Weight = d² ÷ 162 × cut length × nos. (d in mm, cut length in m). Cut length is auto-filled from the shape and can be edited. Total weight is linked to the kg / quintal / tonne DSR item quantity. Use DSR reinforcement items such as 5.22.1 (unit kg).</p>`;
+            if (warnings.length) html += `<div class="sheet-validations"><strong>Check these bars:</strong><ul>${warnings.map(w => `<li>${escHtml(w)}</li>`).join('')}</ul></div>`;
+            if (!massItems.length) {
+                html += `<div class="sheet-empty">No kg / quintal / tonne item in this estimate yet. Add a steel or reinforcement DSR item (for example 5.22.1, unit kg) in the Estimate tab, then come back here.</div></div>`;
+                panel.innerHTML = html;
+                updateSheetBadges();
+                return;
+            }
+            html += `<div class="sheet-toolbar">
+                <label for="bbsItemSelect" style="font-size:.82rem;font-weight:600;">Add bar to:</label>
+                <select id="bbsItemSelect" onchange="bbsSelectedItemId=this.value">${massItemOptions(bbsSelectedItemId)}</select>
+                <button class="btn-sm btn-primary" onclick="addBbsEntry()">+ Add Bar</button>
+            </div>`;
+            massItems.forEach(item => {
+                const itemEntries = byItem[item.itemId] || [];
+                const index = currentEstimate.items.indexOf(item);
+                const itemNo = calculateHierarchicalNumber(index);
+                const source = itemQtySource(item);
+                const sourceBadge = source === 'bbs'
+                    ? `<span class="badge badge-linked">Linked · Steel BBS</span>`
+                    : (source === 'manual' ? `<span class="badge badge-manual">Manual Entry</span>` : `<span class="badge badge-warn">Linked · ${escHtml(itemSourceLabel(item))}</span>`);
+                const totalKg = itemEntries.reduce((sum, e) => sum + bbsEntryWeight(e), 0);
+                html += `<div class="sheet-group">
+                    <div class="sheet-group-title">
+                        <span>${escHtml(itemNo || '—')} · ${escHtml(item.srNo || 'Manual')}</span>
+                        <span class="sheet-group-desc">${escHtml(String(item.description || '').replace(/\s+/g, ' ').slice(0, 140))}</span>
+                        <span class="badge badge-manual">Unit: ${escHtml(item.unit || '—')}</span>
+                        ${sourceBadge}
+                        <span>BBS weight: <strong>${escHtml(fmtQty(totalKg))} kg</strong> → Qty: <strong>${escHtml(fmtQty(item.qty || 0))}</strong> ${escHtml(item.unit || '')}</span>
+                        <button class="btn-sm btn-primary" onclick="addBbsEntry('${escHtml(item.itemId)}')">+ Add Bar</button>
+                    </div>`;
+                if (!itemEntries.length) {
+                    html += `<div class="sheet-note" style="margin-bottom:0;">No bars yet. Add a bar to start the BBS for this item.</div>`;
+                } else {
+                    html += `<div class="sheet-table-wrap"><table class="sheet-table" style="min-width:1180px;">
+                        <thead><tr>
+                            <th style="min-width:120px;">Member / Location</th>
+                            <th style="width:70px;">Bar Mark</th>
+                            <th style="width:70px;">Ø (mm)</th>
+                            <th style="width:120px;">Shape</th>
+                            <th style="width:76px;">A (m)</th>
+                            <th style="width:76px;">B (m)</th>
+                            <th style="width:64px;">Nos.</th>
+                            <th style="width:86px;">Cut (m)</th>
+                            <th style="width:86px;">Spacing</th>
+                            <th style="width:84px;">Grade</th>
+                            <th style="width:92px;">Weight (kg)</th>
+                            <th style="min-width:100px;">Remark</th>
+                            <th style="width:44px;"></th>
+                        </tr></thead><tbody>`;
+                    itemEntries.forEach(e => {
+                        const id = escHtml(e.id);
+                        const w = bbsEntryWeight(e);
+                        html += `<tr>
+                            <td><input type="text" value="${escHtml(e.member || '')}" placeholder="Member" onchange="updateBbsEntry(this,'member','${id}')"></td>
+                            <td><input type="text" value="${escHtml(e.barMark || '')}" placeholder="Mark" onchange="updateBbsEntry(this,'barMark','${id}')"></td>
+                            <td><input type="number" class="num" min="0" step="1" value="${escHtml(e.dia == null ? '' : e.dia)}" onchange="updateBbsEntry(this,'dia','${id}')"></td>
+                            <td><select onchange="updateBbsEntry(this,'shape','${id}')">${bbsShapeOptions(e.shape)}</select></td>
+                            <td><input type="number" class="num" min="0" step="0.001" value="${escHtml(e.a == null ? '' : e.a)}" onchange="updateBbsEntry(this,'a','${id}')"></td>
+                            <td><input type="number" class="num" min="0" step="0.001" value="${escHtml(e.b == null ? '' : e.b)}" onchange="updateBbsEntry(this,'b','${id}')"></td>
+                            <td><input type="number" class="num" min="0" step="1" value="${escHtml(e.nos == null ? '' : e.nos)}" onchange="updateBbsEntry(this,'nos','${id}')"></td>
+                            <td><input type="number" class="num" min="0" step="0.001" value="${escHtml(e.cutLength == null ? '' : e.cutLength)}" title="Auto from shape; edit to override" onchange="updateBbsEntry(this,'cutLength','${id}')"></td>
+                            <td><input type="text" value="${escHtml(e.spacing || '')}" placeholder="mm c/c" onchange="updateBbsEntry(this,'spacing','${id}')"></td>
+                            <td><input type="text" value="${escHtml(e.grade || '')}" placeholder="Fe 500" onchange="updateBbsEntry(this,'grade','${id}')"></td>
+                            <td class="calc" title="d²/162 × cut length × nos">${escHtml(fmtQty(w))}</td>
+                            <td><input type="text" value="${escHtml(e.remark || '')}" placeholder="Remark" onchange="updateBbsEntry(this,'remark','${id}')"></td>
+                            <td class="ctr"><button class="btn-sm btn-danger" title="Delete bar" onclick="deleteBbsEntry('${id}')">✕</button></td>
+                        </tr>`;
+                    });
+                    html += `<tr class="sheet-total-row"><td colspan="10">Total BBS weight</td><td class="calc">${escHtml(fmtQty(totalKg))} kg</td><td colspan="2"></td></tr>
+                        </tbody></table></div>`;
+                }
+                html += `</div>`;
+            });
+            html += `</div>`;
+            panel.innerHTML = html;
+            updateSheetBadges();
+        }
+
+        function addBbsEntry(itemId) {
+            ensureSheetData();
+            const targetId = itemId || bbsSelectedItemId || (document.getElementById('bbsItemSelect') || {}).value;
+            const item = findSheetItem(targetId);
+            if (!item) { showToast('Select a kg / quintal / tonne item first.', 'error'); return; }
+            if (!isMassUnit(item.unit)) { showToast('BBS can link only to kg, quintal or tonne items.', 'error'); return; }
+            if (item.qtySource === 'measurement' || item.qtySource === 'steel') {
+                showToast(`This item's qty is linked to ${itemSourceLabel(item)}. Remove those entries first.`, 'error');
+                return;
+            }
+            const existing = currentEstimate.bbs.filter(e => e.itemId === targetId);
+            if (!existing.length && itemQtySource(item) === 'manual' && Number(item.qty || 0) > 0) {
+                const ok = confirm(`Item ${item.srNo || '(manual)'} has a manual qty of ${item.qty}. BBS weight will replace it. Continue?`);
+                if (!ok) return;
+            }
+            const entry = { id: newSheetId('bbs'), itemId: targetId, member: '', barMark: 'B' + (existing.length + 1), dia: 12, shape: 'straight', a: '', b: '', nos: 1, cutLength: 0, spacing: '', grade: 'Fe 500', remark: '' };
+            entry.cutLength = round4(bbsAutoCutLength(entry));
+            currentEstimate.bbs.push(entry);
+            bbsSelectedItemId = targetId;
+            syncBbsForItem(targetId);
+            renderBbsSheet();
+            recalcTotals();
+            showToast('Bar added to BBS', 'success');
+        }
+
+        function updateBbsEntry(input, field, entryId) {
+            const entry = currentEstimate.bbs.find(e => e.id === entryId);
+            if (!entry) return;
+            entry[field] = input.value;
+            if (['shape', 'dia', 'a', 'b'].includes(field) && entry.shape !== 'custom') {
+                entry.cutLength = round4(bbsAutoCutLength(entry));
+            }
+            syncBbsForItem(entry.itemId);
+            renderBbsSheet();
+            recalcTotals();
+        }
+
+        function deleteBbsEntry(entryId) {
+            const entry = currentEstimate.bbs.find(e => e.id === entryId);
+            if (!entry) return;
+            currentEstimate.bbs = currentEstimate.bbs.filter(e => e.id !== entryId);
+            syncBbsForItem(entry.itemId);
+            renderBbsSheet();
+            recalcTotals();
+            showToast('Bar deleted from BBS', 'success');
+        }
+
+        function renderSteelSheet() {
+            const panel = document.getElementById('sheetPanel-steel');
+            if (!panel) return;
+            ensureSheetData();
+            const massItems = currentEstimate.items.filter(it => it && !it.isParent && isMassUnit(it.unit));
+            const entries = currentEstimate.steel;
+            if (steelSelectedItemId && !massItems.some(it => it.itemId === steelSelectedItemId)) steelSelectedItemId = '';
+            if (!steelSelectedItemId && massItems.length) steelSelectedItemId = massItems[0].itemId;
+            const byItem = {};
+            entries.forEach(e => { (byItem[e.itemId] = byItem[e.itemId] || []).push(e); });
+            const warnings = [];
+            entries.forEach(e => {
+                const item = findSheetItem(e.itemId);
+                const label = (e.member || 'Member') + (item && item.srNo ? ` (${item.srNo})` : '');
+                if (!(numVal(e.nos, 0) > 0)) warnings.push(`${label}: nos must be more than 0.`);
+                if (!(numVal(e.length, 0) > 0)) warnings.push(`${label}: length must be more than 0 m.`);
+                if (!(numVal(e.kgPerM, 0) > 0)) warnings.push(`${label}: kg/m must be more than 0.`);
+                if (item && !isMassUnit(item.unit)) warnings.push(`${label}: linked item unit "${item.unit || '—'}" is not kg/quintal/tonne, so weight is not applied.`);
+            });
+            let html = `<div class="sheet-card">
+                <div class="sheet-head">
+                    <h3>🏗️ Structural Steel Measurement</h3>
+                    <div class="sheet-actions">
+                        <button class="btn-sm" onclick="printSteelSheet()">🖨️ Print Structural Steel</button>
+                    </div>
+                </div>
+                <p class="sheet-note">Weight = Nos × Length × kg/m. Take kg/m from the steel section tables of IS 808:2021 (4th revision). Plate: kg/m = width (mm) × thickness (mm) × 7.85 ÷ 1000. Total weight is linked to the kg / quintal / tonne DSR item quantity (for example DSR 10.1 or 10.2).</p>`;
+            if (warnings.length) html += `<div class="sheet-validations"><strong>Check these members:</strong><ul>${warnings.map(w => `<li>${escHtml(w)}</li>`).join('')}</ul></div>`;
+            if (!massItems.length) {
+                html += `<div class="sheet-empty">No kg / quintal / tonne item in this estimate yet. Add a steel DSR item (for example 10.1 or 10.2, unit kg) in the Estimate tab, then come back here.</div></div>`;
+                panel.innerHTML = html;
+                updateSheetBadges();
+                return;
+            }
+            html += `<div class="sheet-toolbar">
+                <label for="steelItemSelect" style="font-size:.82rem;font-weight:600;">Add member to:</label>
+                <select id="steelItemSelect" onchange="steelSelectedItemId=this.value">${massItemOptions(steelSelectedItemId)}</select>
+                <button class="btn-sm btn-primary" onclick="addSteelEntry()">+ Add Member</button>
+            </div>`;
+            massItems.forEach(item => {
+                const itemEntries = byItem[item.itemId] || [];
+                const index = currentEstimate.items.indexOf(item);
+                const itemNo = calculateHierarchicalNumber(index);
+                const source = itemQtySource(item);
+                const sourceBadge = source === 'steel'
+                    ? `<span class="badge badge-linked">Linked · Structural Steel</span>`
+                    : (source === 'manual' ? `<span class="badge badge-manual">Manual Entry</span>` : `<span class="badge badge-warn">Linked · ${escHtml(itemSourceLabel(item))}</span>`);
+                const totalKg = itemEntries.reduce((sum, e) => sum + steelEntryWeight(e), 0);
+                html += `<div class="sheet-group">
+                    <div class="sheet-group-title">
+                        <span>${escHtml(itemNo || '—')} · ${escHtml(item.srNo || 'Manual')}</span>
+                        <span class="sheet-group-desc">${escHtml(String(item.description || '').replace(/\s+/g, ' ').slice(0, 140))}</span>
+                        <span class="badge badge-manual">Unit: ${escHtml(item.unit || '—')}</span>
+                        ${sourceBadge}
+                        <span>Steel weight: <strong>${escHtml(fmtQty(totalKg))} kg</strong> → Qty: <strong>${escHtml(fmtQty(item.qty || 0))}</strong> ${escHtml(item.unit || '')}</span>
+                        <button class="btn-sm btn-primary" onclick="addSteelEntry('${escHtml(item.itemId)}')">+ Add Member</button>
+                    </div>`;
+                if (!itemEntries.length) {
+                    html += `<div class="sheet-note" style="margin-bottom:0;">No members yet. Add a member to start the structural steel measurement.</div>`;
+                } else {
+                    html += `<div class="sheet-table-wrap"><table class="sheet-table" style="min-width:940px;">
+                        <thead><tr>
+                            <th style="min-width:130px;">Member / Location</th>
+                            <th style="min-width:130px;">Section (e.g. ISMB 200)</th>
+                            <th style="width:76px;">Grade</th>
+                            <th style="width:64px;">Nos.</th>
+                            <th style="width:90px;">Length (m)</th>
+                            <th style="width:86px;">kg/m</th>
+                            <th style="width:96px;">Weight (kg)</th>
+                            <th style="min-width:110px;">Remark</th>
+                            <th style="width:44px;"></th>
+                        </tr></thead><tbody>`;
+                    itemEntries.forEach(e => {
+                        const id = escHtml(e.id);
+                        const w = steelEntryWeight(e);
+                        html += `<tr>
+                            <td><input type="text" value="${escHtml(e.member || '')}" placeholder="Member" onchange="updateSteelEntry(this,'member','${id}')"></td>
+                            <td><input type="text" value="${escHtml(e.section || '')}" placeholder="ISMB 200" onchange="updateSteelEntry(this,'section','${id}')"></td>
+                            <td><input type="text" value="${escHtml(e.grade || '')}" placeholder="Fe 410" onchange="updateSteelEntry(this,'grade','${id}')"></td>
+                            <td><input type="number" class="num" min="0" step="1" value="${escHtml(e.nos == null ? '' : e.nos)}" onchange="updateSteelEntry(this,'nos','${id}')"></td>
+                            <td><input type="number" class="num" min="0" step="0.001" value="${escHtml(e.length == null ? '' : e.length)}" onchange="updateSteelEntry(this,'length','${id}')"></td>
+                            <td><input type="number" class="num" min="0" step="0.001" value="${escHtml(e.kgPerM == null ? '' : e.kgPerM)}" onchange="updateSteelEntry(this,'kgPerM','${id}')"></td>
+                            <td class="calc" title="Nos × Length × kg/m">${escHtml(fmtQty(w))}</td>
+                            <td><input type="text" value="${escHtml(e.remark || '')}" placeholder="Remark" onchange="updateSteelEntry(this,'remark','${id}')"></td>
+                            <td class="ctr"><button class="btn-sm btn-danger" title="Delete member" onclick="deleteSteelEntry('${id}')">✕</button></td>
+                        </tr>`;
+                    });
+                    html += `<tr class="sheet-total-row"><td colspan="6">Total steel weight</td><td class="calc">${escHtml(fmtQty(totalKg))} kg</td><td colspan="2"></td></tr>
+                        </tbody></table></div>`;
+                }
+                html += `</div>`;
+            });
+            html += `</div>`;
+            panel.innerHTML = html;
+            updateSheetBadges();
+        }
+
+        function addSteelEntry(itemId) {
+            ensureSheetData();
+            const targetId = itemId || steelSelectedItemId || (document.getElementById('steelItemSelect') || {}).value;
+            const item = findSheetItem(targetId);
+            if (!item) { showToast('Select a kg / quintal / tonne item first.', 'error'); return; }
+            if (!isMassUnit(item.unit)) { showToast('Structural steel can link only to kg, quintal or tonne items.', 'error'); return; }
+            if (item.qtySource === 'measurement' || item.qtySource === 'bbs') {
+                showToast(`This item's qty is linked to ${itemSourceLabel(item)}. Remove those entries first.`, 'error');
+                return;
+            }
+            const existing = currentEstimate.steel.filter(e => e.itemId === targetId);
+            if (!existing.length && itemQtySource(item) === 'manual' && Number(item.qty || 0) > 0) {
+                const ok = confirm(`Item ${item.srNo || '(manual)'} has a manual qty of ${item.qty}. Steel weight will replace it. Continue?`);
+                if (!ok) return;
+            }
+            currentEstimate.steel.push({ id: newSheetId('stl'), itemId: targetId, member: '', section: '', grade: 'Fe 410', nos: 1, length: '', kgPerM: '', remark: '' });
+            steelSelectedItemId = targetId;
+            syncSteelForItem(targetId);
+            renderSteelSheet();
+            recalcTotals();
+            showToast('Steel member added', 'success');
+        }
+
+        function updateSteelEntry(input, field, entryId) {
+            const entry = currentEstimate.steel.find(e => e.id === entryId);
+            if (!entry) return;
+            entry[field] = input.value;
+            syncSteelForItem(entry.itemId);
+            renderSteelSheet();
+            recalcTotals();
+        }
+
+        function deleteSteelEntry(entryId) {
+            const entry = currentEstimate.steel.find(e => e.id === entryId);
+            if (!entry) return;
+            currentEstimate.steel = currentEstimate.steel.filter(e => e.id !== entryId);
+            syncSteelForItem(entry.itemId);
+            renderSteelSheet();
+            recalcTotals();
+            showToast('Steel member deleted', 'success');
+        }
+
+        function getAbstractGroups() {
+            const groups = [];
+            const map = {};
+            currentEstimate.items.forEach((item, index) => {
+                if (!item || item.isParent) return;
+                const dsr = String(item.srNo || '').split('.')[0];
+                const key = /^\d+$/.test(dsr) ? dsr : 'manual';
+                if (!map[key]) {
+                    map[key] = {
+                        key,
+                        name: key === 'manual' ? 'Other / Manual Items' : `${key} - ${DSR_CATEGORY_NAMES[key] || ('Category ' + key)}`,
+                        items: [],
+                        amount: 0
+                    };
+                    groups.push(map[key]);
+                }
+                const amount = (Number(item.qty) || 0) * (Number(item.rate) || 0);
+                map[key].amount += amount;
+                map[key].items.push({ item, index, amount });
+            });
+            return groups;
+        }
+
+        function readSummaryTotals() {
+            const pv = id => parseFloat((((document.getElementById(id) || {}).textContent) || '').replace(/₹|₹|,/g, '')) || 0;
+            const val = id => { const e = document.getElementById(id); return e ? e.value : ''; };
+            const chk = id => { const e = document.getElementById(id); return !!(e && e.checked); };
+            return {
+                subtotal: pv('subtotal'),
+                costIndexOn: chk('costIndexEnabled'), costIndexPercent: val('costIndexPercent') || 0, costIndexAmount: pv('costIndexAmount'),
+                afterCostIndex: pv('afterCostIndex'),
+                gstOn: chk('gstFactorEnabled'), gstFactor: val('gstFactor') || 1, modifiedCost: pv('modifiedCost'),
+                afterModification: pv('afterModification'),
+                contingencyOn: chk('contingencyEnabled'), contingencyPercent: val('contingencyPercent') || 0, contingencyAmount: pv('contingencyAmount'),
+                epfEsicOn: chk('epfEsicEnabled'), epfEsicPercent: val('epfEsicPercent') || 0, epfEsicPlacement: val('epfEsicPlacement') || 'gst', epfEsicAmount: pv('epfEsicAmount'),
+                grandTotal: pv('grandTotal')
+            };
+        }
+
+        function summaryDisplayRows() {
+            const t = readSummaryTotals();
+            const rows = [];
+            rows.push({ label: 'Total:', value: t.subtotal, bold: true });
+            if (t.costIndexOn) rows.push({ label: `Cost Index on DSR item (${t.costIndexPercent}%):`, value: t.costIndexAmount });
+            rows.push({ label: 'Total:', value: t.afterCostIndex, bold: true });
+            if (t.gstOn) rows.push({ label: `Modified Estimated cost after using correction factor on DSR 2023 on account of GST @ ${t.gstFactor}:`, value: t.modifiedCost });
+            rows.push({ label: 'Total:', value: t.afterModification, bold: true });
+            if (t.epfEsicOn) rows.push({ label: `Add EPF & ESIC (${t.epfEsicPercent}%, ${factorBaseLabel(t.epfEsicPlacement)}):`, value: t.epfEsicAmount });
+            if (t.contingencyOn) rows.push({ label: `Add Contingency (${t.contingencyPercent}%):`, value: t.contingencyAmount });
+            rows.push({ label: 'Grand Total:', value: t.grandTotal, bold: true, grand: true, whole: true });
+            return rows;
+        }
+
+        function summaryTableHtml() {
+            return `<table class="sheet-summary-table"><tbody>${summaryDisplayRows().map(r => `<tr class="${r.grand ? 'grand' : (r.bold ? 'bold' : '')}"><td>${escHtml(r.label)}</td><td>${r.whole ? formatCurrencyWhole(r.value) : formatCurrency(r.value)}</td></tr>`).join('')}</tbody></table>`;
+        }
+
+        function collectValidationMessages() {
+            ensureSheetData();
+            const msgs = [];
+            currentEstimate.items.forEach((item, index) => {
+                if (!item || item.isParent) return;
+                const label = item.srNo || `Row ${index + 1}`;
+                if (!(Number(item.qty) >= 0)) msgs.push(`Item ${label}: quantity is negative or not a number.`);
+                if (!(Number(item.rate) >= 0)) msgs.push(`Item ${label}: rate is negative or not a number.`);
+                if (itemQtySource(item) === 'measurement' && !currentEstimate.measurements.some(e => e.itemId === item.itemId)) msgs.push(`Item ${label}: marked as measured but has no measurement rows.`);
+                if (itemQtySource(item) === 'bbs' && !currentEstimate.bbs.some(e => e.itemId === item.itemId)) msgs.push(`Item ${label}: marked as BBS but has no bars.`);
+                if (itemQtySource(item) === 'steel' && !currentEstimate.steel.some(e => e.itemId === item.itemId)) msgs.push(`Item ${label}: marked as steel but has no members.`);
+            });
+            currentEstimate.measurements.forEach(e => {
+                const item = findSheetItem(e.itemId);
+                const label = item && item.srNo ? item.srNo : 'Measurement';
+                const hasAny = ['nos', 'length', 'breadth', 'height'].some(k => e[k] !== '' && e[k] != null);
+                if (!hasAny) msgs.push(`Measurement ${label}: a row has no dimensions yet.`);
+            });
+            return msgs;
+        }
+
+        function renderAbstractSheet() {
+            const panel = document.getElementById('sheetPanel-abstract');
+            if (!panel) return;
+            ensureSheetData();
+            const groups = getAbstractGroups();
+            const subtotal = groups.reduce((s, g) => s + g.amount, 0);
+            const msgs = collectValidationMessages();
+            let html = `<div class="sheet-card">
+                <div class="sheet-head">
+                    <h3>📑 Abstract of Cost</h3>
+                    <div class="sheet-actions">
+                        <button class="btn-sm" onclick="printAbstract()">🖨️ Print Abstract</button>
+                    </div>
+                </div>
+                <p class="sheet-note">This abstract is derived automatically from the Estimate items and the Estimate Summary factors. Saved estimates with manual quantities load as Manual Entry and show the same amounts.</p>`;
+            if (msgs.length) {
+                html += `<div class="sheet-validations"><strong>Validation:</strong><ul>${msgs.map(m => `<li>${escHtml(m)}</li>`).join('')}</ul></div>`;
+            } else {
+                html += `<p class="sheet-note"><span class="badge badge-linked">✓ Data linked and valid</span></p>`;
+            }
+            if (!groups.length) {
+                html += `<div class="sheet-empty">No items yet. Add DSR items in the Estimate tab to build the Abstract of Cost.</div></div>`;
+                panel.innerHTML = html;
+                return;
+            }
+            html += `<div class="sheet-table-wrap"><table class="sheet-table" style="min-width:640px;">
+                <thead><tr><th style="width:56px;">Sr.</th><th>Head of Account</th><th style="width:90px;">Items</th><th style="width:150px;">Amount</th><th style="width:90px;">% of Total</th></tr></thead><tbody>`;
+            groups.forEach((g, i) => {
+                const pct = subtotal > 0 ? (g.amount / subtotal) * 100 : 0;
+                html += `<tr><td class="ctr">${i + 1}</td><td>${escHtml(g.name)}</td><td class="ctr">${g.items.length}</td><td class="calc">${formatCurrency(g.amount)}</td><td class="ctr">${pct.toFixed(2)}%</td></tr>`;
+            });
+            html += `<tr class="sheet-total-row"><td colspan="3">Total of items</td><td class="calc">${formatCurrency(subtotal)}</td><td class="ctr">100.00%</td></tr>
+                </tbody></table></div>
+                <h4 style="margin:1rem 0 .4rem;font-family:'Sora','Inter',sans-serif;font-size:.92rem;color:var(--text-primary);">Cost Summary</h4>
+                ${summaryTableHtml()}
+                </div>`;
+            panel.innerHTML = html;
+        }
+
+        function renderBoqSheet() {
+            const panel = document.getElementById('sheetPanel-boq');
+            if (!panel) return;
+            ensureSheetData();
+            const groups = getAbstractGroups();
+            let html = `<div class="sheet-card">
+                <div class="sheet-head">
+                    <h3>📋 Auto BOQ (Bill of Quantities)</h3>
+                    <div class="sheet-actions">
+                        <button class="btn-sm" onclick="printBOQ()">🖨️ Print BOQ</button>
+                    </div>
+                </div>
+                <p class="sheet-note">This BOQ updates automatically from the Estimate items. Item No. follows the same DSR hierarchy as the Estimate table and the print layout. Quantities linked to Measurement Sheet, Steel BBS or Structural Steel update here too.</p>`;
+            if (!groups.length) {
+                html += `<div class="sheet-empty">No items yet. Add DSR items in the Estimate tab to build the BOQ.</div></div>`;
+                panel.innerHTML = html;
+                return;
+            }
+            html += `<div class="sheet-table-wrap"><table class="sheet-table" style="min-width:820px;">
+                <thead><tr>
+                    <th style="width:70px;">Item No.</th>
+                    <th style="width:96px;">DSR No.</th>
+                    <th>Description</th>
+                    <th style="width:90px;">Qty</th>
+                    <th style="width:70px;">Unit</th>
+                    <th style="width:110px;">Rate</th>
+                    <th style="width:130px;">Amount</th>
+                </tr></thead><tbody>`;
+            groups.forEach((g, gi) => {
+                html += `<tr class="sheet-total-row"><td colspan="7">Head ${gi + 1}: ${escHtml(g.name)}</td></tr>`;
+                g.items.forEach(({ item, index, amount }) => {
+                    const itemNo = calculateHierarchicalNumber(index);
+                    const src = itemQtySource(item);
+                    const srcTag = src === 'manual' ? '' : ` <span class="badge badge-linked">${escHtml(itemSourceLabel(item))}</span>`;
+                    html += `<tr>
+                        <td class="ctr">${escHtml(itemNo || '—')}</td>
+                        <td class="ctr">${escHtml(displaySrNo(item) || '—')}</td>
+                        <td>${escHtml(item.description || '')}${srcTag}</td>
+                        <td class="num">${escHtml(fmtQty(item.qty || 0))}</td>
+                        <td class="ctr">${escHtml(item.unit || '')}</td>
+                        <td class="num">${formatCurrency(item.rate || 0)}</td>
+                        <td class="calc">${formatCurrency(amount)}</td>
+                    </tr>`;
+                });
+                html += `<tr class="sheet-total-row"><td colspan="6" style="text-align:right;">Subtotal — ${escHtml(g.name)}</td><td class="calc">${formatCurrency(g.amount)}</td></tr>`;
+            });
+            html += `</tbody></table></div>
+                <h4 style="margin:1rem 0 .4rem;font-family:'Sora','Inter',sans-serif;font-size:.92rem;color:var(--text-primary);">Cost Summary</h4>
+                ${summaryTableHtml()}
+                </div>`;
+            panel.innerHTML = html;
+        }
+
+        function printHeaderHtml(title) {
+            return `<div class="pr-header">
+                <h1>${escHtml(title)}</h1>
+                <div class="pr-info"><span><strong>Estimate ID:</strong> ${escHtml(currentEstimate.id || '—')}</span><span><strong>Date:</strong> ${escHtml(new Date().toLocaleDateString('en-IN'))}</span></div>
+                <div class="pr-info"><span><strong>Division:</strong> ${escHtml(currentEstimate.division || '')}</span><span><strong>Sub-Division:</strong> ${escHtml(currentEstimate.subDivision || '')}</span></div>
+                <div class="pr-work"><strong>Name of Work:</strong> ${escHtml(currentEstimate.name || '')}</div>
+            </div>`;
+        }
+
+        function openPrintDoc(title, bodyHtml) {
+            const w = window.open('', '_blank');
+            if (!w) { showToast('Popup blocked. Allow popups for this site to print.', 'error'); return; }
+            w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${escHtml(title)}</title>
+            <style>
+                @page { size: A4; margin: 8mm 10mm 12mm 10mm; }
+                body { font-family: Arial, sans-serif; font-size: 9pt; margin: 0; line-height: 1.25; color: #000; }
+                .pr-header { margin-bottom: 12px; }
+                .pr-header h1 { font-size: 14pt; text-align: center; margin: 0 0 8px; }
+                .pr-info { display: flex; justify-content: space-between; font-size: 9.5pt; margin: 3px 0; gap: 12px; }
+                .pr-work { font-size: 10.5pt; font-weight: bold; margin: 6px 0; text-align: justify; }
+                table { width: 100%; border-collapse: collapse; margin-bottom: 12px; font-size: 8.5pt; }
+                th, td { border: 1px solid #000; padding: 3px 4px; vertical-align: top; }
+                th { background: #f0f0f0; font-weight: bold; text-align: center; }
+                .num { text-align: right; white-space: nowrap; }
+                .amount { text-align: right; white-space: nowrap; }
+                .center, .ctr { text-align: center; }
+                .group-row td { background: #f0f8ff !important; font-weight: bold; }
+                .subtotal-row td { font-weight: bold; background: #f8f9fa !important; }
+                .grand-row td { font-weight: bold; background: #f8f9fa !important; }
+                .summary-label { text-align: right; font-weight: bold; }
+                @media print {
+                    body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+                    thead { display: table-header-group; }
+                    tr { page-break-inside: avoid; break-inside: avoid; }
+                    tr.split, tr.split td { page-break-inside: auto; break-inside: auto; }
+                }
+            </style></head><body>${printHeaderHtml(title)}${bodyHtml}</body></html>`);
+            w.document.close();
+            w.focus();
+            w.print();
+        }
+
+        function printBOQ() {
+            ensureSheetData();
+            const groups = getAbstractGroups();
+            if (!groups.length) { showToast('No items to print in BOQ.', 'error'); return; }
+            let body = `<table><thead><tr>
+                <th style="width:8%;">Item No.</th><th style="width:11%;">DSR No.</th><th>Description</th>
+                <th style="width:9%;">Qty</th><th style="width:7%;">Unit</th><th style="width:11%;">Rate</th><th style="width:15%;">Amount</th>
+            </tr></thead><tbody>`;
+            groups.forEach((g, gi) => {
+                body += `<tr class="group-row"><td colspan="7">Head ${gi + 1}: ${escHtml(g.name)}</td></tr>`;
+                g.items.forEach(({ item, index, amount }) => {
+                    const itemNo = calculateHierarchicalNumber(index);
+                    const src = itemQtySource(item);
+                    const srcTag = src === 'manual' ? '' : ` (${escHtml(itemSourceLabel(item))})`;
+                    const desc = String(item.description || '');
+                    body += `<tr class="${desc.length > 160 ? 'split' : ''}"><td class="center">${escHtml(itemNo || '—')}</td><td class="center">${escHtml(displaySrNo(item) || '—')}</td><td>${escHtml(desc)}${srcTag}</td><td class="num">${escHtml(fmtQty(item.qty || 0))}</td><td class="center">${escHtml(item.unit || '')}</td><td class="amount">${formatCurrency(item.rate || 0)}</td><td class="amount">${formatCurrency(amount)}</td></tr>`;
+                });
+                body += `<tr class="subtotal-row"><td colspan="6" class="summary-label">Subtotal — ${escHtml(g.name)}</td><td class="amount">${formatCurrency(g.amount)}</td></tr>`;
+            });
+            summaryDisplayRows().forEach(r => {
+                body += `<tr class="${r.bold ? (r.grand ? 'grand-row' : 'subtotal-row') : ''}"><td colspan="6" class="summary-label">${escHtml(r.label)}</td><td class="amount">${r.whole ? formatCurrencyWhole(r.value) : formatCurrency(r.value)}</td></tr>`;
+            });
+            body += `</tbody></table>`;
+            openPrintDoc('BILL OF QUANTITIES', body);
+            showToast('Opening BOQ for printing', 'info');
+        }
+
+        function printAbstract() {
+            ensureSheetData();
+            const groups = getAbstractGroups();
+            if (!groups.length) { showToast('No items to print in the Abstract.', 'error'); return; }
+            const subtotal = groups.reduce((s, g) => s + g.amount, 0);
+            let body = `<table><thead><tr><th style="width:8%;">Sr.</th><th>Head of Account</th><th style="width:10%;">Items</th><th style="width:18%;">Amount</th><th style="width:12%;">% of Total</th></tr></thead><tbody>`;
+            groups.forEach((g, i) => {
+                const pct = subtotal > 0 ? (g.amount / subtotal) * 100 : 0;
+                body += `<tr><td class="center">${i + 1}</td><td>${escHtml(g.name)}</td><td class="center">${g.items.length}</td><td class="amount">${formatCurrency(g.amount)}</td><td class="center">${pct.toFixed(2)}%</td></tr>`;
+            });
+            body += `<tr class="subtotal-row"><td colspan="3" class="summary-label">Total of items</td><td class="amount">${formatCurrency(subtotal)}</td><td class="center">100.00%</td></tr></tbody></table>`;
+            body += `<table><tbody>`;
+            summaryDisplayRows().forEach(r => {
+                body += `<tr class="${r.bold ? (r.grand ? 'grand-row' : 'subtotal-row') : ''}"><td class="summary-label">${escHtml(r.label)}</td><td class="amount" style="width:22%;">${r.whole ? formatCurrencyWhole(r.value) : formatCurrency(r.value)}</td></tr>`;
+            });
+            body += `</tbody></table>`;
+            openPrintDoc('ABSTRACT OF COST', body);
+            showToast('Opening Abstract for printing', 'info');
+        }
+
+        function printMeasurementSheet() {
+            ensureSheetData();
+            const entries = currentEstimate.measurements;
+            if (!entries.length) { showToast('No measurement entries to print.', 'error'); return; }
+            let body = '';
+            currentEstimate.items.forEach((item, index) => {
+                if (!item || item.isParent) return;
+                const itemEntries = entries.filter(e => e.itemId === item.itemId);
+                if (!itemEntries.length) return;
+                const itemNo = calculateHierarchicalNumber(index);
+                body += `<table><thead><tr class="group-row"><td colspan="7">${escHtml(itemNo || '—')} · ${escHtml(displaySrNo(item) || 'Manual')} — ${escHtml(String(item.description || '').replace(/\s+/g, ' '))} (${escHtml(item.unit || '')})</td></tr>
+                    <tr><th style="min-width:22%;">Particulars / Location</th><th style="width:8%;">Nos.</th><th style="width:10%;">Length (m)</th><th style="width:10%;">Breadth (m)</th><th style="width:10%;">Height (m)</th><th style="width:12%;">Qty (${escHtml(item.unit || 'unit')})</th><th>Remark</th></tr></thead><tbody>`;
+                let total = 0;
+                itemEntries.forEach(e => {
+                    const q = measurementEntryQty(e, item.unit);
+                    total += q.qty;
+                    body += `<tr><td>${escHtml(e.location || '')}</td><td class="num">${escHtml(e.nos == null ? '' : e.nos)}</td><td class="num">${escHtml(e.length == null ? '' : e.length)}</td><td class="num">${escHtml(e.breadth == null ? '' : e.breadth)}</td><td class="num">${escHtml(e.height == null ? '' : e.height)}</td><td class="num">${escHtml(fmtQty(q.qty))}</td><td>${escHtml(e.remark || '')}</td></tr>`;
+                });
+                body += `<tr class="subtotal-row"><td colspan="5" class="summary-label">Total measured quantity</td><td class="num">${escHtml(fmtQty(total))}</td><td>${escHtml(item.unit || '')}</td></tr></tbody></table>`;
+            });
+            openPrintDoc('MEASUREMENT SHEET', body);
+            showToast('Opening Measurement Sheet for printing', 'info');
+        }
+
+        function printBbsSheet() {
+            ensureSheetData();
+            const entries = currentEstimate.bbs;
+            if (!entries.length) { showToast('No BBS entries to print.', 'error'); return; }
+            let body = '';
+            currentEstimate.items.forEach((item, index) => {
+                if (!item || item.isParent) return;
+                const itemEntries = entries.filter(e => e.itemId === item.itemId);
+                if (!itemEntries.length) return;
+                const itemNo = calculateHierarchicalNumber(index);
+                body += `<table><thead><tr class="group-row"><td colspan="11">${escHtml(itemNo || '—')} · ${escHtml(displaySrNo(item) || 'Manual')} — ${escHtml(String(item.description || '').replace(/\s+/g, ' '))} (${escHtml(item.unit || '')})</td></tr>
+                    <tr><th>Member</th><th>Bar Mark</th><th>Dia (mm)</th><th>Shape</th><th>A (m)</th><th>B (m)</th><th>Nos.</th><th>Cut Length (m)</th><th>Spacing</th><th>Grade</th><th>Weight (kg)</th></tr></thead><tbody>`;
+                let totalKg = 0;
+                itemEntries.forEach(e => {
+                    const w = bbsEntryWeight(e);
+                    totalKg += w;
+                    const shapeLabel = ({ straight: 'Straight', l: 'L-bend', u: 'U-shape', stirrup: 'Stirrup', ring: 'Ring', cranked: 'Cranked 45°', custom: 'Custom' })[e.shape] || e.shape || '';
+                    body += `<tr><td>${escHtml(e.member || '')}</td><td class="center">${escHtml(e.barMark || '')}</td><td class="num">${escHtml(e.dia == null ? '' : e.dia)}</td><td class="center">${escHtml(shapeLabel)}</td><td class="num">${escHtml(e.a == null ? '' : e.a)}</td><td class="num">${escHtml(e.b == null ? '' : e.b)}</td><td class="num">${escHtml(e.nos == null ? '' : e.nos)}</td><td class="num">${escHtml(e.cutLength == null ? '' : e.cutLength)}</td><td class="center">${escHtml(e.spacing || '')}</td><td class="center">${escHtml(e.grade || '')}</td><td class="num">${escHtml(fmtQty(w))}</td></tr>`;
+                });
+                body += `<tr class="subtotal-row"><td colspan="10" class="summary-label">Total steel weight — ${escHtml(massToItemUnit(totalKg, item.unit).toFixed(3))} ${escHtml(item.unit || 'kg')} (${escHtml(fmtQty(totalKg))} kg)</td><td class="num">${escHtml(fmtQty(totalKg))}</td></tr></tbody></table>`;
+            });
+            openPrintDoc('STEEL BAR BENDING SCHEDULE (BBS)', body);
+            showToast('Opening BBS for printing', 'info');
+        }
+
+        function printSteelSheet() {
+            ensureSheetData();
+            const entries = currentEstimate.steel;
+            if (!entries.length) { showToast('No structural steel entries to print.', 'error'); return; }
+            let body = '';
+            currentEstimate.items.forEach((item, index) => {
+                if (!item || item.isParent) return;
+                const itemEntries = entries.filter(e => e.itemId === item.itemId);
+                if (!itemEntries.length) return;
+                const itemNo = calculateHierarchicalNumber(index);
+                body += `<table><thead><tr class="group-row"><td colspan="7">${escHtml(itemNo || '—')} · ${escHtml(displaySrNo(item) || 'Manual')} — ${escHtml(String(item.description || '').replace(/\s+/g, ' '))} (${escHtml(item.unit || '')})</td></tr>
+                    <tr><th>Member</th><th>Section</th><th>Grade</th><th>Nos.</th><th>Length (m)</th><th>kg/m</th><th>Weight (kg)</th></tr></thead><tbody>`;
+                let totalKg = 0;
+                itemEntries.forEach(e => {
+                    const w = steelEntryWeight(e);
+                    totalKg += w;
+                    body += `<tr><td>${escHtml(e.member || '')}</td><td>${escHtml(e.section || '')}</td><td class="center">${escHtml(e.grade || '')}</td><td class="num">${escHtml(e.nos == null ? '' : e.nos)}</td><td class="num">${escHtml(e.length == null ? '' : e.length)}</td><td class="num">${escHtml(e.kgPerM == null ? '' : e.kgPerM)}</td><td class="num">${escHtml(fmtQty(w))}</td></tr>`;
+                });
+                body += `<tr class="subtotal-row"><td colspan="6" class="summary-label">Total steel weight — ${escHtml(massToItemUnit(totalKg, item.unit).toFixed(3))} ${escHtml(item.unit || 'kg')} (${escHtml(fmtQty(totalKg))} kg)</td><td class="num">${escHtml(fmtQty(totalKg))}</td></tr></tbody></table>`;
+            });
+            openPrintDoc('STRUCTURAL STEEL MEASUREMENT', body);
+            showToast('Opening Structural Steel for printing', 'info');
+        }
+
+        function xlAddSimpleSheet(workbook, name, rows, cols, merges, rowHeights) {
+            const ws = XLSX.utils.aoa_to_sheet(rows);
+            ws['!cols'] = cols.map(w => ({ wch: w }));
+            if (merges && merges.length) ws['!merges'] = merges;
+            if (rowHeights && rowHeights.length) ws['!rows'] = rowHeights.map(h => ({ hpt: h }));
+            XLSX.utils.book_append_sheet(workbook, ws, name);
+            return ws;
+        }
+
+        function xlStyleSimpleRow(ws, r, count, opts) {
+            opts = opts || {};
+            for (let c = 0; c < count; c++) {
+                const cell = xlEnsureCell(ws, r, c);
+                const isMoney = opts.money && opts.money.includes(c) && typeof cell.v === 'number';
+                if (isMoney) cell.z = '\u20B9#,##0.00';
+                cell.s = {
+                    font: { name: 'Arial', sz: opts.title ? 14 : (opts.bold ? 10 : 9), bold: !!(opts.title || opts.bold), color: { rgb: '000000' } },
+                    fill: opts.fill ? { fgColor: { rgb: opts.fill } } : undefined,
+                    border: opts.noBorder ? undefined : xlBorder('thin'),
+                    alignment: { horizontal: opts.title ? 'center' : (opts.align || 'left'), vertical: opts.title ? 'center' : 'top', wrapText: !!opts.wrap },
+                    numFmt: isMoney ? '\u20B9#,##0.00' : undefined
+                };
+            }
+        }
+
+        function appendBoqSheet(workbook) {
+            ensureSheetData();
+            const groups = getAbstractGroups();
+            if (!groups.length) return;
+            const rows = [], merges = [], heights = [];
+            const pushRow = (cells, h) => { rows.push(cells); heights.push(h || 20); return rows.length - 1; };
+            let r = pushRow(['BILL OF QUANTITIES', '', '', '', '', '', ''], 26);
+            merges.push({ s: { r, c: 0 }, e: { r, c: 6 } });
+            pushRow(['', '', '', '', '', '', ''], 8);
+            r = pushRow([`Division: ${currentEstimate.division || ''}`, '', '', `Sub-Division: ${currentEstimate.subDivision || ''}`, '', '', ''], 20);
+            merges.push({ s: { r, c: 0 }, e: { r, c: 2 } });
+            merges.push({ s: { r, c: 3 }, e: { r, c: 6 } });
+            pushRow(['', '', '', '', '', '', ''], 8);
+            r = pushRow([`Name of Work: ${currentEstimate.name || ''}`, '', '', '', '', '', ''], 22);
+            merges.push({ s: { r, c: 0 }, e: { r, c: 6 } });
+            const headerRow = pushRow(['Item No.', 'DSR No.', 'Description', 'Qty', 'Unit', 'Rate', 'Amount'], 24);
+            const groupRows = [], itemRows = [], subtotalRows = [], summaryRows = [];
+            groups.forEach((g, gi) => {
+                const gr = pushRow([`Head ${gi + 1}: ${g.name}`, '', '', '', '', '', ''], 22);
+                merges.push({ s: { r: gr, c: 0 }, e: { r: gr, c: 6 } });
+                groupRows.push(gr);
+                g.items.forEach(({ item, index, amount }) => {
+                    const desc = String(item.description || '');
+                    const descLines = Math.max(1, desc.split('\n').reduce((n, part) => n + Math.max(1, Math.ceil(part.length / 56)), 0));
+                    const ir = pushRow([calculateHierarchicalNumber(index), displaySrNo(item), desc, Number(item.qty) || 0, item.unit || '', Number(item.rate) || 0, amount], Math.max(22, descLines * 14 + 8));
+                    itemRows.push(ir);
+                });
+                const sr = pushRow([`Subtotal — ${g.name}`, '', '', '', '', '', g.amount], 22);
+                merges.push({ s: { r: sr, c: 0 }, e: { r: sr, c: 5 } });
+                subtotalRows.push(sr);
+            });
+            summaryDisplayRows().forEach(row => {
+                const sr = pushRow([row.label, '', '', '', '', '', row.value], 22);
+                merges.push({ s: { r: sr, c: 0 }, e: { r: sr, c: 5 } });
+                summaryRows.push({ r: sr, opts: { bold: true, fill: 'F8F9FA', whole: !!row.whole } });
+            });
+            const ws = xlAddSimpleSheet(workbook, 'BOQ', rows, [10, 14, 58, 11, 9, 15, 18], merges, heights);
+            xlStyleSimpleRow(ws, 0, 7, { title: true });
+            xlStyleSimpleRow(ws, 2, 7, { bold: true });
+            xlStyleSimpleRow(ws, 4, 7, { bold: true, wrap: true });
+            xlStyleHeaderRow(ws, headerRow);
+            groupRows.forEach(gr => xlStyleSimpleRow(ws, gr, 7, { bold: true, fill: 'F0F8FF' }));
+            itemRows.forEach(ir => xlStyleItemRow(ws, ir, false));
+            subtotalRows.forEach(sr => xlStyleSummaryRow(ws, sr, rows[sr][6], { bold: true, fill: 'F8F9FA' }));
+            summaryRows.forEach(({ r, opts }) => xlStyleSummaryRow(ws, r, rows[r][6], opts));
+        }
+
+        function appendAbstractSheet(workbook) {
+            ensureSheetData();
+            const groups = getAbstractGroups();
+            if (!groups.length) return;
+            const subtotal = groups.reduce((s, g) => s + g.amount, 0);
+            const rows = [], merges = [], heights = [];
+            const pushRow = (cells, h) => { rows.push(cells); heights.push(h || 20); return rows.length - 1; };
+            let r = pushRow(['ABSTRACT OF COST', '', '', '', ''], 26);
+            merges.push({ s: { r, c: 0 }, e: { r, c: 4 } });
+            pushRow(['', '', '', '', ''], 8);
+            r = pushRow([`Division: ${currentEstimate.division || ''}`, '', `Sub-Division: ${currentEstimate.subDivision || ''}`, '', ''], 20);
+            merges.push({ s: { r, c: 0 }, e: { r, c: 1 } });
+            merges.push({ s: { r, c: 2 }, e: { r, c: 4 } });
+            pushRow(['', '', '', '', ''], 8);
+            r = pushRow([`Name of Work: ${currentEstimate.name || ''}`, '', '', '', ''], 22);
+            merges.push({ s: { r, c: 0 }, e: { r, c: 4 } });
+            const headerRow = pushRow(['Sr.', 'Head of Account', 'Items', 'Amount', '% of Total'], 24);
+            const dataRows = [], summaryRows = [];
+            groups.forEach((g, i) => {
+                const pct = subtotal > 0 ? (g.amount / subtotal) * 100 : 0;
+                dataRows.push(pushRow([i + 1, g.name, g.items.length, g.amount, pct.toFixed(2) + '%'], 20));
+            });
+            let totalRow = pushRow(['Total of items', '', '', subtotal, '100.00%'], 22);
+            merges.push({ s: { r: totalRow, c: 0 }, e: { r: totalRow, c: 2 } });
+            pushRow(['', '', '', '', ''], 8);
+            summaryDisplayRows().forEach(row => {
+                const sr = pushRow([row.label, '', '', row.value, ''], 22);
+                merges.push({ s: { r: sr, c: 0 }, e: { r: sr, c: 2 } });
+                summaryRows.push({ r: sr, opts: { bold: true, fill: 'F8F9FA', whole: !!row.whole } });
+            });
+            const ws = xlAddSimpleSheet(workbook, 'Abstract of Cost', rows, [10, 52, 9, 18, 12], merges, heights);
+            xlStyleSimpleRow(ws, 0, 5, { title: true });
+            xlStyleSimpleRow(ws, 2, 5, { bold: true });
+            xlStyleSimpleRow(ws, 4, 5, { bold: true, wrap: true });
+            xlStyleSimpleRow(ws, headerRow, 5, { bold: true, fill: 'F0F0F0', align: 'center', wrap: true });
+            dataRows.forEach(dr => {
+                xlStyleSimpleRow(ws, dr, 5, { money: [3], wrap: true });
+                const amt = xlEnsureCell(ws, dr, 3);
+                if (typeof amt.v === 'number') amt.z = '\u20B9#,##0.00';
+            });
+            xlStyleSimpleRow(ws, totalRow, 5, { bold: true, fill: 'F8F9FA', money: [3] });
+            summaryRows.forEach(({ r, opts }) => xlStyleSimpleRow(ws, r, 5, { bold: true, fill: opts.fill, money: [3] }));
+        }
+
+        function appendMeasurementSheet(workbook) {
+            ensureSheetData();
+            const entries = currentEstimate.measurements;
+            if (!entries.length) return;
+            const rows = [], merges = [], heights = [];
+            const pushRow = (cells, h) => { rows.push(cells); heights.push(h || 20); return rows.length - 1; };
+            let r = pushRow(['MEASUREMENT SHEET', '', '', '', '', '', '', '', '', '', ''], 26);
+            merges.push({ s: { r, c: 0 }, e: { r, c: 10 } });
+            pushRow(['', '', '', '', '', '', '', '', '', '', ''], 8);
+            r = pushRow([`Division: ${currentEstimate.division || ''}`, '', '', `Sub-Division: ${currentEstimate.subDivision || ''}`, '', '', '', '', '', '', ''], 20);
+            merges.push({ s: { r, c: 0 }, e: { r, c: 2 } });
+            merges.push({ s: { r, c: 3 }, e: { r, c: 10 } });
+            pushRow(['', '', '', '', '', '', '', '', '', '', ''], 8);
+            r = pushRow([`Name of Work: ${currentEstimate.name || ''}`, '', '', '', '', '', '', '', '', '', ''], 22);
+            merges.push({ s: { r, c: 0 }, e: { r, c: 10 } });
+            const headerRow = pushRow(['Item No.', 'DSR No.', 'Description', 'Unit', 'Particulars / Location', 'Nos.', 'Length (m)', 'Breadth (m)', 'Height (m)', 'Qty', 'Remark'], 24);
+            const groupRows = [], entryRows = [], totalRows = [];
+            currentEstimate.items.forEach((item, index) => {
+                if (!item || item.isParent) return;
+                const itemEntries = entries.filter(e => e.itemId === item.itemId);
+                if (!itemEntries.length) return;
+                const itemNo = calculateHierarchicalNumber(index);
+                const gr = pushRow([`${itemNo || ''} · ${displaySrNo(item) || 'Manual'} — ${String(item.description || '').replace(/\s+/g, ' ')} (${item.unit || ''})`, '', '', '', '', '', '', '', '', '', ''], 22);
+                merges.push({ s: { r: gr, c: 0 }, e: { r: gr, c: 10 } });
+                groupRows.push(gr);
+                let total = 0;
+                itemEntries.forEach(e => {
+                    const q = measurementEntryQty(e, item.unit);
+                    total += q.qty;
+                    const num = v => (v === '' || v == null) ? '' : Number(v);
+                    entryRows.push(pushRow([itemNo, displaySrNo(item), item.description || '', item.unit || '', e.location || '', num(e.nos), num(e.length), num(e.breadth), num(e.height), q.qty, e.remark || ''], 20));
+                });
+                const tr = pushRow(['Total measured quantity', '', '', '', '', '', '', '', '', total, item.unit || ''], 20);
+                merges.push({ s: { r: tr, c: 0 }, e: { r: tr, c: 8 } });
+                totalRows.push(tr);
+            });
+            const ws = xlAddSimpleSheet(workbook, 'Measurement Sheet', rows, [10, 12, 44, 9, 26, 8, 10, 10, 10, 10, 20], merges, heights);
+            xlStyleSimpleRow(ws, 0, 11, { title: true });
+            xlStyleSimpleRow(ws, 2, 11, { bold: true });
+            xlStyleSimpleRow(ws, 4, 11, { bold: true, wrap: true });
+            xlStyleSimpleRow(ws, headerRow, 11, { bold: true, fill: 'F0F0F0', align: 'center', wrap: true });
+            groupRows.forEach(gr => xlStyleSimpleRow(ws, gr, 11, { bold: true, fill: 'F0F8FF' }));
+            entryRows.forEach(er => xlStyleSimpleRow(ws, er, 11, { wrap: true }));
+            totalRows.forEach(tr => xlStyleSimpleRow(ws, tr, 11, { bold: true, fill: 'F8F9FA' }));
+        }
+
+        function appendBbsSheet(workbook) {
+            ensureSheetData();
+            const entries = currentEstimate.bbs;
+            if (!entries.length) return;
+            const rows = [], merges = [], heights = [];
+            const pushRow = (cells, h) => { rows.push(cells); heights.push(h || 20); return rows.length - 1; };
+            const blank = () => ['', '', '', '', '', '', '', '', '', '', '', '', '', '', ''];
+            let r = pushRow(['STEEL BAR BENDING SCHEDULE (BBS)', ...blank().slice(1)], 26);
+            merges.push({ s: { r, c: 0 }, e: { r, c: 14 } });
+            pushRow(blank(), 8);
+            r = pushRow([`Division: ${currentEstimate.division || ''}`, '', '', `Sub-Division: ${currentEstimate.subDivision || ''}`, ...blank().slice(4)], 20);
+            merges.push({ s: { r, c: 0 }, e: { r, c: 2 } });
+            merges.push({ s: { r, c: 3 }, e: { r, c: 14 } });
+            pushRow(blank(), 8);
+            r = pushRow([`Name of Work: ${currentEstimate.name || ''}`, ...blank().slice(1)], 22);
+            merges.push({ s: { r, c: 0 }, e: { r, c: 14 } });
+            const headerRow = pushRow(['Item No.', 'DSR No.', 'Description', 'Member', 'Bar Mark', 'Dia (mm)', 'Shape', 'A (m)', 'B (m)', 'Nos.', 'Cut Length (m)', 'Spacing', 'Grade', 'Weight (kg)', 'Remark'], 24);
+            const groupRows = [], entryRows = [], totalRows = [];
+            const shapeLabel = s => ({ straight: 'Straight', l: 'L-bend', u: 'U-shape', stirrup: 'Stirrup', ring: 'Ring', cranked: 'Cranked 45°', custom: 'Custom' })[s] || s || '';
+            currentEstimate.items.forEach((item, index) => {
+                if (!item || item.isParent) return;
+                const itemEntries = entries.filter(e => e.itemId === item.itemId);
+                if (!itemEntries.length) return;
+                const itemNo = calculateHierarchicalNumber(index);
+                const gr = pushRow([`${itemNo || ''} · ${displaySrNo(item) || 'Manual'} — ${String(item.description || '').replace(/\s+/g, ' ')} (${item.unit || ''})`, ...blank().slice(1)], 22);
+                merges.push({ s: { r: gr, c: 0 }, e: { r: gr, c: 14 } });
+                groupRows.push(gr);
+                let totalKg = 0;
+                itemEntries.forEach(e => {
+                    const w = bbsEntryWeight(e);
+                    totalKg += w;
+                    const num = v => (v === '' || v == null) ? '' : Number(v);
+                    entryRows.push(pushRow([itemNo, displaySrNo(item), item.description || '', e.member || '', e.barMark || '', num(e.dia), shapeLabel(e.shape), num(e.a), num(e.b), num(e.nos), num(e.cutLength), e.spacing || '', e.grade || '', w, e.remark || ''], 20));
+                });
+                const tr = pushRow([`Total steel weight — ${massToItemUnit(totalKg, item.unit).toFixed(3)} ${item.unit || 'kg'} (${fmtQty(totalKg)} kg)`, ...blank().slice(1, 13), totalKg, ''], 20);
+                merges.push({ s: { r: tr, c: 0 }, e: { r: tr, c: 12 } });
+                totalRows.push(tr);
+            });
+            const ws = xlAddSimpleSheet(workbook, 'Steel BBS', rows, [10, 11, 38, 14, 10, 8, 11, 8, 8, 8, 11, 10, 9, 12, 18], merges, heights);
+            xlStyleSimpleRow(ws, 0, 15, { title: true });
+            xlStyleSimpleRow(ws, 2, 15, { bold: true });
+            xlStyleSimpleRow(ws, 4, 15, { bold: true, wrap: true });
+            xlStyleSimpleRow(ws, headerRow, 15, { bold: true, fill: 'F0F0F0', align: 'center', wrap: true });
+            groupRows.forEach(gr => xlStyleSimpleRow(ws, gr, 15, { bold: true, fill: 'F0F8FF' }));
+            entryRows.forEach(er => xlStyleSimpleRow(ws, er, 15, { wrap: true }));
+            totalRows.forEach(tr => xlStyleSimpleRow(ws, tr, 15, { bold: true, fill: 'F8F9FA' }));
+        }
+
+        function appendSteelSheet(workbook) {
+            ensureSheetData();
+            const entries = currentEstimate.steel;
+            if (!entries.length) return;
+            const rows = [], merges = [], heights = [];
+            const pushRow = (cells, h) => { rows.push(cells); heights.push(h || 20); return rows.length - 1; };
+            const blank = () => ['', '', '', '', '', '', '', '', '', '', ''];
+            let r = pushRow(['STRUCTURAL STEEL MEASUREMENT', ...blank().slice(1)], 26);
+            merges.push({ s: { r, c: 0 }, e: { r, c: 10 } });
+            pushRow(blank(), 8);
+            r = pushRow([`Division: ${currentEstimate.division || ''}`, '', '', `Sub-Division: ${currentEstimate.subDivision || ''}`, ...blank().slice(4)], 20);
+            merges.push({ s: { r, c: 0 }, e: { r, c: 2 } });
+            merges.push({ s: { r, c: 3 }, e: { r, c: 10 } });
+            pushRow(blank(), 8);
+            r = pushRow([`Name of Work: ${currentEstimate.name || ''}`, ...blank().slice(1)], 22);
+            merges.push({ s: { r, c: 0 }, e: { r, c: 10 } });
+            const headerRow = pushRow(['Item No.', 'DSR No.', 'Description', 'Member', 'Section', 'Grade', 'Nos.', 'Length (m)', 'kg/m', 'Weight (kg)', 'Remark'], 24);
+            const groupRows = [], entryRows = [], totalRows = [];
+            currentEstimate.items.forEach((item, index) => {
+                if (!item || item.isParent) return;
+                const itemEntries = entries.filter(e => e.itemId === item.itemId);
+                if (!itemEntries.length) return;
+                const itemNo = calculateHierarchicalNumber(index);
+                const gr = pushRow([`${itemNo || ''} · ${displaySrNo(item) || 'Manual'} — ${String(item.description || '').replace(/\s+/g, ' ')} (${item.unit || ''})`, ...blank().slice(1)], 22);
+                merges.push({ s: { r: gr, c: 0 }, e: { r: gr, c: 10 } });
+                groupRows.push(gr);
+                let totalKg = 0;
+                itemEntries.forEach(e => {
+                    const w = steelEntryWeight(e);
+                    totalKg += w;
+                    const num = v => (v === '' || v == null) ? '' : Number(v);
+                    entryRows.push(pushRow([itemNo, displaySrNo(item), item.description || '', e.member || '', e.section || '', e.grade || '', num(e.nos), num(e.length), num(e.kgPerM), w, e.remark || ''], 20));
+                });
+                const tr = pushRow([`Total steel weight — ${massToItemUnit(totalKg, item.unit).toFixed(3)} ${item.unit || 'kg'} (${fmtQty(totalKg)} kg)`, ...blank().slice(1, 9), totalKg, ''], 20);
+                merges.push({ s: { r: tr, c: 0 }, e: { r: tr, c: 8 } });
+                totalRows.push(tr);
+            });
+            const ws = xlAddSimpleSheet(workbook, 'Structural Steel', rows, [10, 11, 38, 16, 16, 10, 8, 10, 10, 12, 18], merges, heights);
+            xlStyleSimpleRow(ws, 0, 11, { title: true });
+            xlStyleSimpleRow(ws, 2, 11, { bold: true });
+            xlStyleSimpleRow(ws, 4, 11, { bold: true, wrap: true });
+            xlStyleSimpleRow(ws, headerRow, 11, { bold: true, fill: 'F0F0F0', align: 'center', wrap: true });
+            groupRows.forEach(gr => xlStyleSimpleRow(ws, gr, 11, { bold: true, fill: 'F0F8FF' }));
+            entryRows.forEach(er => xlStyleSimpleRow(ws, er, 11, { wrap: true }));
+            totalRows.forEach(tr => xlStyleSimpleRow(ws, tr, 11, { bold: true, fill: 'F8F9FA' }));
         }
 
         function startAutoSave() {
