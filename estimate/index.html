@@ -2773,18 +2773,6 @@
 
     <!-- Main Application -->
     <div class="main-app" id="mainApp">
-        <!-- Controls Bar -->
-        <div class="controls-bar">
-            <div class="search-box">
-                <input type="text" id="searchInput" placeholder="Search items by DSR No. or description...">
-                <span class="search-icon">🔍</span>
-            </div>
-            <button class="btn-sm" onclick="newEstimate()" title="Create New Estimate">📋 New Estimate</button>
-            <button class="btn-sm btn-primary" onclick="openDSRModal()" title="Browse DSR Items">📊 DSR Items</button>
-            <button class="btn-sm" onclick="window.reloadFirebaseData()" title="Reload Firebase Data">🔄 Reload Data</button>
-            <button class="btn-sm" onclick="toggleTheme()" title="Toggle Dark/Light Mode">🌙 Theme</button>
-        </div>
-
         <!-- Estimate Info -->
         <div class="estimate-info">
             <div class="info-grid">
@@ -2805,6 +2793,18 @@
                     <span class="info-value" id="displaySubDivision">-</span>
                 </div>
             </div>
+        </div>
+
+        <!-- Controls Bar -->
+        <div class="controls-bar">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Search items by DSR No. or description...">
+                <span class="search-icon">🔍</span>
+            </div>
+            <button class="btn-sm" onclick="newEstimate()" title="Create New Estimate">📋 New Estimate</button>
+            <button class="btn-sm btn-primary" onclick="openDSRModal()" title="Browse DSR Items">📊 DSR Items</button>
+            <button class="btn-sm" onclick="window.reloadFirebaseData()" title="Reload Firebase Data">🔄 Reload Data</button>
+            <button class="btn-sm" onclick="toggleTheme()" title="Toggle Dark/Light Mode">🌙 Theme</button>
         </div>
 
         <!-- Sheet tabs: Estimate stays the default view -->
