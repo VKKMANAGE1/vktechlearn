@@ -7570,17 +7570,18 @@
                     itemEntries.forEach(e => {
                         const q = measurementEntryQty(e, item.unit);
                         const id = escHtml(e.id);
+                        const msItemAttr = escHtml(item.itemId);
                         const qtyText = (e.deduct ? '−' : '') + fmtQty(q.qty);
                         const qtyTitle = `${e.deduct ? 'Deduct: ' : ''}Nos × L × B × H = ${fmtQty(q.base)}${q.factor !== 1 ? ' × ' + q.factor : ''}`;
                         html += `<tr data-ms-row="${id}"${e.deduct ? ' class="ms-deduct-row"' : ''}>
-                            <td><input type="text" value="${escHtml(e.location || '')}" placeholder="Location / member" oninput="updateMeasurementEntry(this,'location','${id}')"></td>
-                            <td><input type="number" class="num" step="0.01" min="0" value="${escHtml(e.nos == null ? '' : e.nos)}" oninput="updateMeasurementEntry(this,'nos','${id}')"></td>
-                            <td><input type="number" class="num" step="0.001" min="0" value="${escHtml(e.length == null ? '' : e.length)}" oninput="updateMeasurementEntry(this,'length','${id}')"></td>
-                            <td><input type="number" class="num" step="0.001" min="0" value="${escHtml(e.breadth == null ? '' : e.breadth)}" oninput="updateMeasurementEntry(this,'breadth','${id}')"></td>
-                            <td><input type="number" class="num" step="0.001" min="0" value="${escHtml(e.height == null ? '' : e.height)}" oninput="updateMeasurementEntry(this,'height','${id}')"></td>
+                            <td><input type="text" value="${escHtml(e.location || '')}" placeholder="Location / member" oninput="updateMeasurementEntry(this,'location','${id}')" onkeydown="handleMeasurementKeydown(event,'${msItemAttr}')"></td>
+                            <td><input type="number" class="num" step="0.01" min="0" value="${escHtml(e.nos == null ? '' : e.nos)}" oninput="updateMeasurementEntry(this,'nos','${id}')" onkeydown="handleMeasurementKeydown(event,'${msItemAttr}')"></td>
+                            <td><input type="number" class="num" step="0.001" min="0" value="${escHtml(e.length == null ? '' : e.length)}" oninput="updateMeasurementEntry(this,'length','${id}')" onkeydown="handleMeasurementKeydown(event,'${msItemAttr}')"></td>
+                            <td><input type="number" class="num" step="0.001" min="0" value="${escHtml(e.breadth == null ? '' : e.breadth)}" oninput="updateMeasurementEntry(this,'breadth','${id}')" onkeydown="handleMeasurementKeydown(event,'${msItemAttr}')"></td>
+                            <td><input type="number" class="num" step="0.001" min="0" value="${escHtml(e.height == null ? '' : e.height)}" oninput="updateMeasurementEntry(this,'height','${id}')" onkeydown="handleMeasurementKeydown(event,'${msItemAttr}')"></td>
                             <td class="ctr"><input type="checkbox" class="ms-deduct-box"${e.deduct ? ' checked' : ''} title="Tick to deduct this row (opening / deduction)" onchange="toggleMeasurementDeduct(this,'${id}')"></td>
                             <td class="calc" data-ms-qty="${id}" title="${escHtml(qtyTitle)}">${escHtml(qtyText)}</td>
-                            <td><input type="text" value="${escHtml(e.remark || '')}" placeholder="Remark" oninput="updateMeasurementEntry(this,'remark','${id}')"></td>
+                            <td><input type="text" value="${escHtml(e.remark || '')}" placeholder="Remark" oninput="updateMeasurementEntry(this,'remark','${id}')" onkeydown="handleMeasurementKeydown(event,'${msItemAttr}')"></td>
                             <td class="ctr"><button class="btn-sm" tabindex="-1" title="Duplicate row" onclick="duplicateMeasurementEntry('${id}')">⧉</button><button class="btn-sm btn-danger" tabindex="-1" title="Delete row" onclick="deleteMeasurementEntry('${id}')">✕</button></td>
                         </tr>`;
                     });
@@ -7595,7 +7596,14 @@
             updateSheetBadges();
         }
 
-        function addMeasurementRow(itemId) {
+        // Pressing Enter in a measurement box adds a new row for the same item.
+        function handleMeasurementKeydown(event, itemId) {
+            if (event.key !== 'Enter' || event.shiftKey || event.ctrlKey || event.altKey || event.metaKey) return;
+            event.preventDefault();
+            addMeasurementRow(itemId, true);
+        }
+
+        function addMeasurementRow(itemId, silent) {
             ensureSheetData();
             const item = findSheetItem(itemId);
             if (!item) { showToast('Item not found', 'error'); return; }
@@ -7622,7 +7630,7 @@
                     if (firstInput.scrollIntoView) firstInput.scrollIntoView({ block: 'nearest' });
                 }
             }
-            showToast('Measurement row added', 'success');
+            if (!silent) showToast('Measurement row added', 'success');
         }
 
         function refreshMeasurementView(itemId) {
