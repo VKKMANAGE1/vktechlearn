@@ -3077,6 +3077,83 @@
             }
         }
 
+        /* ================= Centered header + line-art background ================= */
+        .header {
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+            padding: 1.05rem clamp(0.9rem, 2vw, 1.75rem) 1.4rem;
+            background-color: #0d1f31;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(135deg, #0d1f31 0%, #163a5c 50%, #0f2a44 100%);
+            background-size: 26px 26px, 26px 26px, 100% 100%;
+        }
+
+        .header-art {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .header-inner {
+            position: relative;
+            z-index: 1;
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .header-left {
+            flex: none;
+            text-align: center;
+            max-width: 720px;
+            padding: 0 0.5rem;
+        }
+
+        .header h1 {
+            margin-bottom: 0.35rem;
+        }
+
+        /* All buttons on the right side */
+        .header .account-bar {
+            position: absolute;
+            top: 0.1rem;
+            right: 0;
+            margin: 0;
+            justify-content: flex-end;
+            z-index: 2;
+            max-width: 50%;
+        }
+
+        .header .disclaimer-container {
+            margin: 0.55rem auto 0;
+            width: min(560px, 100%);
+            max-width: 100%;
+            text-align: left;
+        }
+
+        .header .disclaimer-text {
+            text-align: justify;
+        }
+
+        @media (max-width: 1150px) {
+            .header .account-bar {
+                position: static;
+                max-width: 100%;
+                justify-content: center;
+                margin-bottom: 0.55rem;
+                order: -1;
+            }
+        }
+
     </style>
 </head>
 <body>
@@ -3097,7 +3174,63 @@
 
     <!-- Header -->
     <header class="header" id="mainHeader">
+        <!-- Line-art background: measuring tape + rebar -->
+        <svg class="header-art" viewBox="0 0 1200 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+            <defs>
+                <pattern id="hdrTapeTicks" width="30" height="18" patternUnits="userSpaceOnUse">
+                    <path d="M1 0v9M6 0v6M16 0v6M26 0v6" stroke="rgba(251,191,36,0.5)" stroke-width="1.4" fill="none"/>
+                </pattern>
+                <pattern id="hdrRibs" width="14" height="11" patternUnits="userSpaceOnUse">
+                    <path d="M0 0l9 11" stroke="rgba(226,232,240,0.32)" stroke-width="1.6" fill="none"/>
+                </pattern>
+            </defs>
+
+            <!-- Measuring tape strip with ticks and rolls -->
+            <rect x="0" y="178" width="1200" height="22" fill="rgba(251,191,36,0.07)"/>
+            <rect x="0" y="178" width="1200" height="22" fill="url(#hdrTapeTicks)"/>
+            <line x1="0" y1="178" x2="1200" y2="178" stroke="rgba(251,191,36,0.55)" stroke-width="1.5"/>
+            <line x1="0" y1="199" x2="1200" y2="199" stroke="rgba(251,191,36,0.32)" stroke-width="1"/>
+            <g fill="none" stroke="rgba(251,191,36,0.6)" stroke-width="1.8">
+                <circle cx="42" cy="158" r="24"/>
+                <circle cx="42" cy="158" r="15"/>
+                <circle cx="42" cy="158" r="6"/>
+                <path d="M66 178h20"/>
+                <circle cx="1158" cy="158" r="24"/>
+                <circle cx="1158" cy="158" r="15"/>
+                <circle cx="1158" cy="158" r="6"/>
+                <path d="M1114 178h20"/>
+            </g>
+
+            <!-- Rebar bundle left -->
+            <g transform="rotate(-16 200 70)">
+                <rect x="60" y="40" width="280" height="11" fill="rgba(255,255,255,0.04)" stroke="rgba(226,232,240,0.32)" stroke-width="1.5"/>
+                <rect x="62" y="42" width="276" height="7" fill="url(#hdrRibs)"/>
+                <rect x="100" y="64" width="280" height="11" fill="rgba(255,255,255,0.04)" stroke="rgba(226,232,240,0.28)" stroke-width="1.5"/>
+                <rect x="102" y="66" width="276" height="7" fill="url(#hdrRibs)"/>
+                <rect x="60" y="88" width="250" height="11" fill="rgba(255,255,255,0.04)" stroke="rgba(226,232,240,0.24)" stroke-width="1.5"/>
+                <rect x="62" y="90" width="246" height="7" fill="url(#hdrRibs)"/>
+            </g>
+
+            <!-- Rebar bundle right -->
+            <g transform="rotate(15 1000 76)">
+                <rect x="860" y="48" width="260" height="11" fill="rgba(255,255,255,0.04)" stroke="rgba(226,232,240,0.32)" stroke-width="1.5"/>
+                <rect x="862" y="50" width="256" height="7" fill="url(#hdrRibs)"/>
+                <rect x="900" y="72" width="260" height="11" fill="rgba(255,255,255,0.04)" stroke="rgba(226,232,240,0.28)" stroke-width="1.5"/>
+                <rect x="902" y="74" width="256" height="7" fill="url(#hdrRibs)"/>
+                <rect x="860" y="96" width="230" height="11" fill="rgba(255,255,255,0.04)" stroke="rgba(226,232,240,0.24)" stroke-width="1.5"/>
+                <rect x="862" y="98" width="226" height="7" fill="url(#hdrRibs)"/>
+            </g>
+        </svg>
+
         <div class="header-inner">
+            <!-- Account buttons (right side) -->
+            <div class="account-bar" id="accountBar">
+                <span class="account-email" id="accountEmail"></span>
+                <span class="cloud-status" id="cloudStatus"></span>
+                <button class="btn-sm account-btn account-btn-cloud" onclick="openMyEstimates()" title="Open saved cloud estimates">☁️ My Estimates</button>
+                <button class="btn-sm account-btn account-btn-logout" onclick="logout()" title="Logout">↪ Logout</button>
+            </div>
+
             <div class="header-left">
                 <h1>CPWD ESTIMATION TOOL</h1>
                 <p class="dsr-note">DSR 23 Based • Civil Only • Electrical Coming Soon</p>
@@ -3105,23 +3238,13 @@
                 <p class="tagline">"Building Tomorrow's Infrastructure with Precision & Excellence"</p>
             </div>
 
-            <div class="header-right">
-                <!-- Account bar -->
-                <div class="account-bar" id="accountBar">
-                    <span class="account-email" id="accountEmail"></span>
-                    <span class="cloud-status" id="cloudStatus"></span>
-                    <button class="btn-sm account-btn account-btn-cloud" onclick="openMyEstimates()" title="Open saved cloud estimates">☁️ My Estimates</button>
-                    <button class="btn-sm account-btn account-btn-logout" onclick="logout()" title="Logout">↪ Logout</button>
-                </div>
-
-                <!-- Disclaimer (collapsible) -->
-                <details class="disclaimer-container">
-                    <summary>ℹ️ Disclaimer</summary>
-                    <p class="disclaimer-text">
-                        This tool is independently developed and is not affiliated with CPWD or any private company. It uses publicly available CPWD schedule of rates and formats for estimation purposes only. If you face any issues with this tool, please send feedback to <a href="mailto:vkkmanage@gmail.com">vkkmanage@gmail.com</a> or visit our official website <a href="https://vktechlearn.online/" target="_blank"><strong>VK Tech Learn</strong></a> to share your opinion or contact us.
-                    </p>
-                </details>
-            </div>
+            <!-- Disclaimer (collapsible) -->
+            <details class="disclaimer-container">
+                <summary>ℹ️ Disclaimer</summary>
+                <p class="disclaimer-text">
+                    This tool is independently developed and is not affiliated with CPWD or any private company. It uses publicly available CPWD schedule of rates and formats for estimation purposes only. If you face any issues with this tool, please send feedback to <a href="mailto:vkkmanage@gmail.com">vkkmanage@gmail.com</a> or visit our official website <a href="https://vktechlearn.online/" target="_blank"><strong>VK Tech Learn</strong></a> to share your opinion or contact us.
+                </p>
+            </details>
         </div>
     </header>
 
