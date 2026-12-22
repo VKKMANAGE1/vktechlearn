@@ -3154,6 +3154,160 @@
             }
         }
 
+        /* ================= Profile avatar + modal ================= */
+        .profile-avatar-btn {
+            width: 38px;
+            height: 38px;
+            flex: 0 0 38px;
+            padding: 0;
+            border-radius: 50%;
+            border: 2px solid rgba(251, 191, 36, 0.7);
+            background: linear-gradient(135deg, #1e3a5f, #0f2a44);
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.85rem;
+            line-height: 1;
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+        }
+        .profile-avatar-btn:hover {
+            transform: translateY(-2px) scale(1.04);
+            box-shadow: 0 6px 16px rgba(251, 191, 36, 0.35);
+        }
+        .profile-avatar-btn img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .profile-modal {
+            max-width: 560px;
+        }
+        .profile-top {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 0.4rem;
+        }
+        .profile-photo {
+            width: 86px;
+            height: 86px;
+            flex: 0 0 86px;
+            border-radius: 50%;
+            border: 3px solid var(--accent);
+            background: var(--bg-tertiary);
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 700;
+            overflow: hidden;
+        }
+        .profile-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .profile-photo-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+            align-items: flex-start;
+        }
+        .profile-section-title {
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: var(--text-secondary);
+            margin: 1rem 0 0.55rem;
+        }
+        .profile-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.7rem;
+        }
+        .profile-field {
+            display: flex;
+            flex-direction: column;
+        }
+        .profile-field.profile-full {
+            grid-column: 1 / -1;
+        }
+        .profile-field label {
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            margin-bottom: 0.28rem;
+        }
+        .profile-field input {
+            width: 100%;
+            padding: 0.62rem 0.8rem;
+            border: 1.5px solid var(--border-color);
+            border-radius: 10px;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.9rem;
+        }
+        .profile-field input:focus {
+            outline: none;
+            border-color: var(--accent-strong);
+            box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18);
+        }
+        .profile-field input:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+        .profile-btn-row {
+            margin-top: 0.8rem;
+            display: flex;
+            justify-content: flex-end;
+        }
+        .profile-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1.1rem;
+            padding-top: 0.9rem;
+            border-top: 1px solid var(--border-color);
+        }
+        .profile-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.48rem 0.85rem;
+            border-radius: 999px;
+            border: 1.5px solid var(--border-color);
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: border-color 0.18s ease, transform 0.18s ease, color 0.18s ease;
+        }
+        .profile-link:hover {
+            border-color: var(--accent-strong);
+            color: var(--accent-strong);
+            transform: translateY(-1px);
+            text-decoration: none;
+        }
+        @media (max-width: 520px) {
+            .profile-grid {
+                grid-template-columns: 1fr;
+            }
+            .profile-top {
+                flex-wrap: wrap;
+            }
+        }
+
     </style>
 </head>
 <body>
@@ -3225,6 +3379,7 @@
         <div class="header-inner">
             <!-- Account buttons (right side) -->
             <div class="account-bar" id="accountBar">
+                <button type="button" class="profile-avatar-btn" id="profileAvatarBtn" onclick="openProfileModal()" title="Edit profile"><img id="profileAvatarImg" alt="Profile photo" style="display:none;"><span id="profileAvatarInitial">👤</span></button>
                 <span class="account-email" id="accountEmail"></span>
                 <span class="cloud-status" id="cloudStatus"></span>
                 <button class="btn-sm account-btn account-btn-cloud" onclick="openMyEstimates()" title="Open saved cloud estimates">☁️ My Estimates</button>
@@ -3749,6 +3904,73 @@
         </div>
     </div>
 
+    <!-- Profile Modal -->
+    <div class="modal" id="profileModal">
+        <div class="modal-content profile-modal">
+            <div class="modal-header">
+                <h3 class="modal-title">👤 My Profile</h3>
+                <button class="close-btn" onclick="closeProfileModal()" title="Close">&times;</button>
+            </div>
+
+            <div class="profile-top">
+                <div class="profile-photo" id="profilePhotoPreview">👤</div>
+                <div class="profile-photo-actions">
+                    <input type="file" id="profilePhotoInput" accept="image/*" style="display: none;" onchange="handleProfilePhotoChange(event)">
+                    <button type="button" class="btn-sm btn-primary" onclick="document.getElementById('profilePhotoInput').click()">📷 Change Photo</button>
+                    <button type="button" class="btn-sm" id="removePhotoBtn" onclick="removeProfilePhoto()">Remove photo</button>
+                </div>
+            </div>
+
+            <div class="profile-section-title">Profile details</div>
+            <div class="profile-grid">
+                <div class="profile-field">
+                    <label for="profileName">Name</label>
+                    <input type="text" id="profileName" placeholder="Your name">
+                </div>
+                <div class="profile-field">
+                    <label for="profileEmail">Email</label>
+                    <input type="email" id="profileEmail" disabled>
+                </div>
+                <div class="profile-field">
+                    <label for="profileDivision">Division</label>
+                    <input type="text" id="profileDivision" placeholder="e.g. Construction Division">
+                </div>
+                <div class="profile-field">
+                    <label for="profileSubDivision">Sub-Division</label>
+                    <input type="text" id="profileSubDivision" placeholder="e.g. Sub-Division I">
+                </div>
+            </div>
+            <div class="profile-btn-row">
+                <button type="button" class="btn-sm btn-primary" id="saveProfileBtn" onclick="saveUserProfile()">💾 Save Profile</button>
+            </div>
+
+            <div class="profile-section-title">Change password</div>
+            <div class="profile-grid">
+                <div class="profile-field profile-full">
+                    <label for="profileCurrentPassword">Current password</label>
+                    <input type="password" id="profileCurrentPassword" autocomplete="current-password" placeholder="Current password">
+                </div>
+                <div class="profile-field">
+                    <label for="profileNewPassword">New password</label>
+                    <input type="password" id="profileNewPassword" autocomplete="new-password" placeholder="At least 6 characters">
+                </div>
+                <div class="profile-field">
+                    <label for="profileConfirmPassword">Confirm new password</label>
+                    <input type="password" id="profileConfirmPassword" autocomplete="new-password" placeholder="Type new password again">
+                </div>
+            </div>
+            <div class="profile-btn-row">
+                <button type="button" class="btn-sm" id="changePasswordBtn" onclick="changeProfilePassword()">🔒 Update Password</button>
+            </div>
+
+            <div class="profile-links">
+                <a class="profile-link" href="https://vktechlearn.online/" target="_blank" rel="noopener">🌐 vktechlearn.online</a>
+                <a class="profile-link" href="../about.html" target="_blank" rel="noopener">ℹ️ About</a>
+                <a class="profile-link" href="../contact.html" target="_blank" rel="noopener">❓ Help &amp; Contact</a>
+            </div>
+        </div>
+    </div>
+
     <!-- Toast Container -->
     <div class="toast-container" id="toastContainer"></div>
 
@@ -3787,7 +4009,7 @@
         // Import Firebase SDK - using working version 10.12.2
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
         import { getDatabase, ref, onValue, get, set, remove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-        import { getAuth, onAuthStateChanged, setPersistence, browserLocalPersistence, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+        import { getAuth, onAuthStateChanged, setPersistence, browserLocalPersistence, signOut, updatePassword, reauthenticateWithCredential, EmailAuthProvider } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 
         // Firebase config - your exact configuration
@@ -3879,6 +4101,23 @@
             await remove(ref(db, `users/${user.uid}/trash`));
         };
         window.firebaseSignOut = () => signOut(auth);
+
+        // ---- User profile (users/<uid>/profile) ----
+        window.cloudGetProfile = async () => {
+            const user = requireUser();
+            const snap = await get(ref(db, `users/${user.uid}/profile`));
+            return snap.exists() ? (snap.val() || {}) : {};
+        };
+        window.cloudSaveProfile = async (data) => {
+            const user = requireUser();
+            await set(ref(db, `users/${user.uid}/profile`), data);
+        };
+        window.firebaseChangePassword = async (currentPassword, newPassword) => {
+            const user = requireUser();
+            const cred = EmailAuthProvider.credential(user.email, currentPassword);
+            await reauthenticateWithCredential(user, cred);
+            await updatePassword(user, newPassword);
+        };
 
         // Global variables for Firebase data
         window.firebaseData = [];
@@ -4334,7 +4573,221 @@
                 console.error('Initial render error:', err);
             }
             showMainApp();
+            // Load saved profile (name, division, photo) after login.
+            if (typeof loadUserProfile === 'function') loadUserProfile();
         }
+
+        // ---- User profile ----
+        let userProfile = { name: '', division: '', subDivision: '', photo: '' };
+
+        function avatarInitials(name, email) {
+            const src = (name || email || '').trim();
+            if (!src) return '👤';
+            const parts = src.split(/[\s._@-]+/).filter(Boolean);
+            if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+            return src.slice(0, 2).toUpperCase();
+        }
+
+        function renderProfileAvatar() {
+            const email = (window.firebaseUser && window.firebaseUser.email) || '';
+            const initial = avatarInitials(userProfile.name, email);
+            const avImg = document.getElementById('profileAvatarImg');
+            const avText = document.getElementById('profileAvatarInitial');
+            if (avImg && avText) {
+                if (userProfile.photo) {
+                    avImg.src = userProfile.photo;
+                    avImg.style.display = 'block';
+                    avText.style.display = 'none';
+                } else {
+                    avImg.removeAttribute('src');
+                    avImg.style.display = 'none';
+                    avText.style.display = 'inline';
+                    avText.textContent = initial;
+                }
+            }
+            const preview = document.getElementById('profilePhotoPreview');
+            if (preview) {
+                if (userProfile.photo) {
+                    preview.innerHTML = '<img alt="Profile photo">';
+                    preview.querySelector('img').src = userProfile.photo;
+                } else {
+                    preview.textContent = initial;
+                }
+            }
+            const removeBtn = document.getElementById('removePhotoBtn');
+            if (removeBtn) removeBtn.style.display = userProfile.photo ? '' : 'none';
+        }
+
+        function applyProfileDefaultsToCreateForm() {
+            const divEl = document.getElementById('newDivision');
+            const subEl = document.getElementById('newSubDivision');
+            if (divEl && !divEl.value.trim() && userProfile.division) divEl.value = userProfile.division;
+            if (subEl && !subEl.value.trim() && userProfile.subDivision) subEl.value = userProfile.subDivision;
+            if (typeof validateCreateForm === 'function') validateCreateForm();
+        }
+
+        async function loadUserProfile() {
+            try {
+                if (typeof window.cloudGetProfile === 'function') {
+                    const p = await window.cloudGetProfile();
+                    userProfile = {
+                        name: (p && p.name) || '',
+                        division: (p && p.division) || '',
+                        subDivision: (p && p.subDivision) || '',
+                        photo: (p && p.photo) || ''
+                    };
+                }
+            } catch (err) {
+                console.error('Load profile error:', err);
+            }
+            renderProfileAvatar();
+            applyProfileDefaultsToCreateForm();
+        }
+
+        function openProfileModal() {
+            const modal = document.getElementById('profileModal');
+            if (!modal) return;
+            const email = (window.firebaseUser && window.firebaseUser.email) || '';
+            const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ''; };
+            setVal('profileName', userProfile.name);
+            setVal('profileEmail', email);
+            setVal('profileDivision', userProfile.division);
+            setVal('profileSubDivision', userProfile.subDivision);
+            setVal('profileCurrentPassword', '');
+            setVal('profileNewPassword', '');
+            setVal('profileConfirmPassword', '');
+            renderProfileAvatar();
+            modal.classList.add('show');
+        }
+
+        function closeProfileModal() {
+            const modal = document.getElementById('profileModal');
+            if (modal) modal.classList.remove('show');
+        }
+
+        // Resize and compress the uploaded photo to a small square JPEG data URL.
+        function resizeProfilePhoto(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onerror = () => reject(new Error('Could not read the image.'));
+                reader.onload = () => {
+                    const img = new Image();
+                    img.onerror = () => reject(new Error('Invalid image file.'));
+                    img.onload = () => {
+                        const size = 192;
+                        const canvas = document.createElement('canvas');
+                        canvas.width = size;
+                        canvas.height = size;
+                        const ctx = canvas.getContext('2d');
+                        const side = Math.min(img.width, img.height);
+                        const sx = (img.width - side) / 2;
+                        const sy = (img.height - side) / 2;
+                        ctx.drawImage(img, sx, sy, side, side, 0, 0, size, size);
+                        resolve(canvas.toDataURL('image/jpeg', 0.82));
+                    };
+                    img.src = reader.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function saveProfileToCloud(showMessage) {
+            try {
+                if (typeof window.cloudSaveProfile === 'function') {
+                    await window.cloudSaveProfile({
+                        name: userProfile.name,
+                        division: userProfile.division,
+                        subDivision: userProfile.subDivision,
+                        photo: userProfile.photo,
+                        updatedAt: new Date().toISOString()
+                    });
+                }
+                if (showMessage) showToast('Profile saved ✅', 'success');
+            } catch (err) {
+                console.error('Save profile error:', err);
+                showToast('Could not save profile. Please try again.', 'error');
+            }
+        }
+
+        async function handleProfilePhotoChange(event) {
+            const file = event.target.files && event.target.files[0];
+            event.target.value = '';
+            if (!file) return;
+            if (!/^image\//.test(file.type)) {
+                showToast('Please choose an image file.', 'error');
+                return;
+            }
+            try {
+                userProfile.photo = await resizeProfilePhoto(file);
+                renderProfileAvatar();
+                await saveProfileToCloud(false);
+                showToast('Profile photo updated ✅', 'success');
+            } catch (err) {
+                console.error('Photo error:', err);
+                showToast(err.message || 'Could not update photo.', 'error');
+            }
+        }
+
+        async function removeProfilePhoto() {
+            userProfile.photo = '';
+            renderProfileAvatar();
+            await saveProfileToCloud(false);
+            showToast('Profile photo removed.', 'info');
+        }
+
+        async function saveUserProfile() {
+            const name = (document.getElementById('profileName').value || '').trim();
+            const division = (document.getElementById('profileDivision').value || '').trim();
+            const subDivision = (document.getElementById('profileSubDivision').value || '').trim();
+            userProfile.name = name;
+            userProfile.division = division;
+            userProfile.subDivision = subDivision;
+            const btn = document.getElementById('saveProfileBtn');
+            if (btn) btn.disabled = true;
+            renderProfileAvatar();
+            applyProfileDefaultsToCreateForm();
+            await saveProfileToCloud(true);
+            if (btn) btn.disabled = false;
+        }
+
+        function profilePasswordError(err) {
+            const code = (err && err.code) || '';
+            if (code === 'auth/wrong-password' || code === 'auth/invalid-credential') return 'Current password is wrong.';
+            if (code === 'auth/weak-password') return 'New password is too weak. Use at least 6 characters.';
+            if (code === 'auth/too-many-requests') return 'Too many attempts. Please wait a few minutes.';
+            if (code === 'auth/network-request-failed') return 'Internet connection problem. Try again.';
+            return 'Could not change password. Please try again.';
+        }
+
+        async function changeProfilePassword() {
+            const current = document.getElementById('profileCurrentPassword').value;
+            const next = document.getElementById('profileNewPassword').value;
+            const confirm = document.getElementById('profileConfirmPassword').value;
+            if (!current) { showToast('Please enter your current password.', 'error'); return; }
+            if (!next || next.length < 6) { showToast('New password must be at least 6 characters.', 'error'); return; }
+            if (next !== confirm) { showToast('New passwords do not match.', 'error'); return; }
+            const btn = document.getElementById('changePasswordBtn');
+            if (btn) btn.disabled = true;
+            try {
+                if (typeof window.firebaseChangePassword !== 'function') throw new Error('not-ready');
+                await window.firebaseChangePassword(current, next);
+                document.getElementById('profileCurrentPassword').value = '';
+                document.getElementById('profileNewPassword').value = '';
+                document.getElementById('profileConfirmPassword').value = '';
+                showToast('Password updated ✅', 'success');
+            } catch (err) {
+                console.error('Change password error:', err);
+                showToast(profilePasswordError(err), 'error');
+            }
+            if (btn) btn.disabled = false;
+        }
+
+        window.openProfileModal = openProfileModal;
+        window.closeProfileModal = closeProfileModal;
+        window.handleProfilePhotoChange = handleProfilePhotoChange;
+        window.removeProfilePhoto = removeProfilePhoto;
+        window.saveUserProfile = saveUserProfile;
+        window.changeProfilePassword = changeProfilePassword;
 
         window.handleAuthChange = function(user) {
             if (!user && isAuthed && !window.loggingOut) {
@@ -4559,6 +5012,7 @@
         }
 
         function showCreateForm() {
+            applyProfileDefaultsToCreateForm();
             document.getElementById('createContainer').style.display = 'flex';
             document.getElementById('mainApp').classList.remove('show');
         }
@@ -5898,6 +6352,8 @@
             document.getElementById('newWorkName').value = '';
             document.getElementById('newDivision').value = '';
             document.getElementById('newSubDivision').value = '';
+            // Prefill Division / Sub-Division from the saved profile
+            applyProfileDefaultsToCreateForm();
             
             // Clear current estimate
             currentEstimate = { id: '', name: '', division: '', subDivision: '', items: [], measurements: [], bbs: [], steel: [], cloudDetached: false };
