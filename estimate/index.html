@@ -6942,6 +6942,10 @@
 
         function printDetailed() {
             const printWindow = window.open('', '_blank');
+            if (!printWindow) {
+                showToast('Popup blocked. Allow popups for this site to print.', 'error');
+                return;
+            }
             const printContent = generatePrintContent();
             
             printWindow.document.write(printContent);
