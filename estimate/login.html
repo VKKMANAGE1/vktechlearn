@@ -83,18 +83,32 @@
             align-items: center;
             justify-content: center;
             background-color: var(--primary-color);
-            width: 180px;
-            height: 70px;
+            width: 150px;
+            height: 82px;
             border-radius: 0 0 20px 20px;
             box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
         }
 
         .login-header span {
-            font-size: 24px;
-            font-weight: 700;
-            letter-spacing: 0.5px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            line-height: 1.15;
             color: var(--black-color);
-            white-space: nowrap;
+            text-align: center;
+        }
+
+        .login-header .title-main {
+            font-size: 25px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+        }
+
+        .login-header .title-sub {
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 2px;
         }
 
         .login-header::before {
@@ -228,6 +242,37 @@
             pointer-events: none;
         }
 
+        .eye-btn {
+            position: absolute;
+            top: 9px;
+            right: 9px;
+            width: 37px;
+            height: 37px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            line-height: 1;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            color: var(--second-color);
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .eye-btn:hover {
+            background: rgba(255, 255, 255, 0.24);
+            border-color: rgba(255, 255, 255, 0.6);
+            transform: scale(1.06);
+        }
+
+        .eye-btn:active {
+            transform: scale(0.95);
+        }
+
         .forgot-row {
             display: flex;
             justify-content: flex-end;
@@ -339,7 +384,7 @@
     <div class="wrapper">
         <div class="login_box">
             <div class="login-header">
-                <span>CPWD ESTIMATE</span>
+                <span><span class="title-main">CPWD</span><span class="title-sub">ESTIMATE</span></span>
             </div>
 
             <div class="brand">
@@ -362,12 +407,12 @@
                 <div class="input_box">
                     <input type="password" class="input-field" id="password" autocomplete="current-password" placeholder=" " required>
                     <label for="password" class="label">Password</label>
-                    <span class="icon">🔒</span>
+                    <button type="button" class="eye-btn" id="togglePassword" aria-label="Show password" title="Show password">👁</button>
                 </div>
                 <div class="input_box" id="confirmField" style="display: none;">
                     <input type="password" class="input-field" id="confirmPassword" autocomplete="new-password" placeholder=" " required>
                     <label for="confirmPassword" class="label">Confirm password</label>
-                    <span class="icon">🔐</span>
+                    <button type="button" class="eye-btn" id="toggleConfirmPassword" aria-label="Show password" title="Show password">👁</button>
                 </div>
                 <div class="forgot-row" id="forgotRow">
                     <button type="button" class="link-btn" id="forgotBtn">Forgot password?</button>
@@ -462,11 +507,35 @@
             forgotRow.style.display = isSignup ? 'none' : 'block';
             passwordInput.setAttribute('autocomplete', isSignup ? 'new-password' : 'current-password');
             confirmInput.value = '';
+            // Hide passwords again when the form mode changes.
+            passwordInput.type = 'password';
+            confirmInput.type = 'password';
+            const eyePwd = document.getElementById('togglePassword');
+            const eyeConfirm = document.getElementById('toggleConfirmPassword');
+            eyePwd.textContent = '👁';
+            eyePwd.setAttribute('aria-label', 'Show password');
+            eyePwd.title = 'Show password';
+            eyeConfirm.textContent = '👁';
+            eyeConfirm.setAttribute('aria-label', 'Show password');
+            eyeConfirm.title = 'Show password';
             setBusy(false);
         }
 
         tabSignin.addEventListener('click', () => setMode('signin'));
         tabSignup.addEventListener('click', () => setMode('signup'));
+
+        function setupEyeToggle(input, btn) {
+            btn.addEventListener('click', () => {
+                const show = input.type === 'password';
+                input.type = show ? 'text' : 'password';
+                btn.textContent = show ? '🙈' : '👁';
+                btn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+                btn.title = show ? 'Hide password' : 'Show password';
+                input.focus();
+            });
+        }
+        setupEyeToggle(passwordInput, document.getElementById('togglePassword'));
+        setupEyeToggle(confirmInput, document.getElementById('toggleConfirmPassword'));
 
         function authErrorMessage(err) {
             const code = (err && err.code) || '';
