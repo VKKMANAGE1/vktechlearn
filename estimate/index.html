@@ -3729,6 +3729,7 @@
 
         let dsrData = [];
         let dsrMap = {}; // Fast lookup index
+        let dsrIndexByItem = new Map(); // DSR item -> index in dsrData
         let autoSaveInterval;
         let debounceTimer;
         let isDataLoaded = false;
@@ -3869,6 +3870,15 @@
 
             // Use Firebase data if available, otherwise use provided data
             dsrData = window.isFirebaseLoaded ? window.firebaseData : data;
+
+            // Pre-compute lowercase search fields and a fast item -> index map
+            dsrIndexByItem = new Map();
+            dsrData.forEach((item, idx) => {
+                if (!item) return;
+                item._srLower = String(item.srNo || '').toLowerCase();
+                item._descLower = String(item.description || '').toLowerCase();
+                dsrIndexByItem.set(item, idx);
+            });
             
             // Create fast lookup index
             dsrMap = {};
@@ -4541,10 +4551,11 @@
             // Apply search filter if there's a search term
             const searchTerm = document.getElementById('dsrSearch').value.toLowerCase().trim();
             if (searchTerm.length >= 2) {
-                filtered = filtered.filter(item => 
-                    item.srNo.toLowerCase().includes(searchTerm) || 
-                    item.description.toLowerCase().includes(searchTerm)
-                );
+                filtered = filtered.filter(item => {
+                    const sr = item._srLower != null ? item._srLower : String(item.srNo || '').toLowerCase();
+                    const desc = item._descLower != null ? item._descLower : String(item.description || '').toLowerCase();
+                    return sr.includes(searchTerm) || desc.includes(searchTerm);
+                });
             }
 
             filteredDSRData = filtered;
@@ -4595,7 +4606,7 @@
             tbody.appendChild(infoRow);
 
             itemsToShow.forEach((item, index) => {
-                const actualIndex = dsrData.indexOf(item);
+                const actualIndex = dsrIndexByItem.get(item);
                 const row = document.createElement('tr');
                 row.className = 'dsr-row';
                 
@@ -4714,7 +4725,7 @@
             
             debounceTimer = setTimeout(() => {
                 applyFilters();
-            }, 300); // 300ms debounce for search
+            }, 120); // quick debounce for search
         }
 
         function showSearchResults(searchTerm) {
@@ -4736,7 +4747,7 @@
             tbody.appendChild(infoRow);
 
             itemsToShow.forEach((item) => {
-                const actualIndex = dsrData.indexOf(item);
+                const actualIndex = dsrIndexByItem.get(item);
                 const row = document.createElement('tr');
                 row.className = 'dsr-row';
                 
@@ -5156,28 +5167,31 @@
                 let matches = [];
                 
                 // Direct Sr. No. match (fastest)
-                if (dsrMap[searchTerm]) {
-                    matches.push(dsrMap[searchTerm]);
+                const direct = dsrMap[searchTerm];
+                if (direct && !Array.isArray(direct)) {
+                    matches.push(direct);
                 }
                 
                 // Search by Sr. No. prefix
-                Object.keys(dsrMap).forEach(key => {
-                    if (key.toLowerCase().startsWith(searchTerm) && matches.length < 10) {
-                        const item = dsrMap[key];
-                        if (item && !Array.isArray(item) && !matches.includes(item)) {
-                            matches.push(item);
-                        }
+                for (let i = 0; i < dsrData.length && matches.length < 10; i++) {
+                    const item = dsrData[i];
+                    if (!item) continue;
+                    const sr = item._srLower != null ? item._srLower : String(item.srNo || '').toLowerCase();
+                    if (sr.startsWith(searchTerm) && !matches.includes(item)) {
+                        matches.push(item);
                     }
-                });
+                }
                 
                 // Search in description if not enough matches
                 if (matches.length < 8) {
-                    dsrData.forEach(item => {
-                        if (matches.length >= 8) return;
-                        if (item.description.toLowerCase().includes(searchTerm) && !matches.includes(item)) {
+                    for (let i = 0; i < dsrData.length && matches.length < 8; i++) {
+                        const item = dsrData[i];
+                        if (!item) continue;
+                        const desc = item._descLower != null ? item._descLower : String(item.description || '').toLowerCase();
+                        if (desc.includes(searchTerm) && !matches.includes(item)) {
                             matches.push(item);
                         }
-                    });
+                    }
                 }
 
                 if (matches.length > 0) {
@@ -5294,25 +5308,15 @@
         }
 
         function formatCurrencyWhole(amount) {
-            return '\u20B9' + new Intl.NumberFormat('en-IN', {
-                minimumFractionDigits: 0,
-                maximumFractionDigits: 0
-            }).format(Math.round(Number(amount) || 0));
+            return '\u20B9' + cachedNumberFormat(0, 0).format(Math.round(Number(amount) || 0));
         }
 
         function formatCurrency(amount) {
-            return '\u20B9' + new Intl.NumberFormat('en-IN', {
-                minimumFractionDigits: 2,
-                maximumFractionDigits: 2
-            }).format(amount);
+            return '\u20B9' + cachedNumberFormat(2, 2).format(Number(amount) || 0);
         }
 
         function formatCurrencyForPrint(amount) {
-            const formattedNumber = new Intl.NumberFormat('en-IN', {
-                minimumFractionDigits: 2,
-                maximumFractionDigits: 2
-            }).format(amount);
-            return `₹ ${formattedNumber}`;
+            return `₹ ${cachedNumberFormat(2, 2).format(Number(amount) || 0)}`;
         }
 
         function filterItems() {
@@ -6370,8 +6374,33 @@
             return numVal(entry.nos, 0) * numVal(entry.length, 0) * numVal(entry.kgPerM, 0);
         }
 
+        function cachedNumberFormat(min, max) {
+            const cache = cachedNumberFormat.cache || (cachedNumberFormat.cache = {});
+            const key = min + ':' + max;
+            if (!cache[key]) {
+                cache[key] = new Intl.NumberFormat('en-IN', { minimumFractionDigits: min, maximumFractionDigits: max });
+            }
+            return cache[key];
+        }
+
         function fmtQty(n) {
-            return new Intl.NumberFormat('en-IN', { minimumFractionDigits: 0, maximumFractionDigits: 3 }).format(Number(n) || 0);
+            return cachedNumberFormat(0, 3).format(Number(n) || 0);
+        }
+
+        function sheetCell(attr, key) {
+            const safe = String(key == null ? '' : key).replace(/["\\]/g, '\\$&');
+            return document.querySelector(`[${attr}="${safe}"]`);
+        }
+
+        function setWarningsBox(box, title, warnings) {
+            if (!box) return;
+            if (!warnings.length) {
+                box.style.display = 'none';
+                box.innerHTML = '';
+                return;
+            }
+            box.style.display = '';
+            box.innerHTML = `<strong>${title}</strong><ul>${warnings.map(w => `<li>${escHtml(w)}</li>`).join('')}</ul>`;
         }
 
         function updateSheetBadges() {
@@ -6431,16 +6460,9 @@
             return shapes.map(([v, label]) => `<option value="${v}"${v === selected ? ' selected' : ''}>${label}</option>`).join('');
         }
 
-        function renderMeasurementSheet() {
-            const panel = document.getElementById('sheetPanel-measurement');
-            if (!panel) return;
-            ensureSheetData();
-            const items = currentEstimate.items.filter(it => it && !it.isParent);
-            const entries = currentEstimate.measurements;
-            const byItem = {};
-            entries.forEach(e => { (byItem[e.itemId] = byItem[e.itemId] || []).push(e); });
+        function measurementWarningsList() {
             const warnings = [];
-            entries.forEach(e => {
+            currentEstimate.measurements.forEach(e => {
                 const item = findSheetItem(e.itemId);
                 if (!item) return;
                 const hasAny = ['nos', 'length', 'breadth', 'height'].some(k => e[k] !== '' && e[k] != null);
@@ -6449,6 +6471,18 @@
                     if (e[k] !== '' && e[k] != null && !isFinite(parseFloat(e[k]))) warnings.push(`Item ${item.srNo || '(manual)'}: "${k}" is not a number.`);
                 });
             });
+            return warnings;
+        }
+
+        function renderMeasurementSheet() {
+            const panel = document.getElementById('sheetPanel-measurement');
+            if (!panel) return;
+            ensureSheetData();
+            const items = currentEstimate.items.filter(it => it && !it.isParent);
+            const entries = currentEstimate.measurements;
+            const byItem = {};
+            entries.forEach(e => { (byItem[e.itemId] = byItem[e.itemId] || []).push(e); });
+            const warnings = measurementWarningsList();
             let html = `<div class="sheet-card">
                 <div class="sheet-head">
                     <h3>📐 General Measurement Sheet</h3>
@@ -6457,7 +6491,7 @@
                     </div>
                 </div>
                 <p class="sheet-note">Qty = Nos × Length × Breadth × Height (blank = 1). The measured qty is converted to the item unit: 100 m ÷ 100, 1000 nos ÷ 1000, quintal ÷ 100, tonne ÷ 1000. Items without measurement rows stay as <strong>Manual Entry</strong> and keep their saved qty.</p>`;
-            if (warnings.length) html += `<div class="sheet-validations"><strong>Check these rows:</strong><ul>${warnings.map(w => `<li>${escHtml(w)}</li>`).join('')}</ul></div>`;
+            html += `<div class="sheet-validations" id="msWarnings"${warnings.length ? '' : ' style="display:none;"'}>${warnings.length ? `<strong>Check these rows:</strong><ul>${warnings.map(w => `<li>${escHtml(w)}</li>`).join('')}</ul>` : ''}</div>`;
             if (!items.length) {
                 html += `<div class="sheet-empty">No estimate items yet. Add DSR items in the Estimate tab first.</div></div>`;
                 panel.innerHTML = html;
@@ -6470,8 +6504,8 @@
                 const itemNo = calculateHierarchicalNumber(index);
                 const source = itemQtySource(item);
                 const sourceBadge = source === 'manual'
-                    ? `<span class="badge badge-manual">Manual Entry</span>`
-                    : `<span class="badge badge-linked">Linked · ${escHtml(itemSourceLabel(item))}</span>`;
+                    ? `<span class="badge badge-manual" data-ms-source="${escHtml(item.itemId)}">Manual Entry</span>`
+                    : `<span class="badge badge-linked" data-ms-source="${escHtml(item.itemId)}">Linked · ${escHtml(itemSourceLabel(item))}</span>`;
                 const massWarn = isMassUnit(item.unit) ? `<span class="badge badge-warn">Mass unit: use BBS / Structural Steel for kg items</span>` : '';
                 html += `<div class="sheet-group">
                     <div class="sheet-group-title">
@@ -6479,7 +6513,7 @@
                         <span class="sheet-group-desc">${escHtml(String(item.description || '').replace(/\s+/g, ' ').slice(0, 140))}</span>
                         <span class="badge badge-manual">Unit: ${escHtml(item.unit || '—')}</span>
                         ${sourceBadge}${massWarn}
-                        <span>Qty: <strong>${escHtml(fmtQty(item.qty || 0))}</strong> ${escHtml(item.unit || '')}</span>
+                        <span>Qty: <strong data-ms-itemqty="${escHtml(item.itemId)}">${escHtml(fmtQty(item.qty || 0))}</strong> ${escHtml(item.unit || '')}</span>
                         <button class="btn-sm btn-primary" onclick="addMeasurementRow('${escHtml(item.itemId)}')">+ Add Row</button>
                     </div>`;
                 if (!itemEntries.length) {
@@ -6499,19 +6533,19 @@
                     itemEntries.forEach(e => {
                         const q = measurementEntryQty(e, item.unit);
                         const id = escHtml(e.id);
-                        html += `<tr>
-                            <td><input type="text" value="${escHtml(e.location || '')}" placeholder="Location / member" onchange="updateMeasurementEntry(this,'location','${id}')"></td>
-                            <td><input type="number" class="num" step="0.01" min="0" value="${escHtml(e.nos == null ? '' : e.nos)}" onchange="updateMeasurementEntry(this,'nos','${id}')"></td>
-                            <td><input type="number" class="num" step="0.001" min="0" value="${escHtml(e.length == null ? '' : e.length)}" onchange="updateMeasurementEntry(this,'length','${id}')"></td>
-                            <td><input type="number" class="num" step="0.001" min="0" value="${escHtml(e.breadth == null ? '' : e.breadth)}" onchange="updateMeasurementEntry(this,'breadth','${id}')"></td>
-                            <td><input type="number" class="num" step="0.001" min="0" value="${escHtml(e.height == null ? '' : e.height)}" onchange="updateMeasurementEntry(this,'height','${id}')"></td>
-                            <td class="calc" title="Nos × L × B × H = ${escHtml(fmtQty(q.base))}${q.factor !== 1 ? ' × ' + q.factor : ''}">${escHtml(fmtQty(q.qty))}</td>
-                            <td><input type="text" value="${escHtml(e.remark || '')}" placeholder="Remark" onchange="updateMeasurementEntry(this,'remark','${id}')"></td>
-                            <td class="ctr"><button class="btn-sm btn-danger" title="Delete row" onclick="deleteMeasurementEntry('${id}')">✕</button></td>
+                        html += `<tr data-ms-row="${id}">
+                            <td><input type="text" value="${escHtml(e.location || '')}" placeholder="Location / member" oninput="updateMeasurementEntry(this,'location','${id}')"></td>
+                            <td><input type="number" class="num" step="0.01" min="0" value="${escHtml(e.nos == null ? '' : e.nos)}" oninput="updateMeasurementEntry(this,'nos','${id}')"></td>
+                            <td><input type="number" class="num" step="0.001" min="0" value="${escHtml(e.length == null ? '' : e.length)}" oninput="updateMeasurementEntry(this,'length','${id}')"></td>
+                            <td><input type="number" class="num" step="0.001" min="0" value="${escHtml(e.breadth == null ? '' : e.breadth)}" oninput="updateMeasurementEntry(this,'breadth','${id}')"></td>
+                            <td><input type="number" class="num" step="0.001" min="0" value="${escHtml(e.height == null ? '' : e.height)}" oninput="updateMeasurementEntry(this,'height','${id}')"></td>
+                            <td class="calc" data-ms-qty="${id}" title="Nos × L × B × H = ${escHtml(fmtQty(q.base))}${q.factor !== 1 ? ' × ' + q.factor : ''}">${escHtml(fmtQty(q.qty))}</td>
+                            <td><input type="text" value="${escHtml(e.remark || '')}" placeholder="Remark" oninput="updateMeasurementEntry(this,'remark','${id}')"></td>
+                            <td class="ctr"><button class="btn-sm btn-danger" tabindex="-1" title="Delete row" onclick="deleteMeasurementEntry('${id}')">✕</button></td>
                         </tr>`;
                     });
                     const total = itemEntries.reduce((sum, e) => sum + measurementEntryQty(e, item.unit).qty, 0);
-                    html += `<tr class="sheet-total-row"><td colspan="5">Total measured quantity</td><td class="calc">${escHtml(fmtQty(total))}</td><td colspan="2">${escHtml(item.unit || '')}</td></tr>
+                    html += `<tr class="sheet-total-row"><td colspan="5">Total measured quantity</td><td class="calc" data-ms-total="${escHtml(item.itemId)}">${escHtml(fmtQty(total))}</td><td colspan="2">${escHtml(item.unit || '')}</td></tr>
                         </tbody></table></div>`;
                 }
                 html += `</div>`;
@@ -6534,11 +6568,46 @@
                 const ok = confirm(`Item ${item.srNo || '(manual)'} has a manual qty of ${item.qty}. Measurement rows will replace it with the measured qty. Continue?`);
                 if (!ok) return;
             }
-            currentEstimate.measurements.push({ id: newSheetId('ms'), itemId, location: '', nos: '', length: '', breadth: '', height: '', remark: '' });
+            const newEntry = { id: newSheetId('ms'), itemId, location: '', nos: '', length: '', breadth: '', height: '', remark: '' };
+            currentEstimate.measurements.push(newEntry);
             syncMeasurementForItem(itemId);
             renderMeasurementSheet();
             recalcTotals();
+            const newRow = sheetCell('data-ms-row', newEntry.id);
+            if (newRow) {
+                const firstInput = newRow.querySelector('input');
+                if (firstInput) {
+                    firstInput.focus();
+                    if (firstInput.scrollIntoView) firstInput.scrollIntoView({ block: 'nearest' });
+                }
+            }
             showToast('Measurement row added', 'success');
+        }
+
+        function refreshMeasurementView(itemId) {
+            const item = findSheetItem(itemId);
+            if (!item) return;
+            const entries = currentEstimate.measurements.filter(e => e.itemId === itemId);
+            let total = 0;
+            entries.forEach(e => {
+                const q = measurementEntryQty(e, item.unit);
+                total += q.qty;
+                const cell = sheetCell('data-ms-qty', e.id);
+                if (cell) {
+                    cell.textContent = fmtQty(q.qty);
+                    cell.title = `Nos × L × B × H = ${fmtQty(q.base)}${q.factor !== 1 ? ' × ' + q.factor : ''}`;
+                }
+            });
+            const totalCell = sheetCell('data-ms-total', itemId);
+            if (totalCell) totalCell.textContent = fmtQty(total);
+            const qtyEl = sheetCell('data-ms-itemqty', itemId);
+            if (qtyEl) qtyEl.textContent = fmtQty(item.qty || 0);
+            const srcEl = sheetCell('data-ms-source', itemId);
+            if (srcEl) {
+                srcEl.className = 'badge badge-linked';
+                srcEl.textContent = 'Linked · Measurement Sheet';
+            }
+            setWarningsBox(document.getElementById('msWarnings'), 'Check these rows:', measurementWarningsList());
         }
 
         function updateMeasurementEntry(input, field, entryId) {
@@ -6546,7 +6615,8 @@
             if (!entry) return;
             entry[field] = input.value;
             syncMeasurementForItem(entry.itemId);
-            renderMeasurementSheet();
+            // Update only the calculated cells in place, so the focused box keeps focus and Tab moves to the next box.
+            refreshMeasurementView(entry.itemId);
             recalcTotals();
         }
 
@@ -6560,6 +6630,19 @@
             showToast('Measurement row deleted', 'success');
         }
 
+        function bbsWarningsList() {
+            const warnings = [];
+            currentEstimate.bbs.forEach(e => {
+                const item = findSheetItem(e.itemId);
+                const label = (e.barMark || 'Bar') + (item && item.srNo ? ` (${item.srNo})` : '');
+                if (!(numVal(e.dia, 0) > 0)) warnings.push(`${label}: bar diameter must be more than 0 mm.`);
+                if (!(numVal(e.cutLength, 0) > 0)) warnings.push(`${label}: cut length must be more than 0 m.`);
+                if (!(numVal(e.nos, 0) > 0)) warnings.push(`${label}: number of bars must be more than 0.`);
+                if (item && !isMassUnit(item.unit)) warnings.push(`${label}: linked item unit "${item.unit || '—'}" is not kg/quintal/tonne, so weight is not applied.`);
+            });
+            return warnings;
+        }
+
         function renderBbsSheet() {
             const panel = document.getElementById('sheetPanel-bbs');
             if (!panel) return;
@@ -6570,15 +6653,7 @@
             if (!bbsSelectedItemId && massItems.length) bbsSelectedItemId = massItems[0].itemId;
             const byItem = {};
             entries.forEach(e => { (byItem[e.itemId] = byItem[e.itemId] || []).push(e); });
-            const warnings = [];
-            entries.forEach(e => {
-                const item = findSheetItem(e.itemId);
-                const label = (e.barMark || 'Bar') + (item && item.srNo ? ` (${item.srNo})` : '');
-                if (!(numVal(e.dia, 0) > 0)) warnings.push(`${label}: bar diameter must be more than 0 mm.`);
-                if (!(numVal(e.cutLength, 0) > 0)) warnings.push(`${label}: cut length must be more than 0 m.`);
-                if (!(numVal(e.nos, 0) > 0)) warnings.push(`${label}: number of bars must be more than 0.`);
-                if (item && !isMassUnit(item.unit)) warnings.push(`${label}: linked item unit "${item.unit || '—'}" is not kg/quintal/tonne, so weight is not applied.`);
-            });
+            const warnings = bbsWarningsList();
             let html = `<div class="sheet-card">
                 <div class="sheet-head">
                     <h3>🔩 Steel Bar Bending Schedule (BBS)</h3>
@@ -6587,7 +6662,7 @@
                     </div>
                 </div>
                 <p class="sheet-note">Weight = d² ÷ 162 × cut length × nos. (d in mm, cut length in m). Cut length is auto-filled from the shape and can be edited. Total weight is linked to the kg / quintal / tonne DSR item quantity. Use DSR reinforcement items such as 5.22.1 (unit kg).</p>`;
-            if (warnings.length) html += `<div class="sheet-validations"><strong>Check these bars:</strong><ul>${warnings.map(w => `<li>${escHtml(w)}</li>`).join('')}</ul></div>`;
+            html += `<div class="sheet-validations" id="bbsWarnings"${warnings.length ? '' : ' style="display:none;"'}>${warnings.length ? `<strong>Check these bars:</strong><ul>${warnings.map(w => `<li>${escHtml(w)}</li>`).join('')}</ul>` : ''}</div>`;
             if (!massItems.length) {
                 html += `<div class="sheet-empty">No kg / quintal / tonne item in this estimate yet. Add a steel or reinforcement DSR item (for example 5.22.1, unit kg) in the Estimate tab, then come back here.</div></div>`;
                 panel.innerHTML = html;
@@ -6605,8 +6680,8 @@
                 const itemNo = calculateHierarchicalNumber(index);
                 const source = itemQtySource(item);
                 const sourceBadge = source === 'bbs'
-                    ? `<span class="badge badge-linked">Linked · Steel BBS</span>`
-                    : (source === 'manual' ? `<span class="badge badge-manual">Manual Entry</span>` : `<span class="badge badge-warn">Linked · ${escHtml(itemSourceLabel(item))}</span>`);
+                    ? `<span class="badge badge-linked" data-bbs-source="${escHtml(item.itemId)}">Linked · Steel BBS</span>`
+                    : (source === 'manual' ? `<span class="badge badge-manual" data-bbs-source="${escHtml(item.itemId)}">Manual Entry</span>` : `<span class="badge badge-warn" data-bbs-source="${escHtml(item.itemId)}">Linked · ${escHtml(itemSourceLabel(item))}</span>`);
                 const totalKg = itemEntries.reduce((sum, e) => sum + bbsEntryWeight(e), 0);
                 html += `<div class="sheet-group">
                     <div class="sheet-group-title">
@@ -6614,7 +6689,7 @@
                         <span class="sheet-group-desc">${escHtml(String(item.description || '').replace(/\s+/g, ' ').slice(0, 140))}</span>
                         <span class="badge badge-manual">Unit: ${escHtml(item.unit || '—')}</span>
                         ${sourceBadge}
-                        <span>BBS weight: <strong>${escHtml(fmtQty(totalKg))} kg</strong> → Qty: <strong>${escHtml(fmtQty(item.qty || 0))}</strong> ${escHtml(item.unit || '')}</span>
+                        <span>BBS weight: <strong data-bbs-totalkg="${escHtml(item.itemId)}">${escHtml(fmtQty(totalKg))} kg</strong> → Qty: <strong data-bbs-itemqty="${escHtml(item.itemId)}">${escHtml(fmtQty(item.qty || 0))}</strong> ${escHtml(item.unit || '')}</span>
                         <button class="btn-sm btn-primary" onclick="addBbsEntry('${escHtml(item.itemId)}')">+ Add Bar</button>
                     </div>`;
                 if (!itemEntries.length) {
@@ -6639,23 +6714,23 @@
                     itemEntries.forEach(e => {
                         const id = escHtml(e.id);
                         const w = bbsEntryWeight(e);
-                        html += `<tr>
-                            <td><input type="text" value="${escHtml(e.member || '')}" placeholder="Member" onchange="updateBbsEntry(this,'member','${id}')"></td>
-                            <td><input type="text" value="${escHtml(e.barMark || '')}" placeholder="Mark" onchange="updateBbsEntry(this,'barMark','${id}')"></td>
-                            <td><input type="number" class="num" min="0" step="1" value="${escHtml(e.dia == null ? '' : e.dia)}" onchange="updateBbsEntry(this,'dia','${id}')"></td>
+                        html += `<tr data-bbs-row="${id}">
+                            <td><input type="text" value="${escHtml(e.member || '')}" placeholder="Member" oninput="updateBbsEntry(this,'member','${id}')"></td>
+                            <td><input type="text" value="${escHtml(e.barMark || '')}" placeholder="Mark" oninput="updateBbsEntry(this,'barMark','${id}')"></td>
+                            <td><input type="number" class="num" min="0" step="1" value="${escHtml(e.dia == null ? '' : e.dia)}" oninput="updateBbsEntry(this,'dia','${id}')"></td>
                             <td><select onchange="updateBbsEntry(this,'shape','${id}')">${bbsShapeOptions(e.shape)}</select></td>
-                            <td><input type="number" class="num" min="0" step="0.001" value="${escHtml(e.a == null ? '' : e.a)}" onchange="updateBbsEntry(this,'a','${id}')"></td>
-                            <td><input type="number" class="num" min="0" step="0.001" value="${escHtml(e.b == null ? '' : e.b)}" onchange="updateBbsEntry(this,'b','${id}')"></td>
-                            <td><input type="number" class="num" min="0" step="1" value="${escHtml(e.nos == null ? '' : e.nos)}" onchange="updateBbsEntry(this,'nos','${id}')"></td>
-                            <td><input type="number" class="num" min="0" step="0.001" value="${escHtml(e.cutLength == null ? '' : e.cutLength)}" title="Auto from shape; edit to override" onchange="updateBbsEntry(this,'cutLength','${id}')"></td>
-                            <td><input type="text" value="${escHtml(e.spacing || '')}" placeholder="mm c/c" onchange="updateBbsEntry(this,'spacing','${id}')"></td>
-                            <td><input type="text" value="${escHtml(e.grade || '')}" placeholder="Fe 500" onchange="updateBbsEntry(this,'grade','${id}')"></td>
-                            <td class="calc" title="d²/162 × cut length × nos">${escHtml(fmtQty(w))}</td>
-                            <td><input type="text" value="${escHtml(e.remark || '')}" placeholder="Remark" onchange="updateBbsEntry(this,'remark','${id}')"></td>
-                            <td class="ctr"><button class="btn-sm btn-danger" title="Delete bar" onclick="deleteBbsEntry('${id}')">✕</button></td>
+                            <td><input type="number" class="num" min="0" step="0.001" value="${escHtml(e.a == null ? '' : e.a)}" oninput="updateBbsEntry(this,'a','${id}')"></td>
+                            <td><input type="number" class="num" min="0" step="0.001" value="${escHtml(e.b == null ? '' : e.b)}" oninput="updateBbsEntry(this,'b','${id}')"></td>
+                            <td><input type="number" class="num" min="0" step="1" value="${escHtml(e.nos == null ? '' : e.nos)}" oninput="updateBbsEntry(this,'nos','${id}')"></td>
+                            <td><input type="number" class="num" min="0" step="0.001" data-bbs-cut value="${escHtml(e.cutLength == null ? '' : e.cutLength)}" title="Auto from shape; edit to override" oninput="updateBbsEntry(this,'cutLength','${id}')"></td>
+                            <td><input type="text" value="${escHtml(e.spacing || '')}" placeholder="mm c/c" oninput="updateBbsEntry(this,'spacing','${id}')"></td>
+                            <td><input type="text" value="${escHtml(e.grade || '')}" placeholder="Fe 500" oninput="updateBbsEntry(this,'grade','${id}')"></td>
+                            <td class="calc" data-bbs-w="${id}" title="d²/162 × cut length × nos">${escHtml(fmtQty(w))}</td>
+                            <td><input type="text" value="${escHtml(e.remark || '')}" placeholder="Remark" oninput="updateBbsEntry(this,'remark','${id}')"></td>
+                            <td class="ctr"><button class="btn-sm btn-danger" tabindex="-1" title="Delete bar" onclick="deleteBbsEntry('${id}')">✕</button></td>
                         </tr>`;
                     });
-                    html += `<tr class="sheet-total-row"><td colspan="10">Total BBS weight</td><td class="calc">${escHtml(fmtQty(totalKg))} kg</td><td colspan="2"></td></tr>
+                    html += `<tr class="sheet-total-row"><td colspan="10">Total BBS weight</td><td class="calc" data-bbs-total="${escHtml(item.itemId)}">${escHtml(fmtQty(totalKg))} kg</td><td colspan="2"></td></tr>
                         </tbody></table></div>`;
                 }
                 html += `</div>`;
@@ -6687,7 +6762,45 @@
             syncBbsForItem(targetId);
             renderBbsSheet();
             recalcTotals();
+            const newRow = sheetCell('data-bbs-row', entry.id);
+            if (newRow) {
+                const firstInput = newRow.querySelector('input');
+                if (firstInput) {
+                    firstInput.focus();
+                    if (firstInput.scrollIntoView) firstInput.scrollIntoView({ block: 'nearest' });
+                }
+            }
             showToast('Bar added to BBS', 'success');
+        }
+
+        function refreshBbsView(entryId) {
+            const entry = currentEstimate.bbs.find(e => e.id === entryId);
+            if (!entry) return;
+            const item = findSheetItem(entry.itemId);
+            if (!item) return;
+            const row = sheetCell('data-bbs-row', entry.id);
+            if (row) {
+                const wCell = row.querySelector('[data-bbs-w]');
+                if (wCell) wCell.textContent = fmtQty(bbsEntryWeight(entry));
+                const cutInput = row.querySelector('[data-bbs-cut]');
+                if (cutInput && document.activeElement !== cutInput) {
+                    cutInput.value = entry.cutLength == null ? '' : entry.cutLength;
+                }
+            }
+            const entries = currentEstimate.bbs.filter(e => e.itemId === entry.itemId);
+            const totalKg = entries.reduce((sum, e) => sum + bbsEntryWeight(e), 0);
+            const totalEl = sheetCell('data-bbs-total', entry.itemId);
+            if (totalEl) totalEl.textContent = fmtQty(totalKg) + ' kg';
+            const totalKgEl = sheetCell('data-bbs-totalkg', entry.itemId);
+            if (totalKgEl) totalKgEl.textContent = fmtQty(totalKg) + ' kg';
+            const qtyEl = sheetCell('data-bbs-itemqty', entry.itemId);
+            if (qtyEl) qtyEl.textContent = fmtQty(item.qty || 0);
+            const srcEl = sheetCell('data-bbs-source', entry.itemId);
+            if (srcEl) {
+                srcEl.className = 'badge badge-linked';
+                srcEl.textContent = 'Linked · Steel BBS';
+            }
+            setWarningsBox(document.getElementById('bbsWarnings'), 'Check these bars:', bbsWarningsList());
         }
 
         function updateBbsEntry(input, field, entryId) {
@@ -6698,7 +6811,8 @@
                 entry.cutLength = round4(bbsAutoCutLength(entry));
             }
             syncBbsForItem(entry.itemId);
-            renderBbsSheet();
+            // Update only the calculated cells in place, so the focused box keeps focus and Tab moves to the next box.
+            refreshBbsView(entry.id);
             recalcTotals();
         }
 
@@ -6712,6 +6826,19 @@
             showToast('Bar deleted from BBS', 'success');
         }
 
+        function steelWarningsList() {
+            const warnings = [];
+            currentEstimate.steel.forEach(e => {
+                const item = findSheetItem(e.itemId);
+                const label = (e.member || 'Member') + (item && item.srNo ? ` (${item.srNo})` : '');
+                if (!(numVal(e.nos, 0) > 0)) warnings.push(`${label}: nos must be more than 0.`);
+                if (!(numVal(e.length, 0) > 0)) warnings.push(`${label}: length must be more than 0 m.`);
+                if (!(numVal(e.kgPerM, 0) > 0)) warnings.push(`${label}: kg/m must be more than 0.`);
+                if (item && !isMassUnit(item.unit)) warnings.push(`${label}: linked item unit "${item.unit || '—'}" is not kg/quintal/tonne, so weight is not applied.`);
+            });
+            return warnings;
+        }
+
         function renderSteelSheet() {
             const panel = document.getElementById('sheetPanel-steel');
             if (!panel) return;
@@ -6722,15 +6849,7 @@
             if (!steelSelectedItemId && massItems.length) steelSelectedItemId = massItems[0].itemId;
             const byItem = {};
             entries.forEach(e => { (byItem[e.itemId] = byItem[e.itemId] || []).push(e); });
-            const warnings = [];
-            entries.forEach(e => {
-                const item = findSheetItem(e.itemId);
-                const label = (e.member || 'Member') + (item && item.srNo ? ` (${item.srNo})` : '');
-                if (!(numVal(e.nos, 0) > 0)) warnings.push(`${label}: nos must be more than 0.`);
-                if (!(numVal(e.length, 0) > 0)) warnings.push(`${label}: length must be more than 0 m.`);
-                if (!(numVal(e.kgPerM, 0) > 0)) warnings.push(`${label}: kg/m must be more than 0.`);
-                if (item && !isMassUnit(item.unit)) warnings.push(`${label}: linked item unit "${item.unit || '—'}" is not kg/quintal/tonne, so weight is not applied.`);
-            });
+            const warnings = steelWarningsList();
             let html = `<div class="sheet-card">
                 <div class="sheet-head">
                     <h3>🏗️ Structural Steel Measurement</h3>
@@ -6739,7 +6858,7 @@
                     </div>
                 </div>
                 <p class="sheet-note">Weight = Nos × Length × kg/m. Take kg/m from the steel section tables of IS 808:2021 (4th revision). Plate: kg/m = width (mm) × thickness (mm) × 7.85 ÷ 1000. Total weight is linked to the kg / quintal / tonne DSR item quantity (for example DSR 10.1 or 10.2).</p>`;
-            if (warnings.length) html += `<div class="sheet-validations"><strong>Check these members:</strong><ul>${warnings.map(w => `<li>${escHtml(w)}</li>`).join('')}</ul></div>`;
+            html += `<div class="sheet-validations" id="steelWarnings"${warnings.length ? '' : ' style="display:none;"'}>${warnings.length ? `<strong>Check these members:</strong><ul>${warnings.map(w => `<li>${escHtml(w)}</li>`).join('')}</ul>` : ''}</div>`;
             if (!massItems.length) {
                 html += `<div class="sheet-empty">No kg / quintal / tonne item in this estimate yet. Add a steel DSR item (for example 10.1 or 10.2, unit kg) in the Estimate tab, then come back here.</div></div>`;
                 panel.innerHTML = html;
@@ -6757,8 +6876,8 @@
                 const itemNo = calculateHierarchicalNumber(index);
                 const source = itemQtySource(item);
                 const sourceBadge = source === 'steel'
-                    ? `<span class="badge badge-linked">Linked · Structural Steel</span>`
-                    : (source === 'manual' ? `<span class="badge badge-manual">Manual Entry</span>` : `<span class="badge badge-warn">Linked · ${escHtml(itemSourceLabel(item))}</span>`);
+                    ? `<span class="badge badge-linked" data-stl-source="${escHtml(item.itemId)}">Linked · Structural Steel</span>`
+                    : (source === 'manual' ? `<span class="badge badge-manual" data-stl-source="${escHtml(item.itemId)}">Manual Entry</span>` : `<span class="badge badge-warn" data-stl-source="${escHtml(item.itemId)}">Linked · ${escHtml(itemSourceLabel(item))}</span>`);
                 const totalKg = itemEntries.reduce((sum, e) => sum + steelEntryWeight(e), 0);
                 html += `<div class="sheet-group">
                     <div class="sheet-group-title">
@@ -6766,7 +6885,7 @@
                         <span class="sheet-group-desc">${escHtml(String(item.description || '').replace(/\s+/g, ' ').slice(0, 140))}</span>
                         <span class="badge badge-manual">Unit: ${escHtml(item.unit || '—')}</span>
                         ${sourceBadge}
-                        <span>Steel weight: <strong>${escHtml(fmtQty(totalKg))} kg</strong> → Qty: <strong>${escHtml(fmtQty(item.qty || 0))}</strong> ${escHtml(item.unit || '')}</span>
+                        <span>Steel weight: <strong data-stl-totalkg="${escHtml(item.itemId)}">${escHtml(fmtQty(totalKg))} kg</strong> → Qty: <strong data-stl-itemqty="${escHtml(item.itemId)}">${escHtml(fmtQty(item.qty || 0))}</strong> ${escHtml(item.unit || '')}</span>
                         <button class="btn-sm btn-primary" onclick="addSteelEntry('${escHtml(item.itemId)}')">+ Add Member</button>
                     </div>`;
                 if (!itemEntries.length) {
@@ -6787,19 +6906,19 @@
                     itemEntries.forEach(e => {
                         const id = escHtml(e.id);
                         const w = steelEntryWeight(e);
-                        html += `<tr>
-                            <td><input type="text" value="${escHtml(e.member || '')}" placeholder="Member" onchange="updateSteelEntry(this,'member','${id}')"></td>
-                            <td><input type="text" value="${escHtml(e.section || '')}" placeholder="ISMB 200" onchange="updateSteelEntry(this,'section','${id}')"></td>
-                            <td><input type="text" value="${escHtml(e.grade || '')}" placeholder="Fe 410" onchange="updateSteelEntry(this,'grade','${id}')"></td>
-                            <td><input type="number" class="num" min="0" step="1" value="${escHtml(e.nos == null ? '' : e.nos)}" onchange="updateSteelEntry(this,'nos','${id}')"></td>
-                            <td><input type="number" class="num" min="0" step="0.001" value="${escHtml(e.length == null ? '' : e.length)}" onchange="updateSteelEntry(this,'length','${id}')"></td>
-                            <td><input type="number" class="num" min="0" step="0.001" value="${escHtml(e.kgPerM == null ? '' : e.kgPerM)}" onchange="updateSteelEntry(this,'kgPerM','${id}')"></td>
-                            <td class="calc" title="Nos × Length × kg/m">${escHtml(fmtQty(w))}</td>
-                            <td><input type="text" value="${escHtml(e.remark || '')}" placeholder="Remark" onchange="updateSteelEntry(this,'remark','${id}')"></td>
-                            <td class="ctr"><button class="btn-sm btn-danger" title="Delete member" onclick="deleteSteelEntry('${id}')">✕</button></td>
+                        html += `<tr data-stl-row="${id}">
+                            <td><input type="text" value="${escHtml(e.member || '')}" placeholder="Member" oninput="updateSteelEntry(this,'member','${id}')"></td>
+                            <td><input type="text" value="${escHtml(e.section || '')}" placeholder="ISMB 200" oninput="updateSteelEntry(this,'section','${id}')"></td>
+                            <td><input type="text" value="${escHtml(e.grade || '')}" placeholder="Fe 410" oninput="updateSteelEntry(this,'grade','${id}')"></td>
+                            <td><input type="number" class="num" min="0" step="1" value="${escHtml(e.nos == null ? '' : e.nos)}" oninput="updateSteelEntry(this,'nos','${id}')"></td>
+                            <td><input type="number" class="num" min="0" step="0.001" value="${escHtml(e.length == null ? '' : e.length)}" oninput="updateSteelEntry(this,'length','${id}')"></td>
+                            <td><input type="number" class="num" min="0" step="0.001" value="${escHtml(e.kgPerM == null ? '' : e.kgPerM)}" oninput="updateSteelEntry(this,'kgPerM','${id}')"></td>
+                            <td class="calc" data-stl-w="${id}" title="Nos × Length × kg/m">${escHtml(fmtQty(w))}</td>
+                            <td><input type="text" value="${escHtml(e.remark || '')}" placeholder="Remark" oninput="updateSteelEntry(this,'remark','${id}')"></td>
+                            <td class="ctr"><button class="btn-sm btn-danger" tabindex="-1" title="Delete member" onclick="deleteSteelEntry('${id}')">✕</button></td>
                         </tr>`;
                     });
-                    html += `<tr class="sheet-total-row"><td colspan="6">Total steel weight</td><td class="calc">${escHtml(fmtQty(totalKg))} kg</td><td colspan="2"></td></tr>
+                    html += `<tr class="sheet-total-row"><td colspan="6">Total steel weight</td><td class="calc" data-stl-total="${escHtml(item.itemId)}">${escHtml(fmtQty(totalKg))} kg</td><td colspan="2"></td></tr>
                         </tbody></table></div>`;
                 }
                 html += `</div>`;
@@ -6824,12 +6943,44 @@
                 const ok = confirm(`Item ${item.srNo || '(manual)'} has a manual qty of ${item.qty}. Steel weight will replace it. Continue?`);
                 if (!ok) return;
             }
-            currentEstimate.steel.push({ id: newSheetId('stl'), itemId: targetId, member: '', section: '', grade: 'Fe 410', nos: 1, length: '', kgPerM: '', remark: '' });
+            const entry = { id: newSheetId('stl'), itemId: targetId, member: '', section: '', grade: 'Fe 410', nos: 1, length: '', kgPerM: '', remark: '' };
+            currentEstimate.steel.push(entry);
             steelSelectedItemId = targetId;
             syncSteelForItem(targetId);
             renderSteelSheet();
             recalcTotals();
+            const newRow = sheetCell('data-stl-row', entry.id);
+            if (newRow) {
+                const firstInput = newRow.querySelector('input');
+                if (firstInput) {
+                    firstInput.focus();
+                    if (firstInput.scrollIntoView) firstInput.scrollIntoView({ block: 'nearest' });
+                }
+            }
             showToast('Steel member added', 'success');
+        }
+
+        function refreshSteelView(entryId) {
+            const entry = currentEstimate.steel.find(e => e.id === entryId);
+            if (!entry) return;
+            const item = findSheetItem(entry.itemId);
+            if (!item) return;
+            const wCell = sheetCell('data-stl-w', entry.id);
+            if (wCell) wCell.textContent = fmtQty(steelEntryWeight(entry));
+            const entries = currentEstimate.steel.filter(e => e.itemId === entry.itemId);
+            const totalKg = entries.reduce((sum, e) => sum + steelEntryWeight(e), 0);
+            const totalEl = sheetCell('data-stl-total', entry.itemId);
+            if (totalEl) totalEl.textContent = fmtQty(totalKg) + ' kg';
+            const totalKgEl = sheetCell('data-stl-totalkg', entry.itemId);
+            if (totalKgEl) totalKgEl.textContent = fmtQty(totalKg) + ' kg';
+            const qtyEl = sheetCell('data-stl-itemqty', entry.itemId);
+            if (qtyEl) qtyEl.textContent = fmtQty(item.qty || 0);
+            const srcEl = sheetCell('data-stl-source', entry.itemId);
+            if (srcEl) {
+                srcEl.className = 'badge badge-linked';
+                srcEl.textContent = 'Linked · Structural Steel';
+            }
+            setWarningsBox(document.getElementById('steelWarnings'), 'Check these members:', steelWarningsList());
         }
 
         function updateSteelEntry(input, field, entryId) {
@@ -6837,7 +6988,8 @@
             if (!entry) return;
             entry[field] = input.value;
             syncSteelForItem(entry.itemId);
-            renderSteelSheet();
+            // Update only the calculated cells in place, so the focused box keeps focus and Tab moves to the next box.
+            refreshSteelView(entry.id);
             recalcTotals();
         }
 
@@ -7529,6 +7681,19 @@
                     localStorage.setItem('currentEstimate', JSON.stringify(getEstimateData()));
                 } catch (e) { /* ignore */ }
             }
+        });
+
+        // Press Enter in a sheet table to move to the next box (Tab already moves natively)
+        document.addEventListener('keydown', function (e) {
+            if (e.key !== 'Enter') return;
+            const target = e.target;
+            if (!target || typeof target.matches !== 'function' || !target.matches('.sheet-table input, .sheet-table select')) return;
+            e.preventDefault();
+            const panel = target.closest('.sheet-panel');
+            if (!panel) return;
+            const fields = Array.prototype.slice.call(panel.querySelectorAll('.sheet-table input, .sheet-table select'));
+            const next = fields[fields.indexOf(target) + 1];
+            if (next) next.focus();
         });
 
         // Pagination controls
