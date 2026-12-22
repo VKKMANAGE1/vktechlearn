@@ -3410,6 +3410,17 @@
             font-size: 0.88rem;
             color: var(--text-secondary);
         }
+        .home-hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        /* Home is a clean dashboard: these appear only after an estimate is created/opened. */
+        #mainApp.home-view .estimate-info,
+        #mainApp.home-view .controls-bar,
+        #mainApp.home-view .sheet-tabs {
+            display: none;
+        }
         .home-stats {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -7820,6 +7831,9 @@
 
         function switchSheetTab(tab) {
             activeSheetTab = tab;
+            // On Home, hide the estimate-only blocks (tabs, info, search/DSR bar).
+            const appEl = document.getElementById('mainApp');
+            if (appEl) appEl.classList.toggle('home-view', tab === 'home');
             document.querySelectorAll('#sheetTabs .sheet-tab').forEach(btn => btn.classList.toggle('active', btn.dataset.sheet === tab));
             const grid = document.getElementById('workspaceGrid');
             if (grid) grid.style.display = (tab === 'estimate') ? '' : 'none';
@@ -7895,7 +7909,10 @@
                         <h2>🙏 Namaste, ${escHtml(name)}</h2>
                         <p>Welcome to your CPWD estimation dashboard.</p>
                     </div>
-                    <button class="btn-sm btn-primary" onclick="newEstimate()" title="Create New Estimate">📋 New Estimate</button>
+                    <div class="home-hero-actions">
+                        ${currentEstimate && currentEstimate.id ? `<button class="btn-sm" onclick="switchSheetTab('estimate')" title="Open the estimate that is on screen">📋 Open Current Estimate</button>` : ''}
+                        <button class="btn-sm btn-primary" onclick="newEstimate()" title="Create New Estimate">📋 New Estimate</button>
+                    </div>
                 </div>
             </div>`;
 
