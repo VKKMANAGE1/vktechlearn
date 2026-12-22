@@ -3308,6 +3308,233 @@
             }
         }
 
+        /* ================= Header greeting ================= */
+        .header-greeting {
+            display: none;
+            margin: 0 0 0.3rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #fde68a;
+            letter-spacing: 0.2px;
+        }
+        .header-greeting.show { display: block; }
+
+        /* ================= Disclaimer marquee ================= */
+        .header .disclaimer-marquee {
+            position: relative;
+            width: 100%;
+            max-width: 1100px;
+            margin: 0.65rem auto 0;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 999px;
+            background: rgba(9, 18, 28, 0.5);
+            padding: 0.32rem 0;
+        }
+        .disclaimer-track {
+            display: flex;
+            width: max-content;
+            animation: disclaimerMarquee 55s linear infinite;
+            will-change: transform;
+        }
+        .header .disclaimer-marquee:hover .disclaimer-track,
+        .header .disclaimer-marquee:focus-within .disclaimer-track {
+            animation-play-state: paused;
+        }
+        .disclaimer-item {
+            padding-right: 4rem;
+            font-size: 0.76rem;
+            line-height: 1.5;
+            color: #cfdae5;
+            white-space: nowrap;
+        }
+        .disclaimer-item strong { color: #fbbf24; }
+        @keyframes disclaimerMarquee {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .disclaimer-track { animation-duration: 160s; }
+        }
+
+        /* ================= Create form close button ================= */
+        .create-close-btn {
+            position: absolute;
+            top: 0.7rem;
+            right: 0.7rem;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1px solid var(--border-color);
+            background: var(--bg-secondary);
+            color: var(--text-secondary);
+            font-size: 1.3rem;
+            line-height: 1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.18s ease;
+            z-index: 2;
+        }
+        .create-close-btn:hover {
+            background: var(--error-color);
+            border-color: var(--error-color);
+            color: #ffffff;
+            transform: scale(1.06);
+        }
+
+        /* ================= Home dashboard ================= */
+        .home-card {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            box-shadow: var(--shadow-md);
+            padding: 1.1rem 1.25rem;
+            margin-bottom: 1rem;
+        }
+        .home-hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .home-hero h2 {
+            font-family: 'Sora', 'Inter', sans-serif;
+            font-size: 1.35rem;
+            color: var(--text-primary);
+            margin-bottom: 0.2rem;
+        }
+        .home-hero p {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+        }
+        .home-stats {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        .home-stat {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-top: 4px solid var(--accent);
+            border-radius: 14px;
+            box-shadow: var(--shadow-md);
+            padding: 1rem 1.1rem;
+        }
+        .home-stat.recycle { border-top-color: #dc2626; }
+        .home-stat-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: var(--text-secondary);
+        }
+        .home-stat-value {
+            font-family: 'Sora', 'Inter', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-top: 0.25rem;
+            word-break: break-word;
+        }
+        .home-stat-sub {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin-top: 0.15rem;
+        }
+        .home-section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin-bottom: 0.7rem;
+        }
+        .home-section-head h3 {
+            font-family: 'Sora', 'Inter', sans-serif;
+            font-size: 1.02rem;
+            color: var(--text-primary);
+        }
+        .home-chart {
+            display: flex;
+            align-items: flex-end;
+            gap: 0.65rem;
+            height: 210px;
+            padding: 0.75rem 0.25rem 0.25rem;
+            overflow-x: auto;
+        }
+        .home-bar {
+            flex: 1 1 0;
+            min-width: 48px;
+            max-width: 92px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 0.35rem;
+        }
+        .home-bar-val {
+            font-size: 0.66rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            white-space: nowrap;
+        }
+        .home-bar-fill {
+            width: 100%;
+            min-height: 6px;
+            border-radius: 8px 8px 4px 4px;
+            background: linear-gradient(180deg, #fbbf24, #d97706);
+            box-shadow: 0 4px 10px -4px rgba(217, 119, 6, 0.6);
+            transition: height 0.4s ease;
+        }
+        .home-bar-label {
+            width: 100%;
+            font-size: 0.68rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-align: center;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .home-empty {
+            color: var(--text-secondary);
+            font-size: 0.88rem;
+            padding: 0.6rem 0;
+        }
+        .home-bin-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        .home-bin-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            padding: 0.6rem 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            background: var(--bg-secondary);
+        }
+        .home-bin-name {
+            font-weight: 600;
+            font-size: 0.87rem;
+            color: var(--text-primary);
+        }
+        .home-bin-meta {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+        @media (max-width: 700px) {
+            .home-stats { grid-template-columns: 1fr; }
+        }
+
     </style>
 </head>
 <body>
@@ -3386,6 +3613,8 @@
                 <button class="btn-sm account-btn account-btn-logout" onclick="logout()" title="Logout">↪ Logout</button>
             </div>
 
+            <p class="header-greeting" id="headerGreeting"></p>
+
             <div class="header-left">
                 <h1>CPWD ESTIMATION TOOL</h1>
                 <p class="dsr-note">DSR 23 Based • Civil Only • Electrical Coming Soon</p>
@@ -3393,13 +3622,13 @@
                 <p class="tagline">"Building Tomorrow's Infrastructure with Precision & Excellence"</p>
             </div>
 
-            <!-- Disclaimer (collapsible) -->
-            <details class="disclaimer-container">
-                <summary>ℹ️ Disclaimer</summary>
-                <p class="disclaimer-text">
-                    This tool is independently developed and is not affiliated with CPWD or any private company. It uses publicly available CPWD schedule of rates and formats for estimation purposes only. If you face any issues with this tool, please send feedback to <a href="mailto:vkkmanage@gmail.com">vkkmanage@gmail.com</a> or visit our official website <a href="https://vktechlearn.online/" target="_blank"><strong>VK Tech Learn</strong></a> to share your opinion or contact us.
-                </p>
-            </details>
+            <!-- Disclaimer marquee (right to left, pauses on hover) -->
+            <div class="disclaimer-marquee" title="Hover to pause">
+                <div class="disclaimer-track">
+                    <span class="disclaimer-item"><strong>Disclaimer:</strong> This tool is independently developed and is not affiliated with CPWD or any private company. It uses publicly available CPWD schedule of rates and formats for estimation purposes only. If you face any issues with this tool, please send feedback to vkkmanage@gmail.com or visit our official website VK Tech Learn to share your opinion or contact us.</span>
+                    <span class="disclaimer-item" aria-hidden="true"><strong>Disclaimer:</strong> This tool is independently developed and is not affiliated with CPWD or any private company. It uses publicly available CPWD schedule of rates and formats for estimation purposes only. If you face any issues with this tool, please send feedback to vkkmanage@gmail.com or visit our official website VK Tech Learn to share your opinion or contact us.</span>
+                </div>
+            </div>
         </div>
     </header>
 
@@ -3416,6 +3645,7 @@
             </ul>
         </div>
         <div class="create-form">
+            <button type="button" class="create-close-btn" onclick="closeCreateForm()" title="Close (Esc)" aria-label="Close">&times;</button>
             <h2>Create New Estimate</h2>
             <p class="create-sub">Enter the details below to start a new estimate.</p>
             <div class="form-grid">
@@ -3473,6 +3703,7 @@
                 <input type="text" id="searchInput" placeholder="Search items by DSR No. or description...">
                 <span class="search-icon">🔍</span>
             </div>
+            <button class="btn-sm" onclick="switchSheetTab('home')" title="Home Dashboard">🏠 Home</button>
             <button class="btn-sm" onclick="newEstimate()" title="Create New Estimate">📋 New Estimate</button>
             <button class="btn-sm btn-primary" onclick="openDSRModal()" title="Browse DSR Items">📊 DSR Items</button>
             <button class="btn-sm" onclick="window.reloadFirebaseData()" title="Reload Firebase Data">🔄 Reload Data</button>
@@ -3600,6 +3831,7 @@
         </div>
 
         <!-- Sheet panels (rendered by JS) -->
+        <div class="sheet-panel" id="sheetPanel-home"></div>
         <div class="sheet-panel" id="sheetPanel-measurement"></div>
         <div class="sheet-panel" id="sheetPanel-bbs"></div>
         <div class="sheet-panel" id="sheetPanel-steel"></div>
@@ -4568,13 +4800,28 @@
                 renderItemsTable();
                 recalcTotals();
                 refreshAllSheetViews();
-                switchSheetTab('estimate');
+                switchSheetTab('home');
             } catch (err) {
                 console.error('Initial render error:', err);
             }
             showMainApp();
+            updateHeaderGreeting();
             // Load saved profile (name, division, photo) after login.
             if (typeof loadUserProfile === 'function') loadUserProfile();
+        }
+
+        function updateHeaderGreeting() {
+            const el = document.getElementById('headerGreeting');
+            if (!el) return;
+            const email = (window.firebaseUser && window.firebaseUser.email) || '';
+            const name = (userProfile && userProfile.name) || (email ? email.split('@')[0] : '');
+            if (name) {
+                el.textContent = `🙏 Namaste, ${name}`;
+                el.classList.add('show');
+            } else {
+                el.textContent = '';
+                el.classList.remove('show');
+            }
         }
 
         // ---- User profile ----
@@ -4616,6 +4863,7 @@
             }
             const removeBtn = document.getElementById('removePhotoBtn');
             if (removeBtn) removeBtn.style.display = userProfile.photo ? '' : 'none';
+            updateHeaderGreeting();
         }
 
         function applyProfileDefaultsToCreateForm() {
@@ -4642,6 +4890,10 @@
             }
             renderProfileAvatar();
             applyProfileDefaultsToCreateForm();
+            // Refresh the home greeting if Home is open (uses the saved name).
+            if (activeSheetTab === 'home' && window._cloudEstimates) {
+                renderHomeDashboard(window._cloudEstimates, window._cloudTrash || {});
+            }
         }
 
         function openProfileModal() {
@@ -5022,6 +5274,16 @@
             document.getElementById('mainApp').classList.add('show');
             
             startAutoSave();
+        }
+
+        // Close the Create Estimate form (X button or Esc key).
+        function closeCreateForm() {
+            const cc = document.getElementById('createContainer');
+            if (cc) cc.style.display = 'none';
+            const app = document.getElementById('mainApp');
+            if (app) app.classList.add('show');
+            startAutoSave();
+            switchSheetTab(currentEstimate && currentEstimate.id ? 'estimate' : 'home');
         }
 
         function updateEstimateDisplay() {
@@ -6572,6 +6834,7 @@
             try {
                 if (typeof window.cloudLoadEstimates !== 'function') throw new Error('Not logged in');
                 const raw = await window.cloudLoadEstimates();
+                if (myEstimatesTab !== 'estimates') return;
                 window._cloudEstimates = raw || {};
                 const entries = Object.entries(window._cloudEstimates).sort((a, b) =>
                     String((b[1] && b[1].lastSaved) || '').localeCompare(String((a[1] && a[1].lastSaved) || ''))
@@ -6693,15 +6956,39 @@
             if (!confirm(`Move estimate "${est.id || key}" to Recycle Bin? You can restore it later.`)) return;
             try {
                 await window.cloudMoveEstimateToTrash(key, est);
-                // Keep the estimate on screen, but stop auto-save from
-                // uploading it again. Pressing "Save to VK Cloud" uploads it again.
-                if (currentEstimate.cloudKey === key) currentEstimate.cloudDetached = true;
-                showToast('Estimate moved to Recycle Bin 🗑️', 'success');
-                loadMyEstimates();
+                const isOpenEstimate = !!currentEstimate && (
+                    currentEstimate.cloudKey === key ||
+                    (!!currentEstimate.id && cloudKeyFor(currentEstimate.id) === key)
+                );
+                if (isOpenEstimate) {
+                    // The estimate on screen was deleted: clear it and go to Home.
+                    currentEstimate = { id: '', name: '', division: '', subDivision: '', items: [], measurements: [], bbs: [], steel: [], cloudDetached: false };
+                    applyEstimateSettings(null);
+                    const si = document.getElementById('searchInput');
+                    if (si) si.value = '';
+                    updateEstimateDisplay();
+                    renderItemsTable();
+                    recalcTotals();
+                    refreshAllSheetViews();
+                    setCloudStatus('ready');
+                    closeMyEstimates();
+                    showMainApp();
+                    switchSheetTab('home');
+                    showToast('Estimate moved to Recycle Bin 🗑️ You are on Home now.', 'success');
+                } else {
+                    showToast('Estimate moved to Recycle Bin 🗑️', 'success');
+                    loadMyEstimates();
+                }
             } catch (err) {
                 console.error('Move to Recycle Bin error:', err);
                 showToast('Could not move to Recycle Bin: ' + friendlyCloudError(err), 'error');
             }
+        }
+
+        function refreshAfterTrashChange() {
+            const modal = document.getElementById('myEstimatesModal');
+            if (modal && modal.classList.contains('show')) loadTrashEstimates();
+            if (activeSheetTab === 'home') loadHomeDashboard();
         }
 
         async function restoreTrashEstimate(key) {
@@ -6715,7 +7002,7 @@
                 if (!confirm(msg)) return;
                 await window.cloudRestoreEstimate(key);
                 showToast('Estimate restored to My Estimates ♻️', 'success');
-                loadTrashEstimates();
+                refreshAfterTrashChange();
             } catch (err) {
                 console.error('Restore error:', err);
                 showToast('Restore failed: ' + friendlyCloudError(err), 'error');
@@ -6728,7 +7015,7 @@
             try {
                 await window.cloudDeleteTrashEstimate(key);
                 showToast('Estimate deleted forever', 'success');
-                loadTrashEstimates();
+                refreshAfterTrashChange();
             } catch (err) {
                 console.error('Permanent delete error:', err);
                 showToast('Delete failed: ' + friendlyCloudError(err), 'error');
@@ -6740,7 +7027,7 @@
             try {
                 await window.cloudEmptyTrash();
                 showToast('Recycle Bin emptied', 'success');
-                loadTrashEstimates();
+                refreshAfterTrashChange();
             } catch (err) {
                 console.error('Empty Recycle Bin error:', err);
                 showToast('Could not empty Recycle Bin: ' + friendlyCloudError(err), 'error');
@@ -7432,17 +7719,147 @@
             document.querySelectorAll('#sheetTabs .sheet-tab').forEach(btn => btn.classList.toggle('active', btn.dataset.sheet === tab));
             const grid = document.getElementById('workspaceGrid');
             if (grid) grid.style.display = (tab === 'estimate') ? '' : 'none';
-            ['measurement', 'bbs', 'steel', 'abstract', 'boq'].forEach(name => {
+            ['home', 'measurement', 'bbs', 'steel', 'abstract', 'boq'].forEach(name => {
                 const panel = document.getElementById('sheetPanel-' + name);
                 if (panel) panel.classList.toggle('show', name === tab);
             });
-            if (tab === 'estimate') { renderItemsTable(); recalcTotals(); }
+            if (tab === 'home') loadHomeDashboard();
+            else if (tab === 'estimate') { renderItemsTable(); recalcTotals(); }
             else if (tab === 'measurement') renderMeasurementSheet();
             else if (tab === 'bbs') renderBbsSheet();
             else if (tab === 'steel') renderSteelSheet();
             else if (tab === 'abstract') renderAbstractSheet();
             else if (tab === 'boq') renderBoqSheet();
             updateSheetBadges();
+        }
+
+        // ---- Home dashboard ----
+        function estimateAmountOf(est) {
+            if (!est) return 0;
+            const items = Array.isArray(est.items) ? est.items : Object.values(est.items || {});
+            return items.filter(it => it && !it.isParent).reduce((sum, it) => sum + (Number(it.qty) || 0) * (Number(it.rate) || 0), 0);
+        }
+
+        function shortMoney(value) {
+            const v = Number(value) || 0;
+            if (v >= 1e7) return '₹' + (v / 1e7).toFixed(2) + ' Cr';
+            if (v >= 1e5) return '₹' + (v / 1e5).toFixed(2) + ' L';
+            if (v >= 1000) return '₹' + (v / 1000).toFixed(1) + 'K';
+            return '₹' + cachedNumberFormat(0, 0).format(Math.round(v));
+        }
+
+        async function loadHomeDashboard() {
+            const panel = document.getElementById('sheetPanel-home');
+            if (!panel) return;
+            panel.innerHTML = `<div class="home-card"><div class="home-empty">⏳ Loading your dashboard…</div></div>`;
+            let estimates = {};
+            let trash = {};
+            let errorText = '';
+            try {
+                if (typeof window.cloudLoadEstimates === 'function') estimates = (await window.cloudLoadEstimates()) || {};
+            } catch (err) {
+                console.error('Home estimates load error:', err);
+                errorText = friendlyCloudError(err);
+            }
+            try {
+                if (typeof window.cloudLoadTrash === 'function') trash = (await window.cloudLoadTrash()) || {};
+            } catch (err) {
+                console.error('Home trash load error:', err);
+            }
+            window._cloudEstimates = estimates;
+            window._cloudTrash = trash;
+            if (activeSheetTab !== 'home') return;
+            renderHomeDashboard(estimates, trash, errorText);
+        }
+
+        function renderHomeDashboard(estimates, trash, errorText) {
+            const panel = document.getElementById('sheetPanel-home');
+            if (!panel) return;
+            const email = (window.firebaseUser && window.firebaseUser.email) || '';
+            const name = (userProfile && userProfile.name) || (email ? email.split('@')[0] : 'there');
+            const entries = Object.entries(estimates || {}).map(([key, est]) => ({
+                key, est: est || {}, amount: estimateAmountOf(est)
+            }));
+            const totalAmount = entries.reduce((sum, e) => sum + e.amount, 0);
+            const trashEntries = Object.entries(trash || {});
+            const top = entries.slice().sort((a, b) => b.amount - a.amount).slice(0, 8);
+            const maxAmount = top.reduce((m, e) => Math.max(m, e.amount), 0) || 1;
+
+            let html = `<div class="home-card">
+                <div class="home-hero">
+                    <div>
+                        <h2>🙏 Namaste, ${escHtml(name)}</h2>
+                        <p>Welcome to your CPWD estimation dashboard.</p>
+                    </div>
+                    <button class="btn-sm btn-primary" onclick="newEstimate()" title="Create New Estimate">📋 New Estimate</button>
+                </div>
+            </div>`;
+
+            if (errorText) {
+                html += `<div class="home-card"><div class="home-empty">⚠️ Could not load cloud data: ${escHtml(errorText)}</div></div>`;
+            }
+
+            html += `<div class="home-stats">
+                <div class="home-stat">
+                    <div class="home-stat-label">My Estimates</div>
+                    <div class="home-stat-value">${entries.length}</div>
+                    <div class="home-stat-sub">Saved in VK Cloud</div>
+                </div>
+                <div class="home-stat">
+                    <div class="home-stat-label">Total Estimate Amount</div>
+                    <div class="home-stat-value">${escHtml(shortMoney(totalAmount))}</div>
+                    <div class="home-stat-sub">${escHtml(formatCurrency(totalAmount))} (before factors)</div>
+                </div>
+                <div class="home-stat recycle">
+                    <div class="home-stat-label">Recycle Bin</div>
+                    <div class="home-stat-value">${trashEntries.length}</div>
+                    <div class="home-stat-sub">Deleted estimates</div>
+                </div>
+            </div>`;
+
+            html += `<div class="home-card">
+                <div class="home-section-head">
+                    <h3>📊 Estimate Amount Chart</h3>
+                    <span class="home-stat-sub">Top ${top.length} estimate${top.length === 1 ? '' : 's'} by amount</span>
+                </div>`;
+            if (!top.length) {
+                html += `<div class="home-empty">No saved estimates yet. Create an estimate and save it to VK Cloud to see the chart.</div>`;
+            } else {
+                html += `<div class="home-chart">${top.map(e => {
+                    const pct = Math.max(4, Math.round((e.amount / maxAmount) * 100));
+                    const label = e.est.id || e.key;
+                    return `<div class="home-bar" title="${escHtml(label)} — ${escHtml(formatCurrency(e.amount))}">
+                        <span class="home-bar-val">${escHtml(shortMoney(e.amount))}</span>
+                        <div class="home-bar-fill" style="height: ${pct}%;"></div>
+                        <span class="home-bar-label">${escHtml(label)}</span>
+                    </div>`;
+                }).join('')}</div>`;
+            }
+            html += `</div>`;
+
+            html += `<div class="home-card">
+                <div class="home-section-head">
+                    <h3>🗑️ Recycle Bin (${trashEntries.length})</h3>
+                    <button class="btn-sm" onclick="openMyEstimates(); switchEstimatesTab('trash');">Open Recycle Bin</button>
+                </div>`;
+            if (!trashEntries.length) {
+                html += `<div class="home-empty">Recycle Bin is empty.</div>`;
+            } else {
+                html += `<div class="home-bin-list">${trashEntries.map(([key, est]) => {
+                    const e = est || {};
+                    const count = estimateItemCount(e);
+                    return `<div class="home-bin-item">
+                        <div>
+                            <div class="home-bin-name">${escHtml(e.id || key)} — ${escHtml(e.name || '')}</div>
+                            <div class="home-bin-meta">${count} item${count === 1 ? '' : 's'} • Deleted: ${escHtml(formatEstimateTime(e.deletedAt))}</div>
+                        </div>
+                        <button class="btn-sm" onclick="restoreTrashEstimate('${escHtml(key)}')">♻️ Restore</button>
+                    </div>`;
+                }).join('')}</div>`;
+            }
+            html += `</div>`;
+
+            panel.innerHTML = html;
         }
 
         function refreshActiveSheetView() {
@@ -8773,6 +9190,19 @@
                     localStorage.setItem('currentEstimate', JSON.stringify(getEstimateData()));
                 } catch (e) { /* ignore */ }
             }
+        });
+
+        // Esc closes open modals and the Create Estimate form.
+        document.addEventListener('keydown', function (e) {
+            if (e.key !== 'Escape' || e.defaultPrevented) return;
+            const dsrModal = document.getElementById('dsrModal');
+            if (dsrModal && dsrModal.classList.contains('show')) { closeDSRModal(); return; }
+            const myModal = document.getElementById('myEstimatesModal');
+            if (myModal && myModal.classList.contains('show')) { closeMyEstimates(); return; }
+            const profileModal = document.getElementById('profileModal');
+            if (profileModal && profileModal.classList.contains('show')) { closeProfileModal(); return; }
+            const cc = document.getElementById('createContainer');
+            if (cc && getComputedStyle(cc).display !== 'none') { closeCreateForm(); return; }
         });
 
         // Press Enter in a sheet table to move to the next box (Tab already moves natively)
