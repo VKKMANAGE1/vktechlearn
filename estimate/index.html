@@ -3332,8 +3332,9 @@
             padding: 0.32rem 0;
         }
         .disclaimer-track {
-            display: flex;
-            width: max-content;
+            display: inline-block;
+            padding-left: 100%;
+            white-space: nowrap;
             animation: disclaimerMarquee 55s linear infinite;
             will-change: transform;
         }
@@ -3351,7 +3352,7 @@
         .disclaimer-item strong { color: #fbbf24; }
         @keyframes disclaimerMarquee {
             from { transform: translateX(0); }
-            to { transform: translateX(-50%); }
+            to { transform: translateX(-100%); }
         }
         @media (prefers-reduced-motion: reduce) {
             .disclaimer-track { animation-duration: 160s; }
@@ -3738,7 +3739,6 @@
             <div class="disclaimer-marquee" title="Hover to pause">
                 <div class="disclaimer-track">
                     <span class="disclaimer-item"><strong>Disclaimer:</strong> This tool is independently developed and is not affiliated with CPWD or any private company. It uses publicly available CPWD schedule of rates and formats for estimation purposes only. If you face any issues with this tool, please send feedback to vkkmanage@gmail.com or visit our official website VK Tech Learn to share your opinion or contact us.</span>
-                    <span class="disclaimer-item" aria-hidden="true"><strong>Disclaimer:</strong> This tool is independently developed and is not affiliated with CPWD or any private company. It uses publicly available CPWD schedule of rates and formats for estimation purposes only. If you face any issues with this tool, please send feedback to vkkmanage@gmail.com or visit our official website VK Tech Learn to share your opinion or contact us.</span>
                 </div>
             </div>
         </div>
