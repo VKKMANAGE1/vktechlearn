@@ -4405,6 +4405,7 @@
             currentEstimate.items.push(newItem);
             renderItemsTable();
             recalcTotals();
+            refreshActiveSheetView();
 
             // Focus on the new row's first input
             const tbody = document.getElementById('itemsTableBody');
@@ -4865,6 +4866,7 @@
 
             renderItemsTable();
             recalcTotals();
+            refreshActiveSheetView();
             
             // Clear selections after successful import
             selectedDSRItems.clear();
@@ -5099,6 +5101,8 @@
                 if (field === 'srNo') {
                     refreshItemNumbers();
                 }
+                // Keep the active sheet (measurement, BBS, steel, abstract, BOQ) in sync with the item edit
+                refreshActiveSheetView();
             }
         }
 
