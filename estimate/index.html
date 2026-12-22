@@ -2934,6 +2934,149 @@
             }
         }
 
+        /* ================= Compact side-by-side header ================= */
+        .header {
+            padding: 0.9rem clamp(0.9rem, 2vw, 1.75rem) 1rem;
+            text-align: left;
+        }
+
+        .header-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .header-left {
+            flex: 1 1 320px;
+            min-width: 0;
+        }
+
+        .header h1 {
+            font-size: clamp(1.35rem, 2.6vw, 2rem);
+            letter-spacing: 1.8px;
+            margin-bottom: 0.3rem;
+        }
+
+        .header .dsr-note {
+            font-size: 0.74rem;
+            padding: 0.18rem 0.7rem;
+            margin: 0 0 0.3rem;
+            background: rgba(30, 64, 175, 0.85);
+            border: 1px solid rgba(147, 197, 253, 0.35);
+        }
+
+        .header .subtitle {
+            font-size: 0.84rem;
+            margin-bottom: 0.1rem;
+        }
+
+        .header .author-link {
+            font-size: 1.35em;
+        }
+
+        .header .tagline {
+            font-size: 0.78rem;
+            color: #9fb3c8;
+            margin: 0;
+        }
+
+        .header-right {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 0.5rem;
+            flex: 0 1 auto;
+            max-width: 100%;
+        }
+
+        .header .account-bar {
+            margin-top: 0;
+            justify-content: flex-end;
+            gap: 0.45rem;
+        }
+
+        .header .account-email,
+        .header .cloud-status {
+            padding: 0.28rem 0.7rem;
+            font-size: 0.76rem;
+        }
+
+        .header .account-bar .account-btn {
+            padding: 0.45rem 0.95rem;
+            font-size: 0.8rem;
+        }
+
+        .header .disclaimer-container {
+            margin-top: 0;
+            padding: 0;
+            max-width: min(560px, 100%);
+            background: rgba(9, 18, 28, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-left: 3px solid var(--accent);
+            border-radius: 10px;
+            color: #cfdae5;
+            overflow: hidden;
+        }
+
+        .header .disclaimer-container summary {
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.35rem 0.75rem;
+            font-size: 0.74rem;
+            font-weight: 600;
+            color: #fbbf24;
+            user-select: none;
+        }
+
+        .header .disclaimer-container summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .header .disclaimer-container summary::after {
+            content: "▾";
+            margin-left: auto;
+            padding-left: 0.5rem;
+            transition: transform 0.2s ease;
+        }
+
+        .header .disclaimer-container[open] summary::after {
+            transform: rotate(180deg);
+        }
+
+        .header .disclaimer-text {
+            font-size: 0.72rem;
+            line-height: 1.5;
+            text-align: left;
+            padding: 0 0.8rem 0.6rem;
+            margin: 0;
+            max-width: none;
+            color: #cfdae5;
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 0.9rem 1rem 1.1rem;
+            }
+            .header-right {
+                align-items: flex-start;
+                width: 100%;
+            }
+            .header .account-bar {
+                justify-content: flex-start;
+            }
+            .header .disclaimer-container {
+                max-width: 100%;
+                width: 100%;
+            }
+        }
+
     </style>
 </head>
 <body>
@@ -2954,24 +3097,31 @@
 
     <!-- Header -->
     <header class="header" id="mainHeader">
-        <h1>CPWD ESTIMATION TOOL</h1>
-        <p class="dsr-note">DSR 23 Based • Civil Only • Electrical Coming Soon</p>
-        <p class="subtitle">by <a href="https://vktechlearn.online/" target="_blank" class="author-link">Vïnâý Kúshwâhå</a></p>
-        <p class="tagline">"Building Tomorrow's Infrastructure with Precision & Excellence"</p>
+        <div class="header-inner">
+            <div class="header-left">
+                <h1>CPWD ESTIMATION TOOL</h1>
+                <p class="dsr-note">DSR 23 Based • Civil Only • Electrical Coming Soon</p>
+                <p class="subtitle">by <a href="https://vktechlearn.online/" target="_blank" class="author-link">Vïnâý Kúshwâhå</a></p>
+                <p class="tagline">"Building Tomorrow's Infrastructure with Precision & Excellence"</p>
+            </div>
 
-        <!-- Account bar -->
-        <div class="account-bar" id="accountBar">
-            <span class="account-email" id="accountEmail"></span>
-            <span class="cloud-status" id="cloudStatus"></span>
-            <button class="btn-sm account-btn account-btn-cloud" onclick="openMyEstimates()" title="Open saved cloud estimates">☁️ My Estimates</button>
-            <button class="btn-sm account-btn account-btn-logout" onclick="logout()" title="Logout">↪ Logout</button>
-        </div>
-        
-        <!-- Disclaimer Scroll Section -->
-        <div class="disclaimer-container">
-            <p class="disclaimer-text">
-                Disclaimer: This tool is independently developed and is not affiliated with CPWD or any private company. It uses publicly available CPWD schedule of rates and formats for estimation purposes only. If you face any issues with this tool, please send feedback to <a href="mailto:vkkmanage@gmail.com">vkkmanage@gmail.com</a> or visit our official website <a href="https://vktechlearn.online/" target="_blank"><strong>VK Tech Learn</strong></a> to share your opinion or contact us.
-            </p>
+            <div class="header-right">
+                <!-- Account bar -->
+                <div class="account-bar" id="accountBar">
+                    <span class="account-email" id="accountEmail"></span>
+                    <span class="cloud-status" id="cloudStatus"></span>
+                    <button class="btn-sm account-btn account-btn-cloud" onclick="openMyEstimates()" title="Open saved cloud estimates">☁️ My Estimates</button>
+                    <button class="btn-sm account-btn account-btn-logout" onclick="logout()" title="Logout">↪ Logout</button>
+                </div>
+
+                <!-- Disclaimer (collapsible) -->
+                <details class="disclaimer-container">
+                    <summary>ℹ️ Disclaimer</summary>
+                    <p class="disclaimer-text">
+                        This tool is independently developed and is not affiliated with CPWD or any private company. It uses publicly available CPWD schedule of rates and formats for estimation purposes only. If you face any issues with this tool, please send feedback to <a href="mailto:vkkmanage@gmail.com">vkkmanage@gmail.com</a> or visit our official website <a href="https://vktechlearn.online/" target="_blank"><strong>VK Tech Learn</strong></a> to share your opinion or contact us.
+                    </p>
+                </details>
+            </div>
         </div>
     </header>
 
