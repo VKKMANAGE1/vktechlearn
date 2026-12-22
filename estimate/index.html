@@ -4323,6 +4323,17 @@
             if (typeof window.reloadFirebaseData === 'function') {
                 window.reloadFirebaseData();
             }
+            // Open the main tool page directly after login (skip the create form).
+            try {
+                updateEstimateDisplay();
+                renderItemsTable();
+                recalcTotals();
+                refreshAllSheetViews();
+                switchSheetTab('estimate');
+            } catch (err) {
+                console.error('Initial render error:', err);
+            }
+            showMainApp();
         }
 
         window.handleAuthChange = function(user) {
@@ -4560,10 +4571,10 @@
         }
 
         function updateEstimateDisplay() {
-            document.getElementById('displayEstimateId').textContent = currentEstimate.id;
-            document.getElementById('displayWorkName').textContent = currentEstimate.name;
-            document.getElementById('displayDivision').textContent = currentEstimate.division;
-            document.getElementById('displaySubDivision').textContent = currentEstimate.subDivision;
+            document.getElementById('displayEstimateId').textContent = currentEstimate.id || '-';
+            document.getElementById('displayWorkName').textContent = currentEstimate.name || '-';
+            document.getElementById('displayDivision').textContent = currentEstimate.division || '-';
+            document.getElementById('displaySubDivision').textContent = currentEstimate.subDivision || '-';
         }
 
         // Simple DSR modal opening function
