@@ -4016,6 +4016,7 @@
             if (searchInput) searchInput.value = '';
             renderItemsTable();
             recalcTotals();
+            refreshAllSheetViews();
             setCloudStatus('ready');
 
             // Show main app immediately
@@ -5379,6 +5380,7 @@
             if (searchInput) searchInput.value = '';
             renderItemsTable();
             recalcTotals();
+            refreshAllSheetViews();
             setCloudStatus('ready');
             
             // Show create form
@@ -5482,6 +5484,7 @@
             const estimateData = getEstimateData();
             currentEstimate.cloudKey = estimateData.cloudKey;
             currentEstimate.lastSaved = estimateData.lastSaved;
+            refreshAllSheetViews();
             try {
                 localStorage.setItem('currentEstimate', JSON.stringify(estimateData));
             } catch (e) {
@@ -5686,6 +5689,7 @@
             showMainApp();
             updateEstimateDisplay();
             switchSheetTab('estimate');
+            refreshAllSheetViews();
             setCloudStatus('saved');
             showToast('Estimate loaded from cloud ☁️', 'success');
         }
@@ -6460,6 +6464,16 @@
             else if (activeSheetTab === 'steel') renderSteelSheet();
             else if (activeSheetTab === 'abstract') renderAbstractSheet();
             else if (activeSheetTab === 'boq') renderBoqSheet();
+        }
+
+        // Rebuild every sheet panel at once so no tab switch is needed after save/load.
+        function refreshAllSheetViews() {
+            updateSheetBadges();
+            renderMeasurementSheet();
+            renderBbsSheet();
+            renderSteelSheet();
+            renderAbstractSheet();
+            renderBoqSheet();
         }
 
         function sheetItemLabel(item) {
