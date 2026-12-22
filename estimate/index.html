@@ -3122,15 +3122,24 @@
             margin-bottom: 0.35rem;
         }
 
-        /* All buttons on the right side */
+        /* All buttons on the right side: avatar in the top corner, controls stacked below */
         .header .account-bar {
             position: absolute;
             top: 0.1rem;
             right: 0;
             margin: 0;
-            justify-content: flex-end;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 0.4rem;
             z-index: 2;
             max-width: 50%;
+        }
+        .header .account-email {
+            display: none;
+        }
+        .header .account-bar .account-btn {
+            min-width: 158px;
         }
 
         .header .disclaimer-container {
@@ -3148,7 +3157,7 @@
             .header .account-bar {
                 position: static;
                 max-width: 100%;
-                justify-content: center;
+                align-items: center;
                 margin-bottom: 0.55rem;
                 order: -1;
             }
@@ -3547,6 +3556,34 @@
             .home-stats { grid-template-columns: 1fr; }
         }
 
+        /* ================= Save before leaving modal ================= */
+        .unsaved-modal {
+            max-width: 440px;
+        }
+        .unsaved-title {
+            font-family: 'Sora', 'Inter', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+        .unsaved-text {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            margin-bottom: 1.1rem;
+        }
+        .unsaved-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        .unsaved-actions .btn-sm {
+            width: 100%;
+            justify-content: center;
+            text-align: center;
+        }
+
         /* ================= Measurement Book (CPWD sheet style) ================= */
         .ms-sheet { padding: 1rem 1.1rem; }
         .ms-title {
@@ -3567,7 +3604,7 @@
             border-bottom: 2px solid var(--accent);
         }
         .ms-table {
-            min-width: 1240px;
+            min-width: 1040px;
             border-collapse: collapse;
         }
         .ms-table th {
@@ -4245,6 +4282,19 @@
                 <button type="button" class="est-tab" id="estTabTrash" onclick="switchEstimatesTab('trash')">🗑️ Recycle Bin</button>
             </div>
             <div id="myEstimatesBody"></div>
+        </div>
+    </div>
+
+    <!-- Save before leaving modal (new estimate / logout) -->
+    <div class="modal" id="unsavedModal">
+        <div class="modal-content unsaved-modal">
+            <div class="unsaved-title" id="unsavedTitle">Save this estimate first?</div>
+            <p class="unsaved-text" id="unsavedText">The estimate on screen has not been saved yet.</p>
+            <div class="unsaved-actions">
+                <button type="button" class="btn-sm btn-primary" id="unsavedSaveBtn" onclick="unsavedModalSave()">💾 Save &amp; Continue</button>
+                <button type="button" class="btn-sm btn-danger" id="unsavedDiscardBtn" onclick="unsavedModalDiscard()">Continue without saving</button>
+                <button type="button" class="btn-sm" onclick="closeUnsavedModal()">Cancel</button>
+            </div>
         </div>
     </div>
 
@@ -5159,7 +5209,55 @@
             }
         };
 
+        // ---- Save-before-leaving prompt (new estimate / logout) ----
+        let pendingLeaveAction = null;
+
+        function requestLeaveCurrent(label, action) {
+            pendingLeaveAction = action;
+            const title = document.getElementById('unsavedTitle');
+            const text = document.getElementById('unsavedText');
+            if (title) title.textContent = `Save before ${label}?`;
+            if (text) text.textContent = `Estimate "${currentEstimate.id}" is open. Save it to VK Cloud before you ${label}, or continue without saving.`;
+            const modal = document.getElementById('unsavedModal');
+            if (modal) modal.classList.add('show');
+        }
+
+        function closeUnsavedModal() {
+            pendingLeaveAction = null;
+            const modal = document.getElementById('unsavedModal');
+            if (modal) modal.classList.remove('show');
+        }
+
+        async function unsavedModalSave() {
+            const btn = document.getElementById('unsavedSaveBtn');
+            if (btn) { btn.disabled = true; btn.textContent = '⏳ Saving…'; }
+            try {
+                const result = save(false);
+                if (result && typeof result.then === 'function') await result;
+            } catch (err) {
+                console.error('Save before leaving error:', err);
+            }
+            if (btn) { btn.disabled = false; btn.textContent = '💾 Save & Continue'; }
+            const action = pendingLeaveAction;
+            closeUnsavedModal();
+            if (action) action();
+        }
+
+        function unsavedModalDiscard() {
+            const action = pendingLeaveAction;
+            closeUnsavedModal();
+            if (action) action();
+        }
+
         function logout() {
+            if (currentEstimate && currentEstimate.id) {
+                requestLeaveCurrent('logout', doLogout);
+                return;
+            }
+            doLogout();
+        }
+
+        function doLogout() {
             window.loggingOut = true;
             const finish = () => {
                 if (typeof window.firebaseSignOut === 'function') {
@@ -6717,10 +6815,14 @@
         }
 
         function newEstimate() {
-            if (currentEstimate.items.length > 0 && !confirm('Create new estimate? Current work will be lost if not saved.')) {
+            if (currentEstimate && currentEstimate.id) {
+                requestLeaveCurrent('creating a new estimate', doNewEstimate);
                 return;
             }
-            
+            doNewEstimate();
+        }
+
+        function doNewEstimate() {
             // Reset form
             document.getElementById('newEstimateId').value = '';
             document.getElementById('newWorkName').value = '';
@@ -7670,16 +7772,15 @@
 
         function measurementBaseProduct(entry) {
             const has = v => v !== '' && v != null;
-            // CPWD format: No × No × No × Length × Breadth × Height (blank = 1)
-            const any = ['nos', 'nos2', 'nos3', 'length', 'breadth', 'height'].some(k => has(entry[k]));
+            // CPWD format: No × No × Length × Breadth × Height (blank = 1)
+            const any = ['nos', 'nos2', 'length', 'breadth', 'height'].some(k => has(entry[k]));
             if (!any) return 0;
             const n1 = has(entry.nos) ? numVal(entry.nos, 0) : 1;
             const n2 = has(entry.nos2) ? numVal(entry.nos2, 0) : 1;
-            const n3 = has(entry.nos3) ? numVal(entry.nos3, 0) : 1;
             const L = has(entry.length) ? numVal(entry.length, 0) : 1;
             const B = has(entry.breadth) ? numVal(entry.breadth, 0) : 1;
             const H = has(entry.height) ? numVal(entry.height, 0) : 1;
-            return n1 * n2 * n3 * L * B * H;
+            return n1 * n2 * L * B * H;
         }
 
         function measurementEntryQty(entry, unit) {
@@ -8030,9 +8131,9 @@
             currentEstimate.measurements.forEach(e => {
                 const item = findSheetItem(e.itemId);
                 if (!item) return;
-                const hasAny = ['nos', 'nos2', 'nos3', 'length', 'breadth', 'height'].some(k => e[k] !== '' && e[k] != null);
+                const hasAny = ['nos', 'nos2', 'length', 'breadth', 'height'].some(k => e[k] !== '' && e[k] != null);
                 if (!hasAny) warnings.push(`Item ${item.srNo || '(manual)'}: a measurement row has no dimensions yet.`);
-                ['nos', 'nos2', 'nos3', 'length', 'breadth', 'height'].forEach(k => {
+                ['nos', 'nos2', 'length', 'breadth', 'height'].forEach(k => {
                     if (e[k] !== '' && e[k] != null && !isFinite(parseFloat(e[k]))) warnings.push(`Item ${item.srNo || '(manual)'}: "${k}" is not a number.`);
                 });
             });
@@ -8065,7 +8166,7 @@
                 </div>
                 <div class="ms-title">DETAILS OF MEASUREMENTS</div>
                 <div class="ms-work"><strong>Name of Work:</strong> ${escHtml(currentEstimate.name || '—')}</div>
-                <p class="sheet-note">Qty = No × No × No × Length × Breadth × Height (blank = 1). The measured qty is converted to the item unit: 100 m ÷ 100, 1000 nos ÷ 1000, quintal ÷ 100, tonne ÷ 1000. Items without measurement rows stay as <strong>Manual Entry</strong> and keep their saved qty.</p>`;
+                <p class="sheet-note">Qty = No × No × Length × Breadth × Height (blank = 1). The measured qty is converted to the item unit: 100 m ÷ 100, 1000 nos ÷ 1000, quintal ÷ 100, tonne ÷ 1000. Items without measurement rows stay as <strong>Manual Entry</strong> and keep their saved qty.</p>`;
             html += `<div class="sheet-validations" id="msWarnings"${warnings.length ? '' : ' style="display:none;"'}>${warnings.length ? `<strong>Check these rows:</strong><ul>${warnings.map(w => `<li>${escHtml(w)}</li>`).join('')}</ul>` : ''}</div>`;
             if (!items.length) {
                 html += `<div class="sheet-empty">No estimate items yet. Add DSR items in the Estimate tab first.</div></div>`;
@@ -8095,16 +8196,13 @@
                     <th style="width:74px;">Item No</th>
                     <th style="width:112px;">DSR No</th>
                     <th style="min-width:220px;">Description</th>
-                    <th style="width:62px;">No</th>
-                    <th style="width:62px;">No</th>
-                    <th style="width:62px;">No</th>
-                    <th style="width:86px;">Length</th>
-                    <th style="width:86px;">Breadth</th>
-                    <th style="width:86px;">Height</th>
-                    <th style="width:106px;">Qty</th>
-                    <th style="width:64px;">Unit</th>
-                    <th style="width:58px;">Deduct</th>
-                    <th style="min-width:112px;">Remark</th>
+                    <th style="width:66px;">No</th>
+                    <th style="width:66px;">No</th>
+                    <th style="width:88px;">Length</th>
+                    <th style="width:88px;">Breadth</th>
+                    <th style="width:88px;">Height</th>
+                    <th style="width:110px;">Qty</th>
+                    <th style="width:70px;">Unit</th>
                     <th style="width:84px;"></th>
                 </tr></thead><tbody>`;
 
@@ -8117,7 +8215,7 @@
                     html += `<tr class="ms-item-head ms-parent-head">
                         <td>${escHtml(itemNo || '—')}</td>
                         <td>${escHtml(displaySrNo(item) || '—')}</td>
-                        <td colspan="12">${escHtml(String(item.description || '').replace(/\s+/g, ' '))}</td>
+                        <td colspan="9">${escHtml(String(item.description || '').replace(/\s+/g, ' '))}</td>
                     </tr>`;
                     return;
                 }
@@ -8130,7 +8228,7 @@
                 html += `<tr class="ms-item-head">
                     <td>${escHtml(itemNo || '—')}</td>
                     <td>${escHtml(displaySrNo(item) || 'Manual')}</td>
-                    <td colspan="12">
+                    <td colspan="9">
                         <div class="ms-head-desc">
                             <span class="ms-head-text">${escHtml(String(item.description || '').replace(/\s+/g, ' '))}</span>
                             ${sourceBadge}${massWarn}
@@ -8140,7 +8238,7 @@
                     </td>
                 </tr>`;
                 if (!itemEntries.length) {
-                    html += `<tr class="ms-empty-row"><td colspan="14">No measurement rows. This item uses its manual quantity.</td></tr>`;
+                    html += `<tr class="ms-empty-row"><td colspan="11">No measurement rows. This item uses its manual quantity.</td></tr>`;
                     return;
                 }
                 const msItemAttr = escHtml(item.itemId);
@@ -8148,7 +8246,7 @@
                     const q = measurementEntryQty(e, item.unit);
                     const id = escHtml(e.id);
                     const qtyText = (e.deduct ? '−' : '') + fmtQty(q.qty);
-                    const qtyTitle = `${e.deduct ? 'Deduct: ' : ''}No × No × No × L × B × H = ${fmtQty(q.base)}${q.factor !== 1 ? ' × ' + q.factor : ''}`;
+                    const qtyTitle = `${e.deduct ? 'Deduct: ' : ''}No × No × L × B × H = ${fmtQty(q.base)}${q.factor !== 1 ? ' × ' + q.factor : ''}`;
                     const keyAttr = `onkeydown="handleMeasurementKeydown(event,'${msItemAttr}')"`;
                     html += `<tr data-ms-row="${id}"${e.deduct ? ' class="ms-deduct-row"' : ''}>
                         <td></td>
@@ -8156,22 +8254,19 @@
                         <td><input type="text" value="${escHtml(e.location || '')}" placeholder="Location / member" oninput="updateMeasurementEntry(this,'location','${id}')" ${keyAttr}></td>
                         <td><input type="number" class="num" step="0.01" min="0" value="${escHtml(e.nos == null ? '' : e.nos)}" oninput="updateMeasurementEntry(this,'nos','${id}')" ${keyAttr}></td>
                         <td><input type="number" class="num" step="0.01" min="0" value="${escHtml(e.nos2 == null ? '' : e.nos2)}" oninput="updateMeasurementEntry(this,'nos2','${id}')" ${keyAttr}></td>
-                        <td><input type="number" class="num" step="0.01" min="0" value="${escHtml(e.nos3 == null ? '' : e.nos3)}" oninput="updateMeasurementEntry(this,'nos3','${id}')" ${keyAttr}></td>
                         <td><input type="number" class="num" step="0.001" min="0" value="${escHtml(e.length == null ? '' : e.length)}" oninput="updateMeasurementEntry(this,'length','${id}')" ${keyAttr}></td>
                         <td><input type="number" class="num" step="0.001" min="0" value="${escHtml(e.breadth == null ? '' : e.breadth)}" oninput="updateMeasurementEntry(this,'breadth','${id}')" ${keyAttr}></td>
                         <td><input type="number" class="num" step="0.001" min="0" value="${escHtml(e.height == null ? '' : e.height)}" oninput="updateMeasurementEntry(this,'height','${id}')" ${keyAttr}></td>
                         <td class="calc" data-ms-qty="${id}" title="${escHtml(qtyTitle)}">${escHtml(qtyText)}</td>
                         <td class="ms-unit-cell">${escHtml(item.unit || '')}</td>
-                        <td class="ctr"><input type="checkbox" class="ms-deduct-box"${e.deduct ? ' checked' : ''} title="Tick to deduct this row (opening / deduction)" onchange="toggleMeasurementDeduct(this,'${id}')"></td>
-                        <td><input type="text" value="${escHtml(e.remark || '')}" placeholder="Remark" oninput="updateMeasurementEntry(this,'remark','${id}')" ${keyAttr}></td>
                         <td class="ctr"><button class="btn-sm" tabindex="-1" title="Duplicate row" onclick="duplicateMeasurementEntry('${id}')">⧉</button><button class="btn-sm btn-danger" tabindex="-1" title="Delete row" onclick="deleteMeasurementEntry('${id}')">✕</button></td>
                     </tr>`;
                 });
                 const total = itemEntries.reduce((sum, e) => sum + measurementEntrySignedQty(e, item.unit), 0);
-                html += `<tr class="sheet-total-row"><td colspan="9">Total${itemEntries.some(e => e.deduct) ? ' (after deduction)' : ''}</td><td class="calc" data-ms-total="${escHtml(item.itemId)}">${escHtml(fmtQty(total))}</td><td>${escHtml(item.unit || '')}</td><td colspan="3"></td></tr>`;
+                html += `<tr class="sheet-total-row"><td colspan="8">Total${itemEntries.some(e => e.deduct) ? ' (after deduction)' : ''}</td><td class="calc" data-ms-total="${escHtml(item.itemId)}">${escHtml(fmtQty(total))}</td><td>${escHtml(item.unit || '')}</td><td></td></tr>`;
                 const say = Math.round(total);
                 if (fmtQty(say) !== fmtQty(total)) {
-                    html += `<tr class="ms-say-row"><td colspan="9">Say</td><td class="calc">${escHtml(fmtQty(say))}</td><td>${escHtml(item.unit || '')}</td><td colspan="3"></td></tr>`;
+                    html += `<tr class="ms-say-row"><td colspan="8">Say</td><td class="calc">${escHtml(fmtQty(say))}</td><td>${escHtml(item.unit || '')}</td><td></td></tr>`;
                 }
             });
             html += `</tbody></table></div>`;
@@ -8200,7 +8295,7 @@
                 const ok = confirm(`Item ${item.srNo || '(manual)'} has a manual qty of ${item.qty}. Measurement rows will replace it with the measured qty. Continue?`);
                 if (!ok) return;
             }
-            const newEntry = { id: newSheetId('ms'), itemId, location: '', nos: '', nos2: '', nos3: '', length: '', breadth: '', height: '', remark: '', deduct: false };
+            const newEntry = { id: newSheetId('ms'), itemId, location: '', nos: '', nos2: '', length: '', breadth: '', height: '', remark: '', deduct: false };
             msSelectedItemId = itemId;
             currentEstimate.measurements.push(newEntry);
             syncMeasurementForItem(itemId);
@@ -8228,7 +8323,7 @@
                 const cell = sheetCell('data-ms-qty', e.id);
                 if (cell) {
                     cell.textContent = (e.deduct ? '−' : '') + fmtQty(q.qty);
-                    cell.title = `${e.deduct ? 'Deduct: ' : ''}No × No × No × L × B × H = ${fmtQty(q.base)}${q.factor !== 1 ? ' × ' + q.factor : ''}`;
+                    cell.title = `${e.deduct ? 'Deduct: ' : ''}No × No × L × B × H = ${fmtQty(q.base)}${q.factor !== 1 ? ' × ' + q.factor : ''}`;
                 }
                 const row = sheetCell('data-ms-row', e.id);
                 if (row) row.classList.toggle('ms-deduct-row', !!e.deduct);
@@ -8281,7 +8376,7 @@
             const src = currentEstimate.measurements[index];
             const copy = {
                 id: newSheetId('ms'), itemId: src.itemId, location: src.location || '',
-                nos: src.nos == null ? '' : src.nos, nos2: src.nos2 == null ? '' : src.nos2, nos3: src.nos3 == null ? '' : src.nos3,
+                nos: src.nos == null ? '' : src.nos, nos2: src.nos2 == null ? '' : src.nos2,
                 length: src.length == null ? '' : src.length,
                 breadth: src.breadth == null ? '' : src.breadth, height: src.height == null ? '' : src.height,
                 remark: src.remark || '', deduct: !!src.deduct
@@ -8865,8 +8960,8 @@
                 .pr-header h1 { font-size: 14pt; text-align: center; margin: 0 0 8px; }
                 .pr-info { display: flex; justify-content: space-between; font-size: 9.5pt; margin: 3px 0; gap: 12px; }
                 .pr-work { font-size: 10.5pt; font-weight: bold; margin: 6px 0; text-align: justify; }
-                table { width: 100%; border-collapse: collapse; margin-bottom: 12px; font-size: 8.5pt; }
-                th, td { border: 1px solid #000; padding: 3px 4px; vertical-align: top; }
+                table { width: 100%; border-collapse: collapse; margin-bottom: 12px; font-size: 8.5pt; table-layout: fixed; }
+                th, td { border: 1px solid #000; padding: 3px 4px; vertical-align: top; overflow-wrap: anywhere; word-break: break-word; }
                 th { background: #f0f0f0; font-weight: bold; text-align: center; }
                 .num { text-align: right; white-space: nowrap; }
                 .amount { text-align: right; white-space: nowrap; }
@@ -8939,28 +9034,28 @@
             const entries = currentEstimate.measurements;
             if (!entries.length) { showToast('No measurement entries to print.', 'error'); return; }
             let body = `<table><thead><tr>
-                <th style="width:7%;">Item No</th><th style="width:10%;">DSR No</th><th style="min-width:22%;">Description</th>
-                <th style="width:6%;">No</th><th style="width:6%;">No</th><th style="width:6%;">No</th>
-                <th style="width:8%;">Length</th><th style="width:8%;">Breadth</th><th style="width:8%;">Height</th>
-                <th style="width:9%;">Qty</th><th style="width:6%;">Unit</th><th style="width:7%;">Add / Deduct</th><th>Remark</th></tr></thead><tbody>`;
+                <th style="width:8%;">Item No</th><th style="width:11%;">DSR No</th><th style="width:33%;">Description</th>
+                <th style="width:6%;">No</th><th style="width:6%;">No</th>
+                <th style="width:9%;">Length</th><th style="width:9%;">Breadth</th><th style="width:9%;">Height</th>
+                <th style="width:9%;">Qty</th></tr></thead><tbody>`;
             currentEstimate.items.forEach((item, index) => {
                 if (!item || item.isParent) return;
                 const itemEntries = entries.filter(e => e.itemId === item.itemId);
                 if (!itemEntries.length) return;
                 const itemNo = calculateHierarchicalNumber(index);
-                body += `<tr class="group-row"><td>${escHtml(itemNo || '—')}</td><td>${escHtml(displaySrNo(item) || 'Manual')}</td><td colspan="11">${escHtml(String(item.description || '').replace(/\s+/g, ' '))}</td></tr>`;
+                body += `<tr class="group-row"><td>${escHtml(itemNo || '—')}</td><td>${escHtml(displaySrNo(item) || 'Manual')}</td><td colspan="7">${escHtml(String(item.description || '').replace(/\s+/g, ' '))}</td></tr>`;
                 let total = 0;
                 itemEntries.forEach(e => {
                     const q = measurementEntryQty(e, item.unit);
                     const signed = e.deduct ? -q.qty : q.qty;
                     total += signed;
                     const nn = v => v == null ? '' : escHtml(v);
-                    body += `<tr><td></td><td></td><td>${escHtml(e.location || '')}</td><td class="num">${nn(e.nos)}</td><td class="num">${nn(e.nos2)}</td><td class="num">${nn(e.nos3)}</td><td class="num">${nn(e.length)}</td><td class="num">${nn(e.breadth)}</td><td class="num">${nn(e.height)}</td><td class="num">${escHtml(fmtQty(signed))}</td><td class="center">${escHtml(item.unit || '')}</td><td class="center">${e.deduct ? 'Deduct' : 'Add'}</td><td>${escHtml(e.remark || '')}</td></tr>`;
+                    body += `<tr><td></td><td></td><td>${escHtml(e.location || '')}</td><td class="num">${nn(e.nos)}</td><td class="num">${nn(e.nos2)}</td><td class="num">${nn(e.length)}</td><td class="num">${nn(e.breadth)}</td><td class="num">${nn(e.height)}</td><td class="num">${escHtml(fmtQty(signed))}</td></tr>`;
                 });
-                body += `<tr class="subtotal-row"><td colspan="9" class="summary-label">Total measured quantity${itemEntries.some(e => e.deduct) ? ' (after deduction)' : ''}</td><td class="num">${escHtml(fmtQty(total))}</td><td colspan="3">${escHtml(item.unit || '')}</td></tr>`;
+                body += `<tr class="subtotal-row"><td colspan="8" class="summary-label">Total${itemEntries.some(e => e.deduct) ? ' (after deduction)' : ''}</td><td class="num">${escHtml(fmtQty(total))} ${escHtml(item.unit || '')}</td></tr>`;
                 const say = Math.round(total);
                 if (fmtQty(say) !== fmtQty(total)) {
-                    body += `<tr class="subtotal-row"><td colspan="9" class="summary-label">Say</td><td class="num">${escHtml(fmtQty(say))}</td><td colspan="3">${escHtml(item.unit || '')}</td></tr>`;
+                    body += `<tr class="subtotal-row"><td colspan="8" class="summary-label">Say</td><td class="num">${escHtml(fmtQty(say))} ${escHtml(item.unit || '')}</td></tr>`;
                 }
             });
             body += `</tbody></table>`;
@@ -9139,44 +9234,44 @@
             if (!entries.length) return;
             const rows = [], merges = [], heights = [];
             const pushRow = (cells, h) => { rows.push(cells); heights.push(h || 20); return rows.length - 1; };
-            let r = pushRow(['DETAILS OF MEASUREMENTS', '', '', '', '', '', '', '', '', '', '', ''], 26);
-            merges.push({ s: { r, c: 0 }, e: { r, c: 11 } });
-            pushRow(['', '', '', '', '', '', '', '', '', '', '', ''], 8);
-            r = pushRow([`Division: ${currentEstimate.division || ''}`, '', '', `Sub-Division: ${currentEstimate.subDivision || ''}`, '', '', '', '', '', '', '', ''], 20);
+            let r = pushRow(['DETAILS OF MEASUREMENTS', '', '', '', '', '', '', '', '', ''], 26);
+            merges.push({ s: { r, c: 0 }, e: { r, c: 9 } });
+            pushRow(['', '', '', '', '', '', '', '', '', ''], 8);
+            r = pushRow([`Division: ${currentEstimate.division || ''}`, '', '', `Sub-Division: ${currentEstimate.subDivision || ''}`, '', '', '', '', '', ''], 20);
             merges.push({ s: { r, c: 0 }, e: { r, c: 2 } });
-            merges.push({ s: { r, c: 3 }, e: { r, c: 11 } });
-            pushRow(['', '', '', '', '', '', '', '', '', '', '', ''], 8);
-            r = pushRow([`Name of Work: ${currentEstimate.name || ''}`, '', '', '', '', '', '', '', '', '', '', ''], 22);
-            merges.push({ s: { r, c: 0 }, e: { r, c: 11 } });
-            const headerRow = pushRow(['Item No.', 'DSR No.', 'Description', 'No', 'No', 'No', 'Length (m)', 'Breadth (m)', 'Height (m)', 'Qty', 'Unit', 'Remark'], 24);
+            merges.push({ s: { r, c: 3 }, e: { r, c: 9 } });
+            pushRow(['', '', '', '', '', '', '', '', '', ''], 8);
+            r = pushRow([`Name of Work: ${currentEstimate.name || ''}`, '', '', '', '', '', '', '', '', ''], 22);
+            merges.push({ s: { r, c: 0 }, e: { r, c: 9 } });
+            const headerRow = pushRow(['Item No.', 'DSR No.', 'Description', 'No', 'No', 'Length (m)', 'Breadth (m)', 'Height (m)', 'Qty', 'Unit'], 24);
             const groupRows = [], entryRows = [], totalRows = [];
             currentEstimate.items.forEach((item, index) => {
                 if (!item || item.isParent) return;
                 const itemEntries = entries.filter(e => e.itemId === item.itemId);
                 if (!itemEntries.length) return;
                 const itemNo = calculateHierarchicalNumber(index);
-                const gr = pushRow([`${itemNo || ''} · ${displaySrNo(item) || 'Manual'} — ${String(item.description || '').replace(/\s+/g, ' ')} (${item.unit || ''})`, '', '', '', '', '', '', '', '', '', '', ''], 22);
-                merges.push({ s: { r: gr, c: 0 }, e: { r: gr, c: 11 } });
+                const gr = pushRow([`${itemNo || ''} · ${displaySrNo(item) || 'Manual'} — ${String(item.description || '').replace(/\s+/g, ' ')} (${item.unit || ''})`, '', '', '', '', '', '', '', '', ''], 22);
+                merges.push({ s: { r: gr, c: 0 }, e: { r: gr, c: 9 } });
                 groupRows.push(gr);
                 let total = 0;
                 itemEntries.forEach(e => {
                     const q = measurementEntryQty(e, item.unit);
                     total += e.deduct ? -q.qty : q.qty;
                     const num = v => (v === '' || v == null) ? '' : Number(v);
-                    entryRows.push(pushRow([itemNo, displaySrNo(item), item.description || '', num(e.nos), num(e.nos2), num(e.nos3), num(e.length), num(e.breadth), num(e.height), e.deduct ? -q.qty : q.qty, item.unit || '', e.remark || ''], 20));
+                    entryRows.push(pushRow([itemNo, displaySrNo(item), item.description || '', num(e.nos), num(e.nos2), num(e.length), num(e.breadth), num(e.height), e.deduct ? -q.qty : q.qty, ''], 20));
                 });
-                const tr = pushRow(['Total measured quantity', '', '', '', '', '', '', '', '', total, item.unit || '', ''], 20);
-                merges.push({ s: { r: tr, c: 0 }, e: { r: tr, c: 8 } });
+                const tr = pushRow(['Total measured quantity', '', '', '', '', '', '', '', total, item.unit || ''], 20);
+                merges.push({ s: { r: tr, c: 0 }, e: { r: tr, c: 7 } });
                 totalRows.push(tr);
             });
-            const ws = xlAddSimpleSheet(workbook, 'Measurement Sheet', rows, [10, 12, 44, 7, 7, 7, 10, 10, 10, 10, 9, 20], merges, heights);
-            xlStyleSimpleRow(ws, 0, 12, { title: true });
-            xlStyleSimpleRow(ws, 2, 12, { bold: true });
-            xlStyleSimpleRow(ws, 4, 12, { bold: true, wrap: true });
-            xlStyleSimpleRow(ws, headerRow, 12, { bold: true, fill: 'F0F0F0', align: 'center', wrap: true });
-            groupRows.forEach(gr => xlStyleSimpleRow(ws, gr, 12, { bold: true, fill: 'F0F8FF' }));
-            entryRows.forEach(er => xlStyleSimpleRow(ws, er, 12, { wrap: true }));
-            totalRows.forEach(tr => xlStyleSimpleRow(ws, tr, 12, { bold: true, fill: 'F8F9FA' }));
+            const ws = xlAddSimpleSheet(workbook, 'Measurement Sheet', rows, [10, 12, 48, 7, 7, 10, 10, 10, 11, 9], merges, heights);
+            xlStyleSimpleRow(ws, 0, 10, { title: true });
+            xlStyleSimpleRow(ws, 2, 10, { bold: true });
+            xlStyleSimpleRow(ws, 4, 10, { bold: true, wrap: true });
+            xlStyleSimpleRow(ws, headerRow, 10, { bold: true, fill: 'F0F0F0', align: 'center', wrap: true });
+            groupRows.forEach(gr => xlStyleSimpleRow(ws, gr, 10, { bold: true, fill: 'F0F8FF' }));
+            entryRows.forEach(er => xlStyleSimpleRow(ws, er, 10, { wrap: true }));
+            totalRows.forEach(tr => xlStyleSimpleRow(ws, tr, 10, { bold: true, fill: 'F8F9FA' }));
         }
 
         function appendBbsSheet(workbook) {
@@ -9368,6 +9463,8 @@
         // Esc closes open modals and the Create Estimate form.
         document.addEventListener('keydown', function (e) {
             if (e.key !== 'Escape' || e.defaultPrevented) return;
+            const unsavedModal = document.getElementById('unsavedModal');
+            if (unsavedModal && unsavedModal.classList.contains('show')) { closeUnsavedModal(); return; }
             const dsrModal = document.getElementById('dsrModal');
             if (dsrModal && dsrModal.classList.contains('show')) { closeDSRModal(); return; }
             const myModal = document.getElementById('myEstimatesModal');
