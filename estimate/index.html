@@ -1454,6 +1454,174 @@
             padding: 1rem 2rem;
         }
 
+        /* Create estimate: side-by-side drawer look */
+        .create-estimate-container {
+            position: fixed;
+            inset: 0;
+            z-index: 900;
+            align-items: center;
+            justify-content: center;
+            gap: 2.5rem;
+            padding: 2rem;
+            min-height: 0;
+            overflow-y: auto;
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.92) 0%, rgba(30, 58, 138, 0.88) 50%, rgba(15, 118, 110, 0.88) 100%);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+
+        .create-side-note {
+            flex: 1;
+            max-width: 360px;
+            color: #ffffff;
+            animation: createFadeIn 0.4s ease;
+        }
+
+        .create-badge {
+            display: inline-block;
+            padding: 0.3rem 0.85rem;
+            border-radius: 999px;
+            background: rgba(245, 158, 11, 0.18);
+            border: 1px solid rgba(245, 158, 11, 0.55);
+            color: #fbbf24;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 0.9rem;
+        }
+
+        .create-side-note h3 {
+            font-family: 'Sora', 'Inter', sans-serif;
+            font-size: 1.7rem;
+            line-height: 1.25;
+            margin-bottom: 0.65rem;
+        }
+
+        .create-side-note p {
+            color: #cbd5e1;
+            font-size: 0.95rem;
+            margin-bottom: 1.1rem;
+        }
+
+        .create-side-note ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+        }
+
+        .create-side-note li {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            color: #e2e8f0;
+            font-size: 0.9rem;
+        }
+
+        .create-side-note li::before {
+            content: "✓";
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 20px;
+            height: 20px;
+            flex: 0 0 20px;
+            border-radius: 50%;
+            background: rgba(52, 211, 153, 0.2);
+            color: #34d399;
+            font-size: 0.72rem;
+            font-weight: 700;
+        }
+
+        .create-form {
+            width: 100%;
+            max-width: 470px;
+            margin: 0;
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            border-top: 5px solid var(--accent);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+            max-height: calc(100vh - 4rem);
+            overflow-y: auto;
+            animation: createSlideIn 0.35s ease;
+        }
+
+        .create-form h2 {
+            text-align: left;
+            margin-bottom: 0.35rem;
+            padding-bottom: 0.6rem;
+        }
+
+        .create-form h2::after {
+            left: 0;
+            transform: none;
+        }
+
+        .create-sub {
+            font-size: 0.86rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.25rem;
+        }
+
+        .create-form .form-grid {
+            gap: 1rem;
+            margin-bottom: 1.35rem;
+        }
+
+        .create-form .form-control {
+            width: 100%;
+            padding: 0.8rem 0.95rem;
+            font-size: 0.95rem;
+            font-family: inherit;
+            border-radius: 10px;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .create-form .form-control:hover {
+            border-color: var(--secondary-color);
+        }
+
+        .create-form .form-group label {
+            transition: color 0.2s ease;
+        }
+
+        .create-form .form-group:focus-within label {
+            color: var(--accent-strong);
+        }
+
+        @keyframes createSlideIn {
+            from { opacity: 0; transform: translateX(40px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes createFadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 900px) {
+            .create-side-note {
+                display: none;
+            }
+            .create-form {
+                margin: auto;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .create-estimate-container {
+                align-items: flex-start;
+                padding: 0.75rem;
+            }
+            .create-form {
+                padding: 1.35rem 1.15rem;
+                max-height: none;
+            }
+            .create-form .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
         /* Main app and cards */
         .main-app {
             background: transparent;
@@ -2809,8 +2977,19 @@
 
     <!-- Create Estimate Form -->
     <div class="create-estimate-container" id="createContainer">
+        <div class="create-side-note">
+            <span class="create-badge">📋 New Estimate</span>
+            <h3>Start a fresh CPWD estimate</h3>
+            <p>Fill the basic details and start adding DSR items.</p>
+            <ul>
+                <li>Estimate ID</li>
+                <li>Division &amp; Sub-Division</li>
+                <li>Name of Work</li>
+            </ul>
+        </div>
         <div class="create-form">
             <h2>Create New Estimate</h2>
+            <p class="create-sub">Enter the details below to start a new estimate.</p>
             <div class="form-grid">
                 <div class="form-group">
                     <label for="newEstimateId">Estimate ID *</label>
