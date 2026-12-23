@@ -3747,6 +3747,21 @@
             font-style: italic;
             padding: 0.55rem 0.5rem;
         }
+        .ms-table tr.ms-missing-row td,
+        .items-table tr.row-missing-data td {
+            background: rgba(220, 38, 38, 0.12) !important;
+        }
+        .ms-table tr.ms-missing-row td {
+            color: #b91c1c;
+            font-weight: 600;
+        }
+        [data-theme="dark"] .ms-table tr.ms-missing-row td,
+        [data-theme="dark"] .items-table tr.row-missing-data td {
+            background: rgba(220, 38, 38, 0.3) !important;
+        }
+        [data-theme="dark"] .ms-table tr.ms-missing-row td {
+            color: #fca5a5;
+        }
         .ms-table .sheet-total-row td {
             background: #f8fafc;
             font-weight: 700;
@@ -5728,6 +5743,9 @@
                         <input type="checkbox" onchange="toggleRowSelection(this)" style="transform: scale(1.2);">
                     </td>
                 `;
+                if (missingDataHighlight && isItemQtyMissing(item)) {
+                    row.classList.add('row-missing-data');
+                }
             }
 
             return row;
@@ -5935,7 +5953,7 @@
                 srNo: '',
                 description: '',
                 unit: '',
-                qty: 0,
+                qty: '',
                 rate: 0,
                 remarks: ''
             };
@@ -6387,7 +6405,7 @@
                             srNo: dsrItem.srNo,
                             description: dsrItem.description,
                             unit: dsrItem.unit,
-                            qty: dsrItem.isParent ? 0 : 1,
+                            qty: dsrItem.isParent ? 0 : '',
                             rate: dsrItem.rate,
                             remarks: 'Imported from DSR',
                             isParent: dsrItem.isParent,
@@ -7078,7 +7096,15 @@
             const estimateData = getEstimateData();
             currentEstimate.cloudKey = estimateData.cloudKey;
             currentEstimate.lastSaved = estimateData.lastSaved;
+            if (!silent) {
+                missingDataHighlight = true;
+                renderItemsTable();
+            }
             refreshAllSheetViews();
+            const missingItems = currentEstimate.items.filter(isItemQtyMissing);
+            if (!silent && missingItems.length) {
+                showToast(`⚠️ ${missingItems.length} item(s) me qty/measurement missing hai — red rows me qty bharein ya MB me data daalein.`, 'warning');
+            }
             try {
                 localStorage.setItem('currentEstimate', JSON.stringify(estimateData));
             } catch (e) {
@@ -7500,7 +7526,8 @@
                 if (item.isParent) {
                     pushRow([itemNumber, displaySrNo(item), desc, '', '', '', ''], hpt);
                 } else {
-                    pushRow([itemNumber, displaySrNo(item), desc, item.qty || 0, item.unit || '', item.rate || 0, amount], hpt);
+                    const qMissing = isItemQtyMissing(item);
+                    pushRow([itemNumber, displaySrNo(item), desc, qMissing ? '' : (item.qty || 0), item.unit || '', item.rate || 0, qMissing ? '' : amount], hpt);
                 }
             });
             const lastItemRow = rows.length - 1;
@@ -7816,6 +7843,7 @@
         let bbsSelectedItemId = '';
         let steelSelectedItemId = '';
         let msSelectedItemId = '';
+        let missingDataHighlight = false;
 
         function newSheetId(prefix) {
             return prefix + '_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
@@ -7895,6 +7923,12 @@
             if (!item) return 'manual';
             const src = item.qtySource;
             return (src === 'measurement' || src === 'bbs' || src === 'steel') ? src : 'manual';
+        }
+
+        // Item added from DSR without any qty or measurement entry = missing data.
+        function isItemQtyMissing(item) {
+            if (!item || item.isParent) return false;
+            return !(Number(item.qty) > 0);
         }
 
         // Unit to show in Measurement print / Excel. Falls back to the DSR rate book
@@ -8393,25 +8427,31 @@
                     return;
                 }
                 const itemEntries = byItem[item.itemId] || [];
+                const qtyMissing = isItemQtyMissing(item);
+                const highlightMissing = missingDataHighlight && qtyMissing;
                 const source = itemQtySource(item);
                 const sourceBadge = source === 'manual'
                     ? `<span class="badge badge-manual" data-ms-source="${escHtml(item.itemId)}">Manual Entry</span>`
                     : `<span class="badge badge-linked" data-ms-source="${escHtml(item.itemId)}">Linked · ${escHtml(itemSourceLabel(item))}</span>`;
                 const massWarn = isMassUnit(item.unit) ? `<span class="badge badge-warn">Mass unit: use BBS / Structural Steel for kg items</span>` : '';
-                html += `<tr class="ms-item-head">
+                html += `<tr class="ms-item-head${highlightMissing ? ' ms-missing-row' : ''}">
                     <td>${escHtml(itemNo || '—')}</td>
                     <td>${escHtml(displaySrNo(item) || 'Manual')}</td>
                     <td colspan="10">
                         <div class="ms-head-desc">
                             <span class="ms-head-text">${escHtml(String(item.description || '').replace(/\s+/g, ' '))}</span>
                             ${sourceBadge}${massWarn}
-                            <span class="ms-head-qty">Qty: <strong data-ms-itemqty="${escHtml(item.itemId)}">${escHtml(fmtQty(item.qty || 0))}</strong> ${escHtml(item.unit || '')}</span>
+                            <span class="ms-head-qty">Qty: <strong data-ms-itemqty="${escHtml(item.itemId)}">${escHtml(qtyMissing ? '—' : fmtQty(item.qty || 0))}</strong> ${escHtml(item.unit || '')}</span>
                             <button class="btn-sm btn-primary" onclick="addMeasurementRow('${escHtml(item.itemId)}')">+ Add Row</button>
                         </div>
                     </td>
                 </tr>`;
                 if (!itemEntries.length) {
-                    html += `<tr class="ms-empty-row"><td colspan="12">No measurement rows. This item uses its manual quantity.</td></tr>`;
+                    if (qtyMissing) {
+                        html += `<tr class="ms-empty-row${highlightMissing ? ' ms-missing-row' : ''}"><td colspan="12">⚠️ Qty missing — is item ka data MB me bharaiye ya Estimate me qty daaliye.</td></tr>`;
+                    } else {
+                        html += `<tr class="ms-empty-row"><td colspan="12">No measurement rows. This item uses its manual quantity.</td></tr>`;
+                    }
                     return;
                 }
                 const msItemAttr = escHtml(item.itemId);
@@ -8505,7 +8545,7 @@
             const totalCell = sheetCell('data-ms-total', itemId);
             if (totalCell) totalCell.textContent = fmtQty(total);
             const qtyEl = sheetCell('data-ms-itemqty', itemId);
-            if (qtyEl) qtyEl.textContent = fmtQty(item.qty || 0);
+            if (qtyEl) qtyEl.textContent = isItemQtyMissing(item) ? '—' : fmtQty(item.qty || 0);
             const srcEl = sheetCell('data-ms-source', itemId);
             if (srcEl) {
                 srcEl.className = 'badge badge-linked';
@@ -9095,14 +9135,15 @@
                     const itemNo = calculateHierarchicalNumber(index);
                     const src = itemQtySource(item);
                     const srcTag = src === 'manual' ? '' : ` <span class="badge badge-linked">${escHtml(itemSourceLabel(item))}</span>`;
+                    const qMissing = isItemQtyMissing(item);
                     html += `<tr>
                         <td class="ctr">${escHtml(itemNo || '—')}</td>
                         <td class="ctr">${escHtml(displaySrNo(item) || '—')}</td>
                         <td>${escHtml(item.description || '')}${srcTag}</td>
-                        <td class="num">${escHtml(fmtQty(item.qty || 0))}</td>
+                        <td class="num">${qMissing ? '' : escHtml(fmtQty(item.qty || 0))}</td>
                         <td class="ctr">${escHtml(item.unit || '')}</td>
                         <td class="num">${formatCurrency(item.rate || 0)}</td>
-                        <td class="calc">${formatCurrency(amount)}</td>
+                        <td class="calc">${qMissing ? '' : formatCurrency(amount)}</td>
                     </tr>`;
                 });
                 html += `<tr class="sheet-total-row"><td colspan="6" style="text-align:right;">Subtotal — ${escHtml(g.name)}</td><td class="calc">${formatCurrency(g.amount)}</td></tr>`;
@@ -9180,7 +9221,8 @@
                     const src = itemQtySource(item);
                     const srcTag = src === 'manual' ? '' : ` (${escHtml(itemSourceLabel(item))})`;
                     const desc = String(item.description || '');
-                    body += `<tr class="${desc.length > 160 ? 'split' : ''}"><td class="center">${escHtml(itemNo || '—')}</td><td class="center">${escHtml(displaySrNo(item) || '—')}</td><td>${escHtml(desc)}${srcTag}</td><td class="num">${escHtml(fmtQty(item.qty || 0))}</td><td class="center">${escHtml(item.unit || '')}</td><td class="amount">${formatCurrency(item.rate || 0)}</td><td class="amount">${formatCurrency(amount)}</td></tr>`;
+                    const qMissing = isItemQtyMissing(item);
+                    body += `<tr class="${desc.length > 160 ? 'split' : ''}"><td class="center">${escHtml(itemNo || '—')}</td><td class="center">${escHtml(displaySrNo(item) || '—')}</td><td>${escHtml(desc)}${srcTag}</td><td class="num">${qMissing ? '' : escHtml(fmtQty(item.qty || 0))}</td><td class="center">${escHtml(item.unit || '')}</td><td class="amount">${formatCurrency(item.rate || 0)}</td><td class="amount">${qMissing ? '' : formatCurrency(amount)}</td></tr>`;
                 });
                 body += `<tr class="subtotal-row"><td colspan="6" class="summary-label">Subtotal — ${escHtml(g.name)}</td><td class="amount">${formatCurrency(g.amount)}</td></tr>`;
             });
@@ -9367,7 +9409,8 @@
                 g.items.forEach(({ item, index, amount }) => {
                     const desc = String(item.description || '');
                     const descLines = Math.max(1, desc.split('\n').reduce((n, part) => n + Math.max(1, Math.ceil(part.length / 56)), 0));
-                    const ir = pushRow([calculateHierarchicalNumber(index), displaySrNo(item), desc, Number(item.qty) || 0, item.unit || '', Number(item.rate) || 0, amount], Math.max(22, descLines * 14 + 8));
+                    const qMissing = isItemQtyMissing(item);
+                    const ir = pushRow([calculateHierarchicalNumber(index), displaySrNo(item), desc, qMissing ? '' : (Number(item.qty) || 0), item.unit || '', Number(item.rate) || 0, qMissing ? '' : amount], Math.max(22, descLines * 14 + 8));
                     itemRows.push(ir);
                 });
                 const sr = pushRow([`Subtotal — ${g.name}`, '', '', '', '', '', g.amount], 22);
