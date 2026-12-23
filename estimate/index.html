@@ -7815,7 +7815,7 @@
         }
 
         function roundQty(n) {
-            return Math.round((Number(n) || 0) * 1000) / 1000;
+            return Math.round((Number(n) || 0) * 100) / 100;
         }
 
         function round4(n) {
@@ -8045,7 +8045,7 @@
         }
 
         function fmtQty(n) {
-            return cachedNumberFormat(0, 3).format(Number(n) || 0);
+            return cachedNumberFormat(0, 2).format(Math.round((Number(n) || 0) * 100) / 100);
         }
 
         function sheetCell(attr, key) {
@@ -9430,8 +9430,9 @@
                 let total = 0;
                 itemEntries.forEach(e => {
                     const q = measurementEntryQty(e, unitLabel);
-                    const signed = e.deduct ? -q.qty : q.qty;
-                    total += signed;
+                    const r2 = v => Math.round((Number(v) || 0) * 100) / 100;
+                    const signed = r2(e.deduct ? -q.qty : q.qty);
+                    total = r2(total + signed);
                     const num = v => (v === '' || v == null) ? '' : Number(v);
                     const entryCells = ['', '', e.location || '', num(e.nos), num(e.nos2), num(e.length), num(e.breadth), num(e.height), signed, ''];
                     if (hasDeduct) entryCells.push(e.deduct ? 'Deduct' : 'Add');
@@ -9481,6 +9482,11 @@
             deductRows.forEach(er => xlStyleSimpleRow(ws, er, C, { wrap: true, fill: 'FDECEA', sz: 10 }));
             totalRows.forEach(tr => xlStyleSimpleRow(ws, tr, C, { bold: true, fill: 'F8F9FA', sz: 10, align: 'center' }));
             sayRows.forEach(sr => xlStyleSimpleRow(ws, sr, C, { bold: true, fill: 'F8F9FA', sz: 10, align: 'center' }));
+            // Qty cells show at most 2 decimals (e.g. 2.24955 → 2.25).
+            [...entryRows, ...totalRows, ...sayRows].forEach(r => {
+                const cell = ws[XLSX.utils.encode_cell({ r, c: 8 })];
+                if (cell) { cell.z = '0.00'; if (cell.s) cell.s.numFmt = '0.00'; }
+            });
         }
 
         // Export only the Measurement Sheet as an Excel workbook.
