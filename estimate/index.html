@@ -3772,7 +3772,6 @@
                 <button type="button" class="profile-avatar-btn" id="profileAvatarBtn" onclick="openProfileModal()" title="Edit profile"><img id="profileAvatarImg" alt="Profile photo" style="display:none;"><span id="profileAvatarInitial">👤</span></button>
                 <span class="account-email" id="accountEmail"></span>
                 <span class="cloud-status" id="cloudStatus"></span>
-                <button class="btn-sm account-btn account-btn-cloud" onclick="openMyEstimates()" title="Open saved cloud estimates">☁️ My Estimates</button>
                 <button class="btn-sm account-btn account-btn-logout" onclick="logout()" title="Logout">↪ Logout</button>
             </div>
 
@@ -3866,6 +3865,7 @@
                 <span class="search-icon">🔍</span>
             </div>
             <button class="btn-sm" onclick="switchSheetTab('home')" title="Home Dashboard">🏠 Home</button>
+            <button class="btn-sm" onclick="openMyEstimates()" title="Open saved cloud estimates">☁️ My Estimates</button>
             <button class="btn-sm" onclick="newEstimate()" title="Create New Estimate">📋 New Estimate</button>
             <button class="btn-sm btn-primary" onclick="openDSRModal()" title="Browse DSR Items">📊 DSR Items</button>
             <button class="btn-sm" onclick="window.reloadFirebaseData()" title="Reload Firebase Data">🔄 Reload Data</button>
@@ -7775,6 +7775,19 @@
             return (src === 'measurement' || src === 'bbs' || src === 'steel') ? src : 'manual';
         }
 
+        // Unit to show in Measurement print / Excel. Falls back to the DSR rate book
+        // when an older saved item has no unit stored on it.
+        function outputItemUnit(item) {
+            if (!item) return '';
+            const own = String(item.unit == null ? '' : item.unit).trim();
+            if (own) return own;
+            try {
+                const d = item.srNo != null && typeof dsrMap !== 'undefined' ? dsrMap[item.srNo] : null;
+                if (d && !Array.isArray(d) && d.unit) return String(d.unit).trim();
+            } catch (err) { /* ignore */ }
+            return '';
+        }
+
         function itemSourceLabel(item) {
             const src = itemQtySource(item);
             if (src === 'measurement') return 'Measurement Sheet';
@@ -8025,6 +8038,7 @@
                     </div>
                     <div class="home-hero-actions">
                         ${currentEstimate && currentEstimate.id ? `<button class="btn-sm" onclick="switchSheetTab('estimate')" title="Open the estimate that is on screen">📋 Open Current Estimate</button>` : ''}
+                        <button class="btn-sm" onclick="openMyEstimates()" title="Open saved cloud estimates">☁️ My Estimates</button>
                         <button class="btn-sm btn-primary" onclick="newEstimate()" title="Create New Estimate">📋 New Estimate</button>
                     </div>
                 </div>
@@ -9075,19 +9089,20 @@
                 if (!itemEntries.length) return;
                 const itemNo = calculateHierarchicalNumber(index);
                 const emptyTrail = (totalCols - 3) ? `<td colspan="${totalCols - 3}"></td>` : '';
-                body += `<tr class="group-row"><td>${escHtml(itemNo || '—')}</td><td>${escHtml(displaySrNo(item) || 'Manual')}</td><td class="desc">${escHtml(String(item.description || '').replace(/\s+/g, ' '))}</td>${emptyTrail}</tr>`;
+                const unitLabel = outputItemUnit(item);
+                body += `<tr class="group-row"><td class="center">${escHtml(itemNo || '—')}</td><td class="center">${escHtml(displaySrNo(item) || 'Manual')}</td><td class="desc">${escHtml(String(item.description || '').replace(/\s+/g, ' '))}</td>${emptyTrail}</tr>`;
                 let total = 0;
                 itemEntries.forEach(e => {
-                    const q = measurementEntryQty(e, item.unit);
+                    const q = measurementEntryQty(e, unitLabel);
                     const signed = e.deduct ? -q.qty : q.qty;
                     total += signed;
                     const nn = v => v == null ? '' : escHtml(v);
-                    body += `<tr><td></td><td></td><td class="desc">${escHtml(e.location || '')}</td><td class="num">${nn(e.nos)}</td><td class="num">${nn(e.nos2)}</td><td class="num">${nn(e.length)}</td><td class="num">${nn(e.breadth)}</td><td class="num">${nn(e.height)}</td><td class="num">${escHtml(fmtQty(signed))}</td><td></td>${hasDeduct ? `<td class="center">${e.deduct ? 'Deduct' : 'Add'}</td>` : ''}</tr>`;
+                    body += `<tr><td></td><td></td><td class="desc">${escHtml(e.location || '')}</td><td class="center">${nn(e.nos)}</td><td class="center">${nn(e.nos2)}</td><td class="center">${nn(e.length)}</td><td class="center">${nn(e.breadth)}</td><td class="center">${nn(e.height)}</td><td class="center">${escHtml(fmtQty(signed))}</td><td></td>${hasDeduct ? `<td class="center">${e.deduct ? 'Deduct' : 'Add'}</td>` : ''}</tr>`;
                 });
-                body += `<tr class="subtotal-row"><td colspan="7"></td><td class="center">Total${itemEntries.some(e => e.deduct) ? ' (after deduction)' : ''}</td><td class="num">${escHtml(fmtQty(total))}</td><td class="center">${escHtml(item.unit || '')}</td>${hasDeduct ? '<td></td>' : ''}</tr>`;
+                body += `<tr class="subtotal-row"><td colspan="7"></td><td class="center">Total${itemEntries.some(e => e.deduct) ? ' (after deduction)' : ''}</td><td class="center">${escHtml(fmtQty(total))}</td><td class="center">${escHtml(unitLabel)}</td>${hasDeduct ? '<td></td>' : ''}</tr>`;
                 const say = Math.round(total);
                 if (fmtQty(say) !== fmtQty(total)) {
-                    body += `<tr class="subtotal-row"><td colspan="7"></td><td class="center">Say</td><td class="num">${escHtml(fmtQty(say))}</td><td class="center">${escHtml(item.unit || '')}</td>${hasDeduct ? '<td></td>' : ''}</tr>`;
+                    body += `<tr class="subtotal-row"><td colspan="7"></td><td class="center">Say</td><td class="center">${escHtml(fmtQty(say))}</td><td class="center">${escHtml(unitLabel)}</td>${hasDeduct ? '<td></td>' : ''}</tr>`;
                 }
             });
             body += `</tbody></table>`;
@@ -9292,13 +9307,14 @@
                 const itemNo = calculateHierarchicalNumber(index) || '';
                 const dsrNo = displaySrNo(item) || 'Manual';
                 const descText = String(item.description || '').replace(/\s+/g, ' ');
+                const unitLabel = outputItemUnit(item);
                 // Description stays in its own Description cell - never merged across the row.
                 const gr = pushRow([itemNo, dsrNo, descText, ...blank().slice(3)], Math.max(24, Math.ceil(descText.length / 58) * 16 + 8));
                 groupRows.push(gr);
                 const firstEntryRow = rows.length;
                 let total = 0;
                 itemEntries.forEach(e => {
-                    const q = measurementEntryQty(e, item.unit);
+                    const q = measurementEntryQty(e, unitLabel);
                     const signed = e.deduct ? -q.qty : q.qty;
                     total += signed;
                     const num = v => (v === '' || v == null) ? '' : Number(v);
@@ -9313,13 +9329,13 @@
                 });
                 const lastEntryRow = rows.length - 1;
                 // Total / Say label sits in the Height column, right before Qty (as in the sample workbook).
-                const tr = pushRow(['', '', '', '', '', '', '', `Total${itemEntries.some(e => e.deduct) ? ' (after deduction)' : ''}`, total, item.unit || '', ...(hasDeduct ? [''] : [])], 22);
+                const tr = pushRow(['', '', '', '', '', '', '', `Total${itemEntries.some(e => e.deduct) ? ' (after deduction)' : ''}`, total, unitLabel, ...(hasDeduct ? [''] : [])], 22);
                 const totalFormula = `=SUM(I${firstEntryRow + 1}:I${lastEntryRow + 1})`;
                 entryFormulas.push({ r: tr, c: 8, f: totalFormula, v: total });
                 totalRows.push(tr);
                 const say = Math.round(total);
                 if (fmtQty(say) !== fmtQty(total)) {
-                    const sr = pushRow(['', '', '', '', '', '', '', 'Say', say, item.unit || '', ...(hasDeduct ? [''] : [])], 20);
+                    const sr = pushRow(['', '', '', '', '', '', '', 'Say', say, unitLabel, ...(hasDeduct ? [''] : [])], 20);
                     entryFormulas.push({ r: sr, c: 8, f: `=ROUND(I${tr + 1},0)`, v: say });
                     sayRows.push(sr);
                 }
@@ -9338,11 +9354,11 @@
             xlStyleSimpleRow(ws, 2, C, { bold: true, wrap: true, sz: 12 });
             xlStyleSimpleRow(ws, headerRow, C, { bold: true, fill: 'F0F0F0', align: 'center', wrap: true, sz: 12 });
             groupRows.forEach(gr => {
-                xlStyleSimpleRow(ws, gr, C, { bold: true, fill: 'F0F8FF', wrap: true, sz: 12 });
+                xlStyleSimpleRow(ws, gr, C, { bold: true, fill: 'F0F8FF', wrap: true, sz: 12, align: 'center' });
                 ws[XLSX.utils.encode_cell({ r: gr, c: 2 })].s.alignment = { horizontal: 'justify', vertical: 'top', wrapText: true };
             });
             entryRows.forEach(er => {
-                xlStyleSimpleRow(ws, er, C, { wrap: true, sz: 12 });
+                xlStyleSimpleRow(ws, er, C, { wrap: true, sz: 12, align: 'center' });
                 ws[XLSX.utils.encode_cell({ r: er, c: 2 })].s.alignment = { horizontal: 'justify', vertical: 'top', wrapText: true };
             });
             deductRows.forEach(er => xlStyleSimpleRow(ws, er, C, { wrap: true, fill: 'FDECEA', sz: 12 }));
