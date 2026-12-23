@@ -6,7 +6,7 @@
     <title>Construction Estimate Making Tool - by Vïnâý Kúshwâhå</title>
     <meta name="description" content="Free construction estimate making tool: build DSR-based building estimates with 4,000+ schedule items, cost index, contingency, BOQ and Excel export.">
     <link rel="canonical" href="https://vktechlearn.online/estimate/">
-    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
     <!-- xlsx-js-style (SheetJS fork with cell styles) for styled Excel export -->
     <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
     <style>
@@ -3123,8 +3123,73 @@
             padding: 0 0.5rem;
         }
 
+        /* Header title plaque: same stacked badge style as the login page's ESTIMATE MAKING TOOL. */
         .header h1 {
-            margin-bottom: 0.35rem;
+            position: relative;
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: fit-content;
+            max-width: 100%;
+            margin: 0.2rem auto 0.7rem;
+            padding: 0.5rem 1.7rem 0.65rem;
+            background: #c6c3c3;
+            color: #000000;
+            border-radius: 0 0 20px 20px;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+            font-family: 'Poppins', 'Sora', 'Inter', sans-serif;
+            animation: none;
+            -webkit-text-fill-color: currentColor;
+            background-clip: border-box;
+            text-shadow: none;
+            line-height: 1.15;
+            letter-spacing: normal;
+        }
+        .header h1::before,
+        .header h1::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            width: 30px;
+            height: 30px;
+            background: transparent;
+            pointer-events: none;
+        }
+        .header h1::before {
+            left: -30px;
+            border-top-right-radius: 50%;
+            box-shadow: 15px 0 0 0 #c6c3c3;
+        }
+        .header h1::after {
+            right: -30px;
+            border-top-left-radius: 50%;
+            box-shadow: -15px 0 0 0 #c6c3c3;
+        }
+        .header h1 .title-main {
+            display: block;
+            font-size: clamp(1.05rem, 2.5vw, 1.65rem);
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+        .header h1 .title-sub {
+            display: block;
+            font-size: clamp(0.7rem, 1.5vw, 0.95rem);
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        @media (max-width: 480px) {
+            .header h1 {
+                padding: 0.42rem 1rem 0.52rem;
+            }
+            .header h1 .title-main {
+                letter-spacing: 0.8px;
+            }
+            .header h1 .title-sub {
+                letter-spacing: 1.4px;
+            }
         }
 
         /* All buttons on the right side: avatar in the top corner, controls stacked below */
@@ -3869,7 +3934,7 @@
             <p class="header-greeting" id="headerGreeting"></p>
 
             <div class="header-left">
-                <h1>CONSTRUCTION ESTIMATE MAKING TOOL</h1>
+                <h1><span class="title-main">CONSTRUCTION ESTIMATE</span><span class="title-sub">MAKING TOOL</span></h1>
                 <p class="dsr-note">DSR 23 Based • Civil Only • Electrical Coming Soon</p>
                 <p class="subtitle">by <a href="https://vktechlearn.online/" target="_blank" class="author-link">Vïnâý Kúshwâhå</a></p>
                 <p class="tagline">"Building Tomorrow's Infrastructure with Precision & Excellence"</p>
