@@ -8188,6 +8188,7 @@
                     <h3>📐 Measurement Book</h3>
                     <div class="sheet-actions">
                         <button class="btn-sm btn-primary" onclick="save()" title="Save estimate to VK Cloud">💾 Save</button>
+                        <button class="btn-sm" onclick="exportMeasurementExcel()" title="Export Measurement Sheet to Excel">📊 Export Excel</button>
                         <button class="btn-sm" onclick="printMeasurementSheet()">🖨️ Print Measurement Sheet</button>
                     </div>
                 </div>
@@ -9013,8 +9014,7 @@
                     tr { page-break-inside: avoid; break-inside: avoid; }
                     tr.split, tr.split td { page-break-inside: auto; break-inside: auto; }
                 }
-                ${opts && opts.landscape ? '@page { size: A4 landscape; margin: 8mm 10mm 12mm 10mm; }' : ''}
-                ${opts && opts.arial12 ? 'body, table, th, td { font-family: Arial, sans-serif; font-size: 12pt; }' : ''}
+                ${opts && opts.arial10 ? 'body, table, th, td { font-family: Arial, sans-serif; font-size: 10pt; } .pr-work { font-size: 10pt; }' : ''}
             </style></head><body>${printHeaderHtml(title, opts)}${bodyHtml}</body></html>`);
             w.document.close();
             w.focus();
@@ -9077,12 +9077,12 @@
             // Unit is a separate column and appears only on the Total / Say rows.
             const hasDeduct = entries.some(e => e.deduct);
             const totalCols = hasDeduct ? 11 : 10;
-            const descW = hasDeduct ? 25 : 33;
+            const descW = hasDeduct ? 26 : 34;
             let body = `<table><thead><tr>
-                <th style="width:7%;">Item No</th><th style="width:10%;">DSR No</th><th style="width:${descW}%;">Description</th>
-                <th style="width:6%;">No</th><th style="width:6%;">No</th>
+                <th style="width:8%;">Item No</th><th style="width:11%;">DSR No</th><th style="width:${descW}%;">Description</th>
+                <th style="width:5%;">No</th><th style="width:5%;">No</th>
                 <th style="width:8%;">Length</th><th style="width:8%;">Breadth</th><th style="width:8%;">Height</th>
-                <th style="width:8%;">Qty</th><th style="width:6%;">Unit</th>${hasDeduct ? '<th style="width:8%;">Add / Deduct</th>' : ''}</tr></thead><tbody>`;
+                <th style="width:8%;">Qty</th><th style="width:5%;">Unit</th>${hasDeduct ? '<th style="width:8%;">Add / Deduct</th>' : ''}</tr></thead><tbody>`;
             currentEstimate.items.forEach((item, index) => {
                 if (!item || item.isParent) return;
                 const itemEntries = entries.filter(e => e.itemId === item.itemId);
@@ -9099,14 +9099,14 @@
                     const nn = v => v == null ? '' : escHtml(v);
                     body += `<tr><td></td><td></td><td class="desc">${escHtml(e.location || '')}</td><td class="center">${nn(e.nos)}</td><td class="center">${nn(e.nos2)}</td><td class="center">${nn(e.length)}</td><td class="center">${nn(e.breadth)}</td><td class="center">${nn(e.height)}</td><td class="center">${escHtml(fmtQty(signed))}</td><td></td>${hasDeduct ? `<td class="center">${e.deduct ? 'Deduct' : 'Add'}</td>` : ''}</tr>`;
                 });
-                body += `<tr class="subtotal-row"><td colspan="7"></td><td class="center">Total${itemEntries.some(e => e.deduct) ? ' (after deduction)' : ''}</td><td class="center">${escHtml(fmtQty(total))}</td><td class="center">${escHtml(unitLabel)}</td>${hasDeduct ? '<td></td>' : ''}</tr>`;
+                body += `<tr class="subtotal-row"><td colspan="8" class="center">Total${itemEntries.some(e => e.deduct) ? ' (after deduction)' : ''}</td><td class="center">${escHtml(fmtQty(total))}</td><td class="center">${escHtml(unitLabel)}</td>${hasDeduct ? '<td></td>' : ''}</tr>`;
                 const say = Math.round(total);
                 if (fmtQty(say) !== fmtQty(total)) {
-                    body += `<tr class="subtotal-row"><td colspan="7"></td><td class="center">Say</td><td class="center">${escHtml(fmtQty(say))}</td><td class="center">${escHtml(unitLabel)}</td>${hasDeduct ? '<td></td>' : ''}</tr>`;
+                    body += `<tr class="subtotal-row"><td colspan="8" class="center">Say</td><td class="center">${escHtml(fmtQty(say))}</td><td class="center">${escHtml(unitLabel)}</td>${hasDeduct ? '<td></td>' : ''}</tr>`;
                 }
             });
             body += `</tbody></table>`;
-            openPrintDoc('DETAILS OF MEASUREMENTS', body, { workOnly: true, arial12: true, landscape: true });
+            openPrintDoc('DETAILS OF MEASUREMENTS', body, { workOnly: true, arial10: true });
             showToast('Opening Measurement Sheet for printing', 'info');
         }
 
@@ -9328,42 +9328,67 @@
                     if (e.deduct) deductRows.push(er);
                 });
                 const lastEntryRow = rows.length - 1;
-                // Total / Say label sits in the Height column, right before Qty (as in the sample workbook).
-                const tr = pushRow(['', '', '', '', '', '', '', `Total${itemEntries.some(e => e.deduct) ? ' (after deduction)' : ''}`, total, unitLabel, ...(hasDeduct ? [''] : [])], 22);
+                // Total / Say label is merged from Item No up to the column before Qty.
+                const tr = pushRow([`Total${itemEntries.some(e => e.deduct) ? ' (after deduction)' : ''}`, '', '', '', '', '', '', '', total, unitLabel, ...(hasDeduct ? [''] : [])], 22);
+                merges.push({ s: { r: tr, c: 0 }, e: { r: tr, c: 7 } });
                 const totalFormula = `=SUM(I${firstEntryRow + 1}:I${lastEntryRow + 1})`;
                 entryFormulas.push({ r: tr, c: 8, f: totalFormula, v: total });
                 totalRows.push(tr);
                 const say = Math.round(total);
                 if (fmtQty(say) !== fmtQty(total)) {
-                    const sr = pushRow(['', '', '', '', '', '', '', 'Say', say, unitLabel, ...(hasDeduct ? [''] : [])], 20);
+                    const sr = pushRow(['Say', '', '', '', '', '', '', '', say, unitLabel, ...(hasDeduct ? [''] : [])], 20);
+                    merges.push({ s: { r: sr, c: 0 }, e: { r: sr, c: 7 } });
                     entryFormulas.push({ r: sr, c: 8, f: `=ROUND(I${tr + 1},0)`, v: say });
                     sayRows.push(sr);
                 }
             });
-            const cols = [10, 14, 52, 7, 7, 10, 10, 10, 11, 9];
-            if (hasDeduct) cols.push(11);
+            const cols = [8, 13, 46, 6, 6, 8, 8, 8, 9, 6];
+            if (hasDeduct) cols.push(10);
             const ws = xlAddSimpleSheet(workbook, 'Measurement Sheet', rows, cols, merges, heights);
             // Put live formulas (with cached values) in the Qty / Total / Say cells.
             entryFormulas.forEach(({ r, c, f, v }) => {
                 ws[XLSX.utils.encode_cell({ r, c })] = { t: 'n', f, v };
             });
-            // A4 landscape page setup for printing / PDF export.
-            ws['!pageSetup'] = { paperSize: 9, orientation: 'landscape', fitToWidth: 1, fitToHeight: 0 };
+            // A4 portrait page setup for printing / PDF export.
+            ws['!pageSetup'] = { paperSize: 9, orientation: 'portrait', fitToWidth: 1, fitToHeight: 0 };
             ws['!margins'] = { left: 0.4, right: 0.4, top: 0.5, bottom: 0.5, header: 0.2, footer: 0.2 };
-            xlStyleSimpleRow(ws, 0, C, { title: true, sz: 12 });
-            xlStyleSimpleRow(ws, 2, C, { bold: true, wrap: true, sz: 12 });
-            xlStyleSimpleRow(ws, headerRow, C, { bold: true, fill: 'F0F0F0', align: 'center', wrap: true, sz: 12 });
+            xlStyleSimpleRow(ws, 0, C, { title: true, sz: 10 });
+            xlStyleSimpleRow(ws, 2, C, { bold: true, wrap: true, sz: 10 });
+            xlStyleSimpleRow(ws, headerRow, C, { bold: true, fill: 'F0F0F0', align: 'center', wrap: true, sz: 10 });
             groupRows.forEach(gr => {
-                xlStyleSimpleRow(ws, gr, C, { bold: true, fill: 'F0F8FF', wrap: true, sz: 12, align: 'center' });
+                xlStyleSimpleRow(ws, gr, C, { bold: true, fill: 'F0F8FF', wrap: true, sz: 10, align: 'center' });
                 ws[XLSX.utils.encode_cell({ r: gr, c: 2 })].s.alignment = { horizontal: 'justify', vertical: 'top', wrapText: true };
             });
             entryRows.forEach(er => {
-                xlStyleSimpleRow(ws, er, C, { wrap: true, sz: 12, align: 'center' });
+                xlStyleSimpleRow(ws, er, C, { wrap: true, sz: 10, align: 'center' });
                 ws[XLSX.utils.encode_cell({ r: er, c: 2 })].s.alignment = { horizontal: 'justify', vertical: 'top', wrapText: true };
             });
-            deductRows.forEach(er => xlStyleSimpleRow(ws, er, C, { wrap: true, fill: 'FDECEA', sz: 12 }));
-            totalRows.forEach(tr => xlStyleSimpleRow(ws, tr, C, { bold: true, fill: 'F8F9FA', sz: 12, align: 'center' }));
-            sayRows.forEach(sr => xlStyleSimpleRow(ws, sr, C, { bold: true, fill: 'F8F9FA', sz: 12, align: 'center' }));
+            deductRows.forEach(er => xlStyleSimpleRow(ws, er, C, { wrap: true, fill: 'FDECEA', sz: 10 }));
+            totalRows.forEach(tr => xlStyleSimpleRow(ws, tr, C, { bold: true, fill: 'F8F9FA', sz: 10, align: 'center' }));
+            sayRows.forEach(sr => xlStyleSimpleRow(ws, sr, C, { bold: true, fill: 'F8F9FA', sz: 10, align: 'center' }));
+        }
+
+        // Export only the Measurement Sheet as an Excel workbook.
+        function exportMeasurementExcel() {
+            ensureSheetData();
+            if (!currentEstimate.measurements.length) {
+                showToast('No measurement entries to export.', 'error');
+                return;
+            }
+            if (typeof XLSX === 'undefined') {
+                showToast('Excel library is not loaded yet. Please try again.', 'error');
+                return;
+            }
+            try {
+                const workbook = XLSX.utils.book_new();
+                appendMeasurementSheet(workbook);
+                const safeName = String(currentEstimate.name || 'estimate').replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_+|_+$/g, '') || 'estimate';
+                XLSX.writeFile(workbook, `${safeName}_measurement_sheet.xlsx`);
+                showToast('📊 Measurement Sheet Excel exported', 'success');
+            } catch (err) {
+                console.error('Measurement Excel export error:', err);
+                showToast('Could not export Measurement Sheet. Please try again.', 'error');
+            }
         }
 
         function appendBbsSheet(workbook) {
