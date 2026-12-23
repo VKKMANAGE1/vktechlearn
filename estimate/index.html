@@ -5695,6 +5695,9 @@
             const qtyLocked = linkedSource !== 'manual';
             const qtyLockAttr = qtyLocked ? `readonly title="Quantity is linked to ${escHtml(itemSourceLabel(item))}. Edit it in the ${escHtml(itemSourceLabel(item))} tab."` : '';
             const qtyTag = qtyLocked ? `<span class="qty-linked-tag">${escHtml(itemSourceLabel(item))}</span>` : '';
+            const unitPromptAttr = linkedSource === 'manual'
+                ? `onclick="unitMeasurementPrompt(this)" title="Aap measurement me entry karein"`
+                : '';
 
             // Check if this is a parent item
             if (item.isParent) {
@@ -5738,7 +5741,7 @@
                         ${qtyTag}
                     </td>
                     <td class="col-unit" style="text-align: center;">
-                        <input type="text" value="${escHtml(item.unit || '')}" onchange="updateItem(this, 'unit')" placeholder="Unit" style="text-align: center;">
+                        <input type="text" value="${escHtml(item.unit || '')}" onchange="updateItem(this, 'unit')" placeholder="Unit" style="text-align: center;" ${unitPromptAttr}>
                     </td>
                     <td class="col-rate" style="text-align: right;">
                         <input type="number" value="${escHtml(item.rate || '')}" min="0" step="0.01" 
@@ -8548,6 +8551,45 @@
                 }
             }
             if (!silent) showToast('Measurement row added', 'success');
+        }
+
+        // Manual-entry item ka Unit box: user ko Measurement Book me bhejta hai.
+        // OK dabane par us item ke entry box par focus ho jata hai.
+        function unitMeasurementPrompt(input) {
+            const row = input.closest('tr');
+            const index = Array.from(row.parentNode.children).indexOf(row);
+            const item = currentEstimate.items[index];
+            if (!item || item.isParent) return;
+            if (itemQtySource(item) !== 'manual') return;
+            const ok = confirm('Aap measurement me entry karein.\n\nOK dabane par Measurement Sheet me is item ke entry box par le jayenge.');
+            if (!ok) return;
+            openMeasurementEntryForItem(item);
+        }
+
+        function openMeasurementEntryForItem(item) {
+            ensureSheetData();
+            const itemId = item && item.itemId;
+            if (!itemId) return;
+            msSelectedItemId = itemId;
+            let entries = currentEstimate.measurements.filter(e => e.itemId === itemId);
+            if (!entries.length) {
+                const entry = { id: newSheetId('ms'), itemId, location: '', nos: '', nos2: '', length: '', breadth: '', height: '', remark: '', deduct: false };
+                currentEstimate.measurements.push(entry);
+                syncMeasurementForItem(itemId);
+                entries = [entry];
+            }
+            switchSheetTab('measurement');
+            const blank = entries.find(e => !measurementEntryHasData(e));
+            const target = blank || entries[entries.length - 1];
+            const row = target ? sheetCell('data-ms-row', target.id) : null;
+            if (row) {
+                const box = row.querySelector('input[type="number"], input[type="text"]');
+                if (box) {
+                    box.focus();
+                    if (box.scrollIntoView) box.scrollIntoView({ block: 'center' });
+                }
+            }
+            showToast(`Aap measurement me entry karein — ${item.srNo || item.description || 'Item'}`.slice(0, 90), 'info');
         }
 
         function refreshMeasurementView(itemId) {
