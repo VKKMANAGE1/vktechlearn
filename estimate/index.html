@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CPWD Estimation Tool - by Vïnâý Kúshwâhå</title>
-    <meta name="description" content="Free CPWD estimation tool: build DSR-based building estimates with 4,000+ CPWD items, cost index, contingency, BOQ and Excel export.">
+    <title>Construction Estimate Making Tool - by Vïnâý Kúshwâhå</title>
+    <meta name="description" content="Free construction estimate making tool: build DSR-based building estimates with 4,000+ schedule items, cost index, contingency, BOQ and Excel export.">
     <link rel="canonical" href="https://vktechlearn.online/estimate/">
     <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
     <!-- xlsx-js-style (SheetJS fork with cell styles) for styled Excel export -->
@@ -3647,7 +3647,7 @@
             text-align: center;
         }
 
-        /* ================= Measurement Book (CPWD sheet style) ================= */
+        /* ================= Measurement Book (standard sheet style) ================= */
         .ms-sheet { padding: 1rem 1.1rem; }
         .ms-hint {
             margin: 0 0 12px;
@@ -3846,7 +3846,7 @@
             <p class="header-greeting" id="headerGreeting"></p>
 
             <div class="header-left">
-                <h1>CPWD ESTIMATION TOOL</h1>
+                <h1>CONSTRUCTION ESTIMATE MAKING TOOL</h1>
                 <p class="dsr-note">DSR 23 Based • Civil Only • Electrical Coming Soon</p>
                 <p class="subtitle">by <a href="https://vktechlearn.online/" target="_blank" class="author-link">Vïnâý Kúshwâhå</a></p>
                 <p class="tagline">"Building Tomorrow's Infrastructure with Precision & Excellence"</p>
@@ -3855,7 +3855,7 @@
             <!-- Disclaimer marquee (right to left, pauses on hover) -->
             <div class="disclaimer-marquee" title="Hover to pause">
                 <div class="disclaimer-track">
-                    <span class="disclaimer-item"><strong>Disclaimer:</strong> This tool is independently developed and is not affiliated with CPWD or any private company. It uses publicly available CPWD schedule of rates and formats for estimation purposes only. If you face any issues with this tool, please send feedback to vkkmanage@gmail.com or visit our official website VK Tech Learn to share your opinion or contact us.</span>
+                    <span class="disclaimer-item"><strong>Disclaimer:</strong> This tool is independently developed and is not affiliated with any government department or private company. It uses publicly available schedule of rates and formats for estimation purposes only. If you face any issues with this tool, please send feedback to vkkmanage@gmail.com or visit our official website VK Tech Learn to share your opinion or contact us.</span>
                 </div>
             </div>
         </div>
@@ -3865,7 +3865,7 @@
     <div class="create-estimate-container" id="createContainer">
         <div class="create-side-note">
             <span class="create-badge">📋 New Estimate</span>
-            <h3>Start a fresh CPWD estimate</h3>
+            <h3>Start a fresh estimate</h3>
             <p>Fill the basic details and start adding DSR items.</p>
             <ul>
                 <li>Estimate ID</li>
@@ -7923,7 +7923,7 @@
 
         function measurementBaseProduct(entry) {
             const has = v => v !== '' && v != null;
-            // CPWD format: No × No × Length × Breadth × Height (blank = 1)
+            // Standard format: No × No × Length × Breadth × Height (blank = 1)
             const any = ['nos', 'nos2', 'length', 'breadth', 'height'].some(k => has(entry[k]));
             if (!any) return 0;
             const n1 = has(entry.nos) ? numVal(entry.nos, 0) : 1;
@@ -8158,7 +8158,7 @@
                 <div class="home-hero">
                     <div>
                         <h2>🙏 Namaste, ${escHtml(name)}</h2>
-                        <p>Welcome to your CPWD estimation dashboard.</p>
+                        <p>Welcome to your estimate dashboard.</p>
                     </div>
                     <div class="home-hero-actions">
                         ${currentEstimate && currentEstimate.id ? `<button class="btn-sm" onclick="switchSheetTab('estimate')" title="Open the estimate that is on screen">📋 Open Current Estimate</button>` : ''}
@@ -8385,7 +8385,7 @@
                 if (!item) return;
                 const itemNo = calculateHierarchicalNumber(index);
                 if (item.isParent) {
-                    // Parent DSR heading row (like the CPWD measurement sheet).
+                    // Parent DSR heading row (like the standard measurement sheet).
                     if (!hasChildItem(index)) return;
                     html += `<tr class="ms-item-head ms-parent-head">
                         <td>${escHtml(itemNo || '—')}</td>
@@ -9217,7 +9217,7 @@
             ensureSheetData();
             const entries = currentEstimate.measurements;
             if (!entries.length) { showToast('No measurement entries to print.', 'error'); return; }
-            // CPWD layout: description stays in its own Description cell (not merged across the row).
+            // Layout: description stays in its own Description cell (not merged across the row).
             // Add / Deduct column appears only when this sheet has at least one deduction row.
             // Unit is a separate column and appears only on the Total / Say rows.
             const hasDeduct = entries.some(e => e.deduct);
@@ -9244,10 +9244,10 @@
                     const nn = v => v == null ? '' : escHtml(v);
                     body += `<tr><td></td><td></td><td class="desc">${escHtml(e.location || '')}</td><td class="center">${nn(e.nos)}</td><td class="center">${nn(e.nos2)}</td><td class="center">${nn(e.length)}</td><td class="center">${nn(e.breadth)}</td><td class="center">${nn(e.height)}</td><td class="center">${escHtml(fmtQty(signed))}</td><td></td>${hasDeduct ? `<td class="center">${e.deduct ? 'Deduct' : 'Add'}</td>` : ''}</tr>`;
                 });
-                body += `<tr class="subtotal-row"><td colspan="8" class="center">Total${itemEntries.some(e => e.deduct) ? ' (after deduction)' : ''}</td><td class="center">${escHtml(fmtQty(total))}</td><td class="center">${escHtml(unitLabel)}</td>${hasDeduct ? '<td></td>' : ''}</tr>`;
+                body += `<tr class="subtotal-row"><td colspan="8" class="num">Total${itemEntries.some(e => e.deduct) ? ' (after deduction)' : ''}</td><td class="num">${escHtml(fmtQty(total))}</td><td class="center">${escHtml(unitLabel)}</td>${hasDeduct ? '<td></td>' : ''}</tr>`;
                 const say = Math.round(total);
                 if (fmtQty(say) !== fmtQty(total)) {
-                    body += `<tr class="subtotal-row"><td colspan="8" class="center">Say</td><td class="center">${escHtml(fmtQty(say))}</td><td class="center">${escHtml(unitLabel)}</td>${hasDeduct ? '<td></td>' : ''}</tr>`;
+                    body += `<tr class="subtotal-row"><td colspan="8" class="num">Say</td><td class="num">${escHtml(fmtQty(say))}</td><td class="center">${escHtml(unitLabel)}</td>${hasDeduct ? '<td></td>' : ''}</tr>`;
                 }
             });
             body += `</tbody></table>`;
@@ -9424,7 +9424,7 @@
             ensureSheetData();
             const entries = currentEstimate.measurements;
             if (!entries.length) return;
-            // CPWD-style sheet (same as the sample workbook): Arial 12, justified description in its own cell,
+            // Sheet style (same as the sample workbook): Arial 12, justified description in its own cell,
             // live formulas, A4 landscape. Add / Deduct column appears only when a deduction row exists.
             const hasDeduct = entries.some(e => e.deduct);
             const C = hasDeduct ? 11 : 10;
@@ -9510,8 +9510,16 @@
                 ws[XLSX.utils.encode_cell({ r: er, c: 2 })].s.alignment = { horizontal: 'justify', vertical: 'top', wrapText: true };
             });
             deductRows.forEach(er => xlStyleSimpleRow(ws, er, C, { wrap: true, fill: 'FDECEA', sz: 10 }));
-            totalRows.forEach(tr => xlStyleSimpleRow(ws, tr, C, { bold: true, fill: 'F8F9FA', sz: 10, align: 'center' }));
-            sayRows.forEach(sr => xlStyleSimpleRow(ws, sr, C, { bold: true, fill: 'F8F9FA', sz: 10, align: 'center' }));
+            totalRows.forEach(tr => {
+                xlStyleSimpleRow(ws, tr, C, { bold: true, fill: 'F8F9FA', sz: 10, align: 'center' });
+                ws[XLSX.utils.encode_cell({ r: tr, c: 0 })].s.alignment = { horizontal: 'right', vertical: 'center' };
+                ws[XLSX.utils.encode_cell({ r: tr, c: 8 })].s.alignment = { horizontal: 'right', vertical: 'center' };
+            });
+            sayRows.forEach(sr => {
+                xlStyleSimpleRow(ws, sr, C, { bold: true, fill: 'F8F9FA', sz: 10, align: 'center' });
+                ws[XLSX.utils.encode_cell({ r: sr, c: 0 })].s.alignment = { horizontal: 'right', vertical: 'center' };
+                ws[XLSX.utils.encode_cell({ r: sr, c: 8 })].s.alignment = { horizontal: 'right', vertical: 'center' };
+            });
             // Qty cells show at most 2 decimals (e.g. 2.24955 → 2.25).
             [...entryRows, ...totalRows, ...sayRows].forEach(r => {
                 const cell = ws[XLSX.utils.encode_cell({ r, c: 8 })];
