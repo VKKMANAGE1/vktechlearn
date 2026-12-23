@@ -5699,9 +5699,14 @@
             const safeDesc = escHtml(item.description || '');
             const safeSrNo = escHtml(displaySrNo(item));
             const linkedSource = itemQtySource(item);
-            const qtyLocked = linkedSource !== 'manual';
-            const qtyLockAttr = qtyLocked ? `readonly title="Quantity is linked to ${escHtml(itemSourceLabel(item))}. Edit it in the ${escHtml(itemSourceLabel(item))} tab."` : '';
-            const qtyTag = qtyLocked ? `<span class="qty-linked-tag">${escHtml(itemSourceLabel(item))}</span>` : '';
+            const mbPending = itemHasPendingMb(item);
+            const qtyLocked = linkedSource !== 'manual' || mbPending;
+            const qtyLockAttr = mbPending
+                ? `readonly title="Quantity is blank until you update it in the Measurement Book (MB)." onclick="mbQtyPrompt(this)" onkeydown="if(event.key==='Enter'){mbQtyPrompt(this);}"`
+                : (qtyLocked ? `readonly title="Quantity is linked to ${escHtml(itemSourceLabel(item))}. Edit it in the ${escHtml(itemSourceLabel(item))} tab."` : '');
+            const qtyTag = mbPending
+                ? '<span class="qty-linked-tag">MB</span>'
+                : (qtyLocked ? `<span class="qty-linked-tag">${escHtml(itemSourceLabel(item))}</span>` : '');
             const unitPromptAttr = linkedSource === 'manual'
                 ? `onclick="unitMeasurementPrompt(this)" title="Aap measurement me entry karein"`
                 : '';
@@ -5949,6 +5954,17 @@
             // Skip calculation for parent items
             if (!qtyInput || !rateInput || !amountCell) return;
             
+            const index = Array.from(row.parentNode.children).indexOf(row);
+            const item = index < currentEstimate.items.length ? currentEstimate.items[index] : null;
+            const pendingMb = item && itemHasPendingMb(item);
+            if (pendingMb) {
+                // No MB entry yet: keep qty blank, do not accept manual qty here.
+                qtyInput.value = '';
+                item.qty = '';
+                amountCell.textContent = formatCurrency(0);
+                recalcTotals();
+                return;
+            }
             const qty = parseFloat(qtyInput.value) || 0;
             const rate = parseFloat(rateInput.value) || 0;
             const amount = qty * rate;
@@ -5956,10 +5972,9 @@
             amountCell.textContent = formatCurrency(amount);
             
             // Update the item in currentEstimate
-            const index = Array.from(row.parentNode.children).indexOf(row);
-            if (index < currentEstimate.items.length) {
-                currentEstimate.items[index].qty = qty;
-                currentEstimate.items[index].rate = rate;
+            if (item) {
+                item.qty = qty;
+                item.rate = rate;
             }
             
             recalcTotals();
@@ -6606,6 +6621,14 @@
 
                 if (field === 'qty' && itemQtySource(currentEstimate.items[index]) !== 'manual') {
                     // Quantity is linked to a sheet; ignore manual edits.
+                    return;
+                }
+                if (field === 'qty' && itemHasPendingMb(currentEstimate.items[index])) {
+                    // Blank MB entry: reject manual qty and send the user to MB.
+                    input.value = '';
+                    currentEstimate.items[index].qty = '';
+                    alert('Please go to MB and update the quantity.');
+                    openMeasurementEntryForItem(currentEstimate.items[index]);
                     return;
                 }
                 
@@ -7938,6 +7961,16 @@
                 currentEstimate[key] = currentEstimate[key].filter(e => e && ids.has(e.itemId));
                 currentEstimate[key].forEach(e => { if (!e.id) e.id = newSheetId(key === 'measurements' ? 'ms' : key); });
             });
+            // Rule: a blank MB row means no MB entry yet, so the qty stays blank
+            // in Estimate/Abstract. Legacy manual items without MB rows are untouched.
+            currentEstimate.items.forEach(item => {
+                if (!item || item.isParent) return;
+                const src = itemQtySource(item);
+                if (src === 'manual' && itemHasPendingMb(item)) {
+                    item.qty = '';
+                    item.qtySource = '';
+                }
+            });
         }
 
         function findSheetItem(itemId) {
@@ -7949,6 +7982,13 @@
             if (!item) return 'manual';
             const src = item.qtySource;
             return (src === 'measurement' || src === 'bbs' || src === 'steel') ? src : 'manual';
+        }
+
+        // True when the item has MB rows but none of them has dimensions yet.
+        function itemHasPendingMb(item) {
+            if (!item || item.isParent || !item.itemId) return false;
+            const rows = (currentEstimate.measurements || []).filter(e => e && e.itemId === item.itemId);
+            return rows.length > 0 && !rows.some(measurementEntryHasData);
         }
 
         // Item added from DSR without any qty or measurement entry = missing data.
@@ -8016,9 +8056,17 @@
             const item = findSheetItem(itemId);
             if (!item) return;
             // Only filled measurement rows count; a blank row keeps the qty blank and unlinked.
-            const entries = currentEstimate.measurements.filter(e => e.itemId === itemId && measurementEntryHasData(e));
+            const allRows = currentEstimate.measurements.filter(e => e.itemId === itemId);
+            const entries = allRows.filter(measurementEntryHasData);
             if (!entries.length) {
-                if (item.qtySource === 'measurement') { item.qty = ''; item.qtySource = ''; }
+                // Blank MB entry: qty must stay blank until the user updates MB.
+                if (allRows.length) {
+                    item.qty = '';
+                    item.qtySource = '';
+                } else if (item.qtySource === 'measurement') {
+                    item.qty = '';
+                    item.qtySource = '';
+                }
                 return;
             }
             const total = entries.reduce((sum, e) => sum + measurementEntrySignedQty(e, item.unit), 0);
@@ -8573,6 +8621,21 @@
             openMeasurementEntryForItem(item);
         }
 
+        // Blank MB entry par qty box click: English error + OK par MB entry box.
+        function mbQtyPrompt(input) {
+            const row = input.closest('tr');
+            if (!row) return;
+            const index = Array.from(row.parentNode.children).indexOf(row);
+            const item = currentEstimate.items[index];
+            if (!item || item.isParent) return;
+            if (!itemHasPendingMb(item)) return;
+            input.value = '';
+            item.qty = '';
+            const ok = confirm('Quantity is blank because there is no MB entry for this item.\n\nPlease go to MB and update the quantity.\n\nClick OK to open the Measurement Book.');
+            if (ok) openMeasurementEntryForItem(item);
+            else if (input.blur) input.blur();
+        }
+
         function openMeasurementEntryForItem(item) {
             ensureSheetData();
             const itemId = item && item.itemId;
@@ -9121,6 +9184,7 @@
                 if (!item || item.isParent) return;
                 const label = item.srNo || `Row ${index + 1}`;
                 if (!(Number(item.qty) >= 0)) msgs.push(`Item ${label}: quantity is negative or not a number.`);
+                if (itemHasPendingMb(item)) msgs.push(`Item ${label}: quantity is blank. Please go to MB and update the quantity.`);
                 if (!(Number(item.rate) >= 0)) msgs.push(`Item ${label}: rate is negative or not a number.`);
                 if (itemQtySource(item) === 'measurement' && !currentEstimate.measurements.some(e => e.itemId === item.itemId)) msgs.push(`Item ${label}: marked as measured but has no measurement rows.`);
                 if (itemQtySource(item) === 'bbs' && !currentEstimate.bbs.some(e => e.itemId === item.itemId)) msgs.push(`Item ${label}: marked as BBS but has no bars.`);
