@@ -228,8 +228,10 @@ PAGE = """<!doctype html>
 <script src="../theme.js"></script>
 {adsense}
 {analytics}
+<link rel="stylesheet" href="/particles-bg.css">
 </head>
 <body>
+<div id="particles-js" aria-hidden="true"></div>
 <header class="post-head">
   <div class="wrap">
     <a class="brand" href="../index.html"><img class="brand-mark" src="../img/logo.png" alt="" width="116" height="40" aria-hidden="true" decoding="async" /><span class="brand-name brand-glitch" data-text="VK TECH LEARN">VK <span>TECH</span> LEARN</span></a>
@@ -281,6 +283,7 @@ PAGE = """<!doctype html>
     }} catch (e) {{}}
   }})();
 </script>
+<script src="/particles-bg.js" defer></script>
 </body>
 </html>
 """
@@ -339,8 +342,10 @@ PAGE_EN = """<!doctype html>
 <script src="../../theme.js"></script>
 {adsense}
 {analytics}
+<link rel="stylesheet" href="/particles-bg.css">
 </head>
 <body>
+<div id="particles-js" aria-hidden="true"></div>
 <header class="post-head">
   <div class="wrap">
     <a class="brand" href="../../index.html"><img class="brand-mark" src="../../img/logo.png" alt="" width="116" height="40" aria-hidden="true" decoding="async" /><span class="brand-name brand-glitch" data-text="VK TECH LEARN">VK <span>TECH</span> LEARN</span></a>
@@ -373,6 +378,7 @@ PAGE_EN = """<!doctype html>
   <div class="wrap">&copy; {year} VK Tech Learn &middot; All rights reserved &middot; <a href="../../index.html">vktechlearn</a></div>
 </footer>
 <script src="../../visits.js" defer></script>
+<script src="/particles-bg.js" defer></script>
 </body>
 </html>
 """

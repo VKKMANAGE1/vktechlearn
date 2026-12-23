@@ -167,8 +167,10 @@ def page(tool):
   gtag('js', new Date());
   gtag('config', 'G-ZH3J4L1TH4');
 </script>
+<link rel="stylesheet" href="/particles-bg.css">
 </head>
 <body>
+<div id="particles-js" aria-hidden="true"></div>
 {NAV}
 
 <main class="wrap">
@@ -204,6 +206,7 @@ def page(tool):
 {capture}<script>
 {script}
 </script>
+<script src="/particles-bg.js" defer></script>
 </body>
 </html>
 """
@@ -231,8 +234,10 @@ HUB = """<!DOCTYPE html>
   gtag('js', new Date());
   gtag('config', 'G-ZH3J4L1TH4');
 </script>
+<link rel="stylesheet" href="/particles-bg.css">
 </head>
 <body>
+<div id="particles-js" aria-hidden="true"></div>
 {nav}
 
 <main class="wrap">
@@ -292,6 +297,7 @@ HUB = """<!DOCTYPE html>
 </script>
 
 {foot}
+<script src="/particles-bg.js" defer></script>
 </body>
 </html>
 """

@@ -1,0 +1,35 @@
+/* VK Tech Learn — global interactive particle background (particles.js v2.0.0) */
+#particles-js {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+#particles-js canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+body { position: relative; }
+
+/* Keep real page content above the fixed particle layer (z-index 0). */
+.page,
+.wrap,
+main.post,
+footer.site-foot,
+.c-foot,
+header.top,
+.main-app,
+body > header.header {
+  position: relative;
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #particles-js { display: none; }
+}

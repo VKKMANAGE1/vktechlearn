@@ -54,8 +54,10 @@ def page(tool):
 <link rel="canonical" href="https://vktechlearn.online/img/{tool['slug']}.html">
 <link rel="stylesheet" href="/pdf/style.min.css">
 <script src="/img/app.min.js"></script>
+<link rel="stylesheet" href="/particles-bg.css">
 </head>
 <body>
+<div id="particles-js" aria-hidden="true"></div>
 {NAV}
 
 <main class="wrap">
@@ -91,6 +93,7 @@ def page(tool):
 <script>
 {tool['script']}
 </script>
+<script src="/particles-bg.js" defer></script>
 </body>
 </html>
 """
@@ -106,8 +109,10 @@ HUB = """<!DOCTYPE html>
 <link rel="canonical" href="https://vktechlearn.online/img/">
 <link rel="stylesheet" href="/pdf/style.min.css">
 <script src="/img/app.min.js"></script>
+<link rel="stylesheet" href="/particles-bg.css">
 </head>
 <body>
+<div id="particles-js" aria-hidden="true"></div>
 {nav}
 
 <main class="wrap">
@@ -158,6 +163,7 @@ HUB = """<!DOCTYPE html>
   }});
 }})();
 </script>
+<script src="/particles-bg.js" defer></script>
 </body>
 </html>
 """

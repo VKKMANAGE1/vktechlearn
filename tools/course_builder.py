@@ -54,8 +54,10 @@ def head(title, description, canonical, og_image, extra=""):
 <link rel="stylesheet" href="/course.css">{extra}
 {adsense.SNIPPET}
 {analytics.SNIPPET}
+<link rel="stylesheet" href="/particles-bg.css">
 </head>
 <body>
+<div id="particles-js" aria-hidden="true"></div>
 <header class="c-head">
   <div class="wrap">
     <a class="brand" href="/"><img class="brand-mark" src="/img/logo.png" alt="" width="116" height="40" aria-hidden="true" decoding="async" /><span class="brand-name brand-glitch" data-text="VK TECH LEARN">VK <span>TECH</span> LEARN</span></a>
@@ -80,6 +82,7 @@ def foot():
     <span><a href="/courses/">Courses</a> &middot; <a href="/about.html">About</a> &middot; <a href="/privacy-policy.html">Privacy</a></span>
   </div>
 </footer>
+<script src="/particles-bg.js" defer></script>
 </body>
 </html>
 """
