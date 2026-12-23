@@ -3388,14 +3388,16 @@
         /* ================= Disclaimer marquee ================= */
         .header .disclaimer-marquee {
             position: relative;
-            width: 100%;
-            max-width: 1100px;
-            margin: 0.65rem auto 0;
+            z-index: 2;
+            width: auto;
+            max-width: none;
+            margin: -1.05rem calc(-1 * clamp(0.9rem, 2vw, 1.75rem)) 0.85rem;
             overflow: hidden;
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            border-radius: 999px;
-            background: rgba(9, 18, 28, 0.5);
-            padding: 0.32rem 0;
+            border: 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 0;
+            background: rgba(9, 18, 28, 0.78);
+            padding: 0.4rem 0;
         }
         .disclaimer-track {
             display: inline-block;
@@ -3849,6 +3851,13 @@
             </g>
         </svg>
 
+        <!-- Disclaimer marquee (right to left, pauses on hover) -->
+        <div class="disclaimer-marquee" title="Hover to pause">
+            <div class="disclaimer-track">
+                <span class="disclaimer-item"><strong>Disclaimer:</strong> This tool is independently developed and is not affiliated with any government department or private company. It uses publicly available schedule of rates and formats for estimation purposes only. If you face any issues with this tool, please send feedback to vkkmanage@gmail.com or visit our official website VK Tech Learn to share your opinion or contact us.</span>
+            </div>
+        </div>
+
         <div class="header-inner">
             <!-- Account buttons (right side) -->
             <div class="account-bar" id="accountBar">
@@ -3864,12 +3873,6 @@
                 <p class="tagline">"Building Tomorrow's Infrastructure with Precision & Excellence"</p>
             </div>
 
-            <!-- Disclaimer marquee (right to left, pauses on hover) -->
-            <div class="disclaimer-marquee" title="Hover to pause">
-                <div class="disclaimer-track">
-                    <span class="disclaimer-item"><strong>Disclaimer:</strong> This tool is independently developed and is not affiliated with any government department or private company. It uses publicly available schedule of rates and formats for estimation purposes only. If you face any issues with this tool, please send feedback to vkkmanage@gmail.com or visit our official website VK Tech Learn to share your opinion or contact us.</span>
-                </div>
-            </div>
         </div>
     </header>
 
