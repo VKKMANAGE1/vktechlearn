@@ -7957,7 +7957,8 @@
                 return;
             }
             const total = entries.reduce((sum, e) => sum + measurementEntrySignedQty(e, item.unit), 0);
-            item.qty = roundQty(total);
+            // The rounded "Say" qty from the Measurement Book feeds the Estimate and Abstract.
+            item.qty = Math.round(total);
             item.qtySource = 'measurement';
         }
 
@@ -8337,7 +8338,7 @@
                 </div>
                 <div class="ms-title">DETAILS OF MEASUREMENTS</div>
                 <div class="ms-work"><strong>Name of Work:</strong> ${escHtml(currentEstimate.name || '—')}</div>
-                <p class="sheet-note">Qty = No × No × Length × Breadth × Height (blank = 1). The measured qty is converted to the item unit: 100 m ÷ 100, 1000 nos ÷ 1000, quintal ÷ 100, tonne ÷ 1000. Items without measurement rows stay as <strong>Manual Entry</strong> and keep their saved qty.</p>
+                <p class="sheet-note">Qty = No × No × Length × Breadth × Height (blank = 1). The measured qty is converted to the item unit: 100 m ÷ 100, 1000 nos ÷ 1000, quintal ÷ 100, tonne ÷ 1000. The rounded <strong>Say</strong> qty is linked to the Estimate and Abstract. Items without measurement rows stay as <strong>Manual Entry</strong> and keep their saved qty.</p>
                 <p class="ms-hint">⌨️ <strong>Tip:</strong> Kisi bhi measurement box me value bhar kar <strong>Enter</strong> dabaiye — usi item me turant ek nayi row add ho jayegi.</p>`;
             html += `<div class="sheet-validations" id="msWarnings"${warnings.length ? '' : ' style="display:none;"'}>${warnings.length ? `<strong>Check these rows:</strong><ul>${warnings.map(w => `<li>${escHtml(w)}</li>`).join('')}</ul>` : ''}</div>`;
             if (!items.length) {
