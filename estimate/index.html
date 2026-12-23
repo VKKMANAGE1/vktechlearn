@@ -9148,6 +9148,7 @@
                 .center, .ctr { text-align: center; }
                 .desc { text-align: justify; }
                 .group-row td { background: #f0f8ff !important; font-weight: bold; }
+                .parent-row td { background: #e2e8f0 !important; font-weight: bold; }
                 .subtotal-row td { font-weight: bold; background: #f8f9fa !important; }
                 .grand-row td { font-weight: bold; background: #f8f9fa !important; }
                 .summary-label { text-align: right; font-weight: bold; }
@@ -9226,12 +9227,27 @@
                 <th style="width:5%;">No</th><th style="width:5%;">No</th>
                 <th style="width:8%;">Length</th><th style="width:8%;">Breadth</th><th style="width:8%;">Height</th>
                 <th style="width:8%;">Qty</th><th style="width:5%;">Unit</th>${hasDeduct ? '<th style="width:8%;">Add / Deduct</th>' : ''}</tr></thead><tbody>`;
+            const hasMeasuredDescendant = (parentIndex) => {
+                const parent = currentEstimate.items[parentIndex];
+                if (!parent || !parent.srNo) return false;
+                for (let j = parentIndex + 1; j < currentEstimate.items.length; j++) {
+                    const it = currentEstimate.items[j];
+                    if (!it || it.isParent || !it.srNo) continue;
+                    if (it.srNo.indexOf(parent.srNo + '.') === 0 && entries.some(e => e.itemId === it.itemId)) return true;
+                }
+                return false;
+            };
             currentEstimate.items.forEach((item, index) => {
-                if (!item || item.isParent) return;
-                const itemEntries = entries.filter(e => e.itemId === item.itemId);
-                if (!itemEntries.length) return;
+                if (!item) return;
                 const itemNo = calculateHierarchicalNumber(index);
                 const emptyTrail = (totalCols - 3) ? `<td colspan="${totalCols - 3}"></td>` : '';
+                if (item.isParent) {
+                    if (!hasMeasuredDescendant(index)) return;
+                    body += `<tr class="group-row parent-row"><td class="center">${escHtml(itemNo || '—')}</td><td class="center">${escHtml(displaySrNo(item) || '—')}</td><td class="desc">${escHtml(String(item.description || '').replace(/\s+/g, ' '))}</td>${emptyTrail}</tr>`;
+                    return;
+                }
+                const itemEntries = entries.filter(e => e.itemId === item.itemId);
+                if (!itemEntries.length) return;
                 const unitLabel = outputItemUnit(item);
                 body += `<tr class="group-row"><td class="center">${escHtml(itemNo || '—')}</td><td class="center">${escHtml(displaySrNo(item) || 'Manual')}</td><td class="desc">${escHtml(String(item.description || '').replace(/\s+/g, ' '))}</td>${emptyTrail}</tr>`;
                 let total = 0;
@@ -9441,13 +9457,30 @@
             const headers = ['Item No', 'DSR No', 'Description', 'No', 'No', 'Length', 'Breadth', 'Height', 'Qty', 'Unit'];
             if (hasDeduct) headers.push('Add / Deduct');
             const headerRow = pushRow(headers, 26);
-            const groupRows = [], entryRows = [], deductRows = [], totalRows = [], sayRows = [];
+            const groupRows = [], parentRows = [], entryRows = [], deductRows = [], totalRows = [], sayRows = [];
             const entryFormulas = [];
+            const hasMeasuredDescendant = (parentIndex) => {
+                const parent = currentEstimate.items[parentIndex];
+                if (!parent || !parent.srNo) return false;
+                for (let j = parentIndex + 1; j < currentEstimate.items.length; j++) {
+                    const it = currentEstimate.items[j];
+                    if (!it || it.isParent || !it.srNo) continue;
+                    if (it.srNo.indexOf(parent.srNo + '.') === 0 && entries.some(e => e.itemId === it.itemId)) return true;
+                }
+                return false;
+            };
             currentEstimate.items.forEach((item, index) => {
-                if (!item || item.isParent) return;
+                if (!item) return;
+                const itemNo = calculateHierarchicalNumber(index) || '';
+                if (item.isParent) {
+                    if (!hasMeasuredDescendant(index)) return;
+                    const parentDesc = String(item.description || '').replace(/\s+/g, ' ');
+                    const pr = pushRow([itemNo, displaySrNo(item) || '—', parentDesc, ...blank().slice(3)], Math.max(24, Math.ceil(parentDesc.length / 58) * 16 + 8));
+                    parentRows.push(pr);
+                    return;
+                }
                 const itemEntries = entries.filter(e => e.itemId === item.itemId);
                 if (!itemEntries.length) return;
-                const itemNo = calculateHierarchicalNumber(index) || '';
                 const dsrNo = displaySrNo(item) || 'Manual';
                 const descText = String(item.description || '').replace(/\s+/g, ' ');
                 const unitLabel = outputItemUnit(item);
@@ -9499,6 +9532,10 @@
             xlStyleSimpleRow(ws, 0, C, { title: true, sz: 10 });
             xlStyleSimpleRow(ws, 2, C, { bold: true, wrap: true, sz: 10 });
             xlStyleSimpleRow(ws, headerRow, C, { bold: true, fill: 'F0F0F0', align: 'center', wrap: true, sz: 10 });
+            parentRows.forEach(pr => {
+                xlStyleSimpleRow(ws, pr, C, { bold: true, fill: 'E2E8F0', wrap: true, sz: 10, align: 'center' });
+                ws[XLSX.utils.encode_cell({ r: pr, c: 2 })].s.alignment = { horizontal: 'justify', vertical: 'top', wrapText: true };
+            });
             groupRows.forEach(gr => {
                 xlStyleSimpleRow(ws, gr, C, { bold: true, fill: 'F0F8FF', wrap: true, sz: 10, align: 'center' });
                 ws[XLSX.utils.encode_cell({ r: gr, c: 2 })].s.alignment = { horizontal: 'justify', vertical: 'top', wrapText: true };
