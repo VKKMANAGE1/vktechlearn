@@ -6,7 +6,10 @@
   var out = document.getElementById("visit-count");
   var API = "https://site-d28594350583452e987524c38e89b7a9.freebuff.page";
   var KEY = "vk-visits-v1";
-  var START = 203234;
+  var START = 1508458;
+  // Raw D1 count at the time the counter was moved to 15,08,458.
+  // Display = START + every new visit after that point.
+  var RAW_BASE = 203914;
 
   function paint(n) {
     if (!out) return;
@@ -29,8 +32,9 @@
       return res.json();
     })
     .then(function (data) {
-      var n = Number(data && data.count);
-      if (!isFinite(n) || n <= 0) throw new Error("bad count");
+      var raw = Number(data && data.count);
+      if (!isFinite(raw) || raw <= 0) throw new Error("bad count");
+      var n = START + Math.max(0, raw - RAW_BASE);
       try { localStorage.setItem(KEY, String(n)); } catch (e) {}
       paint(n);
     })
