@@ -9336,7 +9336,7 @@
                     if (hasDeduct) entryCells.push(e.deduct ? 'Deduct' : 'Add');
                     const er = pushRow(entryCells, 22);
                     const xlRow = er + 1;
-                    const f = `=${e.deduct ? '-' : ''}PRODUCT(D${xlRow},E${xlRow},F${xlRow},G${xlRow},H${xlRow})${q.factor !== 1 ? '*' + q.factor : ''}`;
+                    const f = `${e.deduct ? '=-' : '='}PRODUCT(D${xlRow}:H${xlRow})${q.factor !== 1 ? '*' + q.factor : ''}`;
                     entryFormulas.push({ r: er, c: 8, f, v: signed });
                     entryRows.push(er);
                     if (e.deduct) deductRows.push(er);
