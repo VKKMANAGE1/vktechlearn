@@ -8956,7 +8956,13 @@
             panel.innerHTML = html;
         }
 
-        function printHeaderHtml(title) {
+        function printHeaderHtml(title, opts) {
+            if (opts && opts.workOnly) {
+                return `<div class="pr-header">
+                <h1>${escHtml(title)}</h1>
+                <div class="pr-work"><strong>Name of Work:</strong> ${escHtml(currentEstimate.name || '')}</div>
+            </div>`;
+            }
             return `<div class="pr-header">
                 <h1>${escHtml(title)}</h1>
                 <div class="pr-info"><span><strong>Estimate ID:</strong> ${escHtml(currentEstimate.id || '—')}</span><span><strong>Date:</strong> ${escHtml(new Date().toLocaleDateString('en-IN'))}</span></div>
@@ -8965,7 +8971,7 @@
             </div>`;
         }
 
-        function openPrintDoc(title, bodyHtml) {
+        function openPrintDoc(title, bodyHtml, opts) {
             const w = window.open('', '_blank');
             if (!w) { showToast('Popup blocked. Allow popups for this site to print.', 'error'); return; }
             w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${escHtml(title)}</title>
@@ -8992,7 +8998,7 @@
                     tr { page-break-inside: avoid; break-inside: avoid; }
                     tr.split, tr.split td { page-break-inside: auto; break-inside: auto; }
                 }
-            </style></head><body>${printHeaderHtml(title)}${bodyHtml}</body></html>`);
+            </style></head><body>${printHeaderHtml(title, opts)}${bodyHtml}</body></html>`);
             w.document.close();
             w.focus();
             w.print();
@@ -9050,13 +9056,15 @@
             const entries = currentEstimate.measurements;
             if (!entries.length) { showToast('No measurement entries to print.', 'error'); return; }
             // Show the Add / Deduct column only when this sheet has at least one deduction row.
+            // Unit is a separate column and appears only on the Total / Say rows.
             const hasDeduct = entries.some(e => e.deduct);
-            const totalCols = hasDeduct ? 10 : 9;
+            const totalCols = hasDeduct ? 11 : 10;
+            const descW = hasDeduct ? 20.5 : 28.5;
             let body = `<table><thead><tr>
-                <th style="width:8%;">Item No</th><th style="width:11%;">DSR No</th><th style="width:${hasDeduct ? '27%' : '33%'};">Description</th>
+                <th style="width:8%;">Item No</th><th style="width:11%;">DSR No</th><th style="width:${descW}%;">Description</th>
                 <th style="width:6%;">No</th><th style="width:6%;">No</th>
-                <th style="width:9%;">Length</th><th style="width:9%;">Breadth</th><th style="width:9%;">Height</th>
-                <th style="width:9%;">Qty</th>${hasDeduct ? '<th style="width:8%;">Add / Deduct</th>' : ''}</tr></thead><tbody>`;
+                <th style="width:8.5%;">Length</th><th style="width:8.5%;">Breadth</th><th style="width:8.5%;">Height</th>
+                <th style="width:9%;">Qty</th><th style="width:6%;">Unit</th>${hasDeduct ? '<th style="width:8%;">Add / Deduct</th>' : ''}</tr></thead><tbody>`;
             currentEstimate.items.forEach((item, index) => {
                 if (!item || item.isParent) return;
                 const itemEntries = entries.filter(e => e.itemId === item.itemId);
@@ -9069,16 +9077,16 @@
                     const signed = e.deduct ? -q.qty : q.qty;
                     total += signed;
                     const nn = v => v == null ? '' : escHtml(v);
-                    body += `<tr><td></td><td></td><td>${escHtml(e.location || '')}</td><td class="num">${nn(e.nos)}</td><td class="num">${nn(e.nos2)}</td><td class="num">${nn(e.length)}</td><td class="num">${nn(e.breadth)}</td><td class="num">${nn(e.height)}</td><td class="num">${escHtml(fmtQty(signed))}</td>${hasDeduct ? `<td class="center">${e.deduct ? 'Deduct' : 'Add'}</td>` : ''}</tr>`;
+                    body += `<tr><td></td><td></td><td>${escHtml(e.location || '')}</td><td class="num">${nn(e.nos)}</td><td class="num">${nn(e.nos2)}</td><td class="num">${nn(e.length)}</td><td class="num">${nn(e.breadth)}</td><td class="num">${nn(e.height)}</td><td class="num">${escHtml(fmtQty(signed))}</td><td></td>${hasDeduct ? `<td class="center">${e.deduct ? 'Deduct' : 'Add'}</td>` : ''}</tr>`;
                 });
-                body += `<tr class="subtotal-row"><td colspan="${totalCols - 1}" class="summary-label">Total${itemEntries.some(e => e.deduct) ? ' (after deduction)' : ''}</td><td class="num">${escHtml(fmtQty(total))} ${escHtml(item.unit || '')}</td></tr>`;
+                body += `<tr class="subtotal-row"><td colspan="8" class="summary-label">Total${itemEntries.some(e => e.deduct) ? ' (after deduction)' : ''}</td><td class="num">${escHtml(fmtQty(total))}</td><td class="center">${escHtml(item.unit || '')}</td>${hasDeduct ? '<td></td>' : ''}</tr>`;
                 const say = Math.round(total);
                 if (fmtQty(say) !== fmtQty(total)) {
-                    body += `<tr class="subtotal-row"><td colspan="${totalCols - 1}" class="summary-label">Say</td><td class="num">${escHtml(fmtQty(say))} ${escHtml(item.unit || '')}</td></tr>`;
+                    body += `<tr class="subtotal-row"><td colspan="8" class="summary-label">Say</td><td class="num">${escHtml(fmtQty(say))}</td><td class="center">${escHtml(item.unit || '')}</td>${hasDeduct ? '<td></td>' : ''}</tr>`;
                 }
             });
             body += `</tbody></table>`;
-            openPrintDoc('DETAILS OF MEASUREMENTS', body);
+            openPrintDoc('DETAILS OF MEASUREMENTS', body, { workOnly: true });
             showToast('Opening Measurement Sheet for printing', 'info');
         }
 
@@ -9264,10 +9272,6 @@
                 return row;
             };
             mergeAcross('DETAILS OF MEASUREMENTS', 28);
-            pushRow(blank(), 8);
-            let r = pushRow([`Division: ${currentEstimate.division || ''}`, '', '', `Sub-Division: ${currentEstimate.subDivision || ''}`, ...blank().slice(4)], 20);
-            merges.push({ s: { r, c: 0 }, e: { r, c: 2 } });
-            merges.push({ s: { r, c: 3 }, e: { r, c: C - 1 } });
             pushRow(blank(), 8);
             mergeAcross(`Name of Work: ${currentEstimate.name || ''}`, 22);
             const headers = ['Item No.', 'DSR No.', 'Description', 'No', 'No', 'Length (m)', 'Breadth (m)', 'Height (m)', 'Qty', 'Unit'];
