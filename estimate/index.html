@@ -6419,6 +6419,15 @@
                             level: dsrItem.srNo.split('.').length - 1
                         };
                         currentEstimate.items.push(newItem);
+                        if (!newItem.isParent) {
+                            // Give every new item one blank MB row ready for data entry.
+                            newItem.itemId = newItem.itemId || newSheetId('itm');
+                            if (!Array.isArray(currentEstimate.measurements)) currentEstimate.measurements = [];
+                            currentEstimate.measurements.push({
+                                id: newSheetId('ms'), itemId: newItem.itemId, location: '',
+                                nos: '', nos2: '', length: '', breadth: '', height: '', remark: '', deduct: false
+                            });
+                        }
                         addedCount++;
                     }
                 }
@@ -7988,12 +7997,18 @@
             return entry && entry.deduct ? -q.qty : q.qty;
         }
 
+        function measurementEntryHasData(entry) {
+            if (!entry) return false;
+            return ['nos', 'nos2', 'length', 'breadth', 'height'].some(k => entry[k] !== '' && entry[k] != null);
+        }
+
         function syncMeasurementForItem(itemId) {
             const item = findSheetItem(itemId);
             if (!item) return;
-            const entries = currentEstimate.measurements.filter(e => e.itemId === itemId);
+            // Only filled measurement rows count; a blank row keeps the qty blank and unlinked.
+            const entries = currentEstimate.measurements.filter(e => e.itemId === itemId && measurementEntryHasData(e));
             if (!entries.length) {
-                if (item.qtySource === 'measurement') { item.qty = 0; item.qtySource = ''; }
+                if (item.qtySource === 'measurement') { item.qty = ''; item.qtySource = ''; }
                 return;
             }
             const total = entries.reduce((sum, e) => sum + measurementEntrySignedQty(e, item.unit), 0);
@@ -8343,7 +8358,7 @@
                 const item = findSheetItem(e.itemId);
                 if (!item) return;
                 const hasAny = ['nos', 'nos2', 'length', 'breadth', 'height'].some(k => e[k] !== '' && e[k] != null);
-                if (!hasAny) warnings.push(`Item ${item.srNo || '(manual)'}: a measurement row has no dimensions yet.`);
+                if (!hasAny) return; // blank placeholder row, nothing to validate yet
                 ['nos', 'nos2', 'length', 'breadth', 'height'].forEach(k => {
                     if (e[k] !== '' && e[k] != null && !isFinite(parseFloat(e[k]))) warnings.push(`Item ${item.srNo || '(manual)'}: "${k}" is not a number.`);
                 });
@@ -8465,7 +8480,7 @@
                 itemEntries.forEach(e => {
                     const q = measurementEntryQty(e, item.unit);
                     const id = escHtml(e.id);
-                    const qtyText = (e.deduct ? '−' : '') + fmtQty(q.qty);
+                    const qtyText = measurementEntryHasData(e) ? ((e.deduct ? '−' : '') + fmtQty(q.qty)) : '';
                     const qtyTitle = `${e.deduct ? 'Deduct: ' : ''}No × No × L × B × H = ${fmtQty(q.base)}${q.factor !== 1 ? ' × ' + q.factor : ''}`;
                     const keyAttr = `onkeydown="handleMeasurementKeydown(event,'${msItemAttr}')"`;
                     html += `<tr data-ms-row="${id}"${e.deduct ? ' class="ms-deduct-row"' : ''}>
@@ -8483,10 +8498,12 @@
                         <td class="ctr"><button class="btn-sm" tabindex="-1" title="Duplicate row" onclick="duplicateMeasurementEntry('${id}')">⧉</button><button class="btn-sm btn-danger" tabindex="-1" title="Delete row" onclick="deleteMeasurementEntry('${id}')">✕</button></td>
                     </tr>`;
                 });
-                const total = itemEntries.reduce((sum, e) => sum + measurementEntrySignedQty(e, item.unit), 0);
-                html += `<tr class="sheet-total-row"><td colspan="8">Total${itemEntries.some(e => e.deduct) ? ' (after deduction)' : ''}</td><td class="calc" data-ms-total="${escHtml(item.itemId)}">${escHtml(fmtQty(total))}</td><td>${escHtml(item.unit || '')}</td><td></td><td></td></tr>`;
+                const filledEntries = itemEntries.filter(measurementEntryHasData);
+                const total = filledEntries.reduce((sum, e) => sum + measurementEntrySignedQty(e, item.unit), 0);
+                const totalText = filledEntries.length ? fmtQty(total) : '';
+                html += `<tr class="sheet-total-row"><td colspan="8">Total${filledEntries.some(e => e.deduct) ? ' (after deduction)' : ''}</td><td class="calc" data-ms-total="${escHtml(item.itemId)}">${escHtml(totalText)}</td><td>${escHtml(item.unit || '')}</td><td></td><td></td></tr>`;
                 const say = Math.round(total);
-                if (fmtQty(say) !== fmtQty(total)) {
+                if (filledEntries.length && fmtQty(say) !== fmtQty(total)) {
                     html += `<tr class="ms-say-row"><td colspan="8">Say</td><td class="calc">${escHtml(fmtQty(say))}</td><td>${escHtml(item.unit || '')}</td><td></td><td></td></tr>`;
                 }
             });
@@ -8543,14 +8560,14 @@
                 total += e.deduct ? -q.qty : q.qty;
                 const cell = sheetCell('data-ms-qty', e.id);
                 if (cell) {
-                    cell.textContent = (e.deduct ? '−' : '') + fmtQty(q.qty);
+                    cell.textContent = measurementEntryHasData(e) ? ((e.deduct ? '−' : '') + fmtQty(q.qty)) : '';
                     cell.title = `${e.deduct ? 'Deduct: ' : ''}No × No × L × B × H = ${fmtQty(q.base)}${q.factor !== 1 ? ' × ' + q.factor : ''}`;
                 }
                 const row = sheetCell('data-ms-row', e.id);
                 if (row) row.classList.toggle('ms-deduct-row', !!e.deduct);
             });
             const totalCell = sheetCell('data-ms-total', itemId);
-            if (totalCell) totalCell.textContent = fmtQty(total);
+            if (totalCell) totalCell.textContent = entries.some(measurementEntryHasData) ? fmtQty(total) : '';
             const qtyEl = sheetCell('data-ms-itemqty', itemId);
             if (qtyEl) qtyEl.textContent = isItemQtyMissing(item) ? '—' : fmtQty(item.qty || 0);
             const srcEl = sheetCell('data-ms-source', itemId);
@@ -9264,11 +9281,11 @@
         function printMeasurementSheet() {
             ensureSheetData();
             const entries = currentEstimate.measurements;
-            if (!entries.length) { showToast('No measurement entries to print.', 'error'); return; }
+            if (!entries.some(measurementEntryHasData)) { showToast('No measurement entries to print.', 'error'); return; }
             // Layout: description stays in its own Description cell (not merged across the row).
             // Add / Deduct column appears only when this sheet has at least one deduction row.
             // Unit is a separate column and appears only on the Total / Say rows.
-            const hasDeduct = entries.some(e => e.deduct);
+            const hasDeduct = entries.some(e => e.deduct && measurementEntryHasData(e));
             const totalCols = hasDeduct ? 11 : 10;
             const descW = hasDeduct ? 26 : 34;
             let body = `<table><thead><tr>
@@ -9282,7 +9299,7 @@
                 for (let j = parentIndex + 1; j < currentEstimate.items.length; j++) {
                     const it = currentEstimate.items[j];
                     if (!it || it.isParent || !it.srNo) continue;
-                    if (it.srNo.indexOf(parent.srNo + '.') === 0 && entries.some(e => e.itemId === it.itemId)) return true;
+                    if (it.srNo.indexOf(parent.srNo + '.') === 0 && entries.some(e => e.itemId === it.itemId && measurementEntryHasData(e))) return true;
                 }
                 return false;
             };
@@ -9295,7 +9312,7 @@
                     body += `<tr class="group-row parent-row"><td class="center">${escHtml(itemNo || '—')}</td><td class="center">${escHtml(displaySrNo(item) || '—')}</td><td class="desc">${escHtml(String(item.description || '').replace(/\s+/g, ' '))}</td>${emptyTrail}</tr>`;
                     return;
                 }
-                const itemEntries = entries.filter(e => e.itemId === item.itemId);
+                const itemEntries = entries.filter(e => e.itemId === item.itemId && measurementEntryHasData(e));
                 if (!itemEntries.length) return;
                 const unitLabel = outputItemUnit(item);
                 body += `<tr class="group-row"><td class="center">${escHtml(itemNo || '—')}</td><td class="center">${escHtml(displaySrNo(item) || 'Manual')}</td><td class="desc">${escHtml(String(item.description || '').replace(/\s+/g, ' '))}</td>${emptyTrail}</tr>`;
@@ -9487,10 +9504,10 @@
         function appendMeasurementSheet(workbook) {
             ensureSheetData();
             const entries = currentEstimate.measurements;
-            if (!entries.length) return;
+            if (!entries.some(measurementEntryHasData)) return;
             // Sheet style (same as the sample workbook): Arial 12, justified description in its own cell,
             // live formulas, A4 landscape. Add / Deduct column appears only when a deduction row exists.
-            const hasDeduct = entries.some(e => e.deduct);
+            const hasDeduct = entries.some(e => e.deduct && measurementEntryHasData(e));
             const C = hasDeduct ? 11 : 10;
             const rows = [], merges = [], heights = [];
             const pushRow = (cells, h) => { rows.push(cells); heights.push(h || 20); return rows.length - 1; };
@@ -9515,7 +9532,7 @@
                 for (let j = parentIndex + 1; j < currentEstimate.items.length; j++) {
                     const it = currentEstimate.items[j];
                     if (!it || it.isParent || !it.srNo) continue;
-                    if (it.srNo.indexOf(parent.srNo + '.') === 0 && entries.some(e => e.itemId === it.itemId)) return true;
+                    if (it.srNo.indexOf(parent.srNo + '.') === 0 && entries.some(e => e.itemId === it.itemId && measurementEntryHasData(e))) return true;
                 }
                 return false;
             };
@@ -9529,7 +9546,8 @@
                     parentRows.push(pr);
                     return;
                 }
-                const itemEntries = entries.filter(e => e.itemId === item.itemId);
+                // Auto-created blank rows are only for entry; never print or export them.
+                const itemEntries = entries.filter(e => e.itemId === item.itemId && measurementEntryHasData(e));
                 if (!itemEntries.length) return;
                 const dsrNo = displaySrNo(item) || 'Manual';
                 const descText = String(item.description || '').replace(/\s+/g, ' ');
@@ -9615,7 +9633,7 @@
         // Export only the Measurement Sheet as an Excel workbook.
         function exportMeasurementExcel() {
             ensureSheetData();
-            if (!currentEstimate.measurements.length) {
+            if (!currentEstimate.measurements.some(measurementEntryHasData)) {
                 showToast('No measurement entries to export.', 'error');
                 return;
             }
