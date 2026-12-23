@@ -3147,8 +3147,11 @@
             min-width: 158px;
         }
         .profile-menu-wrap {
-            position: relative;
-            display: inline-flex;
+            position: fixed;
+            top: 8px;
+            right: 8px;
+            z-index: 950;
+            display: none;
         }
         .profile-dropdown {
             display: none;
@@ -3847,13 +3850,6 @@
         <div class="header-inner">
             <!-- Account buttons (right side) -->
             <div class="account-bar" id="accountBar">
-                <div class="profile-menu-wrap">
-                    <button type="button" class="profile-avatar-btn" id="profileAvatarBtn" onclick="toggleProfileMenu(event)" title="Account menu" aria-haspopup="true" aria-expanded="false"><img id="profileAvatarImg" alt="Profile photo" style="display:none;"><span id="profileAvatarInitial">👤</span></button>
-                    <div class="profile-dropdown" id="profileDropdown" role="menu">
-                        <button type="button" role="menuitem" onclick="openProfileFromMenu()">👤 Edit Profile</button>
-                        <button type="button" role="menuitem" class="menu-logout" onclick="logoutFromMenu()">↪ Logout</button>
-                    </div>
-                </div>
                 <span class="account-email" id="accountEmail"></span>
             </div>
 
@@ -3874,6 +3870,15 @@
             </div>
         </div>
     </header>
+
+    <!-- Profile avatar: fixed at the top-right corner of the page -->
+    <div class="profile-menu-wrap" id="profileMenuWrap">
+        <button type="button" class="profile-avatar-btn" id="profileAvatarBtn" onclick="toggleProfileMenu(event)" title="Account menu" aria-haspopup="true" aria-expanded="false"><img id="profileAvatarImg" alt="Profile photo" style="display:none;"><span id="profileAvatarInitial">👤</span></button>
+        <div class="profile-dropdown" id="profileDropdown" role="menu">
+            <button type="button" role="menuitem" onclick="openProfileFromMenu()">👤 Edit Profile</button>
+            <button type="button" role="menuitem" class="menu-logout" onclick="logoutFromMenu()">↪ Logout</button>
+        </div>
+    </div>
 
     <!-- Create Estimate Form -->
     <div class="create-estimate-container" id="createContainer">
@@ -5040,6 +5045,8 @@
             window.isAuthed = true;
             const bar = document.getElementById('accountBar');
             if (bar) bar.style.display = 'flex';
+            const profileWrap = document.getElementById('profileMenuWrap');
+            if (profileWrap) profileWrap.style.display = 'inline-flex';
             const emailEl = document.getElementById('accountEmail');
             if (emailEl) emailEl.textContent = user.email || '';
             const gate = document.getElementById('authGate');
