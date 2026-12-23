@@ -8988,6 +8988,7 @@
                 .num { text-align: right; white-space: nowrap; }
                 .amount { text-align: right; white-space: nowrap; }
                 .center, .ctr { text-align: center; }
+                .desc { text-align: justify; }
                 .group-row td { background: #f0f8ff !important; font-weight: bold; }
                 .subtotal-row td { font-weight: bold; background: #f8f9fa !important; }
                 .grand-row td { font-weight: bold; background: #f8f9fa !important; }
@@ -8998,6 +8999,8 @@
                     tr { page-break-inside: avoid; break-inside: avoid; }
                     tr.split, tr.split td { page-break-inside: auto; break-inside: auto; }
                 }
+                ${opts && opts.landscape ? '@page { size: A4 landscape; margin: 8mm 10mm 12mm 10mm; }' : ''}
+                ${opts && opts.arial12 ? 'body, table, th, td { font-family: Arial, sans-serif; font-size: 12pt; }' : ''}
             </style></head><body>${printHeaderHtml(title, opts)}${bodyHtml}</body></html>`);
             w.document.close();
             w.focus();
@@ -9055,38 +9058,40 @@
             ensureSheetData();
             const entries = currentEstimate.measurements;
             if (!entries.length) { showToast('No measurement entries to print.', 'error'); return; }
-            // Show the Add / Deduct column only when this sheet has at least one deduction row.
+            // CPWD layout: description stays in its own Description cell (not merged across the row).
+            // Add / Deduct column appears only when this sheet has at least one deduction row.
             // Unit is a separate column and appears only on the Total / Say rows.
             const hasDeduct = entries.some(e => e.deduct);
             const totalCols = hasDeduct ? 11 : 10;
-            const descW = hasDeduct ? 20.5 : 28.5;
+            const descW = hasDeduct ? 25 : 33;
             let body = `<table><thead><tr>
-                <th style="width:8%;">Item No</th><th style="width:11%;">DSR No</th><th style="width:${descW}%;">Description</th>
+                <th style="width:7%;">Item No</th><th style="width:10%;">DSR No</th><th style="width:${descW}%;">Description</th>
                 <th style="width:6%;">No</th><th style="width:6%;">No</th>
-                <th style="width:8.5%;">Length</th><th style="width:8.5%;">Breadth</th><th style="width:8.5%;">Height</th>
-                <th style="width:9%;">Qty</th><th style="width:6%;">Unit</th>${hasDeduct ? '<th style="width:8%;">Add / Deduct</th>' : ''}</tr></thead><tbody>`;
+                <th style="width:8%;">Length</th><th style="width:8%;">Breadth</th><th style="width:8%;">Height</th>
+                <th style="width:8%;">Qty</th><th style="width:6%;">Unit</th>${hasDeduct ? '<th style="width:8%;">Add / Deduct</th>' : ''}</tr></thead><tbody>`;
             currentEstimate.items.forEach((item, index) => {
                 if (!item || item.isParent) return;
                 const itemEntries = entries.filter(e => e.itemId === item.itemId);
                 if (!itemEntries.length) return;
                 const itemNo = calculateHierarchicalNumber(index);
-                body += `<tr class="group-row"><td>${escHtml(itemNo || '—')}</td><td>${escHtml(displaySrNo(item) || 'Manual')}</td><td colspan="${totalCols - 2}">${escHtml(String(item.description || '').replace(/\s+/g, ' '))}</td></tr>`;
+                const emptyTrail = (totalCols - 3) ? `<td colspan="${totalCols - 3}"></td>` : '';
+                body += `<tr class="group-row"><td>${escHtml(itemNo || '—')}</td><td>${escHtml(displaySrNo(item) || 'Manual')}</td><td class="desc">${escHtml(String(item.description || '').replace(/\s+/g, ' '))}</td>${emptyTrail}</tr>`;
                 let total = 0;
                 itemEntries.forEach(e => {
                     const q = measurementEntryQty(e, item.unit);
                     const signed = e.deduct ? -q.qty : q.qty;
                     total += signed;
                     const nn = v => v == null ? '' : escHtml(v);
-                    body += `<tr><td></td><td></td><td>${escHtml(e.location || '')}</td><td class="num">${nn(e.nos)}</td><td class="num">${nn(e.nos2)}</td><td class="num">${nn(e.length)}</td><td class="num">${nn(e.breadth)}</td><td class="num">${nn(e.height)}</td><td class="num">${escHtml(fmtQty(signed))}</td><td></td>${hasDeduct ? `<td class="center">${e.deduct ? 'Deduct' : 'Add'}</td>` : ''}</tr>`;
+                    body += `<tr><td></td><td></td><td class="desc">${escHtml(e.location || '')}</td><td class="num">${nn(e.nos)}</td><td class="num">${nn(e.nos2)}</td><td class="num">${nn(e.length)}</td><td class="num">${nn(e.breadth)}</td><td class="num">${nn(e.height)}</td><td class="num">${escHtml(fmtQty(signed))}</td><td></td>${hasDeduct ? `<td class="center">${e.deduct ? 'Deduct' : 'Add'}</td>` : ''}</tr>`;
                 });
-                body += `<tr class="subtotal-row"><td colspan="8" class="summary-label">Total${itemEntries.some(e => e.deduct) ? ' (after deduction)' : ''}</td><td class="num">${escHtml(fmtQty(total))}</td><td class="center">${escHtml(item.unit || '')}</td>${hasDeduct ? '<td></td>' : ''}</tr>`;
+                body += `<tr class="subtotal-row"><td colspan="7"></td><td class="center">Total${itemEntries.some(e => e.deduct) ? ' (after deduction)' : ''}</td><td class="num">${escHtml(fmtQty(total))}</td><td class="center">${escHtml(item.unit || '')}</td>${hasDeduct ? '<td></td>' : ''}</tr>`;
                 const say = Math.round(total);
                 if (fmtQty(say) !== fmtQty(total)) {
-                    body += `<tr class="subtotal-row"><td colspan="8" class="summary-label">Say</td><td class="num">${escHtml(fmtQty(say))}</td><td class="center">${escHtml(item.unit || '')}</td>${hasDeduct ? '<td></td>' : ''}</tr>`;
+                    body += `<tr class="subtotal-row"><td colspan="7"></td><td class="center">Say</td><td class="num">${escHtml(fmtQty(say))}</td><td class="center">${escHtml(item.unit || '')}</td>${hasDeduct ? '<td></td>' : ''}</tr>`;
                 }
             });
             body += `</tbody></table>`;
-            openPrintDoc('DETAILS OF MEASUREMENTS', body, { workOnly: true });
+            openPrintDoc('DETAILS OF MEASUREMENTS', body, { workOnly: true, arial12: true, landscape: true });
             showToast('Opening Measurement Sheet for printing', 'info');
         }
 
@@ -9155,7 +9160,7 @@
                 const isMoney = opts.money && opts.money.includes(c) && typeof cell.v === 'number';
                 if (isMoney) cell.z = '\u20B9#,##0.00';
                 cell.s = {
-                    font: { name: 'Arial', sz: opts.title ? 14 : (opts.bold ? 10 : 9), bold: !!(opts.title || opts.bold), color: { rgb: '000000' } },
+                    font: { name: 'Arial', sz: opts.sz || (opts.title ? 14 : (opts.bold ? 10 : 9)), bold: !!(opts.title || opts.bold), color: { rgb: '000000' } },
                     fill: opts.fill ? { fgColor: { rgb: opts.fill } } : undefined,
                     border: opts.noBorder ? undefined : xlBorder('thin'),
                     alignment: { horizontal: opts.title ? 'center' : (opts.align || 'left'), vertical: opts.title ? 'center' : 'top', wrapText: !!opts.wrap },
@@ -9259,7 +9264,8 @@
             ensureSheetData();
             const entries = currentEstimate.measurements;
             if (!entries.length) return;
-            // CPWD-style sheet: the Add / Deduct column appears only when a deduction row exists.
+            // CPWD-style sheet (same as the sample workbook): Arial 12, justified description in its own cell,
+            // live formulas, A4 landscape. Add / Deduct column appears only when a deduction row exists.
             const hasDeduct = entries.some(e => e.deduct);
             const C = hasDeduct ? 11 : 10;
             const rows = [], merges = [], heights = [];
@@ -9273,55 +9279,75 @@
             };
             mergeAcross('DETAILS OF MEASUREMENTS', 28);
             pushRow(blank(), 8);
-            mergeAcross(`Name of Work: ${currentEstimate.name || ''}`, 22);
-            const headers = ['Item No.', 'DSR No.', 'Description', 'No', 'No', 'Length (m)', 'Breadth (m)', 'Height (m)', 'Qty', 'Unit'];
+            mergeAcross(`Name of Work: ${currentEstimate.name || ''}`, 26);
+            const headers = ['Item No', 'DSR No', 'Description', 'No', 'No', 'Length', 'Breadth', 'Height', 'Qty', 'Unit'];
             if (hasDeduct) headers.push('Add / Deduct');
             const headerRow = pushRow(headers, 26);
             const groupRows = [], entryRows = [], deductRows = [], totalRows = [], sayRows = [];
+            const entryFormulas = [];
             currentEstimate.items.forEach((item, index) => {
                 if (!item || item.isParent) return;
                 const itemEntries = entries.filter(e => e.itemId === item.itemId);
                 if (!itemEntries.length) return;
                 const itemNo = calculateHierarchicalNumber(index) || '';
                 const dsrNo = displaySrNo(item) || 'Manual';
-                // CPWD item heading: Item No and DSR No in their own cells, description in its cell.
-                const gr = pushRow([itemNo, dsrNo, String(item.description || '').replace(/\s+/g, ' '), ...blank().slice(3)], 24);
-                merges.push({ s: { r: gr, c: 2 }, e: { r: gr, c: C - 1 } });
+                const descText = String(item.description || '').replace(/\s+/g, ' ');
+                // Description stays in its own Description cell - never merged across the row.
+                const gr = pushRow([itemNo, dsrNo, descText, ...blank().slice(3)], Math.max(24, Math.ceil(descText.length / 58) * 16 + 8));
                 groupRows.push(gr);
+                const firstEntryRow = rows.length;
                 let total = 0;
                 itemEntries.forEach(e => {
                     const q = measurementEntryQty(e, item.unit);
                     const signed = e.deduct ? -q.qty : q.qty;
                     total += signed;
                     const num = v => (v === '' || v == null) ? '' : Number(v);
-                    const cells = [itemNo, dsrNo, e.location || '', num(e.nos), num(e.nos2), num(e.length), num(e.breadth), num(e.height), signed, ''];
-                    if (hasDeduct) cells.push(e.deduct ? 'Deduct' : 'Add');
-                    const er = pushRow(cells, 20);
+                    const entryCells = ['', '', e.location || '', num(e.nos), num(e.nos2), num(e.length), num(e.breadth), num(e.height), signed, ''];
+                    if (hasDeduct) entryCells.push(e.deduct ? 'Deduct' : 'Add');
+                    const er = pushRow(entryCells, 22);
+                    const xlRow = er + 1;
+                    const f = `=${e.deduct ? '-' : ''}PRODUCT(D${xlRow},E${xlRow},F${xlRow},G${xlRow},H${xlRow})${q.factor !== 1 ? '*' + q.factor : ''}`;
+                    entryFormulas.push({ r: er, c: 8, f, v: signed });
                     entryRows.push(er);
                     if (e.deduct) deductRows.push(er);
                 });
-                const tr = pushRow([`Total${itemEntries.some(e => e.deduct) ? ' (after deduction)' : ''}`, '', '', '', '', '', '', '', total, item.unit || '', ...(hasDeduct ? [''] : [])], 22);
-                merges.push({ s: { r: tr, c: 0 }, e: { r: tr, c: 7 } });
+                const lastEntryRow = rows.length - 1;
+                // Total / Say label sits in the Height column, right before Qty (as in the sample workbook).
+                const tr = pushRow(['', '', '', '', '', '', '', `Total${itemEntries.some(e => e.deduct) ? ' (after deduction)' : ''}`, total, item.unit || '', ...(hasDeduct ? [''] : [])], 22);
+                const totalFormula = `=SUM(I${firstEntryRow + 1}:I${lastEntryRow + 1})`;
+                entryFormulas.push({ r: tr, c: 8, f: totalFormula, v: total });
                 totalRows.push(tr);
                 const say = Math.round(total);
                 if (fmtQty(say) !== fmtQty(total)) {
-                    const sr = pushRow(['Say', '', '', '', '', '', '', '', say, item.unit || '', ...(hasDeduct ? [''] : [])], 20);
-                    merges.push({ s: { r: sr, c: 0 }, e: { r: sr, c: 7 } });
+                    const sr = pushRow(['', '', '', '', '', '', '', 'Say', say, item.unit || '', ...(hasDeduct ? [''] : [])], 20);
+                    entryFormulas.push({ r: sr, c: 8, f: `=ROUND(I${tr + 1},0)`, v: say });
                     sayRows.push(sr);
                 }
             });
-            const cols = [10, 12, 46, 7, 7, 10, 10, 10, 11, 9];
+            const cols = [10, 14, 52, 7, 7, 10, 10, 10, 11, 9];
             if (hasDeduct) cols.push(11);
             const ws = xlAddSimpleSheet(workbook, 'Measurement Sheet', rows, cols, merges, heights);
-            xlStyleSimpleRow(ws, 0, C, { title: true });
-            xlStyleSimpleRow(ws, 2, C, { bold: true });
-            xlStyleSimpleRow(ws, 4, C, { bold: true, wrap: true });
-            xlStyleSimpleRow(ws, headerRow, C, { bold: true, fill: 'F0F0F0', align: 'center', wrap: true });
-            groupRows.forEach(gr => xlStyleSimpleRow(ws, gr, C, { bold: true, fill: 'F0F8FF', wrap: true }));
-            entryRows.forEach(er => xlStyleSimpleRow(ws, er, C, { wrap: true }));
-            deductRows.forEach(er => xlStyleSimpleRow(ws, er, C, { wrap: true, fill: 'FDECEA' }));
-            totalRows.forEach(tr => xlStyleSimpleRow(ws, tr, C, { bold: true, fill: 'F8F9FA' }));
-            sayRows.forEach(sr => xlStyleSimpleRow(ws, sr, C, { bold: true, fill: 'F8F9FA', align: 'right' }));
+            // Put live formulas (with cached values) in the Qty / Total / Say cells.
+            entryFormulas.forEach(({ r, c, f, v }) => {
+                ws[XLSX.utils.encode_cell({ r, c })] = { t: 'n', f, v };
+            });
+            // A4 landscape page setup for printing / PDF export.
+            ws['!pageSetup'] = { paperSize: 9, orientation: 'landscape', fitToWidth: 1, fitToHeight: 0 };
+            ws['!margins'] = { left: 0.4, right: 0.4, top: 0.5, bottom: 0.5, header: 0.2, footer: 0.2 };
+            xlStyleSimpleRow(ws, 0, C, { title: true, sz: 12 });
+            xlStyleSimpleRow(ws, 2, C, { bold: true, wrap: true, sz: 12 });
+            xlStyleSimpleRow(ws, headerRow, C, { bold: true, fill: 'F0F0F0', align: 'center', wrap: true, sz: 12 });
+            groupRows.forEach(gr => {
+                xlStyleSimpleRow(ws, gr, C, { bold: true, fill: 'F0F8FF', wrap: true, sz: 12 });
+                ws[XLSX.utils.encode_cell({ r: gr, c: 2 })].s.alignment = { horizontal: 'justify', vertical: 'top', wrapText: true };
+            });
+            entryRows.forEach(er => {
+                xlStyleSimpleRow(ws, er, C, { wrap: true, sz: 12 });
+                ws[XLSX.utils.encode_cell({ r: er, c: 2 })].s.alignment = { horizontal: 'justify', vertical: 'top', wrapText: true };
+            });
+            deductRows.forEach(er => xlStyleSimpleRow(ws, er, C, { wrap: true, fill: 'FDECEA', sz: 12 }));
+            totalRows.forEach(tr => xlStyleSimpleRow(ws, tr, C, { bold: true, fill: 'F8F9FA', sz: 12, align: 'center' }));
+            sayRows.forEach(sr => xlStyleSimpleRow(ws, sr, C, { bold: true, fill: 'F8F9FA', sz: 12, align: 'center' }));
         }
 
         function appendBbsSheet(workbook) {
