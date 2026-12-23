@@ -81,6 +81,7 @@ def render(meta):
         labels=labels,
         image=image,
         image_alt=title,
+        faq=post_seo.extract_faq(body),
     )
     page = bp.PAGE.format(
         title=html.escape(title),

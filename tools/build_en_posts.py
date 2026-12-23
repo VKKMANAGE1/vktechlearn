@@ -79,6 +79,8 @@ def render(meta):
         labels=labels,
         image=image,
         image_alt=title,
+        lang="en",
+        faq=post_seo.extract_faq(body),
     )
     alt_hi = (
         f'<link rel="alternate" hreflang="hi" href="{bp.SITE_URL}/posts/{slug}.html">\n'

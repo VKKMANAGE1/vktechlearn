@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Photo Collage → A4 PDF</title>
+<title>Photo Collage to A4 PDF — Free Online Converter | VK Tech Learn</title>
 <script>
 /** @license
  *
@@ -455,6 +455,25 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 </script>
 <script src="/tool-events.js?v=1" defer></script>
 <link rel="stylesheet" href="/particles-bg.css">
+<meta name="description" content="Photo Collage to A4 PDF — multiple photos ko A4 page collage me arrange karein aur PDF export karein. Free online tool, no signup.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://vktechlearn.online/toolkit/photos-to-pdf.html">
+<link rel="alternate" type="application/rss+xml" title="VK Tech Learn RSS" href="https://vktechlearn.online/feed.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VK Tech Learn">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="Photo Collage to A4 PDF — Free Online Converter | VK Tech Learn">
+<meta property="og:description" content="Photo Collage to A4 PDF — multiple photos ko A4 page collage me arrange karein aur PDF export karein. Free online tool, no signup.">
+<meta property="og:url" content="https://vktechlearn.online/toolkit/photos-to-pdf.html">
+<meta property="og:image" content="https://vktechlearn.online/img/og-home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Photo Collage to A4 PDF — Free Online Converter | VK Tech Learn">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Photo Collage to A4 PDF — Free Online Converter | VK Tech Learn">
+<meta name="twitter:description" content="Photo Collage to A4 PDF — multiple photos ko A4 page collage me arrange karein aur PDF export karein. Free online tool, no signup.">
+<meta name="twitter:image" content="https://vktechlearn.online/img/og-home.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://vktechlearn.online/toolkit/photos-to-pdf.html#app","name":"Photo Collage to A4 PDF","url":"https://vktechlearn.online/toolkit/photos-to-pdf.html","description":"Photo Collage to A4 PDF — multiple photos ko A4 page collage me arrange karein aur PDF export karein. Free online tool, no signup.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@id":"https://vktechlearn.online/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://vktechlearn.online/"},{"@type":"ListItem","position":2,"name":"Photo Collage to A4 PDF","item":"https://vktechlearn.online/toolkit/photos-to-pdf.html"}]}]}</script>
 </head>
 <body>
 <header>
@@ -560,7 +579,7 @@ function renderThumbs(){
   state.imgs.forEach((im, i) => {
     const d = document.createElement('div');
     d.className = 'thumb';
-    d.innerHTML = `<img src="${im.src}"><span title="remove">×</span>`;
+    d.innerHTML = `<img src="${im.src}" alt=""><span title="remove">×</span>`;
     d.querySelector('span').onclick = () => { state.imgs.splice(i,1); refresh(); };
     box.appendChild(d);
   });
@@ -638,7 +657,7 @@ function render(){
       el.style.width = cell.w*SCALE+'px'; el.style.height = cell.h*SCALE+'px';
       el.style.background = state.fit === 'contain' ? '#fff' : '#f2f2f2';
       if(state.border) el.style.border = '1px solid #333';
-      el.innerHTML = `<img src="${img.src}" style="object-fit:${state.fit}">`;
+      el.innerHTML = `<img src="${img.src}" style="object-fit:${state.fit}" alt="">`;
       pg.appendChild(el);
     });
     host.appendChild(pg);

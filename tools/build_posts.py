@@ -1152,6 +1152,7 @@ def main():
             labels=post["labels"],
             image=share_image,
             image_alt=post["title"],
+            faq=post_seo.extract_faq(body),
         )
         page = PAGE.format(
             title=html.escape(post["title"]),

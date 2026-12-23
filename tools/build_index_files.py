@@ -21,6 +21,7 @@ SITE = "https://vktechlearn.online"
 POSTS = os.path.join(ROOT, "posts")
 POSTS_EN = os.path.join(POSTS, "en")
 TOOLKIT = os.path.join(ROOT, "toolkit")
+TOOL_DIRS = [TOOLKIT, os.path.join(ROOT, "pdf"), os.path.join(ROOT, "img")]
 FLAGS = os.path.join(ROOT, "tools", "content_flags.json")
 
 
@@ -37,6 +38,7 @@ STATIC_PAGES = [
     ("/courses/", 0.8, "monthly"),
     ("/ai-tools.html", 0.9, "monthly"),
     ("/courses/basic-computer/", 0.9, "monthly"),
+    ("/courses/ethical-hacking/", 0.9, "monthly"),
     ("/pdf/", 0.9, "monthly"),
     ("/img/", 0.9, "monthly"),
     ("/toolkit/", 0.9, "monthly"),
@@ -135,7 +137,7 @@ def course_lessons():
     return urls
 
 
-def write_sitemap(posts, toolkit, en_posts):
+def write_sitemap(posts, tool_pages, en_posts):
     lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
@@ -162,7 +164,7 @@ def write_sitemap(posts, toolkit, en_posts):
             "  <url><loc>{}</loc><lastmod>{}</lastmod><changefreq>monthly</changefreq>"
             "<priority>0.7</priority></url>".format(escape(post["url"]), post["when"].date().isoformat())
         )
-    for tool in toolkit:
+    for tool in tool_pages:
         lines.append(
             "  <url><loc>{}</loc><lastmod>{}</lastmod><changefreq>monthly</changefreq>"
             "<priority>0.8</priority></url>".format(escape(tool["url"]), tool["when"].date().isoformat())
@@ -215,15 +217,17 @@ def write_robots():
 
 def main():
     posts = collect_posts()
-    # /toolkit/ is already a static entry, so its index.html must not appear twice.
-    toolkit = html_pages(TOOLKIT, skip_names=("index.html",))
+    # Index pages of tool folders are already static entries above.
+    tool_pages = []
+    for folder in TOOL_DIRS:
+        tool_pages += html_pages(folder, skip_names=("index.html",))
     en_posts = html_pages(POSTS_EN)
-    write_sitemap(posts, toolkit, en_posts)
+    write_sitemap(posts, tool_pages, en_posts)
     write_feed(posts)
     write_robots()
     print(
         f"sitemap.xml, feed.xml and robots.txt written "
-        f"({len(posts)} posts, {len(en_posts)} English pages, {len(toolkit)} toolkit pages)"
+        f"({len(posts)} posts, {len(en_posts)} English pages, {len(tool_pages)} tool pages)"
     )
 
 

@@ -137,8 +137,37 @@ def _ld_json(payload):
     return json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
 
 
+FAQ_HEADING_RE = re.compile(
+    r'<h2[^>]*>\s*([^<]*(?:अक्सर पूछे|सामान्य प्रश्न|Frequently asked|\bFAQ)[^<]*?)\s*</h2>',
+    re.I,
+)
+
+
+def extract_faq(body):
+    """Return (question, answer) pairs from the post's FAQ section, if any."""
+    body = body or ""
+    heading = FAQ_HEADING_RE.search(body)
+    if not heading:
+        return []
+    rest = body[heading.end():]
+    end = re.search(r'<h2\b|<div[^>]*class="[^"]*ad-slot|</article>', rest, re.I)
+    section = rest[:end.start()] if end else rest
+    items = []
+    for match in re.finditer(r'<h3[^>]*>(.*?)</h3>(.*?)(?=<h3\b|\Z)', section, re.S | re.I):
+        question = clean_text(match.group(1))
+        answer = clean_text(match.group(2))
+        if len(question) < 5 or len(answer) < 20:
+            continue
+        if len(answer) > 700:
+            answer = answer[:700].rsplit(" ", 1)[0].rstrip(" ,.;:-") + "…"
+        items.append((question, answer))
+        if len(items) >= 12:
+            break
+    return items
+
+
 def seo_block(title, description, canonical, published="", modified="", labels=None,
-              image="", image_alt="", lang="hi"):
+              image="", image_alt="", lang="hi", faq=None):
     """Return the full SEO head block, wrapped in idempotent markers."""
     labels = [l for l in (labels or []) if l]
     description = meta_description(description or title)
@@ -205,6 +234,20 @@ def seo_block(title, description, canonical, published="", modified="", labels=N
             {"@type": "ListItem", "position": 2, "name": clean_text(title, 80), "item": canonical},
         ],
     })
+    if faq:
+        graph.append({
+            "@type": "FAQPage",
+            "@id": canonical + "#faq",
+            "url": canonical,
+            "mainEntity": [
+                {
+                    "@type": "Question",
+                    "name": question,
+                    "acceptedAnswer": {"@type": "Answer", "text": answer},
+                }
+                for question, answer in faq
+            ],
+        })
     payload = {"@context": "https://schema.org", "@graph": graph}
     lines.append('<script type="application/ld+json">' + _ld_json(payload) + "</script>")
     lines.append(META_END)
@@ -268,6 +311,53 @@ def read_fields(page):
     }
 
 
+def inject_faq_schema(page):
+    """Add or refresh the FAQPage node in an existing post's JSON-LD graph."""
+    body_match = re.search(
+        r'<article[^>]*class="[^"]*post-body[^"]*"[^>]*>(.*?)</article>',
+        page, flags=re.S | re.I,
+    )
+    body = body_match.group(1) if body_match else page
+    faq = extract_faq(body)
+    if not faq:
+        return page
+    canonical = re.search(r'<link rel="canonical" href="([^"]+)"', page, flags=re.I)
+    if not canonical:
+        return page
+    url = canonical.group(1)
+    for match in re.finditer(
+        r'(<script type="application/ld\+json">)(.*?)(</script>)', page, flags=re.S | re.I
+    ):
+        try:
+            data = json.loads(match.group(2))
+        except ValueError:
+            continue
+        if "@graph" not in data:
+            continue
+        graph = [node for node in data["@graph"] if node.get("@type") != "FAQPage"]
+        graph.append({
+            "@type": "FAQPage",
+            "@id": url + "#faq",
+            "url": url,
+            "mainEntity": [
+                {
+                    "@type": "Question",
+                    "name": question,
+                    "acceptedAnswer": {"@type": "Answer", "text": answer},
+                }
+                for question, answer in faq
+            ],
+        })
+        data["@graph"] = graph
+        script = (
+            match.group(1)
+            + json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+            + match.group(3)
+        )
+        return page[: match.start()] + script + page[match.end():]
+    return page
+
+
 def strip_existing_block(page):
     return re.sub(re.escape(META_START) + r".*?" + re.escape(META_END) + r"\n?", "", page, flags=re.S)
 
@@ -280,6 +370,7 @@ def apply_to_page(page):
 
     body = fields["body"]
     slug = fields["slug"]
+    lang = "en" if re.search(r'<html[^>]*\blang="en"', page, re.I) else "hi"
     image = first_usable_image(body) or (hero_image(slug)[0] and absolute(hero_image(slug)[0]))
     block = seo_block(
         title=fields["title"],
@@ -290,6 +381,8 @@ def apply_to_page(page):
         labels=fields["labels"],
         image=image,
         image_alt=fields["title"],
+        lang=lang,
+        faq=extract_faq(body),
     )
 
     new_page = drop_placeholder_images(strip_existing_block(page))
