@@ -5,8 +5,29 @@
     <link>https://vktechlearn.online/</link>
     <description>Tech News, Computer सीखें और Free Tools — आसान हिंदी में।</description>
     <language>hi</language>
-    <lastBuildDate>Mon, 21 Dec 2026 14:30:46 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 11:41:50 +0000</lastBuildDate>
     <atom:link href="https://vktechlearn.online/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Claude Opus 5.6 Aur Sonnet 5.6 Launch: Free Plan Me Kya Badla?</title>
+      <link>https://vktechlearn.online/posts/anthropic-claude-opus-5-6-sonnet-5-6.html</link>
+      <guid isPermaLink="true">https://vktechlearn.online/posts/anthropic-claude-opus-5-6-sonnet-5-6.html</guid>
+      <pubDate>Wed, 23 Dec 2026 12:00:00 +0530</pubDate>
+      <description>Anthropic ne Claude Opus 5.6 aur Sonnet 5.6 launch kiye — behtar coding, visual reasoning aur research, Sonnet 5.6 free plan ka default aur API prices same.</description>
+    </item>
+    <item>
+      <title>Meta Muse Network: Muse Agents Ab Aapas Me Baat Karenge</title>
+      <link>https://vktechlearn.online/posts/meta-muse-network-agents.html</link>
+      <guid isPermaLink="true">https://vktechlearn.online/posts/meta-muse-network-agents.html</guid>
+      <pubDate>Wed, 23 Dec 2026 11:00:00 +0530</pubDate>
+      <description>Meta ne Muse Network launch kiya hai — aapka Muse agent family, friends aur colleagues ke agents ke saath schedules, tasks aur lists coordinate karta hai.</description>
+    </item>
+    <item>
+      <title>Gemini Connected Apps India: Grocery, Booking Aur Playlist</title>
+      <link>https://vktechlearn.online/posts/google-gemini-connected-apps-india.html</link>
+      <guid isPermaLink="true">https://vktechlearn.online/posts/google-gemini-connected-apps-india.html</guid>
+      <pubDate>Wed, 23 Dec 2026 10:00:00 +0530</pubDate>
+      <description>Google ne India me Gemini aur AI Mode ke liye Connected Apps launch kiye — Zepto, Swiggy Instamart, bigbasket, Urban Company aur Canva se kaam karein.</description>
+    </item>
     <item>
       <title>Apple Self Service Repair India Me Launch: Parts, Price, Process</title>
       <link>https://vktechlearn.online/posts/apple-self-service-repair-india.html</link>
@@ -160,27 +181,6 @@
       <guid isPermaLink="true">https://vktechlearn.online/posts/build-your-own-x-hindi-guide.html</guid>
       <pubDate>Mon, 30 Nov 2026 10:15:00 +0530</pubDate>
       <description>Build Your Own X repo से क्या बना सकते हैं: 27 categories, 4 हफ़्ते का beginner plan, कितना समय लगेगा, 5 आम गलतियाँ और AI का असली सच — आसान हिंदी guide।</description>
-    </item>
-    <item>
-      <title>AI Automation Guide: Zapier और n8n से रोज़ का काम आसान करें</title>
-      <link>https://vktechlearn.online/posts/ai-automation-zapier-n8n-hindi.html</link>
-      <guid isPermaLink="true">https://vktechlearn.online/posts/ai-automation-zapier-n8n-hindi.html</guid>
-      <pubDate>Sat, 28 Nov 2026 10:30:00 +0530</pubDate>
-      <description>AI automation की practical guide: Zapier vs n8n, trigger-action design, पाँच रोज़ के workflows, error handling, cost, safety और maintenance — आसान rules.</description>
-    </item>
-    <item>
-      <title>AI से Video Editing और Shorts: Free Workflow की पूरी गाइड</title>
-      <link>https://vktechlearn.online/posts/ai-video-editing-shorts-hindi.html</link>
-      <guid isPermaLink="true">https://vktechlearn.online/posts/ai-video-editing-shorts-hindi.html</guid>
-      <pubDate>Sat, 28 Nov 2026 10:00:00 +0530</pubDate>
-      <description>AI से video editing और shorts बनाने का free workflow: script, footage, auto-captions, b-roll, thumbnail और retention के practical steps, बिना paid tool के.</description>
-    </item>
-    <item>
-      <title>AI Voice और Transcription Tools: पूरी Practical हिंदी Guide</title>
-      <link>https://vktechlearn.online/posts/ai-voice-transcription-tools-hindi.html</link>
-      <guid isPermaLink="true">https://vktechlearn.online/posts/ai-voice-transcription-tools-hindi.html</guid>
-      <pubDate>Sat, 28 Nov 2026 09:30:00 +0530</pubDate>
-      <description>AI voice और transcription tools का practical guide: Whisper, meeting notes, subtitles, dubbing, Hinglish accuracy और privacy के practical rules हिंदी में।</description>
     </item>
   </channel>
 </rss>
