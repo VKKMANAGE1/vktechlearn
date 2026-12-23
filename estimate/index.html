@@ -5310,8 +5310,13 @@
             document.getElementById('searchInput').addEventListener('input', filterItems);
 
             // Summary inputs
-            ['contingencyPercent', 'costIndexPercent', 'gstFactor', 'epfEsicPercent'].forEach(id => {
+            ['costIndexPercent', 'gstFactor', 'epfEsicPercent'].forEach(id => {
                 document.getElementById(id).addEventListener('input', recalcTotals);
+            });
+            // Contingency: auto 5% / 3% by amount, unless the user types a custom %.
+            document.getElementById('contingencyPercent').addEventListener('input', () => {
+                window._contingencyManual = true;
+                recalcTotals();
             });
             ['costIndexEnabled', 'gstFactorEnabled', 'contingencyEnabled', 'epfEsicEnabled', 'epfEsicPlacement'].forEach(id => {
                 document.getElementById(id).addEventListener('change', recalcTotals);
@@ -6739,7 +6744,6 @@
             let gstFactor = parseFloat(el('gstFactor').value);
             if (!isFinite(gstFactor) || gstFactor <= 0) gstFactor = 1;
             const contingencyOn = el('contingencyEnabled').checked;
-            const contingencyPercent = parseFloat(el('contingencyPercent').value) || 0;
             const epfEsicOn = el('epfEsicEnabled').checked;
             const epfEsicPercent = parseFloat(el('epfEsicPercent').value) || 0;
             const epfEsicPlacement = el('epfEsicPlacement').value;
@@ -6761,6 +6765,15 @@
 
             // Step 5: Total after modification
             el('afterModification').textContent = formatCurrency(modifiedCost);
+
+            // Auto contingency: 3% above ₹1 crore, 5% at or below ₹1 crore.
+            // If the user typed a custom %, keep that value.
+            const autoContingencyPct = modifiedCost > 10000000 ? 3 : 5;
+            const cpEl = el('contingencyPercent');
+            if (cpEl && !window._contingencyManual && cpEl.value !== String(autoContingencyPct)) {
+                cpEl.value = String(autoContingencyPct);
+            }
+            const contingencyPercent = parseFloat(cpEl.value) || 0;
 
             // Step 6: Add Contingency (only when included)
             const contingencyAmount = contingencyOn ? modifiedCost * (contingencyPercent / 100) : 0;
@@ -6911,6 +6924,7 @@
             el('epfEsicPlacement').value = has('epfEsicPlacement') ? s.epfEsicPlacement : 'gst';
             el('epfEsicEnabled').checked = has('epfEsicEnabled') ? !!s.epfEsicEnabled : false;
             el('contingencyPercent').value = has('contingencyPercent') ? s.contingencyPercent : '';
+            window._contingencyManual = false;
             el('contingencyEnabled').checked = has('contingencyEnabled') ? !!s.contingencyEnabled : true;
         }
 
