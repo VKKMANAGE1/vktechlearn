@@ -98,8 +98,7 @@ a:hover { color: #fff; text-decoration: underline; }
   border: 1px solid var(--line);
   border-radius: 26px;
   padding: clamp(1.3rem, 4vw, 2.6rem);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  /* No backdrop blur: it re-blurs every frame over the moving particle background. */
   box-shadow: var(--shadow);
   overflow: hidden;
 }

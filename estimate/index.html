@@ -54,7 +54,7 @@
             color: var(--text-primary);
             line-height: 1.6;
             min-height: 100vh;
-            transition: all 0.3s ease;
+            transition: background-color 0.3s ease, color 0.3s ease;
         }
 
         [data-theme="dark"] body {
@@ -742,7 +742,6 @@
             align-items: center;
             justify-content: center;
             z-index: 1000;
-            backdrop-filter: blur(5px);
         }
 
         .modal.show {
@@ -1012,8 +1011,7 @@
             font-size: 0.85rem;
             font-weight: 600;
             z-index: 1200;
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            backdrop-filter: blur(10px);
+            transition: opacity 0.3s ease, transform 0.3s ease;
             border: 1px solid rgba(255, 255, 255, 0.2);
             box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
             display: flex;
@@ -1470,9 +1468,7 @@
             padding: 2rem;
             min-height: 0;
             overflow-y: auto;
-            background: linear-gradient(135deg, rgba(15, 23, 42, 0.92) 0%, rgba(30, 58, 138, 0.88) 50%, rgba(15, 118, 110, 0.88) 100%);
-            backdrop-filter: blur(6px);
-            -webkit-backdrop-filter: blur(6px);
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.97) 0%, rgba(30, 58, 138, 0.95) 50%, rgba(15, 118, 110, 0.95) 100%);
         }
 
         .create-side-note {
@@ -2568,6 +2564,8 @@
                 flex-direction: row;
                 flex-wrap: nowrap;
                 overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                overscroll-behavior: contain;
                 gap: 0.35rem;
                 padding-bottom: 0.2rem;
             }
@@ -2707,6 +2705,8 @@
 
         .sheet-table-wrap {
             overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior: contain;
             border: 1px solid var(--border-color);
             border-radius: 12px;
             background: var(--bg-primary);
@@ -3540,6 +3540,8 @@
         }
         .home-table-wrap {
             overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior: contain;
             border: 1px solid var(--border-color);
             border-radius: 10px;
         }

@@ -28,8 +28,8 @@ a:hover { color: #7cf3ff; }
 .wrap { width: min(860px, 100% - 2rem); margin: 0 auto; }
 header.post-head {
   position: sticky; top: 0; z-index: 5;
-  backdrop-filter: blur(14px);
-  background: rgba(5, 7, 13, .82);
+  /* Solid-ish bar without backdrop blur: keeps scroll smooth over the particles. */
+  background: rgba(5, 7, 13, .94);
   border-bottom: 1px solid var(--line);
 }
 .post-head .wrap {

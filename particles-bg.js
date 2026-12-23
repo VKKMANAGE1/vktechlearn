@@ -32,7 +32,7 @@
     var isMobile = width < 768;
     var lowPower = (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2) ||
       (navigator.deviceMemory && navigator.deviceMemory <= 2);
-    var count = isMobile ? (lowPower ? 45 : 75) : (lowPower ? 60 : 100);
+    var count = isMobile ? (lowPower ? 30 : 55) : (lowPower ? 45 : 80);
 
     return {
       "particles": {
@@ -103,7 +103,8 @@
           }
         }
       },
-      "retina_detect": true
+      // Draw at CSS pixels (not 2x). Fewer pixels to repaint each frame = smoother scroll.
+      "retina_detect": false
     };
   }
 

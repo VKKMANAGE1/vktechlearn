@@ -24,7 +24,7 @@ body {
 a { color: var(--neon); text-decoration: none; }
 a:hover { text-decoration: underline; }
 .wrap { width: min(1080px, 92%); margin: 0 auto; }
-.c-head { border-bottom: 1px solid var(--line); background: rgba(5, 7, 13, .9); position: sticky; top: 0; z-index: 20; backdrop-filter: blur(10px); }
+.c-head { border-bottom: 1px solid var(--line); background: rgba(5, 7, 13, .96); position: sticky; top: 0; z-index: 20; }
 .c-head .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .85rem 0; }
 .c-head .brand { color: #fff; font-family: Sora, Mukta, sans-serif; font-weight: 800; letter-spacing: .06em; text-decoration: none; font-size: .95rem; }
 .c-head .brand span { color: var(--neon); }

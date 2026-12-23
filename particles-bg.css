@@ -17,6 +17,29 @@
 
 body { position: relative; }
 
+/* Smooth scrolling and clean text rendering on every page. */
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overscroll-behavior-x: none;
+}
+*,
+*::before,
+*::after {
+  -webkit-tap-highlight-color: transparent;
+}
+a, button, input, select, textarea, summary, label {
+  touch-action: manipulation;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
 /* Keep real page content above the fixed particle layer (z-index 0). */
 .page,
 .wrap,
