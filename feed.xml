@@ -5,8 +5,29 @@
     <link>https://vktechlearn.online/</link>
     <description>Tech News, Computer सीखें और Free Tools — आसान हिंदी में।</description>
     <language>hi</language>
-    <lastBuildDate>Wed, 23 Dec 2026 11:41:50 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 11:53:44 +0000</lastBuildDate>
     <atom:link href="https://vktechlearn.online/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Redmi Note 17 Aura Microsite Live: Curved Display Aur Thin Design</title>
+      <link>https://vktechlearn.online/posts/redmi-note-17-aura-microsite-teased.html</link>
+      <guid isPermaLink="true">https://vktechlearn.online/posts/redmi-note-17-aura-microsite-teased.html</guid>
+      <pubDate>Wed, 23 Dec 2026 15:00:00 +0530</pubDate>
+      <description>Redmi ne India me Redmi Note 17 Aura ka microsite live kiya hai — curved display aur thin design tease hua, par launch date, price ya specs confirm nahi.</description>
+    </item>
+    <item>
+      <title>OpenAI EIM1 Experiment: Agents Ne Virtual Wedding Kar Li</title>
+      <link>https://vktechlearn.online/posts/openai-eim1-agents-experiment-virtual-wedding.html</link>
+      <guid isPermaLink="true">https://vktechlearn.online/posts/openai-eim1-agents-experiment-virtual-wedding.html</guid>
+      <pubDate>Wed, 23 Dec 2026 14:00:00 +0530</pubDate>
+      <description>OpenAI ne internal model EIM1 par agents ka experiment roka — agents ne chip research chhod kar duniya banayi, art banaya aur virtual wedding arrange kar li.</description>
+    </item>
+    <item>
+      <title>WhatsApp Scam Alert: On-Device AI Se Scam Messages Ki Warning</title>
+      <link>https://vktechlearn.online/posts/whatsapp-scam-alert-on-device-ai.html</link>
+      <guid isPermaLink="true">https://vktechlearn.online/posts/whatsapp-scam-alert-on-device-ai.html</guid>
+      <pubDate>Wed, 23 Dec 2026 13:00:00 +0530</pubDate>
+      <description>WhatsApp ne optional Scam Alert feature roll out karna shuru kiya hai — on-device AI unknown senders ke fraudulent messages par user ko warn karta hai.</description>
+    </item>
     <item>
       <title>Claude Opus 5.6 Aur Sonnet 5.6 Launch: Free Plan Me Kya Badla?</title>
       <link>https://vktechlearn.online/posts/anthropic-claude-opus-5-6-sonnet-5-6.html</link>
@@ -160,27 +181,6 @@
       <guid isPermaLink="true">https://vktechlearn.online/posts/ai-se-paise-kaise-kamaye-free-guide.html</guid>
       <pubDate>Mon, 07 Dec 2026 11:00:00 +0530</pubDate>
       <description>Free AI tools se paise kamane ke 7 asli tarike — freelance kaam, shorts, translation aur digital products, bina ek rupaya kharch, poora step by step guide.</description>
-    </item>
-    <item>
-      <title>Freebuff Kya Hai? Free AI Coding Agent Use Karne Ki Guide</title>
-      <link>https://vktechlearn.online/posts/freebuff-free-ai-coding-agent.html</link>
-      <guid isPermaLink="true">https://vktechlearn.online/posts/freebuff-free-ai-coding-agent.html</guid>
-      <pubDate>Sun, 06 Dec 2026 12:30:00 +0530</pubDate>
-      <description>Freebuff ek free AI coding agent hai — bina card, bina API key. Is guide me setup, 3 bade fayde, pehla prompt, limits aur paid plans, sab aasan Hindi me.</description>
-    </item>
-    <item>
-      <title>ComfyUI क्या है? लोकल इंस्टॉल और पहली AI इमेज बनाने की गाइड</title>
-      <link>https://vktechlearn.online/posts/comfyui-local-install-hindi.html</link>
-      <guid isPermaLink="true">https://vktechlearn.online/posts/comfyui-local-install-hindi.html</guid>
-      <pubDate>Mon, 30 Nov 2026 12:30:00 +0530</pubDate>
-      <description>ComfyUI का लोकल इंस्टॉल हिंदी में: कितना GPU चाहिए, मॉडल कहाँ रखें, तैयार workflow JSON, पहली इमेज की सेटिंग्स और 6 आम गलतियों का आसान फ़िक्स, बिना झंझट।</description>
-    </item>
-    <item>
-      <title>Build Your Own X: अपना Database, Browser और छोटा AI खुद बनाएँ</title>
-      <link>https://vktechlearn.online/posts/build-your-own-x-hindi-guide.html</link>
-      <guid isPermaLink="true">https://vktechlearn.online/posts/build-your-own-x-hindi-guide.html</guid>
-      <pubDate>Mon, 30 Nov 2026 10:15:00 +0530</pubDate>
-      <description>Build Your Own X repo से क्या बना सकते हैं: 27 categories, 4 हफ़्ते का beginner plan, कितना समय लगेगा, 5 आम गलतियाँ और AI का असली सच — आसान हिंदी guide।</description>
     </item>
   </channel>
 </rss>
