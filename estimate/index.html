@@ -2970,9 +2970,11 @@
         }
 
         .header .dsr-note {
+            display: block;
+            width: fit-content;
+            margin: 0 auto 0.3rem;
             font-size: 0.74rem;
             padding: 0.18rem 0.7rem;
-            margin: 0 0 0.3rem;
             background: rgba(30, 64, 175, 0.85);
             border: 1px solid rgba(147, 197, 253, 0.35);
         }
@@ -3142,7 +3144,7 @@
             width: fit-content;
             max-width: 100%;
             margin: 0.2rem auto 0.7rem;
-            padding: 0.5rem 1.7rem 0.65rem;
+            padding: 0.6rem 2.1rem 0.75rem;
             background: #c6c3c3;
             color: #000000;
             border-radius: 0 0 20px 20px;
@@ -3177,27 +3179,30 @@
         }
         .header h1 .title-main {
             display: block;
-            font-size: clamp(1.05rem, 2.5vw, 1.65rem);
-            font-weight: 700;
-            letter-spacing: 1.5px;
+            font-size: clamp(1.75rem, 4.2vw, 2.7rem);
+            font-weight: 800;
+            letter-spacing: 2.5px;
+            line-height: 1.05;
             text-transform: uppercase;
         }
         .header h1 .title-sub {
             display: block;
-            font-size: clamp(0.7rem, 1.5vw, 0.95rem);
+            font-size: clamp(0.95rem, 2.1vw, 1.35rem);
             font-weight: 600;
-            letter-spacing: 2px;
+            letter-spacing: 3.2px;
             text-transform: uppercase;
         }
         @media (max-width: 480px) {
             .header h1 {
-                padding: 0.42rem 1rem 0.52rem;
+                padding: 0.5rem 1.2rem 0.6rem;
             }
             .header h1 .title-main {
-                letter-spacing: 0.8px;
+                font-size: 1.65rem;
+                letter-spacing: 1.2px;
             }
             .header h1 .title-sub {
-                letter-spacing: 1.4px;
+                font-size: 0.82rem;
+                letter-spacing: 1.8px;
             }
         }
 
@@ -3963,7 +3968,7 @@
             <p class="header-greeting" id="headerGreeting"></p>
 
             <div class="header-left">
-                <h1><span class="title-main">CONSTRUCTION ESTIMATE</span><span class="title-sub">MAKING TOOL</span></h1>
+                <h1><span class="title-main">ESTIMATE</span><span class="title-sub">MAKING TOOL</span></h1>
                 <p class="dsr-note">DSR 23 Based • Civil Only • Electrical Coming Soon</p>
                 <p class="subtitle">by <a href="https://vktechlearn.online/" target="_blank" class="author-link">Vïnâý Kúshwâhå</a></p>
                 <p class="tagline">"Building Tomorrow's Infrastructure with Precision & Excellence"</p>
