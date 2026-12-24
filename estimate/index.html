@@ -243,7 +243,7 @@
         }
         .my-est-name { font-weight: 700; color: var(--text-primary); }
         .my-est-meta { font-size: 0.84rem; color: var(--text-secondary); margin-top: 0.15rem; }
-        .my-est-actions { display: flex; gap: 0.5rem; }
+        .my-est-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
         .my-est-empty { color: var(--text-secondary); padding: 0.5rem 0; }
         .est-tabs {
             display: flex;
@@ -7485,7 +7485,7 @@
                 }
                 body.innerHTML = `<div class="trash-bar">
                         <span>Deleted estimates stay here until you delete them forever.</span>
-                        <button class="btn-sm btn-danger" id="emptyTrashBtn">🗑️ Empty Recycle Bin</button>
+                        <button class="btn-sm btn-danger" id="emptyTrashBtn" title="Empty Recycle Bin">🗑️ Delete All</button>
                     </div>
                     <div class="my-est-list">${entries.map(([key, est]) => {
                     const count = estimateItemCount(est);
@@ -7496,8 +7496,8 @@
                             <div class="my-est-meta">Deleted: ${escHtml(formatEstimateTime(est.deletedAt))}</div>
                         </div>
                         <div class="my-est-actions">
+                            <button class="btn-sm btn-danger" data-purge-key="${escHtml(key)}">🗑️ Delete Forever</button>
                             <button class="btn-sm btn-primary" data-restore-key="${escHtml(key)}">♻️ Restore</button>
-                            <button class="btn-sm btn-danger" data-purge-key="${escHtml(key)}">Delete Forever</button>
                         </div>
                     </div>`;
                 }).join('')}</div>`;
@@ -8519,7 +8519,10 @@
             html += `<div class="home-card">
                 <div class="home-section-head">
                     <h3>🗑️ Recycle Bin (${trashEntries.length})</h3>
-                    <button class="btn-sm" onclick="openMyEstimates(); switchEstimatesTab('trash');">Open Recycle Bin</button>
+                    <div class="my-est-actions">
+                        ${trashEntries.length ? '<button class="btn-sm btn-danger" id="homeEmptyTrashBtn" title="Empty Recycle Bin">🗑️ Delete All</button>' : ''}
+                        <button class="btn-sm" onclick="openMyEstimates(); switchEstimatesTab('trash');">Open Recycle Bin</button>
+                    </div>
                 </div>`;
             if (!trashEntries.length) {
                 html += `<div class="home-empty">Recycle Bin is empty.</div>`;
@@ -8532,7 +8535,10 @@
                             <div class="home-bin-name">${escHtml(e.id || key)} — ${escHtml(e.name || '')}</div>
                             <div class="home-bin-meta">${count} item${count === 1 ? '' : 's'} • Deleted: ${escHtml(formatEstimateTime(e.deletedAt))}</div>
                         </div>
-                        <button class="btn-sm" onclick="restoreTrashEstimate('${escHtml(key)}')">♻️ Restore</button>
+                        <div class="my-est-actions">
+                            <button class="btn-sm btn-danger" data-home-purge="${escHtml(key)}">🗑️ Delete</button>
+                            <button class="btn-sm" onclick="restoreTrashEstimate('${escHtml(key)}')">♻️ Restore</button>
+                        </div>
                     </div>`;
                 }).join('')}</div>`;
             }
@@ -8545,6 +8551,11 @@
             panel.querySelectorAll('[data-home-del]').forEach((btn) => {
                 btn.addEventListener('click', () => deleteCloudEstimate(btn.dataset.homeDel));
             });
+            panel.querySelectorAll('[data-home-purge]').forEach((btn) => {
+                btn.addEventListener('click', () => deleteTrashForever(btn.dataset.homePurge));
+            });
+            const homeEmptyTrash = document.getElementById('homeEmptyTrashBtn');
+            if (homeEmptyTrash) homeEmptyTrash.addEventListener('click', emptyRecycleBin);
         }
 
         function refreshActiveSheetView() {
