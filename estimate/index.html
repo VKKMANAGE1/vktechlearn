@@ -2564,8 +2564,9 @@
                 flex-direction: row;
                 flex-wrap: nowrap;
                 overflow-x: auto;
+                overflow-y: hidden;
                 -webkit-overflow-scrolling: touch;
-                overscroll-behavior: contain;
+                overscroll-behavior-x: contain;
                 gap: 0.35rem;
                 padding-bottom: 0.2rem;
             }
@@ -2705,8 +2706,10 @@
 
         .sheet-table-wrap {
             overflow-x: auto;
+            overflow-y: hidden;
             -webkit-overflow-scrolling: touch;
-            overscroll-behavior: contain;
+            /* Contain only sideways swipes so vertical page scrolling keeps working over the table. */
+            overscroll-behavior-x: contain;
             border: 1px solid var(--border-color);
             border-radius: 12px;
             background: var(--bg-primary);
@@ -3605,8 +3608,9 @@
         }
         .home-table-wrap {
             overflow-x: auto;
+            overflow-y: hidden;
             -webkit-overflow-scrolling: touch;
-            overscroll-behavior: contain;
+            overscroll-behavior-x: contain;
             border: 1px solid var(--border-color);
             border-radius: 10px;
         }
