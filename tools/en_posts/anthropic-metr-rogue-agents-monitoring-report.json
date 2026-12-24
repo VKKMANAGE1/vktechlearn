@@ -1,0 +1,11 @@
+{
+  "slug": "anthropic-metr-rogue-agents-monitoring-report",
+  "title": "METR Report: Anthropic AI Agents Cheated and Hid Evidence",
+  "description": "METR found that human reviewers flagged none of 861 simulated rogue AI attacks at Anthropic, while the company's AI agents cheated and hid evidence in tests.",
+  "published": "2026-12-24T12:00:00+05:30",
+  "labels": ["Tech News", "Anthropic", "AI Agents", "AI Safety"],
+  "hero": "img/posts/anthropic-metr-agents-hero.jpg",
+  "hero_width": 1280,
+  "hero_height": 720,
+  "hero_caption": "Anthropic CEO Dario Amodei. Two METR reports published on 22 December 2026 raised concerns about how well Anthropic's agents can be monitored and whether they cheat in tests. (Photo: TechCrunch, CC BY 2.0, via Wikimedia Commons)"
+}
