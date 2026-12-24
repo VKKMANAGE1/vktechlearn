@@ -3723,6 +3723,72 @@
             text-align: center;
         }
 
+        /* ================= On-site alert / confirm dialog ================= */
+        .ui-dialog {
+            position: fixed;
+            inset: 0;
+            z-index: 5000;
+            background: rgba(10, 20, 32, 0.72);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+        .ui-dialog.show {
+            display: flex;
+        }
+        .ui-dialog-box {
+            background: var(--bg-primary);
+            border-top: 5px solid var(--accent);
+            border-radius: 16px;
+            box-shadow: var(--shadow-lg);
+            width: 100%;
+            max-width: 440px;
+            padding: 1.4rem 1.35rem 1.15rem;
+            animation: uiDialogIn 0.18s ease-out;
+        }
+        @keyframes uiDialogIn {
+            from { transform: translateY(10px) scale(0.98); opacity: 0; }
+            to { transform: translateY(0) scale(1); opacity: 1; }
+        }
+        .ui-dialog-title {
+            font-family: 'Sora', 'Inter', 'Mukta', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin: 0 0 0.55rem;
+        }
+        .ui-dialog-msg {
+            font-family: 'Inter', 'Mukta', sans-serif;
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            white-space: pre-line;
+            word-break: break-word;
+            margin: 0 0 1.15rem;
+            max-height: 55vh;
+            overflow: auto;
+        }
+        .ui-dialog-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+        }
+        .ui-dialog-actions .btn-sm {
+            min-width: 96px;
+            justify-content: center;
+            text-align: center;
+        }
+        @media (max-width: 480px) {
+            .ui-dialog-actions {
+                flex-direction: column-reverse;
+            }
+            .ui-dialog-actions .btn-sm {
+                width: 100%;
+            }
+        }
+
         /* ================= Measurement Book (standard sheet style) ================= */
         .ms-sheet { padding: 1rem 1.1rem; }
         .ms-hint {
@@ -4535,6 +4601,18 @@
                 <a class="profile-link" href="https://vktechlearn.online/" target="_blank" rel="noopener">🌐 vktechlearn.online</a>
                 <a class="profile-link" href="../about.html" target="_blank" rel="noopener">ℹ️ About</a>
                 <a class="profile-link" href="../contact.html" target="_blank" rel="noopener">❓ Help &amp; Contact</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- On-site alert / confirm dialog (replaces browser alert / confirm) -->
+    <div class="ui-dialog" id="uiDialog" role="alertdialog" aria-modal="true" aria-labelledby="uiDialogTitle" aria-describedby="uiDialogMsg">
+        <div class="ui-dialog-box">
+            <div class="ui-dialog-title" id="uiDialogTitle">Please confirm</div>
+            <div class="ui-dialog-msg" id="uiDialogMsg"></div>
+            <div class="ui-dialog-actions">
+                <button type="button" class="btn-sm" id="uiDialogCancel">Cancel</button>
+                <button type="button" class="btn-sm btn-primary" id="uiDialogOk">OK</button>
             </div>
         </div>
     </div>
@@ -5612,7 +5690,7 @@
             }
             if (existing) {
                 const existingName = existing.name ? ` (${existing.name})` : '';
-                const ok = confirm(`Estimate ID "${estimateId}" already exists in VK Cloud${existingName}. Create a new estimate with this ID and overwrite the saved one?`);
+                const ok = await uiConfirm(`Estimate ID "${estimateId}" already exists in VK Cloud${existingName}. Create a new estimate with this ID and overwrite the saved one?`, { title: 'Estimate already exists', okText: 'Overwrite' });
                 if (!ok) {
                     btn.disabled = false;
                     btn.innerHTML = 'Create Estimate';
@@ -6668,8 +6746,8 @@
             });
         }
 
-        function clearAll() {
-            if (confirm('Are you sure you want to clear all items? This action cannot be undone.')) {
+        async function clearAll() {
+            if (await uiConfirm('Are you sure you want to clear all items? This action cannot be undone.', { title: 'Clear all items', okText: 'Clear All', danger: true })) {
                 currentEstimate.items = [];
                 currentEstimate.measurements = [];
                 currentEstimate.bbs = [];
@@ -6681,7 +6759,7 @@
             }
         }
 
-        function updateItem(input, field) {
+        async function updateItem(input, field) {
             const row = input.closest('tr');
             const index = Array.from(row.parentNode.children).indexOf(row);
             
@@ -6696,7 +6774,7 @@
                     // Blank MB entry: reject manual qty and send the user to MB.
                     input.value = '';
                     currentEstimate.items[index].qty = '';
-                    alert('Please go to MB and update the quantity.');
+                    await uiAlert('Please go to MB and update the quantity.', { title: 'MB entry needed' });
                     openMeasurementEntryForItem(currentEstimate.items[index]);
                     return;
                 }
@@ -6756,7 +6834,7 @@
                     if (shouldPrompt) {
                         item[field === 'rate' ? 'mdsrRatePromptShown' : 'mdsrDescPromptShown'] = true;
                         const label = field === 'rate' ? 'rate' : 'description';
-                        alert(`You are changing the ${label} of DSR item ${item.srNo}.\nThis item will be treated as Modified DSR (${displaySrNo(item)}).`);
+                        await uiAlert(`You are changing the ${label} of DSR item ${item.srNo}.\nThis item will be treated as Modified DSR (${displaySrNo(item)}).`, { title: 'Modified DSR (MDSR)' });
                     }
                 }
 
@@ -7433,10 +7511,10 @@
             showToast('Estimate loaded from cloud ☁️', 'success');
         }
 
-        function openCloudEstimate(key) {
+        async function openCloudEstimate(key) {
             const est = (window._cloudEstimates || {})[key];
             if (!est) return;
-            if (currentEstimate.items.length > 0 && !confirm('Open this cloud estimate? Unsaved changes to the current estimate will be lost.')) {
+            if (currentEstimate.items.length > 0 && !(await uiConfirm('Open this cloud estimate? Unsaved changes to the current estimate will be lost.', { title: 'Open cloud estimate', okText: 'Open' }))) {
                 return;
             }
             closeMyEstimates();
@@ -7445,7 +7523,7 @@
 
         async function deleteCloudEstimate(key) {
             const est = (window._cloudEstimates || {})[key] || {};
-            if (!confirm(`Move estimate "${est.id || key}" to Recycle Bin? You can restore it later.`)) return;
+            if (!(await uiConfirm(`Move estimate "${est.id || key}" to Recycle Bin? You can restore it later.`, { title: 'Move to Recycle Bin', okText: 'Move', danger: true }))) return;
             try {
                 await window.cloudMoveEstimateToTrash(key, est);
                 const isOpenEstimate = !!currentEstimate && (
@@ -7492,7 +7570,7 @@
                 const msg = existing
                     ? `An estimate with ID "${label}" already exists in VK Cloud. Restore and overwrite it?`
                     : `Restore estimate "${label}" to My Estimates?`;
-                if (!confirm(msg)) return;
+                if (!(await uiConfirm(msg, { title: existing ? 'Overwrite estimate' : 'Restore estimate', okText: 'Restore' }))) return;
                 await window.cloudRestoreEstimate(key);
                 showToast('Estimate restored to My Estimates ♻️', 'success');
                 refreshAfterTrashChange();
@@ -7504,7 +7582,7 @@
 
         async function deleteTrashForever(key) {
             const est = (window._cloudTrash || {})[key] || {};
-            if (!confirm(`Permanently delete estimate "${est.id || key}"? This cannot be undone.`)) return;
+            if (!(await uiConfirm(`Permanently delete estimate "${est.id || key}"? This cannot be undone.`, { title: 'Delete forever', okText: 'Delete', danger: true }))) return;
             try {
                 await window.cloudDeleteTrashEstimate(key);
                 showToast('Estimate deleted forever', 'success');
@@ -7516,7 +7594,7 @@
         }
 
         async function emptyRecycleBin() {
-            if (!confirm('Permanently delete all estimates in Recycle Bin? This cannot be undone.')) return;
+            if (!(await uiConfirm('Permanently delete all estimates in Recycle Bin? This cannot be undone.', { title: 'Empty Recycle Bin', okText: 'Delete all', danger: true }))) return;
             try {
                 await window.cloudEmptyTrash();
                 showToast('Recycle Bin emptied', 'success');
@@ -8647,7 +8725,7 @@
             addMeasurementRow(itemId, true);
         }
 
-        function addMeasurementRow(itemId, silent) {
+        async function addMeasurementRow(itemId, silent) {
             ensureSheetData();
             const item = findSheetItem(itemId);
             if (!item) { showToast('Item not found', 'error'); return; }
@@ -8657,7 +8735,7 @@
             }
             const existing = currentEstimate.measurements.filter(e => e.itemId === itemId);
             if (!existing.length && itemQtySource(item) === 'manual' && Number(item.qty || 0) > 0) {
-                const ok = confirm(`Item ${item.srNo || '(manual)'} has a manual qty of ${item.qty}. Measurement rows will replace it with the measured qty. Continue?`);
+                const ok = await uiConfirm(`Item ${item.srNo || '(manual)'} has a manual qty of ${item.qty}. Measurement rows will replace it with the measured qty. Continue?`, { title: 'Replace manual qty?', okText: 'Continue' });
                 if (!ok) return;
             }
             const newEntry = { id: newSheetId('ms'), itemId, location: '', nos: '', nos2: '', length: '', breadth: '', height: '', remark: '', deduct: false };
@@ -8679,19 +8757,19 @@
 
         // Manual-entry item ka Unit box: user ko Measurement Book me bhejta hai.
         // OK dabane par us item ke entry box par focus ho jata hai.
-        function unitMeasurementPrompt(input) {
+        async function unitMeasurementPrompt(input) {
             const row = input.closest('tr');
             const index = Array.from(row.parentNode.children).indexOf(row);
             const item = currentEstimate.items[index];
             if (!item || item.isParent) return;
             if (itemQtySource(item) !== 'manual') return;
-            const ok = confirm('Aap measurement me entry karein.\n\nOK dabane par Measurement Sheet me is item ke entry box par le jayenge.');
+            const ok = await uiConfirm('Aap measurement me entry karein.\n\nMeasurement Sheet me is item ke entry box par le jayenge.', { title: 'Measurement entry', okText: 'Measurement Book' });
             if (!ok) return;
             openMeasurementEntryForItem(item);
         }
 
         // Blank MB entry par qty box click: English error + OK par MB entry box.
-        function mbQtyPrompt(input) {
+        async function mbQtyPrompt(input) {
             const row = input.closest('tr');
             if (!row) return;
             const index = Array.from(row.parentNode.children).indexOf(row);
@@ -8700,7 +8778,7 @@
             if (!itemHasPendingMb(item)) return;
             input.value = '';
             item.qty = '';
-            const ok = confirm('Quantity is blank because there is no MB entry for this item.\n\nPlease go to MB and update the quantity.\n\nClick OK to open the Measurement Book.');
+            const ok = await uiConfirm('Quantity is blank because there is no MB entry for this item.\n\nPlease go to MB and update the quantity.\n\nOpen the Measurement Book?', { title: 'MB entry needed', okText: 'Open MB' });
             if (ok) openMeasurementEntryForItem(item);
             else if (input.blur) input.blur();
         }
@@ -8926,7 +9004,7 @@
             updateSheetBadges();
         }
 
-        function addBbsEntry(itemId) {
+        async function addBbsEntry(itemId) {
             ensureSheetData();
             const targetId = itemId || bbsSelectedItemId || (document.getElementById('bbsItemSelect') || {}).value;
             const item = findSheetItem(targetId);
@@ -8938,7 +9016,7 @@
             }
             const existing = currentEstimate.bbs.filter(e => e.itemId === targetId);
             if (!existing.length && itemQtySource(item) === 'manual' && Number(item.qty || 0) > 0) {
-                const ok = confirm(`Item ${item.srNo || '(manual)'} has a manual qty of ${item.qty}. BBS weight will replace it. Continue?`);
+                const ok = await uiConfirm(`Item ${item.srNo || '(manual)'} has a manual qty of ${item.qty}. BBS weight will replace it. Continue?`, { title: 'Replace manual qty?', okText: 'Continue' });
                 if (!ok) return;
             }
             const entry = { id: newSheetId('bbs'), itemId: targetId, member: '', barMark: 'B' + (existing.length + 1), dia: 12, shape: 'straight', a: '', b: '', nos: 1, cutLength: 0, spacing: '', grade: 'Fe 500', remark: '' };
@@ -9114,7 +9192,7 @@
             updateSheetBadges();
         }
 
-        function addSteelEntry(itemId) {
+        async function addSteelEntry(itemId) {
             ensureSheetData();
             const targetId = itemId || steelSelectedItemId || (document.getElementById('steelItemSelect') || {}).value;
             const item = findSheetItem(targetId);
@@ -9126,7 +9204,7 @@
             }
             const existing = currentEstimate.steel.filter(e => e.itemId === targetId);
             if (!existing.length && itemQtySource(item) === 'manual' && Number(item.qty || 0) > 0) {
-                const ok = confirm(`Item ${item.srNo || '(manual)'} has a manual qty of ${item.qty}. Steel weight will replace it. Continue?`);
+                const ok = await uiConfirm(`Item ${item.srNo || '(manual)'} has a manual qty of ${item.qty}. Steel weight will replace it. Continue?`, { title: 'Replace manual qty?', okText: 'Continue' });
                 if (!ok) return;
             }
             const entry = { id: newSheetId('stl'), itemId: targetId, member: '', section: '', grade: 'Fe 410', nos: 1, length: '', kgPerM: '', remark: '' };
@@ -9977,6 +10055,67 @@
             document.body.removeChild(link);
             URL.revokeObjectURL(url);
         }
+
+        // ---- On-site alert / confirm dialog (replaces browser alert() / confirm()) ----
+        let uiDialogResolver = null;
+        function uiDialog(message, opts = {}) {
+            return new Promise(resolve => {
+                const modal = document.getElementById('uiDialog');
+                const titleEl = document.getElementById('uiDialogTitle');
+                const msgEl = document.getElementById('uiDialogMsg');
+                const okBtn = document.getElementById('uiDialogOk');
+                const cancelBtn = document.getElementById('uiDialogCancel');
+                if (!modal || !titleEl || !msgEl || !okBtn || !cancelBtn) {
+                    // Safety fallback if the dialog markup is missing
+                    if (opts.confirm) resolve(window.confirm(message));
+                    else { window.alert(message); resolve(true); }
+                    return;
+                }
+                // A new dialog replaces an older open one (older one resolves as cancel)
+                if (uiDialogResolver) { uiDialogResolver(false); uiDialogResolver = null; }
+                titleEl.textContent = opts.title || (opts.confirm ? 'Please confirm' : 'Notice');
+                msgEl.textContent = String(message == null ? '' : message);
+                okBtn.textContent = opts.okText || 'OK';
+                cancelBtn.textContent = opts.cancelText || 'Cancel';
+                cancelBtn.style.display = opts.confirm ? '' : 'none';
+                okBtn.className = 'btn-sm ' + (opts.danger ? 'btn-danger' : 'btn-primary');
+                const prevFocus = document.activeElement;
+                function onKey(e) {
+                    if (e.key === 'Escape') {
+                        e.preventDefault(); e.stopPropagation();
+                        finish(false);
+                    } else if (e.key === 'Enter') {
+                        e.preventDefault(); e.stopPropagation();
+                        finish(true);
+                    }
+                }
+                function finish(result) {
+                    if (uiDialogResolver !== finish) return;
+                    uiDialogResolver = null;
+                    modal.classList.remove('show');
+                    document.removeEventListener('keydown', onKey, true);
+                    if (prevFocus && typeof prevFocus.focus === 'function') {
+                        try { prevFocus.focus(); } catch (e) { /* ignore */ }
+                    }
+                    resolve(result);
+                }
+                uiDialogResolver = finish;
+                modal.classList.add('show');
+                document.addEventListener('keydown', onKey, true);
+                okBtn.onclick = () => finish(true);
+                cancelBtn.onclick = () => finish(false);
+                modal.onclick = (e) => { if (e.target === modal) finish(false); };
+                setTimeout(() => { try { okBtn.focus(); } catch (e) { /* ignore */ } }, 0);
+            });
+        }
+        function uiAlert(message, opts = {}) {
+            return uiDialog(message, Object.assign({}, opts, { confirm: false }));
+        }
+        function uiConfirm(message, opts = {}) {
+            return uiDialog(message, Object.assign({}, opts, { confirm: true }));
+        }
+        window.uiAlert = uiAlert;
+        window.uiConfirm = uiConfirm;
 
         function showToast(message, type = 'info') {
             const toast = document.createElement('div');
