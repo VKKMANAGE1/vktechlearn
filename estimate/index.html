@@ -2992,6 +2992,18 @@
             margin: 0;
         }
 
+        .header .header-photo-credit {
+            margin: 0.3rem 0 0;
+            font-size: 0.62rem;
+            color: rgba(226, 232, 240, 0.82);
+            letter-spacing: 0.02em;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75);
+        }
+        .header .header-photo-credit a {
+            color: inherit;
+            text-decoration: underline;
+        }
+
         .header-right {
             display: flex;
             flex-direction: column;
@@ -3097,6 +3109,21 @@
                 linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
                 linear-gradient(135deg, #0d1f31 0%, #163a5c 50%, #0f2a44 100%);
             background-size: 26px 26px, 26px 26px, 100% 100%;
+        }
+
+        /* Header photo: same real skyline photo as the main site header (Pierre Blaché, CC0, via Wikimedia Commons), kept slightly transparent. */
+        .header::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background:
+                linear-gradient(180deg, rgba(8, 20, 34, 0.5) 0%, rgba(8, 20, 34, 0.62) 55%, rgba(8, 20, 34, 0.78) 100%),
+                url("/img/header-bg-vienna.jpg") center 42% / cover no-repeat;
+            opacity: 0.62;
+            -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.45) 0%, #000 14%, #000 86%, rgba(0, 0, 0, 0.45) 100%);
+            mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.45) 0%, #000 14%, #000 86%, rgba(0, 0, 0, 0.45) 100%);
         }
 
         .header-art {
@@ -4008,6 +4035,7 @@
                 <p class="dsr-note">DSR 23 Based • Civil Only • Electrical Coming Soon</p>
                 <p class="subtitle">by <a href="https://vktechlearn.online/" target="_blank" class="author-link">Vïnâý Kúshwâhå</a></p>
                 <p class="tagline">"Building Tomorrow's Infrastructure with Precision & Excellence"</p>
+                <p class="header-photo-credit">Header photo: <a href="https://commons.wikimedia.org/wiki/File:Vienna,_Austria_-_Flickr_-_Pierre_Blach%C3%A9.jpg" target="_blank" rel="noopener">Vienna skyline at dusk</a> by Pierre Blaché — CC0, via Wikimedia Commons.</p>
             </div>
 
         </div>
