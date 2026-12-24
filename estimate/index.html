@@ -4096,7 +4096,7 @@
             <button class="btn-sm" onclick="switchSheetTab('home')" title="Home Dashboard">🏠 Home</button>
             <button class="btn-sm" onclick="openMyEstimates()" title="Open saved cloud estimates">☁️ My Estimates</button>
             <button class="btn-sm" onclick="newEstimate()" title="Create New Estimate">📋 New Estimate</button>
-            <button class="btn-sm btn-primary" onclick="openDSRModal()" title="Browse DSR Items">📊 DSR Items</button>
+            <button class="btn-sm btn-primary" id="btnBrowseDsrBar" onclick="openDSRModal()" title="Browse DSR Items">📊 DSR Items</button>
             <button class="btn-sm" onclick="window.reloadFirebaseData()" title="Reload Firebase Data">🔄 Reload Data</button>
             <button class="btn-sm" onclick="toggleTheme()" title="Toggle Dark/Light Mode">🌙 Theme</button>
         </div>
@@ -8348,6 +8348,9 @@
             document.querySelectorAll('#sheetTabs .sheet-tab').forEach(btn => btn.classList.toggle('active', btn.dataset.sheet === tab));
             const grid = document.getElementById('workspaceGrid');
             if (grid) grid.style.display = (tab === 'estimate') ? '' : 'none';
+            // Measurement sheet has its own Browse DSR button beside Save/Export/Print; hide the top bar copy there.
+            const dsrBarBtn = document.getElementById('btnBrowseDsrBar');
+            if (dsrBarBtn) dsrBarBtn.style.display = (tab === 'measurement') ? 'none' : '';
             ['home', 'measurement', 'bbs', 'steel', 'abstract', 'boq'].forEach(name => {
                 const panel = document.getElementById('sheetPanel-' + name);
                 if (panel) panel.classList.toggle('show', name === tab);
@@ -8591,6 +8594,7 @@
                 <div class="sheet-head">
                     <h3>📐 Measurement Book</h3>
                     <div class="sheet-actions">
+                        <button class="btn-sm btn-primary" onclick="openDSRModal()" title="Browse DSR Items">📊 Browse DSR</button>
                         <button class="btn-sm btn-primary" onclick="save()" title="Save estimate to VK Cloud">💾 Save</button>
                         <button class="btn-sm" onclick="exportMeasurementExcel()" title="Export Measurement Sheet to Excel">📊 Export Excel</button>
                         <button class="btn-sm" onclick="printMeasurementSheet()">🖨️ Print Measurement Sheet</button>
