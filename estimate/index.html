@@ -4119,6 +4119,7 @@
                     <button class="btn-sm" onclick="moveSelectedUp()">↑ Move Up</button>
                     <button class="btn-sm" onclick="moveSelectedDown()">↓ Move Down</button>
                     <button class="btn-sm" onclick="clearAll()">Clear All</button>
+                    <button class="btn-sm btn-primary" onclick="save()" title="Save estimate to VK Cloud">💾 Save</button>
                 </div>
 
                 <div class="table-container">
@@ -5855,7 +5856,7 @@
                 ? '<span class="qty-linked-tag">MB</span>'
                 : (qtyLocked ? `<span class="qty-linked-tag">${escHtml(itemSourceLabel(item))}</span>` : '');
             const unitPromptAttr = linkedSource === 'manual'
-                ? `onclick="unitMeasurementPrompt(this)" title="Aap measurement me entry karein"`
+                ? `onclick="unitMeasurementPrompt(this)" title="Enter the measurement in the Measurement Book"`
                 : '';
 
             // Check if this is a parent item
@@ -7299,7 +7300,7 @@
             refreshAllSheetViews();
             const missingItems = currentEstimate.items.filter(isItemQtyMissing);
             if (!silent && missingItems.length) {
-                showToast(`⚠️ ${missingItems.length} item(s) me qty/measurement missing hai — red rows me qty bharein ya MB me data daalein.`, 'warning');
+                showToast(`⚠️ ${missingItems.length} item(s) have missing qty/measurement — fill the qty in the red rows or add the data in the MB.`, 'warning');
             }
             try {
                 localStorage.setItem('currentEstimate', JSON.stringify(estimateData));
@@ -8603,7 +8604,7 @@
                 <div class="ms-title">DETAILS OF MEASUREMENTS</div>
                 <div class="ms-work"><strong>Name of Work:</strong> ${escHtml(currentEstimate.name || '—')}</div>
                 <p class="sheet-note">Qty = No × No × Length × Breadth × Height (blank = 1). The measured qty is converted to the item unit: 100 m ÷ 100, 1000 nos ÷ 1000, quintal ÷ 100, tonne ÷ 1000. The rounded <strong>Say</strong> qty is linked to the Estimate and Abstract. Items without measurement rows stay as <strong>Manual Entry</strong> and keep their saved qty.</p>
-                <p class="ms-hint">⌨️ <strong>Tip:</strong> Kisi bhi measurement box me value bhar kar <strong>Enter</strong> dabaiye — usi item me turant ek nayi row add ho jayegi.</p>`;
+                <p class="ms-hint">⌨️ <strong>Tip:</strong> Type a value in any measurement box and press <strong>Enter</strong> — a new row is added to the same item right away.</p>`;
             html += `<div class="sheet-validations" id="msWarnings"${warnings.length ? '' : ' style="display:none;"'}>${warnings.length ? `<strong>Check these rows:</strong><ul>${warnings.map(w => `<li>${escHtml(w)}</li>`).join('')}</ul>` : ''}</div>`;
             if (!items.length) {
                 html += `<div class="sheet-empty">No estimate items yet. Add DSR items in the Estimate tab first.</div></div>`;
@@ -8679,7 +8680,7 @@
                 </tr>`;
                 if (!itemEntries.length) {
                     if (qtyMissing) {
-                        html += `<tr class="ms-empty-row${highlightMissing ? ' ms-missing-row' : ''}"><td colspan="12">⚠️ Qty missing — is item ka data MB me bharaiye ya Estimate me qty daaliye.</td></tr>`;
+                        html += `<tr class="ms-empty-row${highlightMissing ? ' ms-missing-row' : ''}"><td colspan="12">⚠️ Qty missing — enter the data for this item in the MB or enter the qty in the Estimate tab.</td></tr>`;
                     } else {
                         html += `<tr class="ms-empty-row"><td colspan="12">No measurement rows. This item uses its manual quantity.</td></tr>`;
                     }
@@ -8759,20 +8760,20 @@
             if (!silent) showToast('Measurement row added', 'success');
         }
 
-        // Manual-entry item ka Unit box: user ko Measurement Book me bhejta hai.
-        // OK dabane par us item ke entry box par focus ho jata hai.
+        // Manual-entry item's Unit box: sends the user to the Measurement Book.
+        // On OK, focus moves to that item's entry box.
         async function unitMeasurementPrompt(input) {
             const row = input.closest('tr');
             const index = Array.from(row.parentNode.children).indexOf(row);
             const item = currentEstimate.items[index];
             if (!item || item.isParent) return;
             if (itemQtySource(item) !== 'manual') return;
-            const ok = await uiConfirm('Aap measurement me entry karein.\n\nMeasurement Sheet me is item ke entry box par le jayenge.', { title: 'Measurement entry', okText: 'Measurement Book' });
+            const ok = await uiConfirm('Enter the measurement.\n\nYou will be taken to this item\'s entry box in the Measurement Sheet.', { title: 'Measurement entry', okText: 'Measurement Book' });
             if (!ok) return;
             openMeasurementEntryForItem(item);
         }
 
-        // Blank MB entry par qty box click: English error + OK par MB entry box.
+        // Blank MB entry: qty box click shows the error and OK opens the MB entry box.
         async function mbQtyPrompt(input) {
             const row = input.closest('tr');
             if (!row) return;
@@ -8810,7 +8811,7 @@
                     if (box.scrollIntoView) box.scrollIntoView({ block: 'center' });
                 }
             }
-            showToast(`Aap measurement me entry karein — ${item.srNo || item.description || 'Item'}`.slice(0, 90), 'info');
+            showToast(`Enter the measurement — ${item.srNo || item.description || 'Item'}`.slice(0, 90), 'info');
         }
 
         function refreshMeasurementView(itemId) {
