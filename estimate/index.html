@@ -9574,7 +9574,7 @@
         function printMeasurementSheet() {
             ensureSheetData();
             const entries = currentEstimate.measurements;
-            if (!entries.some(measurementEntryHasData)) { showToast('No measurement entries to print.', 'error'); return; }
+            if (!currentEstimate.items.some(it => it && !it.isParent)) { showToast('No estimate items to print.', 'error'); return; }
             // Layout: description stays in its own Description cell (not merged across the row).
             // Add / Deduct column appears only when this sheet has at least one deduction row.
             // Unit is a separate column and appears only on the Total / Say rows.
@@ -9592,7 +9592,7 @@
                 for (let j = parentIndex + 1; j < currentEstimate.items.length; j++) {
                     const it = currentEstimate.items[j];
                     if (!it || it.isParent || !it.srNo) continue;
-                    if (it.srNo.indexOf(parent.srNo + '.') === 0 && entries.some(e => e.itemId === it.itemId && measurementEntryHasData(e))) return true;
+                    if (it.srNo.indexOf(parent.srNo + '.') === 0) return true;
                 }
                 return false;
             };
@@ -9605,21 +9605,26 @@
                     body += `<tr class="group-row parent-row"><td class="center">${escHtml(itemNo || '—')}</td><td class="center">${escHtml(displaySrNo(item) || '—')}</td><td class="desc">${escHtml(String(item.description || '').replace(/\s+/g, ' '))}</td>${emptyTrail}</tr>`;
                     return;
                 }
-                const itemEntries = entries.filter(e => e.itemId === item.itemId && measurementEntryHasData(e));
-                if (!itemEntries.length) return;
+                const filledEntries = entries.filter(e => e.itemId === item.itemId && measurementEntryHasData(e));
+                // No data entered yet: print one blank row for this item so the sheet still prints.
+                const itemEntries = filledEntries.length ? filledEntries : [null];
                 const unitLabel = outputItemUnit(item);
                 body += `<tr class="group-row"><td class="center">${escHtml(itemNo || '—')}</td><td class="center">${escHtml(displaySrNo(item) || 'Manual')}</td><td class="desc">${escHtml(String(item.description || '').replace(/\s+/g, ' '))}</td>${emptyTrail}</tr>`;
                 let total = 0;
                 itemEntries.forEach(e => {
+                    if (!e) {
+                        body += `<tr><td></td><td></td><td class="desc"></td><td class="center"></td><td class="center"></td><td class="center"></td><td class="center"></td><td class="center"></td><td class="center"></td><td></td>${hasDeduct ? '<td class="center"></td>' : ''}</tr>`;
+                        return;
+                    }
                     const q = measurementEntryQty(e, unitLabel);
                     const signed = e.deduct ? -q.qty : q.qty;
                     total += signed;
                     const nn = v => v == null ? '' : escHtml(v);
                     body += `<tr><td></td><td></td><td class="desc">${escHtml(e.location || '')}</td><td class="center">${nn(e.nos)}</td><td class="center">${nn(e.nos2)}</td><td class="center">${nn(e.length)}</td><td class="center">${nn(e.breadth)}</td><td class="center">${nn(e.height)}</td><td class="center">${escHtml(fmtQty(signed))}</td><td></td>${hasDeduct ? `<td class="center">${e.deduct ? 'Deduct' : 'Add'}</td>` : ''}</tr>`;
                 });
-                body += `<tr class="subtotal-row"><td colspan="8" class="num">Total${itemEntries.some(e => e.deduct) ? ' (after deduction)' : ''}</td><td class="num">${escHtml(fmtQty(total))}</td><td class="center">${escHtml(unitLabel)}</td>${hasDeduct ? '<td></td>' : ''}</tr>`;
+                body += `<tr class="subtotal-row"><td colspan="8" class="num">Total${filledEntries.some(e => e.deduct) ? ' (after deduction)' : ''}</td><td class="num">${filledEntries.length ? escHtml(fmtQty(total)) : ''}</td><td class="center">${escHtml(unitLabel)}</td>${hasDeduct ? '<td></td>' : ''}</tr>`;
                 const say = Math.round(total);
-                if (fmtQty(say) !== fmtQty(total)) {
+                if (filledEntries.length && fmtQty(say) !== fmtQty(total)) {
                     body += `<tr class="subtotal-row"><td colspan="8" class="num">Say</td><td class="num">${escHtml(fmtQty(say))}</td><td class="center">${escHtml(unitLabel)}</td>${hasDeduct ? '<td></td>' : ''}</tr>`;
                 }
             });
@@ -9797,7 +9802,7 @@
         function appendMeasurementSheet(workbook) {
             ensureSheetData();
             const entries = currentEstimate.measurements;
-            if (!entries.some(measurementEntryHasData)) return;
+            if (!currentEstimate.items.some(it => it && !it.isParent)) return;
             // Sheet style (same as the sample workbook): Arial 12, justified description in its own cell,
             // live formulas, A4 landscape. Add / Deduct column appears only when a deduction row exists.
             const hasDeduct = entries.some(e => e.deduct && measurementEntryHasData(e));
@@ -9825,7 +9830,7 @@
                 for (let j = parentIndex + 1; j < currentEstimate.items.length; j++) {
                     const it = currentEstimate.items[j];
                     if (!it || it.isParent || !it.srNo) continue;
-                    if (it.srNo.indexOf(parent.srNo + '.') === 0 && entries.some(e => e.itemId === it.itemId && measurementEntryHasData(e))) return true;
+                    if (it.srNo.indexOf(parent.srNo + '.') === 0) return true;
                 }
                 return false;
             };
@@ -9839,9 +9844,9 @@
                     parentRows.push(pr);
                     return;
                 }
-                // Auto-created blank rows are only for entry; never print or export them.
-                const itemEntries = entries.filter(e => e.itemId === item.itemId && measurementEntryHasData(e));
-                if (!itemEntries.length) return;
+                // Blank entry rows are skipped; an item without any data gets one blank row in the export.
+                const filledEntries = entries.filter(e => e.itemId === item.itemId && measurementEntryHasData(e));
+                const itemEntries = filledEntries.length ? filledEntries : [null];
                 const dsrNo = displaySrNo(item) || 'Manual';
                 const descText = String(item.description || '').replace(/\s+/g, ' ');
                 const unitLabel = outputItemUnit(item);
@@ -9851,6 +9856,16 @@
                 const firstEntryRow = rows.length;
                 let total = 0;
                 itemEntries.forEach(e => {
+                    if (!e) {
+                        // One blank row per item when no measurement data is entered.
+                        const blankFactor = measurementEntryQty({}, unitLabel).factor;
+                        const er = pushRow(blank(), 22);
+                        const xlRow = er + 1;
+                        const f = `=IF(COUNT(D${xlRow}:H${xlRow})=0,"",PRODUCT(D${xlRow}:H${xlRow})${blankFactor !== 1 ? '*' + blankFactor : ''})`;
+                        entryFormulas.push({ r: er, c: 8, f, v: '', t: 's' });
+                        entryRows.push(er);
+                        return;
+                    }
                     const q = measurementEntryQty(e, unitLabel);
                     const r2 = v => Math.round((Number(v) || 0) * 100) / 100;
                     const signed = r2(e.deduct ? -q.qty : q.qty);
@@ -9867,13 +9882,17 @@
                 });
                 const lastEntryRow = rows.length - 1;
                 // Total / Say label is merged from Item No up to the column before Qty.
-                const tr = pushRow([`Total${itemEntries.some(e => e.deduct) ? ' (after deduction)' : ''}`, '', '', '', '', '', '', '', total, unitLabel, ...(hasDeduct ? [''] : [])], 22);
+                const tr = pushRow([`Total${filledEntries.some(e => e.deduct) ? ' (after deduction)' : ''}`, '', '', '', '', '', '', '', filledEntries.length ? total : '', unitLabel, ...(hasDeduct ? [''] : [])], 22);
                 merges.push({ s: { r: tr, c: 0 }, e: { r: tr, c: 7 } });
-                const totalFormula = `=SUM(I${firstEntryRow + 1}:I${lastEntryRow + 1})`;
-                entryFormulas.push({ r: tr, c: 8, f: totalFormula, v: total });
+                const totalFormula = filledEntries.length
+                    ? `=SUM(I${firstEntryRow + 1}:I${lastEntryRow + 1})`
+                    : `=IF(COUNT(I${firstEntryRow + 1}:I${lastEntryRow + 1})=0,"",SUM(I${firstEntryRow + 1}:I${lastEntryRow + 1}))`;
+                entryFormulas.push(filledEntries.length
+                    ? { r: tr, c: 8, f: totalFormula, v: total }
+                    : { r: tr, c: 8, f: totalFormula, v: '', t: 's' });
                 totalRows.push(tr);
                 const say = Math.round(total);
-                if (fmtQty(say) !== fmtQty(total)) {
+                if (filledEntries.length && fmtQty(say) !== fmtQty(total)) {
                     const sr = pushRow(['Say', '', '', '', '', '', '', '', say, unitLabel, ...(hasDeduct ? [''] : [])], 20);
                     merges.push({ s: { r: sr, c: 0 }, e: { r: sr, c: 7 } });
                     entryFormulas.push({ r: sr, c: 8, f: `=ROUND(I${tr + 1},0)`, v: say });
@@ -9884,8 +9903,8 @@
             if (hasDeduct) cols.push(10);
             const ws = xlAddSimpleSheet(workbook, 'Measurement Sheet', rows, cols, merges, heights);
             // Put live formulas (with cached values) in the Qty / Total / Say cells.
-            entryFormulas.forEach(({ r, c, f, v }) => {
-                ws[XLSX.utils.encode_cell({ r, c })] = { t: 'n', f, v };
+            entryFormulas.forEach(({ r, c, f, v, t }) => {
+                ws[XLSX.utils.encode_cell({ r, c })] = { t: t || 'n', f, v };
             });
             // A4 portrait page setup for printing / PDF export.
             ws['!pageSetup'] = { paperSize: 9, orientation: 'portrait', fitToWidth: 1, fitToHeight: 0 };
@@ -9926,8 +9945,8 @@
         // Export only the Measurement Sheet as an Excel workbook.
         function exportMeasurementExcel() {
             ensureSheetData();
-            if (!currentEstimate.measurements.some(measurementEntryHasData)) {
-                showToast('No measurement entries to export.', 'error');
+            if (!currentEstimate.items.some(it => it && !it.isParent)) {
+                showToast('No estimate items to export.', 'error');
                 return;
             }
             if (typeof XLSX === 'undefined') {
