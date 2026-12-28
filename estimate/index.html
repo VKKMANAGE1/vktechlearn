@@ -4287,6 +4287,12 @@
                                 <label class="factor-toggle" title="Include Contingency in total"><input type="checkbox" id="contingencyEnabled" checked> Include</label>
                             </div>
                         </div>
+                        <div class="summary-row factor-row factor-off" id="nonScheduleRow">
+                            <span>Add Non Schedule items:</span>
+                            <div class="factor-controls">
+                                <span id="nonScheduleAmount">—</span>
+                            </div>
+                        </div>
                         <div class="summary-row total">
                             <span>Grand Total:</span>
                             <span id="grandTotal">₹0</span>
@@ -5914,25 +5920,40 @@
             const index = Array.from(row.parentNode.children).indexOf(row);
             if (index >= currentEstimate.items.length) return;
             const raw = String(input.value || '').replace(/^MDSR\s+/i, '').trim();
-            if (!raw || /^\d[A-Za-z0-9]*(?:\.[A-Za-z0-9]+)*$/.test(raw)) {
+            if (!raw || /^\d[A-Za-z0-9]*(?:\.[A-Za-z0-9]+)*$/.test(raw) || /^ns$/i.test(raw)) {
                 currentEstimate.items[index].srNo = raw;
             }
             refreshItemNumbers();
+        }
+
+        // Non Schedule (NS) items: DSR No. is "NS". No DSR rate, no Cost Index,
+        // and no Contingency / EPF-ESIC / GST factor is applied on their amount.
+        function isNsItem(item) {
+            if (!item) return false;
+            const raw = String(item.srNo || '').trim();
+            return /^ns$/i.test(raw) || /^non[\s-]*schedule$/i.test(raw) || /^ns\s*[-:]?\s*\d+$/i.test(raw);
         }
 
         // Show "MDSR" in front of the DSR No. when rate or description is changed
         function displaySrNo(item) {
             if (!item) return '';
             const sr = item.srNo || '';
+            if (isNsItem(item)) return 'NS';
             return item.isModified && sr ? `MDSR ${sr}` : sr;
         }
 
         function updateRowDsrDisplay(row, item) {
             const srInput = row.querySelector('.col-code input');
             if (srInput) srInput.value = displaySrNo(item);
+            // NS items keep a blank rate box for manual entry.
+            if (isNsItem(item)) {
+                const rateBox = row.querySelector('.col-rate input');
+                if (rateBox && !(Number(item.rate) > 0)) rateBox.value = '';
+            }
         }
 
         function markItemModified(item, field) {
+            if (isNsItem(item)) return false;
             const dsrItem = dsrMap[item.srNo];
             let changed = true;
             if (dsrItem && !Array.isArray(dsrItem)) {
@@ -5951,6 +5972,8 @@
         function createItemRow(item, index) {
             const row = document.createElement('tr');
             const amount = (item.qty || 0) * (item.rate || 0);
+            // NS items are never tagged as Modified DSR.
+            if (isNsItem(item)) item.isModified = false;
             
             // Calculate hierarchical item number
             const itemNumber = calculateHierarchicalNumber(index);
@@ -6061,6 +6084,8 @@
             // Create DSR hierarchy mapping for all items
             const dsrHierarchy = buildAdvancedDSRHierarchy();
             
+            if (isNsItem(item)) return nsItemNumber(currentIndex);
+
             // Get the item number from the hierarchy mapping
             return dsrHierarchy[item.srNo] || '';
         }
@@ -6068,7 +6093,7 @@
         // Build complete DSR to Item Number hierarchy mapping with all advanced rules
         function buildAdvancedDSRHierarchy() {
             const hierarchy = {};
-            
+
             // Step 1: Extract all DSR numbers and sort by selection order (Order Preservation Rule)
             const allDSRs = currentEstimate.items
                 .filter(item => item.srNo)
@@ -6090,7 +6115,9 @@
             });
             
             // Sort root DSRs numerically for proper sequential order (Reordering Rule)
-            const sortedRoots = rootOrder.sort((a, b) => compareDsrNo(a, b));
+            // Keep NS rows out of the DSR root numbering.
+            const dsrRoots = rootOrder.filter(r => !/^ns$/i.test(r));
+            const sortedRoots = dsrRoots.sort((a, b) => compareDsrNo(a, b));
             
             // Step 3: Process each root group with advanced hierarchy rules
             let parentItemCounter = 1;
@@ -6174,8 +6201,19 @@
                 // Increment parent counter for next root group
                 parentItemCounter++;
             });
-            
+
+
             return hierarchy;
+        }
+
+        // Item No. for an NS item: 1, 2, 3… (the NS head has no DSR number).
+        function nsItemNumber(currentIndex) {
+            let seq = 0;
+            for (let i = 0; i <= currentIndex; i++) {
+                const it = currentEstimate.items[i];
+                if (it && !it.isParent && /^ns$/i.test(String(it.srNo || '').trim())) seq += 1;
+            }
+            return seq ? String(seq) : '';
         }
         
         // Helper function to validate and demonstrate the rules
@@ -6902,16 +6940,24 @@
                 if (field === 'srNo') {
                     // Allow the field to show "MDSR 25.2" but store only the real DSR No.
                     value = String(value || '').replace(/^MDSR\s+/i, '').trim();
+                    if (/^ns$/i.test(value)) value = 'NS';
                     input.value = value;
                     currentEstimate.items[index].isModified = false;
                     currentEstimate.items[index].mdsrRatePromptShown = false;
                     currentEstimate.items[index].mdsrDescPromptShown = false;
+                    if (value === 'NS') {
+                        // Non Schedule item: rate stays blank for manual entry.
+                        // Nomenclature (description) typed here is copied to the MB automatically.
+                        currentEstimate.items[index].rate = 0;
+                        const rateBox = row.querySelector('.col-rate input');
+                        if (rateBox) rateBox.value = '';
+                    }
                 }
 
                 currentEstimate.items[index][field] = value;
 
                 // Fast auto-fill from DSR using index
-                if (field === 'srNo' && value) {
+                if (field === 'srNo' && value && value !== 'NS') {
                     const dsrItem = dsrMap[value]; // O(1) lookup
                     if (dsrItem && !Array.isArray(dsrItem)) {
                         currentEstimate.items[index].description = dsrItem.description;
@@ -6969,6 +7015,8 @@
                 if (field === 'srNo') {
                     refreshItemNumbers();
                 }
+                // NS item: keep rate box as typed (blank means 0) and copy any description change to the MB.
+                if (field === 'description' || field === 'srNo' || field === 'unit') syncMbNomenclatures();
                 // Keep the active sheet (measurement, BBS, steel, abstract, BOQ) in sync with the item edit
                 refreshActiveSheetView();
             }
@@ -7122,15 +7170,20 @@
         }
 
         function recalcTotals() {
-            let subtotal = 0;
+            // DSR (schedule) subtotal and Non Schedule (NS) subtotal are kept separate.
+            // NS items get no Cost Index and no factor; their total is added at the end.
+            let dsrSubtotal = 0;
+            let nsSubtotal = 0;
 
             currentEstimate.items.forEach(item => {
                 // Only calculate amounts for non-parent items
                 if (!item.isParent) {
                     const amount = (item.qty || 0) * (item.rate || 0);
-                    subtotal += amount;
+                    if (isNsItem(item)) nsSubtotal += amount;
+                    else dsrSubtotal += amount;
                 }
             });
+            const subtotal = dsrSubtotal;
 
             const el = id => document.getElementById(id);
             const costIndexOn = el('costIndexEnabled').checked;
@@ -7192,8 +7245,17 @@
             el('contingencyRow').classList.toggle('factor-off', !contingencyOn);
             el('epfEsicRow').classList.toggle('factor-off', !epfEsicOn);
 
-            // Step 8: Grand Total (rounded to whole rupees)
-            const grandTotal = afterContingency + epfEsicAmount;
+            // Step 8: Non Schedule items total (no Cost Index, no factor) — added at the end
+            const nsEl = el('nonScheduleAmount');
+            if (nsEl) nsEl.textContent = nsSubtotal > 0 ? formatCurrency(nsSubtotal) : '—';
+            const nsRow = el('nonScheduleRow');
+            if (nsRow) {
+                nsRow.style.display = nsSubtotal > 0 ? '' : 'none';
+                nsRow.classList.toggle('factor-off', nsSubtotal <= 0);
+            }
+
+            // Step 9: Grand Total = DSR estimate after all factors + Non Schedule total
+            const grandTotal = afterContingency + epfEsicAmount + nsSubtotal;
             el('grandTotal').textContent = formatCurrencyWhole(grandTotal);
 
             // Keep the derived sheets in sync with the summary factors
@@ -7870,6 +7932,9 @@
             if (document.getElementById('contingencyEnabled').checked) {
                 addSummary(`Add Contingency (${document.getElementById('contingencyPercent').value || 0}%):`, summaryValue('contingencyAmount'));
             }
+            if (summaryValue('nonScheduleAmount') > 0) {
+                addSummary('Add Non Schedule items:', summaryValue('nonScheduleAmount'));
+            }
             addSummary('Grand Total:', summaryValue('grandTotal'), { bold: true, fill: 'F8F9FA', whole: true });
 
             // Create worksheet
@@ -8130,6 +8195,7 @@
                             <tr><td colspan="6" style="text-align: right; font-weight: bold;">Total:</td><td class="amount total-row">${moneyCell(pv('afterModification'))}</td></tr>
                             ${document.getElementById('epfEsicEnabled').checked ? `<tr><td colspan="6" style="text-align: right;">Add EPF &amp; ESIC (${escHtml(document.getElementById('epfEsicPercent').value || 0)}%, ${escHtml(factorBaseLabel(document.getElementById('epfEsicPlacement').value))}):</td><td class="amount">${moneyCell(pv('epfEsicAmount'))}</td></tr>` : ''}
                             ${document.getElementById('contingencyEnabled').checked ? `<tr><td colspan="6" style="text-align: right;">Add Contingency (${escHtml(document.getElementById('contingencyPercent').value || 0)}%):</td><td class="amount">${moneyCell(pv('contingencyAmount'))}</td></tr>` : ''}
+                            ${pv('nonScheduleAmount') > 0 ? `<tr><td colspan="6" style="text-align: right;">Add Non Schedule items:</td><td class="amount">${moneyCell(pv('nonScheduleAmount'))}</td></tr>` : ''}
                             <tr class="total-row"><td colspan="6" style="text-align: right; font-weight: bold;">Grand Total:</td><td class="amount total-row">${moneyCell(pv('grandTotal'), 0)}</td></tr>
                         </tbody>
                     </table>
@@ -8219,6 +8285,8 @@
             if (!currentEstimate || typeof currentEstimate !== 'object') return;
             if (!Array.isArray(currentEstimate.items)) currentEstimate.items = toSheetArray(currentEstimate.items);
             currentEstimate.measurements = toSheetArray(currentEstimate.measurements);
+            currentEstimate.items.forEach(item => { if (isNsItem(item)) { item.srNo = 'NS'; item.isModified = false; } });
+            syncMbNomenclatures();
             currentEstimate.bbs = toSheetArray(currentEstimate.bbs);
             currentEstimate.steel = toSheetArray(currentEstimate.steel);
             currentEstimate.items.forEach(item => { if (item) ensureItemId(item); });
@@ -8343,6 +8411,20 @@
             showToast(currentEstimate.mbRound
                 ? 'MB total is rounded — the Say qty is linked to the Estimate and Abstract.'
                 : 'MB total is not rounded (2 decimal places) — it is linked to the Estimate and Abstract.', 'success');
+        }
+
+        // Keep each MB item's nomenclature in sync with the Estimate description,
+        // so text typed for an NS item (in Estimate/Abstract) is copied to the MB automatically.
+        function syncMbNomenclatures() {
+            if (!currentEstimate || !Array.isArray(currentEstimate.items)) return;
+            currentEstimate.items.forEach(item => {
+                if (!item || item.isParent || !item.itemId) return;
+                const desc = String(item.description || '').trim();
+                if (!desc) return;
+                (currentEstimate.measurements || []).forEach(e => {
+                    if (e && e.itemId === item.itemId) e.nomenclature = desc;
+                });
+            });
         }
 
         function syncMeasurementForItem(itemId) {
@@ -8833,7 +8915,7 @@
                 const massWarn = isMassUnit(item.unit) ? `<span class="badge badge-warn">Mass unit: use BBS / Structural Steel for kg items</span>` : '';
                 html += `<tr class="ms-item-head${highlightMissing ? ' ms-missing-row' : ''}">
                     <td>${escHtml(itemNo || '—')}</td>
-                    <td>${escHtml(displaySrNo(item) || 'Manual')}</td>
+                    <td>${escHtml(displaySrNo(item) || 'NS')}</td>
                     <td colspan="10">
                         <div class="ms-head-desc">
                             <span class="ms-head-text">${escHtml(String(item.description || '').replace(/\s+/g, ' '))}</span>
@@ -9440,8 +9522,20 @@
         function getAbstractGroups() {
             const groups = [];
             const map = {};
+            let nsGroup = null;
+            // NS head is listed last, items in the order they appear in the Estimate.
             currentEstimate.items.forEach((item, index) => {
                 if (!item || item.isParent) return;
+                if (isNsItem(item)) {
+                    // All NS items share one NON SCHEDULE head.
+                    if (!nsGroup) {
+                        nsGroup = { key: 'ns', name: 'NON SCHEDULE', items: [], amount: 0, isNs: true };
+                    }
+                    const amount = (Number(item.qty) || 0) * (Number(item.rate) || 0);
+                    nsGroup.amount += amount;
+                    nsGroup.items.push({ item, index, amount });
+                    return;
+                }
                 const dsr = String(item.srNo || '').split('.')[0];
                 const key = /^\d+$/.test(dsr) ? dsr : 'manual';
                 if (!map[key]) {
@@ -9457,6 +9551,8 @@
                 map[key].amount += amount;
                 map[key].items.push({ item, index, amount });
             });
+            // NON SCHEDULE head is always listed last, after the DSR heads.
+            if (nsGroup) groups.push(nsGroup);
             return groups;
         }
 
@@ -9464,7 +9560,7 @@
             const pv = id => parseFloat((((document.getElementById(id) || {}).textContent) || '').replace(/₹|₹|,/g, '')) || 0;
             const val = id => { const e = document.getElementById(id); return e ? e.value : ''; };
             const chk = id => { const e = document.getElementById(id); return !!(e && e.checked); };
-            return {
+                        return {
                 subtotal: pv('subtotal'),
                 costIndexOn: chk('costIndexEnabled'), costIndexPercent: val('costIndexPercent') || 0, costIndexAmount: pv('costIndexAmount'),
                 afterCostIndex: pv('afterCostIndex'),
@@ -9472,6 +9568,7 @@
                 afterModification: pv('afterModification'),
                 contingencyOn: chk('contingencyEnabled'), contingencyPercent: val('contingencyPercent') || 0, contingencyAmount: pv('contingencyAmount'),
                 epfEsicOn: chk('epfEsicEnabled'), epfEsicPercent: val('epfEsicPercent') || 0, epfEsicPlacement: val('epfEsicPlacement') || 'gst', epfEsicAmount: pv('epfEsicAmount'),
+                nonScheduleAmount: pv('nonScheduleAmount'),
                 grandTotal: pv('grandTotal')
             };
         }
@@ -9486,6 +9583,7 @@
             rows.push({ label: 'Total:', value: t.afterModification, bold: true });
             if (t.epfEsicOn) rows.push({ label: `Add EPF & ESIC (${t.epfEsicPercent}%, ${factorBaseLabel(t.epfEsicPlacement)}):`, value: t.epfEsicAmount });
             if (t.contingencyOn) rows.push({ label: `Add Contingency (${t.contingencyPercent}%):`, value: t.contingencyAmount });
+            if (t.nonScheduleAmount > 0) rows.push({ label: 'Add Non Schedule items:', value: t.nonScheduleAmount });
             rows.push({ label: 'Grand Total:', value: t.grandTotal, bold: true, grand: true, whole: true });
             return rows;
         }
@@ -9521,7 +9619,9 @@
             if (!panel) return;
             ensureSheetData();
             const groups = getAbstractGroups();
-            const subtotal = groups.reduce((s, g) => s + g.amount, 0);
+            // Head total excludes the NON SCHEDULE head; that head is added to the summary at the end.
+            const subtotal = groups.filter(g => !g.isNs).reduce((s, g) => s + g.amount, 0);
+            const nsTotal = groups.filter(g => g.isNs).reduce((s, g) => s + g.amount, 0);
             const msgs = collectValidationMessages();
             let html = `<div class="sheet-card">
                 <div class="sheet-head">
@@ -9544,12 +9644,16 @@
             html += `<div class="sheet-table-wrap"><table class="sheet-table" style="min-width:640px;">
                 <thead><tr><th style="width:56px;">Sr.</th><th>Head of Account</th><th style="width:90px;">Items</th><th style="width:150px;">Amount</th><th style="width:90px;">% of Total</th></tr></thead><tbody>`;
             groups.forEach((g, i) => {
-                const pct = subtotal > 0 ? (g.amount / subtotal) * 100 : 0;
-                html += `<tr><td class="ctr">${i + 1}</td><td>${escHtml(g.name)}</td><td class="ctr">${g.items.length}</td><td class="calc">${formatCurrency(g.amount)}</td><td class="ctr">${pct.toFixed(2)}%</td></tr>`;
+                const pct = g.isNs ? 0 : (subtotal > 0 ? (g.amount / subtotal) * 100 : 0);
+                html += `<tr><td class="ctr">${i + 1}</td><td>${escHtml(g.name)}</td><td class="ctr">${g.items.length}</td><td class="calc">${formatCurrency(g.amount)}</td><td class="ctr">${g.isNs ? '—' : pct.toFixed(2) + '%'}</td></tr>`;
             });
-            html += `<tr class="sheet-total-row"><td colspan="3">Total of items</td><td class="calc">${formatCurrency(subtotal)}</td><td class="ctr">100.00%</td></tr>
-                </tbody></table></div>
-                <h4 style="margin:1rem 0 .4rem;font-family:'Sora','Inter',sans-serif;font-size:.92rem;color:var(--text-primary);">Cost Summary</h4>
+            html += `<tr class="sheet-total-row"><td colspan="3">Total of items</td><td class="calc">${formatCurrency(subtotal)}</td><td class="ctr">${subtotal > 0 ? '100.00%' : '—'}</td></tr>`;
+            if (nsTotal > 0) {
+                html += `<tr class="sheet-total-row"><td colspan="3">Add Non Schedule items</td><td class="calc">${formatCurrency(nsTotal)}</td><td class="ctr">—</td></tr>`;
+            }
+            html += `</tbody></table></div>`;
+            html += `<p class="sheet-note">NON SCHEDULE items have no Cost Index and no factor (GST correction, EPF &amp; ESIC, Contingency). Their total is added at the end of the Cost Summary.</p>`;
+            html += `<h4 style="margin:1rem 0 .4rem;font-family:'Sora','Inter',sans-serif;font-size:.92rem;color:var(--text-primary);">Cost Summary</h4>
                 ${summaryTableHtml()}
                 </div>`;
             panel.innerHTML = html;
@@ -9692,13 +9796,18 @@
             ensureSheetData();
             const groups = getAbstractGroups();
             if (!groups.length) { showToast('No items to print in the Abstract.', 'error'); return; }
-            const subtotal = groups.reduce((s, g) => s + g.amount, 0);
+            const subtotal = groups.filter(g => !g.isNs).reduce((s, g) => s + g.amount, 0);
+            const nsTotal = groups.filter(g => g.isNs).reduce((s, g) => s + g.amount, 0);
             let body = `<table><thead><tr><th style="width:8%;">Sr.</th><th>Head of Account</th><th style="width:10%;">Items</th><th style="width:18%;">Amount</th><th style="width:12%;">% of Total</th></tr></thead><tbody>`;
             groups.forEach((g, i) => {
-                const pct = subtotal > 0 ? (g.amount / subtotal) * 100 : 0;
-                body += `<tr><td class="center">${i + 1}</td><td>${escHtml(g.name)}</td><td class="center">${g.items.length}</td><td class="amount">${formatCurrency(g.amount)}</td><td class="center">${pct.toFixed(2)}%</td></tr>`;
+                const pct = g.isNs ? 0 : (subtotal > 0 ? (g.amount / subtotal) * 100 : 0);
+                body += `<tr><td class="center">${i + 1}</td><td>${escHtml(g.name)}</td><td class="center">${g.items.length}</td><td class="amount">${formatCurrency(g.amount)}</td><td class="center">${g.isNs ? '—' : pct.toFixed(2) + '%'}</td></tr>`;
             });
-            body += `<tr class="subtotal-row"><td colspan="3" class="summary-label">Total of items</td><td class="amount">${formatCurrency(subtotal)}</td><td class="center">100.00%</td></tr></tbody></table>`;
+            body += `<tr class="subtotal-row"><td colspan="3" class="summary-label">Total of items</td><td class="amount">${formatCurrency(subtotal)}</td><td class="center">${subtotal > 0 ? '100.00%' : '—'}</td></tr>`;
+            if (nsTotal > 0) {
+                body += `<tr class="subtotal-row"><td colspan="3" class="summary-label">Add Non Schedule items</td><td class="amount">${formatCurrency(nsTotal)}</td><td class="center">—</td></tr>`;
+            }
+            body += `</tbody></table>`;
             body += `<table><tbody>`;
             summaryDisplayRows().forEach(r => {
                 body += `<tr class="${r.bold ? (r.grand ? 'grand-row' : 'subtotal-row') : ''}"><td class="summary-label">${escHtml(r.label)}</td><td class="amount" style="width:22%;">${r.whole ? formatCurrencyWhole(r.value) : formatCurrency(r.value)}</td></tr>`;
@@ -9746,7 +9855,7 @@
                 // No data entered yet: print one blank row for this item so the sheet still prints.
                 const itemEntries = filledEntries.length ? filledEntries : [null];
                 const unitLabel = outputItemUnit(item);
-                body += `<tr class="group-row"><td class="center">${escHtml(itemNo || '—')}</td><td class="center">${escHtml(displaySrNo(item) || 'Manual')}</td><td class="desc">${escHtml(String(item.description || '').replace(/\s+/g, ' '))}</td>${emptyTrail}</tr>`;
+                body += `<tr class="group-row"><td class="center">${escHtml(itemNo || '—')}</td><td class="center">${escHtml(displaySrNo(item) || 'NS')}</td><td class="desc">${escHtml(String(item.description || '').replace(/\s+/g, ' '))}</td>${emptyTrail}</tr>`;
                 let total = 0;
                 itemEntries.forEach(e => {
                     if (!e) {
@@ -9896,7 +10005,8 @@
             ensureSheetData();
             const groups = getAbstractGroups();
             if (!groups.length) return;
-            const subtotal = groups.reduce((s, g) => s + g.amount, 0);
+            const subtotal = groups.filter(g => !g.isNs).reduce((s, g) => s + g.amount, 0);
+            const nsTotal = groups.filter(g => g.isNs).reduce((s, g) => s + g.amount, 0);
             const rows = [], merges = [], heights = [];
             const pushRow = (cells, h) => { rows.push(cells); heights.push(h || 20); return rows.length - 1; };
             let r = pushRow(['ABSTRACT OF COST', '', '', '', ''], 26);
@@ -9909,13 +10019,18 @@
             r = pushRow([`Name of Work: ${currentEstimate.name || ''}`, '', '', '', ''], 22);
             merges.push({ s: { r, c: 0 }, e: { r, c: 4 } });
             const headerRow = pushRow(['Sr.', 'Head of Account', 'Items', 'Amount', '% of Total'], 24);
-            const dataRows = [], summaryRows = [];
+            const dataRows = [], extraRows = [], summaryRows = [];
             groups.forEach((g, i) => {
-                const pct = subtotal > 0 ? (g.amount / subtotal) * 100 : 0;
-                dataRows.push(pushRow([i + 1, g.name, g.items.length, g.amount, pct.toFixed(2) + '%'], 20));
+                const pct = g.isNs ? 0 : (subtotal > 0 ? (g.amount / subtotal) * 100 : 0);
+                dataRows.push(pushRow([i + 1, g.name, g.items.length, g.amount, g.isNs ? '—' : pct.toFixed(2) + '%'], 20));
             });
-            let totalRow = pushRow(['Total of items', '', '', subtotal, '100.00%'], 22);
+            let totalRow = pushRow(['Total of items', '', '', subtotal, subtotal > 0 ? '100.00%' : '—'], 22);
             merges.push({ s: { r: totalRow, c: 0 }, e: { r: totalRow, c: 2 } });
+            if (nsTotal > 0) {
+                let nsRow = pushRow(['Add Non Schedule items', '', '', nsTotal, '—'], 22);
+                merges.push({ s: { r: nsRow, c: 0 }, e: { r: nsRow, c: 2 } });
+                extraRows.push(nsRow);
+            }
             pushRow(['', '', '', '', ''], 8);
             summaryDisplayRows().forEach(row => {
                 const sr = pushRow([row.label, '', '', row.value, ''], 22);
@@ -9933,6 +10048,7 @@
                 if (typeof amt.v === 'number') amt.z = '\u20B9#,##0.00';
             });
             xlStyleSimpleRow(ws, totalRow, 5, { bold: true, fill: 'F8F9FA', money: [3] });
+            extraRows.forEach(er => xlStyleSimpleRow(ws, er, 5, { bold: true, fill: 'F8F9FA', money: [3] }));
             summaryRows.forEach(({ r, opts }) => xlStyleSimpleRow(ws, r, 5, { bold: true, fill: opts.fill, money: [3] }));
         }
 
@@ -9984,7 +10100,7 @@
                 // Blank entry rows are skipped; an item without any data gets one blank row in the export.
                 const filledEntries = entries.filter(e => e.itemId === item.itemId && measurementEntryHasData(e));
                 const itemEntries = filledEntries.length ? filledEntries : [null];
-                const dsrNo = displaySrNo(item) || 'Manual';
+                const dsrNo = displaySrNo(item) || 'NS';
                 const descText = String(item.description || '').replace(/\s+/g, ' ');
                 const unitLabel = outputItemUnit(item);
                 // Description stays in its own Description cell - never merged across the row.
