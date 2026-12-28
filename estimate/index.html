@@ -3815,6 +3815,25 @@
         .ms-hint strong { color: #b45309; }
         [data-theme="dark"] .ms-hint strong { color: #fbbf24; }
 
+        .ms-round-opt {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin: -0.35rem 0 0.75rem;
+            padding: 7px 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--bg-primary);
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            width: fit-content;
+            max-width: 100%;
+        }
+        .ms-round-opt label { display: flex; align-items: center; gap: 0.5rem; cursor: pointer; margin: 0; }
+        .ms-round-opt input { width: 16px; height: 16px; margin: 0; accent-color: #2563eb; cursor: pointer; }
+        .ms-round-opt .ms-round-sub { font-weight: 400; color: var(--text-secondary); }
+
         .ms-title {
             text-align: center;
             font-family: 'Sora', 'Inter', sans-serif;
@@ -7183,6 +7202,7 @@
                 measurements: currentEstimate.measurements,
                 bbs: currentEstimate.bbs,
                 steel: currentEstimate.steel,
+                mbRound: mbRoundEnabled(),
                 settings: getEstimateSettings(),
                 cloudKey: currentEstimate.cloudKey || cloudKeyFor(currentEstimate.id),
                 lastSaved: new Date().toISOString()
@@ -7294,6 +7314,7 @@
                 measurements: estimateData.measurements,
                 bbs: estimateData.bbs,
                 steel: estimateData.steel,
+                mbRound: estimateData.mbRound,
                 settings: estimateData.settings,
                 lastSaved: estimateData.lastSaved,
                 ownerEmail: window.firebaseUser.email || ''
@@ -7463,6 +7484,7 @@
                 measurements: toSheetArray(est.measurements),
                 bbs: toSheetArray(est.bbs),
                 steel: toSheetArray(est.steel),
+                mbRound: est.mbRound !== false,
                 cloudKey: key || cloudKeyFor(est.id),
                 lastSaved: est.lastSaved || ''
             };
@@ -8164,6 +8186,26 @@
             return ['nos', 'nos2', 'length', 'breadth', 'height'].some(k => entry[k] !== '' && entry[k] != null);
         }
 
+        // MB total rounding switch (tick box below the Add Row button in the Measurement Book).
+        // Ticked (default): the rounded Say qty feeds the Estimate / Abstract. Unticked: the full total is used.
+        function mbRoundEnabled() {
+            return !currentEstimate || currentEstimate.mbRound !== false;
+        }
+
+        function toggleMbRound(input) {
+            currentEstimate.mbRound = !!input.checked;
+            ensureSheetData();
+            const touched = new Set();
+            currentEstimate.measurements.forEach(e => { if (e && e.itemId) touched.add(e.itemId); });
+            touched.forEach(id => syncMeasurementForItem(id));
+            renderMeasurementSheet();
+            renderItemsTable();
+            recalcTotals();
+            showToast(currentEstimate.mbRound
+                ? 'MB total is rounded — the Say qty is linked to the Estimate and Abstract.'
+                : 'MB total is not rounded — the full measured total is linked to the Estimate and Abstract.', 'success');
+        }
+
         function syncMeasurementForItem(itemId) {
             const item = findSheetItem(itemId);
             if (!item) return;
@@ -8182,8 +8224,9 @@
                 return;
             }
             const total = entries.reduce((sum, e) => sum + measurementEntrySignedQty(e, item.unit), 0);
-            // The rounded "Say" qty from the Measurement Book feeds the Estimate and Abstract.
-            item.qty = Math.round(total);
+            // Ticked "Round MB total": the rounded "Say" qty feeds the Estimate and Abstract.
+            // Unticked: the full measured total is used as it is.
+            item.qty = mbRoundEnabled() ? Math.round(total) : round4(total);
             item.qtySource = 'measurement';
         }
 
@@ -8579,7 +8622,7 @@
                 </div>
                 <div class="ms-title">DETAILS OF MEASUREMENTS</div>
                 <div class="ms-work"><strong>Name of Work:</strong> ${escHtml(currentEstimate.name || '—')}</div>
-                <p class="sheet-note">Qty = No × No × Length × Breadth × Height (blank = 1). The measured qty is converted to the item unit: 100 m ÷ 100, 1000 nos ÷ 1000, quintal ÷ 100, tonne ÷ 1000. The rounded <strong>Say</strong> qty is linked to the Estimate and Abstract. Items without measurement rows stay as <strong>Manual Entry</strong> and keep their saved qty.</p>
+                <p class="sheet-note">Qty = No × No × Length × Breadth × Height (blank = 1). The measured qty is converted to the item unit: 100 m ÷ 100, 1000 nos ÷ 1000, quintal ÷ 100, tonne ÷ 1000. The <strong>Round MB total (Say qty)</strong> tick box below the Add Row button decides whether the rounded Say qty or the full measured total is linked to the Estimate and Abstract. Items without measurement rows stay as <strong>Manual Entry</strong> and keep their saved qty.</p>
                 <p class="ms-hint">⌨️ <strong>Tip:</strong> Type a value in any measurement box and press <strong>Enter</strong> — a new row is added to the same item right away.</p>
                 <p class="ms-hint">📤 <strong>Upload Excel:</strong> Upload a full CPWD workbook (Estimate + Measurement sheets; the AR / Analysis sheet is ignored) or only a Measurement Sheet. Columns are detected automatically: S. No., D.S.R. No., Description, QTY, Unit, Rate, Amount for the Estimate, and Item No, DSR No, Description, No, Length, Breadth, Height, Qty, Unit, Add / Deduct for the MB. No DSR items are needed first — the Estimate and MB are built from the file.</p>`;
             html += `<div class="sheet-validations" id="msWarnings"${warnings.length ? '' : ' style="display:none;"'}>${warnings.length ? `<strong>Check these rows:</strong><ul>${warnings.map(w => `<li>${escHtml(w)}</li>`).join('')}</ul>` : ''}</div>`;
@@ -8594,6 +8637,12 @@
                 <label for="msItemSelect" style="font-size:.82rem;font-weight:600;">Add row to:</label>
                 <select id="msItemSelect" onchange="msSelectedItemId=this.value">${items.map(it => `<option value="${escHtml(it.itemId)}"${it.itemId === msSelectedItemId ? ' selected' : ''}>${escHtml(sheetItemLabel(it))}</option>`).join('')}</select>
                 <button class="btn-sm btn-primary" onclick="addMeasurementRow(msSelectedItemId)">+ Add Row</button>
+            </div>
+            <div class="ms-round-opt">
+                <label for="mbRoundToggle" title="Ticked: MB total is rounded to the Say qty. Unticked: the full measured total is used.">
+                    <input type="checkbox" id="mbRoundToggle"${mbRoundEnabled() ? ' checked' : ''} onchange="toggleMbRound(this)">
+                    <span>Round MB total (Say qty) <span class="ms-round-sub">— untick to keep the full total</span></span>
+                </label>
             </div>`;
 
             const hasChildItem = (parentIdx) => {
@@ -8690,7 +8739,7 @@
                 const totalText = filledEntries.length ? fmtQty(total) : '';
                 html += `<tr class="sheet-total-row"><td colspan="8">Total${filledEntries.some(e => e.deduct) ? ' (after deduction)' : ''}</td><td class="calc" data-ms-total="${escHtml(item.itemId)}">${escHtml(totalText)}</td><td>${escHtml(item.unit || '')}</td><td></td><td></td></tr>`;
                 const say = Math.round(total);
-                if (filledEntries.length && fmtQty(say) !== fmtQty(total)) {
+                if (mbRoundEnabled() && filledEntries.length && fmtQty(say) !== fmtQty(total)) {
                     html += `<tr class="ms-say-row"><td colspan="8">Say</td><td class="calc">${escHtml(fmtQty(say))}</td><td>${escHtml(item.unit || '')}</td><td></td><td></td></tr>`;
                 }
             });
@@ -9573,7 +9622,7 @@
                 });
                 body += `<tr class="subtotal-row"><td colspan="8" class="num">Total${filledEntries.some(e => e.deduct) ? ' (after deduction)' : ''}</td><td class="num">${filledEntries.length ? escHtml(fmtQty(total)) : ''}</td><td class="center">${escHtml(unitLabel)}</td>${hasDeduct ? '<td></td>' : ''}</tr>`;
                 const say = Math.round(total);
-                if (filledEntries.length && fmtQty(say) !== fmtQty(total)) {
+                if (mbRoundEnabled() && filledEntries.length && fmtQty(say) !== fmtQty(total)) {
                     body += `<tr class="subtotal-row"><td colspan="8" class="num">Say</td><td class="num">${escHtml(fmtQty(say))}</td><td class="center">${escHtml(unitLabel)}</td>${hasDeduct ? '<td></td>' : ''}</tr>`;
                 }
             });
@@ -9841,7 +9890,7 @@
                     : { r: tr, c: 8, f: totalFormula, v: '', t: 's' });
                 totalRows.push(tr);
                 const say = Math.round(total);
-                if (filledEntries.length && fmtQty(say) !== fmtQty(total)) {
+                if (mbRoundEnabled() && filledEntries.length && fmtQty(say) !== fmtQty(total)) {
                     const sr = pushRow(['Say', '', '', '', '', '', '', '', say, unitLabel, ...(hasDeduct ? [''] : [])], 20);
                     merges.push({ s: { r: sr, c: 0 }, e: { r: sr, c: 7 } });
                     entryFormulas.push({ r: sr, c: 8, f: `=ROUND(I${tr + 1},0)`, v: say });
