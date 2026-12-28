@@ -2137,6 +2137,22 @@
             display: block;
         }
 
+        /* Footer under the construction strip */
+        .vk-footer {
+            background: var(--bg-primary);
+            border-top: 1px solid var(--border-color);
+            padding: 1rem 1rem 1.2rem;
+            text-align: center;
+            font-size: 0.85rem;
+            line-height: 1.75;
+            color: var(--text-secondary);
+            direction: ltr;
+        }
+        [data-theme="dark"] .vk-footer {
+            background: #0f1d2b;
+            border-top-color: #1e3a52;
+        }
+
         @keyframes csScroll {
             from { transform: translateX(0); }
             to { transform: translateX(-1200px); }
@@ -3010,7 +3026,8 @@
         }
 
         @media print {
-            .construction-strip {
+            .construction-strip,
+            .vk-footer {
                 display: none !important;
             }
         }
@@ -4496,6 +4513,12 @@
             </svg>
         </div>
     </div>
+
+    <!-- Footer -->
+    <footer class="vk-footer" id="vkFooter">
+        <div>&copy; 2026 VK Tech Learn &mdash; All rights reserved &middot; Design and code may not be reused without permission.</div>
+        <div>DMCA Protected &middot; Crafted by Vïnâý Kúshwâhå</div>
+    </footer>
     <script>
         (function () {
             var track = document.querySelector('#constructionStrip .cs-track');
