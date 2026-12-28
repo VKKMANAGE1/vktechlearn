@@ -8573,13 +8573,15 @@
                         <button class="btn-sm btn-primary" onclick="openDSRModal()" title="Browse DSR Items">📊 Browse DSR</button>
                         <button class="btn-sm btn-primary" onclick="save()" title="Save estimate to VK Cloud">💾 Save</button>
                         <button class="btn-sm" onclick="exportMeasurementExcel()" title="Export Measurement Sheet to Excel">📊 Export Excel</button>
+                        <button class="btn-sm" onclick="openMeasurementExcelUpload()" title="Upload a Measurement Book Excel file — columns are detected automatically">📤 Upload Excel</button>
                         <button class="btn-sm" onclick="printMeasurementSheet()">🖨️ Print Measurement Sheet</button>
                     </div>
                 </div>
                 <div class="ms-title">DETAILS OF MEASUREMENTS</div>
                 <div class="ms-work"><strong>Name of Work:</strong> ${escHtml(currentEstimate.name || '—')}</div>
                 <p class="sheet-note">Qty = No × No × Length × Breadth × Height (blank = 1). The measured qty is converted to the item unit: 100 m ÷ 100, 1000 nos ÷ 1000, quintal ÷ 100, tonne ÷ 1000. The rounded <strong>Say</strong> qty is linked to the Estimate and Abstract. Items without measurement rows stay as <strong>Manual Entry</strong> and keep their saved qty.</p>
-                <p class="ms-hint">⌨️ <strong>Tip:</strong> Type a value in any measurement box and press <strong>Enter</strong> — a new row is added to the same item right away.</p>`;
+                <p class="ms-hint">⌨️ <strong>Tip:</strong> Type a value in any measurement box and press <strong>Enter</strong> — a new row is added to the same item right away.</p>
+                <p class="ms-hint">📤 <strong>Upload Excel:</strong> Use the exported Measurement Sheet file, or any sheet with column headers like Item No, DSR No, Description, No, Length, Breadth, Height, Qty, Unit, Add / Deduct. Items are matched by DSR No or description; unmatched items are added to the Estimate.</p>`;
             html += `<div class="sheet-validations" id="msWarnings"${warnings.length ? '' : ' style="display:none;"'}>${warnings.length ? `<strong>Check these rows:</strong><ul>${warnings.map(w => `<li>${escHtml(w)}</li>`).join('')}</ul>` : ''}</div>`;
             if (!items.length) {
                 html += `<div class="sheet-empty">No estimate items yet. Add DSR items in the Estimate tab first.</div></div>`;
@@ -9909,6 +9911,332 @@
             } catch (err) {
                 console.error('Measurement Excel export error:', err);
                 showToast('Could not export Measurement Sheet. Please try again.', 'error');
+            }
+        }
+
+        // ---- Upload Measurement Book from Excel (columns and items are detected automatically) ----
+        function openMeasurementExcelUpload() {
+            if (typeof XLSX === 'undefined') {
+                showToast('Excel library is not loaded yet. Please try again.', 'error');
+                return;
+            }
+            ensureSheetData();
+            if (!currentEstimate.items.some(it => it && !it.isParent)) {
+                showToast('Add DSR items in the Estimate tab first, then upload the MB Excel.', 'warning');
+                return;
+            }
+            let input = document.getElementById('msExcelInput');
+            if (!input) {
+                input = document.createElement('input');
+                input.type = 'file';
+                input.id = 'msExcelInput';
+                input.accept = '.xlsx,.xls,.csv';
+                input.style.display = 'none';
+                input.addEventListener('change', handleMeasurementExcelFile);
+                document.body.appendChild(input);
+            }
+            input.value = '';
+            input.click();
+        }
+
+        function normExcelHeader(value) {
+            return String(value == null ? '' : value).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+        }
+
+        function parseExcelNumber(value) {
+            if (value === '' || value == null) return '';
+            if (typeof value === 'number') return isFinite(value) ? value : '';
+            const s = String(value).replace(/,/g, '').replace(/^\u20B9\s*/, '').replace(/\s+/g, ' ').trim();
+            if (!/^-?\d+(?:\.\d+)?$/.test(s)) return '';
+            const n = parseFloat(s);
+            return isFinite(n) ? n : '';
+        }
+
+        // Find the header row in the sheet and map each column to an MB field.
+        function detectMbExcelHeader(rows) {
+            const limit = Math.min(rows.length, 30);
+            for (let r = 0; r < limit; r++) {
+                const row = rows[r] || [];
+                const cols = { itemNo: -1, dsrNo: -1, desc: -1, location: -1, nos: [], length: -1, breadth: -1, height: -1, qty: -1, unit: -1, deduct: -1 };
+                row.forEach((raw, c) => {
+                    const h = normExcelHeader(raw);
+                    if (!h) return;
+                    if (cols.desc < 0 && /^(description|desc|particular|particulars|item description|item name|name of item|work description|description of work|description of item)$/.test(h)) cols.desc = c;
+                    else if (cols.dsrNo < 0 && /^(dsr no|dsr number|dsr code|dsr|schedule no|schedule|dsr item)$/.test(h)) cols.dsrNo = c;
+                    else if (cols.itemNo < 0 && /^(item no|item number|itemno|sr no|sr number|s no|sno|sr|sl no|serial no|sl)$/.test(h)) cols.itemNo = c;
+                    else if (cols.location < 0 && /^(location|location member|member|location details|details|detail|remark|remarks)$/.test(h)) cols.location = c;
+                    else if (cols.length < 0 && /^(length|len|length m|length in m|l)$/.test(h)) cols.length = c;
+                    else if (cols.breadth < 0 && /^(breadth|width|br|breadth m|breadth in m|width m|b)$/.test(h)) cols.breadth = c;
+                    else if (cols.height < 0 && /^(height|depth|height m|height in m|depth m|h|d)$/.test(h)) cols.height = c;
+                    else if (cols.qty < 0 && /^(qty|quantity|total qty|total quantity|measured qty|measurement|qty total)$/.test(h)) cols.qty = c;
+                    else if (cols.unit < 0 && /^(unit|uom|units|unit of measurement)$/.test(h)) cols.unit = c;
+                    else if (cols.deduct < 0 && /(add deduct|add or deduct|adddeduct|deduct|deduction|deduct add)/.test(h)) cols.deduct = c;
+                    else if (/^(no|nos|no of|number|no of times|numbers|n1|n2|multiplier)$/.test(h)) cols.nos.push(c);
+                });
+                const hasMeasure = cols.qty >= 0 || cols.length >= 0 || cols.breadth >= 0 || cols.height >= 0 || cols.nos.length > 0;
+                const score = [cols.desc, cols.dsrNo, cols.itemNo, cols.location, cols.length, cols.breadth, cols.height, cols.qty, cols.unit, cols.deduct]
+                    .filter(c => c >= 0).length + cols.nos.length;
+                if (cols.desc >= 0 && hasMeasure && score >= 3) return { row: r, cols };
+            }
+            return null;
+        }
+
+        // Read all rows below the header and group them into item headings + measurement rows.
+        function parseMbExcelRows(rows, header) {
+            const cols = header.cols;
+            const groups = [];
+            let current = null;
+            const text = v => String(v == null ? '' : v).replace(/\s+/g, ' ').trim();
+            const cellOf = (row, c) => (c >= 0 && c < row.length ? row[c] : '');
+            const hasIdentityCols = cols.itemNo >= 0 || cols.dsrNo >= 0;
+            for (let r = header.row + 1; r < rows.length; r++) {
+                const row = rows[r] || [];
+                const itemNoText = text(cellOf(row, cols.itemNo));
+                const dsrText = text(cellOf(row, cols.dsrNo));
+                const descText = text(cellOf(row, cols.desc));
+                const locText = text(cellOf(row, cols.location));
+                const unitText = text(cellOf(row, cols.unit));
+                const deductText = text(cellOf(row, cols.deduct));
+                const nos1 = parseExcelNumber(cellOf(row, cols.nos[0]));
+                const nos2 = parseExcelNumber(cellOf(row, cols.nos[1]));
+                const length = parseExcelNumber(cellOf(row, cols.length));
+                const breadth = parseExcelNumber(cellOf(row, cols.breadth));
+                const height = parseExcelNumber(cellOf(row, cols.height));
+                const qty = parseExcelNumber(cellOf(row, cols.qty));
+                const hasDims = [nos1, nos2, length, breadth, height].some(v => v !== '');
+                const hasQty = qty !== '';
+                // Skip fully blank rows.
+                if (!hasDims && !hasQty && !itemNoText && !dsrText && !descText && !locText && !unitText) continue;
+                // Skip title, work name, total and say rows.
+                const labelTexts = [text(row[0]), descText];
+                if (labelTexts.some(t => /^(total|say|sub\s*total|subtotal|grand\s*total|name of work|details of measurements|abstract)\b/i.test(t))) continue;
+
+                if (!hasDims && !hasQty) {
+                    // Item heading row (Item No / DSR No / Description).
+                    if (itemNoText || dsrText || descText) {
+                        current = { itemNo: itemNoText, dsrNo: dsrText, description: descText, unit: unitText || '', entries: [] };
+                        groups.push(current);
+                    }
+                    continue;
+                }
+
+                const startsGroup = hasIdentityCols && (itemNoText || dsrText);
+                if (startsGroup) {
+                    // One-row-per-item sheet: item identity and measurement are on the same row.
+                    current = { itemNo: itemNoText, dsrNo: dsrText, description: descText, unit: unitText || '', entries: [] };
+                    groups.push(current);
+                } else if (!current) {
+                    current = { itemNo: '', dsrNo: '', description: hasIdentityCols ? '' : descText, unit: unitText || '', entries: [] };
+                    groups.push(current);
+                } else if (!hasIdentityCols && descText && current.description && descText.toLowerCase() !== current.description.toLowerCase()) {
+                    // Plain sheet without item number column: a changed description starts a new item.
+                    current = { itemNo: '', dsrNo: '', description: descText, unit: unitText || '', entries: [] };
+                    groups.push(current);
+                } else if (!hasIdentityCols && descText && !current.description) {
+                    current.description = descText;
+                }
+                if (unitText && !current.unit) current.unit = unitText;
+
+                const location = locText || (hasIdentityCols && !startsGroup ? descText : '');
+                const deduct = /^(deduct|deduction|minus|d|yes|opening|\u2212|-)$/i.test(deductText) || (typeof qty === 'number' && qty < 0);
+                current.entries.push({
+                    location: location || '',
+                    nos: nos1 === '' ? '' : nos1,
+                    nos2: nos2 === '' ? '' : nos2,
+                    length: length === '' ? '' : length,
+                    breadth: breadth === '' ? '' : breadth,
+                    height: height === '' ? '' : height,
+                    parsedQty: qty === '' ? '' : qty,
+                    deduct: !!deduct
+                });
+            }
+            return groups;
+        }
+
+        // Match an Excel item group to an existing estimate item (DSR No, description, Item No).
+        function findMbExcelMatch(group) {
+            const items = currentEstimate.items.filter(it => it && !it.isParent);
+            const normText = v => String(v == null ? '' : v).toLowerCase().replace(/[^a-z0-9. ]+/g, ' ').replace(/\s+/g, ' ').trim().replace(/\.$/, '');
+            const normSr = v => String(v == null ? '' : v).toUpperCase().replace(/^MDSR\s+/, '').replace(/[^A-Z0-9.]/g, '').trim();
+            if (group.dsrNo) {
+                const g = normSr(group.dsrNo);
+                if (g) {
+                    const hit = items.find(it => it.srNo && (normSr(it.srNo) === g || normSr(displaySrNo(it)) === g));
+                    if (hit) return hit;
+                }
+            }
+            const gd = normText(group.description);
+            if (gd) {
+                const hit = items.find(it => normText(it.description) === gd);
+                if (hit) return hit;
+            }
+            if (group.itemNo) {
+                const g = String(group.itemNo).trim().replace(/\.$/, '');
+                if (g) {
+                    const hit = items.find(it => String(calculateHierarchicalNumber(currentEstimate.items.indexOf(it)) || '').trim().replace(/\.$/, '') === g);
+                    if (hit) return hit;
+                    const hit2 = items.find(it => it.srNo && normSr(it.srNo) === normSr(g));
+                    if (hit2) return hit2;
+                }
+            }
+            if (gd) {
+                // Partial match: shorter description is the start of the longer one.
+                let best = null, bestLen = 0;
+                items.forEach(it => {
+                    const d = normText(it.description);
+                    if (!d) return;
+                    const short = d.length < gd.length ? d : gd;
+                    const long = d.length < gd.length ? gd : d;
+                    if (short.length >= 12 && long.indexOf(short) === 0 && d.length > bestLen) {
+                        best = it;
+                        bestLen = d.length;
+                    }
+                });
+                if (best) return best;
+            }
+            return null;
+        }
+
+        // Build a new estimate item for an Excel group that matched no existing item.
+        // If the group has a DSR No, the DSR description, unit and rate are used automatically.
+        function buildMbExcelNewItem(group) {
+            const srNo = String(group.dsrNo || '').replace(/^MDSR\s+/i, '').trim();
+            let dsrHit = null;
+            try {
+                if (srNo && typeof dsrMap !== 'undefined' && dsrMap) {
+                    const hit = dsrMap[srNo];
+                    if (hit && !Array.isArray(hit) && !hit.isParent) dsrHit = hit;
+                }
+            } catch (err) { /* ignore */ }
+            const item = {
+                itemId: newSheetId('itm'),
+                srNo: srNo || '',
+                description: (dsrHit && dsrHit.description) || group.description || 'Imported MB item',
+                unit: (dsrHit && dsrHit.unit) || group.unit || '',
+                qty: '',
+                rate: dsrHit ? (Number(dsrHit.rate) || 0) : 0,
+                remarks: 'Imported from MB Excel',
+                isParent: false
+            };
+            if (srNo) item.level = srNo.split('.').length - 1;
+            return item;
+        }
+
+        async function handleMeasurementExcelFile(event) {
+            const input = event && event.target;
+            const file = input && input.files && input.files[0];
+            if (!file) return;
+            try {
+                ensureSheetData();
+                const buffer = await new Promise((resolve, reject) => {
+                    const reader = new FileReader();
+                    reader.onload = () => resolve(reader.result);
+                    reader.onerror = () => reject(new Error('Could not read the file'));
+                    reader.readAsArrayBuffer(file);
+                });
+                const workbook = XLSX.read(new Uint8Array(buffer), { type: 'array' });
+                const sheetNames = workbook.SheetNames || [];
+                if (!sheetNames.length) {
+                    showToast('No sheet found in the Excel file.', 'error');
+                    return;
+                }
+                // Prefer a sheet named Measurement / MB, otherwise use the first sheet with MB headers.
+                const ordered = sheetNames.slice().sort((a, b) => (/measurement|\bmb\b/i.test(b) ? 1 : 0) - (/measurement|\bmb\b/i.test(a) ? 1 : 0));
+                let sheetName = sheetNames[0], rows = null, header = null;
+                for (const name of ordered) {
+                    const ws = workbook.Sheets[name];
+                    if (!ws) continue;
+                    const candidate = XLSX.utils.sheet_to_json(ws, { header: 1, defval: '', raw: true });
+                    const det = detectMbExcelHeader(candidate);
+                    if (det) { sheetName = name; rows = candidate; header = det; break; }
+                }
+                if (!header) {
+                    showToast('Could not detect MB columns in the Excel. Use headers like Description, No, Length, Breadth, Height, Qty, Unit.', 'error');
+                    return;
+                }
+                const groups = parseMbExcelRows(rows, header);
+                const totalRows = groups.reduce((n, g) => n + g.entries.length, 0);
+                if (!totalRows) {
+                    showToast('No measurement rows found in the Excel file.', 'warning');
+                    return;
+                }
+                const plan = [];
+                const newItems = [];
+                let skipped = 0;
+                groups.forEach(g => {
+                    if (!g.entries.length) return;
+                    const item = findMbExcelMatch(g);
+                    if (item) {
+                        if (item.qtySource === 'bbs' || item.qtySource === 'steel') { skipped += 1; return; }
+                        plan.push({ group: g, item });
+                    } else {
+                        const newItem = buildMbExcelNewItem(g);
+                        newItems.push(newItem);
+                        plan.push({ group: g, item: newItem, isNew: true });
+                    }
+                });
+                if (!plan.length) {
+                    showToast('All items in the Excel are linked to BBS / Structural Steel, so nothing was imported.', 'warning');
+                    return;
+                }
+                const matchedIds = new Set(plan.filter(p => !p.isNew).map(p => p.item.itemId));
+                let msg = `Sheet "${sheetName}": ${plan.length} item group(s), ${totalRows} measurement row(s) detected.\n\n`;
+                if (matchedIds.size) msg += `${matchedIds.size} existing estimate item(s) matched. Their current MB rows will be replaced.\n`;
+                if (newItems.length) msg += `${newItems.length} new item(s) will be added to the Estimate with these measurements.\n`;
+                if (skipped) msg += `${skipped} item(s) linked to BBS / Structural Steel will be skipped.\n`;
+                msg += '\nImport this MB data?\n\nFile: ' + file.name;
+                const ok = await uiConfirm(msg, { title: 'Upload MB from Excel', okText: 'Import' });
+                if (!ok) return;
+
+                // Replace MB rows of matched items.
+                if (matchedIds.size) {
+                    currentEstimate.measurements = currentEstimate.measurements.filter(e => !matchedIds.has(e.itemId));
+                }
+                newItems.forEach(it => currentEstimate.items.push(it));
+                const touched = new Set();
+                let addedRows = 0;
+                plan.forEach(({ group, item }) => {
+                    const unit = outputItemUnit(item);
+                    const factor = measurementEntryQty({}, unit).factor || 1;
+                    group.entries.forEach(e => {
+                        const hasDims = [e.nos, e.nos2, e.length, e.breadth, e.height].some(v => v !== '');
+                        let nos = e.nos;
+                        if (!hasDims && e.parsedQty !== '') {
+                            // Qty only: store it as No = qty ÷ unit factor, so the MB total stays the same.
+                            const q = Number(e.parsedQty);
+                            if (!isFinite(q) || q === 0) return;
+                            nos = round4(Math.abs(q) / factor);
+                        }
+                        const row = {
+                            id: newSheetId('ms'),
+                            itemId: item.itemId,
+                            location: e.location || '',
+                            nos: nos === '' ? '' : nos,
+                            nos2: e.nos2 === '' ? '' : e.nos2,
+                            length: e.length === '' ? '' : e.length,
+                            breadth: e.breadth === '' ? '' : e.breadth,
+                            height: e.height === '' ? '' : e.height,
+                            remark: '',
+                            deduct: !!e.deduct
+                        };
+                        if (!measurementEntryHasData(row)) return;
+                        currentEstimate.measurements.push(row);
+                        addedRows += 1;
+                    });
+                    touched.add(item.itemId);
+                });
+                touched.forEach(id => syncMeasurementForItem(id));
+                if (plan[0]) msSelectedItemId = plan[0].item.itemId;
+                recalcTotals();
+                renderItemsTable();
+                refreshAllSheetViews();
+                updateSheetBadges();
+                showToast(`📥 Imported ${addedRows} MB row(s) for ${touched.size} item(s) from "${file.name}".`, 'success');
+            } catch (err) {
+                console.error('Measurement Excel import error:', err);
+                showToast('Could not read the Excel file. Please check the file and try again.', 'error');
+            } finally {
+                if (input) input.value = '';
             }
         }
 
