@@ -2005,7 +2005,7 @@
         .col-sno { width: 72px; }
         .col-code { width: 108px; }
         .col-description { width: auto; min-width: 0; }
-        .col-qty { width: 108px; }
+        .col-qty { width: 136px; }
         .col-unit { width: 88px; }
         .col-rate { width: 120px; }
         .col-amount { width: 140px; }
@@ -2014,6 +2014,22 @@
         .items-table input[type="number"],
         .items-table input[type="text"] {
             min-width: 0;
+        }
+
+        /* Qty box: wider cell, no spinner arrows, so long quantities show fully */
+        .items-table input[type="number"] {
+            -moz-appearance: textfield;
+            appearance: textfield;
+        }
+        .items-table input[type="number"]::-webkit-outer-spin-button,
+        .items-table input[type="number"]::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        .items-table .col-qty input {
+            padding-left: 0.35rem;
+            padding-right: 0.35rem;
+            font-variant-numeric: tabular-nums;
         }
 
         @media (max-width: 768px) {
@@ -2278,7 +2294,7 @@
 
         .workspace-grid .col-sno { width: 64px; }
         .workspace-grid .col-code { width: 96px; }
-        .workspace-grid .col-qty { width: 84px; }
+        .workspace-grid .col-qty { width: 116px; }
         .workspace-grid .col-unit { width: 72px; }
         .workspace-grid .col-rate { width: 104px; }
         .workspace-grid .col-amount { width: 126px; }
