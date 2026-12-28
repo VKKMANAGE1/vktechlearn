@@ -7731,7 +7731,7 @@
                     pushRow([itemNumber, displaySrNo(item), desc, '', '', '', ''], hpt);
                 } else {
                     const qMissing = isItemQtyMissing(item);
-                    pushRow([itemNumber, displaySrNo(item), desc, qMissing ? '' : (item.qty || 0), item.unit || '', item.rate || 0, qMissing ? '' : amount], hpt);
+                    pushRow([itemNumber, displaySrNo(item), desc, qMissing ? '' : roundQty(item.qty || 0), item.unit || '', item.rate || 0, qMissing ? '' : amount], hpt);
                 }
             });
             const lastItemRow = rows.length - 1;
@@ -8004,7 +8004,7 @@
                                             <td class="center">${escHtml(itemNumber)}</td>
                                             <td class="center">${escHtml(displaySrNo(item))}</td>
                                             <td class="description">${escHtml(item.description || '')}</td>
-                                            <td class="center">${escHtml(item.qty || 0)}</td>
+                                            <td class="center">${escHtml(fmtQty(item.qty || 0))}</td>
                                             <td class="center">${escHtml(item.unit || '')}</td>
                                             <td class="amount">${rateFormatted}</td>
                                             <td class="amount">${amountFormatted}</td>
@@ -8124,6 +8124,13 @@
                 if (src === 'manual' && itemHasPendingMb(item)) {
                     item.qty = '';
                     item.qtySource = '';
+                    return;
+                }
+                // Qty shown in Estimate / Abstract / BOQ / print / Excel is always up to 2 decimals.
+                // MB-linked qty follows the MB total: rounded Say qty when ticked, else the 2-decimal total.
+                if (item.qty !== '' && item.qty != null && isFinite(Number(item.qty))) {
+                    const q = Number(item.qty);
+                    item.qty = src === 'measurement' ? (mbRoundEnabled() ? Math.round(q) : roundQty(q)) : roundQty(q);
                 }
             });
         }
@@ -9751,7 +9758,7 @@
                     const desc = String(item.description || '');
                     const descLines = Math.max(1, desc.split('\n').reduce((n, part) => n + Math.max(1, Math.ceil(part.length / 56)), 0));
                     const qMissing = isItemQtyMissing(item);
-                    const ir = pushRow([calculateHierarchicalNumber(index), displaySrNo(item), desc, qMissing ? '' : (Number(item.qty) || 0), item.unit || '', Number(item.rate) || 0, qMissing ? '' : amount], Math.max(22, descLines * 14 + 8));
+                    const ir = pushRow([calculateHierarchicalNumber(index), displaySrNo(item), desc, qMissing ? '' : roundQty(item.qty || 0), item.unit || '', Number(item.rate) || 0, qMissing ? '' : amount], Math.max(22, descLines * 14 + 8));
                     itemRows.push(ir);
                 });
                 const sr = pushRow([`Subtotal — ${g.name}`, '', '', '', '', '', g.amount], 22);
