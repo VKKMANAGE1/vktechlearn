@@ -8584,7 +8584,7 @@
                 <p class="ms-hint">📤 <strong>Upload Excel:</strong> Upload a full CPWD workbook (Estimate + Measurement sheets; the AR / Analysis sheet is ignored) or only a Measurement Sheet. Columns are detected automatically: S. No., D.S.R. No., Description, QTY, Unit, Rate, Amount for the Estimate, and Item No, DSR No, Description, No, Length, Breadth, Height, Qty, Unit, Add / Deduct for the MB. No DSR items are needed first — the Estimate and MB are built from the file.</p>`;
             html += `<div class="sheet-validations" id="msWarnings"${warnings.length ? '' : ' style="display:none;"'}>${warnings.length ? `<strong>Check these rows:</strong><ul>${warnings.map(w => `<li>${escHtml(w)}</li>`).join('')}</ul>` : ''}</div>`;
             if (!items.length) {
-                html += `<div class="sheet-empty">No estimate items yet. Add DSR items in the Estimate tab first.</div></div>`;
+                html += `<div class="sheet-empty">No estimate items yet. Add DSR items in the Estimate tab, or click <strong>📤 Upload Excel</strong> above to build the Estimate and MB from an Excel file.</div></div>`;
                 panel.innerHTML = html;
                 updateSheetBadges();
                 return;
