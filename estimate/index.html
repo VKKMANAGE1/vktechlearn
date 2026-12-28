@@ -5919,26 +5919,63 @@
             const row = input.closest('tr');
             const index = Array.from(row.parentNode.children).indexOf(row);
             if (index >= currentEstimate.items.length) return;
+            const item = currentEstimate.items[index];
             const raw = String(input.value || '').replace(/^MDSR\s+/i, '').trim();
-            if (!raw || /^\d[A-Za-z0-9]*(?:\.[A-Za-z0-9]+)*$/.test(raw) || /^ns$/i.test(raw)) {
-                currentEstimate.items[index].srNo = raw;
+            if (!raw || /^\d[A-Za-z0-9]*(?:\.[A-Za-z0-9]+)*$/.test(raw)) {
+                item.srNo = raw;
+            } else if (/^ns$/i.test(raw)) {
+                // Preview only: the NS number is fixed when the edit is saved (blur).
+                item.srNo = 'NS';
+                renumberNsItems(item);
             }
             refreshItemNumbers();
         }
 
-        // Non Schedule (NS) items: DSR No. is "NS". No DSR rate, no Cost Index,
-        // and no Contingency / EPF-ESIC / GST factor is applied on their amount.
+        // Non Schedule (NS) items: DSR No. is "NS" (stored as NS1, NS2, NS3… in row order,
+        // shown as NS 1, NS 2, NS 3…). No DSR rate, no Cost Index, and no Contingency /
+        // EPF-ESIC / GST factor is applied on their amount.
         function isNsItem(item) {
             if (!item) return false;
             const raw = String(item.srNo || '').trim();
             return /^ns$/i.test(raw) || /^non[\s-]*schedule$/i.test(raw) || /^ns\s*[-:]?\s*\d+$/i.test(raw);
         }
 
+        // Number every NS item in row order: NS1, NS2, NS3… Keep the old number as-is
+        // while the user is typing (preview), then renumber after the edit is saved.
+        function renumberNsItems(previewItem) {
+            if (!currentEstimate || !Array.isArray(currentEstimate.items)) return;
+            let seq = 0;
+            currentEstimate.items.forEach(item => {
+                if (!isNsItem(item)) return;
+                if (item === previewItem) {
+                    item.srNo = 'NS';
+                    return;
+                }
+                seq += 1;
+                item.srNo = 'NS' + seq;
+            });
+        }
+
+        // Refresh the DSR No. boxes of all NS rows after a renumber (e.g. NS → NS1, NS → NS2).
+        function refreshAllNsRowLabels() {
+            const rows = document.querySelectorAll('#itemsTableBody tr');
+            rows.forEach((row, i) => {
+                const item = currentEstimate.items[i];
+                if (!item || !isNsItem(item)) return;
+                const inp = row.querySelector('.col-code input');
+                if (inp && document.activeElement !== inp) inp.value = displaySrNo(item);
+            });
+        }
+
         // Show "MDSR" in front of the DSR No. when rate or description is changed
         function displaySrNo(item) {
             if (!item) return '';
+            if (isNsItem(item)) {
+                const raw = String(item.srNo || '').trim();
+                const m = raw.match(/^ns\s*[-:]?\s*(\d+)$/i);
+                return m ? 'NS ' + m[1] : raw.toUpperCase();
+            }
             const sr = item.srNo || '';
-            if (isNsItem(item)) return 'NS';
             return item.isModified && sr ? `MDSR ${sr}` : sr;
         }
 
@@ -6211,7 +6248,7 @@
             let seq = 0;
             for (let i = 0; i <= currentIndex; i++) {
                 const it = currentEstimate.items[i];
-                if (it && !it.isParent && /^ns$/i.test(String(it.srNo || '').trim())) seq += 1;
+                if (it && isNsItem(it)) seq += 1;
             }
             return seq ? String(seq) : '';
         }
@@ -6940,24 +6977,38 @@
                 if (field === 'srNo') {
                     // Allow the field to show "MDSR 25.2" but store only the real DSR No.
                     value = String(value || '').replace(/^MDSR\s+/i, '').trim();
-                    if (/^ns$/i.test(value)) value = 'NS';
-                    input.value = value;
-                    currentEstimate.items[index].isModified = false;
-                    currentEstimate.items[index].mdsrRatePromptShown = false;
-                    currentEstimate.items[index].mdsrDescPromptShown = false;
-                    if (value === 'NS') {
+                    const wasNs = isNsItem(currentEstimate.items[index]);
+                    const wantsNs = /^ns$/i.test(value) || (wasNs && /^ns\s*[-:]?\s*\d+$/i.test(value));
+                    if (wantsNs) {
                         // Non Schedule item: rate stays blank for manual entry.
                         // Nomenclature (description) typed here is copied to the MB automatically.
-                        currentEstimate.items[index].rate = 0;
-                        const rateBox = row.querySelector('.col-rate input');
-                        if (rateBox) rateBox.value = '';
+                        // NS items are numbered in row order: NS1, NS2, NS3…
+                        if (!wasNs) {
+                            currentEstimate.items[index].rate = 0;
+                            const rateBox = row.querySelector('.col-rate input');
+                            if (rateBox) rateBox.value = '';
+                        }
+                        currentEstimate.items[index].srNo = 'NS';
+                        currentEstimate.items[index].isModified = false;
+                        currentEstimate.items[index].mdsrRatePromptShown = false;
+                        currentEstimate.items[index].mdsrDescPromptShown = false;
+                        renumberNsItems();
+                        value = currentEstimate.items[index].srNo;
+                        input.value = displaySrNo(currentEstimate.items[index]);
+                        refreshItemNumbers();
+                    } else {
+                        if (wasNs) renumberNsItems();
+                        currentEstimate.items[index].isModified = false;
+                        currentEstimate.items[index].mdsrRatePromptShown = false;
+                        currentEstimate.items[index].mdsrDescPromptShown = false;
+                        input.value = value;
                     }
                 }
 
                 currentEstimate.items[index][field] = value;
 
                 // Fast auto-fill from DSR using index
-                if (field === 'srNo' && value && value !== 'NS') {
+                if (field === 'srNo' && value && !isNsItem(currentEstimate.items[index])) {
                     const dsrItem = dsrMap[value]; // O(1) lookup
                     if (dsrItem && !Array.isArray(dsrItem)) {
                         currentEstimate.items[index].description = dsrItem.description;
@@ -7013,6 +7064,7 @@
                 }
 
                 if (field === 'srNo') {
+                    if (isNsItem(currentEstimate.items[index])) refreshAllNsRowLabels();
                     refreshItemNumbers();
                 }
                 // NS item: keep rate box as typed (blank means 0) and copy any description change to the MB.
@@ -8285,7 +8337,8 @@
             if (!currentEstimate || typeof currentEstimate !== 'object') return;
             if (!Array.isArray(currentEstimate.items)) currentEstimate.items = toSheetArray(currentEstimate.items);
             currentEstimate.measurements = toSheetArray(currentEstimate.measurements);
-            currentEstimate.items.forEach(item => { if (isNsItem(item)) { item.srNo = 'NS'; item.isModified = false; } });
+            currentEstimate.items.forEach(item => { if (isNsItem(item)) item.isModified = false; });
+            renumberNsItems();
             syncMbNomenclatures();
             currentEstimate.bbs = toSheetArray(currentEstimate.bbs);
             currentEstimate.steel = toSheetArray(currentEstimate.steel);
