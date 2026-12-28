@@ -2121,8 +2121,9 @@
             display: flex;
             width: max-content;
             height: 100%;
-            animation: csScroll 42s linear infinite;
+            animation: csScroll 60s linear infinite;
             will-change: transform;
+            backface-visibility: hidden;
         }
 
         .construction-strip:hover .cs-track {
@@ -2168,13 +2169,19 @@
         .cs-crane-weight { fill: var(--cs-crane-dark); }
         .cs-cab rect, .cs-cab { fill: var(--cs-cab); }
         .cs-hook-block { fill: var(--cs-chassis); }
-        .cs-hook { animation: csBoom 5.5s ease-in-out infinite alternate; }
+        /* Smooth crane cycle: lower slowly, hold, lift, gentle sway */
+        .cs-hook {
+            animation: csHook 7s ease-in-out infinite;
+            will-change: transform;
+        }
         .cs-hook .cs-bag { fill: var(--cs-bag); }
         .cs-hook .cs-bag-line { stroke: var(--cs-bag-line); stroke-width: 1.4; }
 
-        @keyframes csBoom {
-            from { transform: translateY(-7px); }
-            to { transform: translateY(9px); }
+        @keyframes csHook {
+            0%, 100% { transform: translateY(-6px) rotate(-1.4deg); }
+            35% { transform: translateY(7px) rotate(0.6deg); }
+            55% { transform: translateY(7px) rotate(1.4deg); }
+            85% { transform: translateY(-6px) rotate(-0.6deg); }
         }
 
         .cs-mixer .cs-chassis { fill: var(--cs-chassis); }
@@ -2186,11 +2193,11 @@
         .cs-jcb .cs-spoke { stroke: var(--cs-spoke); stroke-width: 1.6; }
         .cs-mixer .cs-cab { fill: var(--cs-cab); }
         .cs-mixer .cs-window { fill: var(--cs-window-blue); }
-        .cs-drum { animation: csSpin 3.4s linear infinite; }
+        .cs-drum { animation: csSpin 3.2s linear infinite; will-change: transform; }
         .cs-drum .cs-drum-body { fill: var(--cs-drum); }
         .cs-drum .cs-drum-stripe { fill: var(--cs-drum-stripe); }
         .cs-drum .cs-drum-line { stroke: var(--cs-drum-line); stroke-width: 2.4; }
-        .cs-mixer .cs-wheel { animation: csSpin 1.8s linear infinite; }
+        .cs-mixer .cs-wheel { animation: csSpin 3.4s linear infinite; will-change: transform; }
 
         @keyframes csSpin {
             from { transform: rotate(0deg); }
@@ -2202,18 +2209,26 @@
         .cs-jcb .cs-window-blue { fill: var(--cs-window-blue); }
         .cs-jcb .cs-arm-line { fill: none; stroke: var(--cs-arm); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
         .cs-jcb .cs-bucket { fill: var(--cs-bucket); }
-        .cs-jcb .cs-beacon { fill: var(--cs-window); animation: csBeacon 1s steps(2, start) infinite; }
-        .cs-jcb .cs-arm { animation: csArm 3.6s ease-in-out infinite alternate; }
-        .cs-jcb .cs-wheel { animation: csSpin 2.2s linear infinite; }
+        .cs-jcb .cs-beacon {
+            fill: var(--cs-window);
+            animation: csBeacon 1.8s ease-in-out infinite;
+        }
+        /* Smooth dig cycle for the excavator arm */
+        .cs-jcb .cs-arm {
+            animation: csArm 5.6s ease-in-out infinite;
+            will-change: transform;
+        }
+        .cs-jcb .cs-wheel { animation: csSpin 4.1s linear infinite; will-change: transform; }
 
         @keyframes csArm {
-            from { transform: rotate(-3deg); }
-            to { transform: rotate(4deg); }
+            0%, 100% { transform: rotate(2deg); }
+            25%, 40% { transform: rotate(-12deg); }
+            60%, 80% { transform: rotate(6deg); }
         }
 
         @keyframes csBeacon {
-            0%, 49% { opacity: 1; }
-            50%, 100% { opacity: 0.25; }
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
         }
 
         .cs-site .cs-bag { fill: var(--cs-bag); }
@@ -2229,6 +2244,45 @@
         .cs-site .cs-arm { stroke: var(--cs-skin); stroke-width: 3.4; stroke-linecap: round; }
         .cs-site .cs-shovel-handle { stroke: var(--cs-bag-line); stroke-width: 3; stroke-linecap: round; }
         .cs-site .cs-shovel { fill: var(--cs-shovel); }
+
+        /* Worker: light bob and slow arm swing over the mortar pan */
+        .cs-site .cs-worker {
+            animation: csBob 3.4s ease-in-out infinite;
+            will-change: transform;
+        }
+        .cs-site .cs-worker-arms {
+            animation: csMix 2.6s ease-in-out infinite alternate;
+            will-change: transform;
+        }
+
+        @keyframes csBob {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-1.5px); }
+        }
+
+        @keyframes csMix {
+            from { transform: rotate(-4deg); }
+            to { transform: rotate(4deg); }
+        }
+
+        /* Soft drifting clouds for depth */
+        .cs-cloud {
+            fill: #ffffff;
+            opacity: 0.6;
+            will-change: transform;
+        }
+        [data-theme="dark"] .cs-cloud {
+            fill: #dbeafe;
+            opacity: 0.12;
+        }
+        .cs-cloud.c1 { animation: csDrift 26s ease-in-out -4s infinite alternate; }
+        .cs-cloud.c2 { animation: csDrift 34s ease-in-out -14s infinite alternate-reverse; }
+        .cs-cloud.c3 { animation: csDrift 30s ease-in-out -9s infinite alternate; }
+
+        @keyframes csDrift {
+            from { transform: translateX(-14px); }
+            to { transform: translateX(16px); }
+        }
 
         .cs-ground { fill: var(--cs-ground); }
         .cs-ground-line { stroke: var(--cs-ground-line); stroke-width: 3; }
@@ -2253,7 +2307,7 @@
                 width: 960px;
             }
             .cs-track {
-                animation-duration: 34s;
+                animation-duration: 48s;
             }
             @keyframes csScroll {
                 from { transform: translateX(0); }
@@ -2268,8 +2322,11 @@
             .cs-jcb .cs-arm,
             .cs-jcb .cs-wheel,
             .cs-mixer .cs-wheel,
-            .cs-beacon,
-            .cs-road-dash {
+            .cs-jcb .cs-beacon,
+            .cs-road-dash,
+            .cs-cloud,
+            .cs-site .cs-worker,
+            .cs-site .cs-worker-arms {
                 animation: none !important;
             }
         }
@@ -4232,6 +4289,23 @@
     <div class="construction-strip" id="constructionStrip" aria-hidden="true">
         <div class="cs-track">
             <svg class="cs-scene" viewBox="0 0 1200 140" xmlns="http://www.w3.org/2000/svg">
+                <!-- Soft drifting clouds -->
+                <g class="cs-cloud c1">
+                    <ellipse cx="320" cy="18" rx="26" ry="7"/>
+                    <ellipse cx="340" cy="13" rx="17" ry="7"/>
+                    <ellipse cx="302" cy="15" rx="14" ry="6"/>
+                </g>
+                <g class="cs-cloud c2">
+                    <ellipse cx="742" cy="16" rx="24" ry="6"/>
+                    <ellipse cx="760" cy="11" rx="15" ry="7"/>
+                    <ellipse cx="726" cy="13" rx="13" ry="5"/>
+                </g>
+                <g class="cs-cloud c3">
+                    <ellipse cx="1045" cy="26" rx="28" ry="7"/>
+                    <ellipse cx="1066" cy="21" rx="18" ry="8"/>
+                    <ellipse cx="1024" cy="23" rx="15" ry="6"/>
+                </g>
+
                 <!-- Far city silhouette -->
                 <g class="cs-bld-far">
                     <rect x="0" y="78" width="40" height="40"/>
@@ -4329,13 +4403,13 @@
                     <line x1="547" y1="16" x2="547" y2="2" class="cs-crane-frame"/>
                     <line x1="547" y1="2" x2="710" y2="16" class="cs-crane-tie"/>
                     <line x1="547" y1="2" x2="480" y2="16" class="cs-crane-tie"/>
-                    <g class="cs-hook">
-                        <rect x="650" y="20" width="18" height="6" class="cs-crane-frame"/>
-                        <line x1="659" y1="26" x2="659" y2="66" class="cs-crane-tie"/>
+                    <g class="cs-hook" style="transform-origin: 659px 26px;">
+                        <line x1="659" y1="14" x2="659" y2="66" class="cs-crane-tie"/>
                         <rect x="645" y="66" width="28" height="17" rx="3" class="cs-bag"/>
                         <line x1="650" y1="73" x2="668" y2="73" class="cs-bag-line"/>
                         <line x1="650" y1="78" x2="668" y2="78" class="cs-bag-line"/>
                     </g>
+                    <rect x="650" y="20" width="18" height="6" class="cs-crane-frame"/>
                 </g>
 
                 <!-- Cement mixer truck -->
@@ -4402,13 +4476,17 @@
                     <path d="M1080 115 q0 10 14 10 q14 0 14 -10 z" class="cs-pan-body"/>
                     <ellipse cx="1094" cy="115" rx="14" ry="4" class="cs-pan"/>
                     <ellipse cx="1094" cy="114" rx="10" ry="2.6" class="cs-mortar"/>
-                    <circle cx="1068" cy="82" r="7" class="cs-skin"/>
-                    <path d="M1060 80 a8 8 0 0 1 16 0 z" class="cs-helmet"/>
-                    <rect x="1060" y="89" width="16" height="20" rx="3" class="cs-worker-body"/>
-                    <line x1="1062" y1="108" x2="1060" y2="118" class="cs-leg"/>
-                    <line x1="1074" y1="108" x2="1076" y2="118" class="cs-leg"/>
-                    <line x1="1060" y1="94" x2="1047" y2="103" class="cs-arm"/>
-                    <line x1="1076" y1="94" x2="1089" y2="102" class="cs-arm"/>
+                    <g class="cs-worker">
+                        <circle cx="1068" cy="82" r="7" class="cs-skin"/>
+                        <path d="M1060 80 a8 8 0 0 1 16 0 z" class="cs-helmet"/>
+                        <rect x="1060" y="89" width="16" height="20" rx="3" class="cs-worker-body"/>
+                        <line x1="1062" y1="108" x2="1060" y2="118" class="cs-leg"/>
+                        <line x1="1074" y1="108" x2="1076" y2="118" class="cs-leg"/>
+                        <g class="cs-worker-arms" style="transform-origin: 1068px 96px;">
+                            <line x1="1060" y1="94" x2="1047" y2="103" class="cs-arm"/>
+                            <line x1="1076" y1="94" x2="1089" y2="102" class="cs-arm"/>
+                        </g>
+                    </g>
                 </g>
 
                 <!-- Ground -->
