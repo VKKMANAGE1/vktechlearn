@@ -10873,9 +10873,7 @@
                 recalcDeviationDerived();
                 return;
             }
-            html += `<div class="sheet-table-wrap"><table class="sheet-table dev-table"><colgroup>
-                <col style="width:2.6%"><col style="width:4%"><col style="width:12%"><col style="width:3%"><col style="width:4.6%"><col style="width:5.2%"><col style="width:5.2%"><col style="width:5.2%"><col style="width:4.6%"><col style="width:4.6%"><col style="width:4.6%"><col style="width:4.6%"><col style="width:4.6%"><col style="width:5.2%"><col style="width:5.2%"><col style="width:5.2%"><col style="width:5.2%"><col style="width:4%"><col style="width:6%"><col style="width:2.4%">
-            </colgroup><thead>
+            html += `<div class="sheet-table-wrap"><table class="sheet-table dev-table">${deviationColgroupHtml(true)}<thead>
                 <tr>
                     <th rowspan="2" style="width:44px;">Sl. No.</th>
                     <th rowspan="2" style="width:80px;">Item No.</th>
@@ -10963,6 +10961,13 @@
             recalcDeviationDerived();
         }
 
+        function deviationColgroupHtml(includeDelete) {
+            const w = [2.6, 5, 13.2, 3.4, 4.8, 5.2, 5.2, 5.2, 4.8, 4.8, 4.8, 4.8, 4.8, 5.2, 5.2, 5.2, 5.2, 4.2, 6.2, 2.4];
+            const used = includeDelete ? w : w.slice(0, 19);
+            const sum = used.reduce((a, b) => a + b, 0);
+            return `<colgroup>${used.map(x => `<col style="width:${(x / sum * 100).toFixed(2)}%">`).join('')}</colgroup>`;
+        }
+
         function deviationRegisterHtml() {
             const m = currentEstimate.deviation.meta;
             const rows = currentEstimate.deviation.rows.map(computeDeviationRow).filter(Boolean);
@@ -11030,24 +11035,24 @@
 
             let h = deviationHeaderHtml();
 
-            h += `<table class="dev-table"><thead>
+            h += `<table class="dev-table">${deviationColgroupHtml(false)}<thead>
                 <tr>
-                    <th rowspan="2" style="width:4%;">Sl. No.</th>
-                    <th rowspan="2" style="width:7%;">Item No.</th>
-                    <th rowspan="2" style="width:19%;">Brief Description of Item</th>
-                    <th rowspan="2" style="width:5%;">Unit</th>
-                    <th rowspan="2" style="width:6%;">Qty. as per Agmt.</th>
-                    <th rowspan="2" style="width:7%;">Permissible Qty. Sch. 'F'</th>
-                    <th rowspan="2" style="width:7%;">Actual Qty to be executed</th>
-                    <th rowspan="2" style="width:7%;">Qty. to be sanctioned (6−4)/(4−6)</th>
+                    <th rowspan="2">Sl. No.</th>
+                    <th rowspan="2">Item No.</th>
+                    <th rowspan="2">Brief Description of Item</th>
+                    <th rowspan="2">Unit</th>
+                    <th rowspan="2">Qty. as per Agmt.</th>
+                    <th rowspan="2">Permissible Qty. Sch. 'F'</th>
+                    <th rowspan="2">Actual Qty to be executed</th>
+                    <th rowspan="2">Qty. to be sanctioned (6−4)/(4−6)</th>
                     <th colspan="2">Rate</th>
                     <th colspan="2">Qty. to be sanctioned</th>
-                    <th rowspan="2" style="width:5%;">Nature of Deviation</th>
+                    <th rowspan="2">Nature of Deviation</th>
                     <th colspan="2">Amt. to be sanctioned</th>
-                    <th rowspan="2" style="width:6%;">Excess</th>
-                    <th rowspan="2" style="width:6%;">Savings</th>
-                    <th rowspan="2" style="width:5%;">% age of Dev.</th>
-                    <th rowspan="2" style="width:14%;">Remarks</th>
+                    <th rowspan="2">Excess</th>
+                    <th rowspan="2">Savings</th>
+                    <th rowspan="2">% age of Dev.</th>
+                    <th rowspan="2">Remarks</th>
                 </tr>
                 <tr>
                     <th>Agmt. Rate</th><th>Market Rate</th><th>Agmt. Rate</th><th>Market Rate</th><th>Agmt. Rate</th><th>Market Rate</th>
@@ -11101,6 +11106,8 @@
                 if (src.className) t.className = src.className;
                 const st = src.getAttribute('style');
                 if (st) t.setAttribute('style', st);
+                const cg = src.querySelector('colgroup');
+                if (cg) t.appendChild(cg.cloneNode(true));
                 const thead = src.querySelector('thead');
                 if (thead) t.appendChild(thead.cloneNode(true));
                 t.appendChild(document.createElement('tbody'));
@@ -11171,6 +11178,9 @@
                 .subtotal-row td { font-weight: bold; background: #f8f9fa !important; }
                 .grand-row td { font-weight: bold; background: #f8f9fa !important; }
                 .summary-label { text-align: right; font-weight: bold; }
+                .dev-table { font-size: 6.4pt; }
+                .dev-table th { font-size: 6.1pt; padding: 1.5px 1.5px; line-height: 1.15; }
+                .dev-table td { padding: 1.5px 1.5px; line-height: 1.18; }
                 .dev-info { margin-bottom: 5px; }
                 .dev-hdr-row { display: flex; gap: 4mm; align-items: flex-start; margin-bottom: 5px; }
                 .dev-hdr-row .dev-info { flex: 1 1 54%; margin: 0; }
