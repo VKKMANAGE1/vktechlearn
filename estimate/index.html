@@ -2803,6 +2803,16 @@
             max-width: 100%;
         }
 
+        .dev-ask {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 0.65rem 0.8rem;
+            padding: 0.7rem 0.85rem;
+            margin: 0 0 0.9rem;
+            border: 1px solid var(--accent-strong);
+            border-radius: 10px;
+            background: rgba(245, 158, 11, 0.1);
+        }
         .dev-form {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
@@ -10217,6 +10227,7 @@
         function defaultDeviationMeta() {
             return {
                 statementNo: 'I',
+                authority: 'AE',
                 agreementNo: '',
                 agency: '',
                 startDate: '',
@@ -10236,7 +10247,13 @@
 
         function normalizeDeviationData(d) {
             const src = (d && typeof d === 'object') ? d : {};
-            const meta = Object.assign(defaultDeviationMeta(), (src.meta && typeof src.meta === 'object') ? src.meta : {});
+            const rawMeta = (src.meta && typeof src.meta === 'object') ? src.meta : {};
+            const meta = Object.assign(defaultDeviationMeta(), rawMeta);
+            if (rawMeta.authority == null) {
+                const sn = String(meta.statementNo || 'I').toUpperCase();
+                meta.authority = (sn === 'II' || sn === '2') ? 'EE' : ((sn === 'III' || sn === '3' || sn === 'IV' || sn === '4') ? 'SE' : 'AE');
+            }
+            meta.authority = ['AE', 'EE', 'SE'].includes(String(meta.authority).toUpperCase()) ? String(meta.authority).toUpperCase() : 'AE';
             const rows = (Array.isArray(src.rows) ? src.rows : []).filter(r => r && typeof r === 'object');
             rows.forEach(r => {
                 if (!r.id) r.id = newSheetId('dev');
@@ -10307,11 +10324,11 @@
             const eeStr = String(m.eePower == null ? '' : m.eePower).trim();
             const ae = aeStr === '' ? null : (Number(aeStr) || 0);
             const ee = eeStr === '' ? null : (Number(eeStr) || 0);
-            const authority = String(m.statementNo || 'I') === 'II' ? 'EE' : 'AE';
+            const authority = ['AE', 'EE', 'SE'].includes(String(m.authority || '').toUpperCase()) ? String(m.authority).toUpperCase() : 'AE';
             let sanctionedBy = '';
-            if (ae !== null && total <= ae) sanctionedBy = 'Sanctioned by AE';
-            else if (ee !== null && total <= ee) sanctionedBy = 'Submitted to EE for sanction';
-            else if (ee !== null) sanctionedBy = 'Submitted to SE for sanction';
+            if (authority === 'AE') sanctionedBy = (ae !== null && total > ae) ? 'Exceeds AE power — submit to EE' : 'Sanctioned by AE';
+            else if (authority === 'EE') sanctionedBy = (ee !== null && total > ee) ? 'Exceeds EE power — submit to SE' : 'Submitted to EE for sanction';
+            else sanctionedBy = 'Submitted to SE for sanction';
             return {
                 total, authority, ae, ee,
                 balAe: ae === null ? null : ae - (authority === 'AE' ? total : 0),
@@ -10358,19 +10375,23 @@
             ];
         }
 
+        function deviationAuthorityTitle(authority) {
+            if (authority === 'EE') return 'Executive Engineer';
+            if (authority === 'SE') return 'Superintending Engineer';
+            return 'Assistant Engineer';
+        }
+
         function deviationSanctionLine(totals, info) {
             const statementNo = String(currentEstimate.deviation.meta.statementNo || 'I');
             const amt = formatCurrencyWhole(totals.total);
-            if (info.sanctionedBy === 'Sanctioned by AE') {
-                return `Deviation Item Statement No.- ${statementNo} amounting to ${amt} is hereby sanctioned by Assistant Engineer.`;
+            const base = `Deviation Item Statement No.- ${statementNo} amounting to ${amt} is hereby `;
+            if (info.authority === 'AE' && info.sanctionedBy === 'Sanctioned by AE') {
+                return base + 'sanctioned by Assistant Engineer.';
             }
-            if (info.sanctionedBy === 'Submitted to EE for sanction') {
-                return `Deviation Item Statement No.- ${statementNo} amounting to ${amt} is hereby submitted to Executive Engineer for necessary sanction.`;
+            if ((info.authority === 'AE' && info.sanctionedBy === 'Exceeds AE power — submit to EE') || (info.authority === 'EE' && info.sanctionedBy === 'Submitted to EE for sanction')) {
+                return base + 'submitted to Executive Engineer for necessary sanction.';
             }
-            if (info.sanctionedBy) {
-                return `Deviation Item Statement No.- ${statementNo} amounting to ${amt} is hereby submitted to Superintending Engineer for necessary sanction.`;
-            }
-            return `Deviation Item Statement No.- ${statementNo} amounting to ${amt} is placed for sanction.`;
+            return base + 'submitted to Superintending Engineer for necessary sanction.';
         }
 
         function devFieldHtml(label, key, opts) {
@@ -10504,7 +10525,7 @@
             const computed = displayRows.filter(r => !r.head).map(r => r.computed);
             const totals = getDeviationTotals(computed);
             const info = deviationSanctionInfo(totals);
-            const stmtOpts = ['I', 'II', 'III', 'IV'].map(v => `<option value="${v}"${String(m.statementNo || 'I') === v ? ' selected' : ''}>Statement ${v}</option>`).join('');
+            const authOpts = [['AE', 'Assistant Engineer (AE)'], ['EE', 'Executive Engineer (EE)'], ['SE', 'Superintending Engineer (SE)']].map(([v, label]) => `<option value="${v}"${String(info.authority) === v ? ' selected' : ''}>${label}</option>`).join('');
             const pctTypeOpts = ['Below', 'Above', 'At Par'].map(v => `<option value="${v}"${(m.tenderedPctType || 'Below') === v ? ' selected' : ''}>${v}</option>`).join('');
 
             let html = `<div class="sheet-card">
@@ -10516,11 +10537,14 @@
                     </div>
                 </div>
                 <p class="sheet-note">Fill the work details. Then pick items from the Abstract, enter the <strong>Actual Qty to be executed</strong>, and the statement quantities and amounts are calculated as per the deviation rules (Qty to sanction = Actual − Agreement, split at the Schedule 'F' limit when a market rate is filled). The statement is saved with the estimate and exported with the estimate Excel.</p>
+                <div class="dev-ask">
+                    <label class="dev-field"><span>Deviation Statement No.</span><input type="text" value="${escHtml(m.statementNo || '')}" placeholder="e.g. I" oninput="updateDeviationMeta('statementNo', this.value)"></label>
+                    <label class="dev-field"><span>Statement is for (authority)</span><select onchange="updateDeviationMeta('authority', this.value); renderDeviationSheet();">${authOpts}</select></label>
+                </div>
                 <h4 class="dev-subhead">Work Details</h4>
                 <div class="dev-form">
                     ${devFieldHtml('Agreement No.', 'agreementNo', { placeholder: 'e.g. 01/EE/AMKT/2026-27' })}
                     ${devFieldHtml('Agency / Contractor', 'agency', { placeholder: 'Name of contractor' })}
-                    ${devFieldHtml('Statement No.', 'statementNo', { options: stmtOpts, onchange: "updateDeviationMeta('statementNo', this.value); renderDeviationSheet();" })}
                     ${devFieldHtml('Date of Start', 'startDate', { placeholder: 'DD-MM-YYYY' })}
                     ${devFieldHtml('Stipulated Date of Completion', 'stipEndDate', { placeholder: 'DD-MM-YYYY' })}
                     ${devFieldHtml('Actual Date of Completion', 'actualEndDate', { placeholder: 'DD-MM-YYYY' })}
@@ -10718,7 +10742,7 @@
             h += `<div class="dev-block"><strong>Certificates :-</strong><ol>${deviationCertificates(computed.length).map(c => `<li>${escHtml(c)}</li>`).join('')}</ol></div>`;
             if (m.remark) h += `<div class="dev-block"><strong>Remark:</strong> ${escHtml(m.remark)}</div>`;
             h += `<div class="dev-block">${escHtml(deviationSanctionLine(totals, info))}</div>`;
-            h += `<table class="dev-sign"><tbody><tr><td style="width:55%; border:none;"></td><td style="width:45%; border:none; text-align:center;"><br><br><strong>Assistant Engineer</strong><br>${escHtml(currentEstimate.division || '')}${currentEstimate.subDivision ? ' / ' + escHtml(currentEstimate.subDivision) : ''}</td></tr></tbody></table>`;
+            h += `<table class="dev-sign"><tbody><tr><td style="width:55%; border:none;"></td><td style="width:45%; border:none; text-align:center;"><br><br><strong>${escHtml(deviationAuthorityTitle(info.authority))}</strong><br>${escHtml(currentEstimate.division || '')}${currentEstimate.subDivision ? ' / ' + escHtml(currentEstimate.subDivision) : ''}</td></tr></tbody></table>`;
             return h;
         }
 
@@ -10830,7 +10854,7 @@
             merges.push({ s: { r: stmtRow, c: 0 }, e: { r: stmtRow, c: COLS - 1 } });
             const remarkRow = pushRow([`Remark: ${m.remark || ''}`], 24);
             merges.push({ s: { r: remarkRow, c: 0 }, e: { r: remarkRow, c: COLS - 1 } });
-            const sign1 = pushRow(['', '', '', '', '', '', '', '', '', '', '', '', '', 'Assistant Engineer', 'CPWD', '', '', '', ''], 20);
+            const sign1 = pushRow(['', '', '', '', '', '', '', '', '', '', '', '', '', deviationAuthorityTitle(info.authority), 'CPWD', '', '', '', ''], 20);
             const sign2 = pushRow(['', '', '', '', '', '', '', '', '', '', '', '', '', currentEstimate.division || '', currentEstimate.subDivision || '', '', '', '', ''], 20);
             const ws = xlAddSimpleSheet(workbook, `Deviation ${statementNo}`, rows, [6, 10, 44, 7, 9, 11, 11, 11, 11, 11, 9, 9, 10, 11, 11, 10, 10, 9, 30], merges, heights);
             xlStyleSimpleRow(ws, rTitle, COLS, { title: true });
