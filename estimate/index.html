@@ -10802,8 +10802,7 @@
             const moneyW = v => formatCurrencyWhole(v);
 
             let h = `<table class="dev-info"><tbody>
-                <tr><td style="width:22%;"><strong>N/W:</strong></td><td colspan="3">${escHtml(currentEstimate.name || '')}</td></tr>
-                <tr><td><strong>Agency:</strong></td><td style="width:30%;">${escHtml(m.agency || '')}</td><td style="width:22%;"><strong>Division / Sub-Division:</strong></td><td>${escHtml([currentEstimate.division, currentEstimate.subDivision].filter(Boolean).join(' / '))}</td></tr>
+                <tr><td style="width:22%;"><strong>Agency:</strong></td><td style="width:30%;">${escHtml(m.agency || '')}</td><td style="width:24%;"><strong>Division / Sub-Division:</strong></td><td>${escHtml([currentEstimate.division, currentEstimate.subDivision].filter(Boolean).join(' / '))}</td></tr>
                 <tr><td><strong>Agreement No.:</strong></td><td>${escHtml(m.agreementNo || '')}</td><td><strong>Statement No.:</strong></td><td>${escHtml(statementNo)} (${escHtml(info.authority)})</td></tr>
                 <tr><td><strong>Date of Start:</strong></td><td>${escHtml(m.startDate || '')}</td><td><strong>Stp. Date of Completion:</strong></td><td>${escHtml(m.stipEndDate || '')}</td></tr>
                 <tr><td><strong>Actual Date of Completion:</strong></td><td>${escHtml(m.actualEndDate || '')}</td><td><strong>Tendered Percentage:</strong></td><td>${String(m.tenderedPct).trim() === '' ? '' : escHtml(m.tenderedPct) + ' % ' + escHtml(m.tenderedPctType || '')}</td></tr>
@@ -10861,6 +10860,119 @@
             return h;
         }
 
+        // Runs inside the print window: moves content into fixed A4 landscape pages and adds "Page X of Y" footers.
+        function devPrintPaginate() {
+            const source = document.getElementById('devSource');
+            const pagesEl = document.getElementById('devPages');
+            if (!source || !pagesEl) return;
+            function makePage() {
+                const page = document.createElement('div');
+                page.className = 'sheet-page';
+                const body = document.createElement('div');
+                body.className = 'page-body';
+                const foot = document.createElement('div');
+                foot.className = 'sheet-foot';
+                page.appendChild(body);
+                page.appendChild(foot);
+                pagesEl.appendChild(page);
+                return { page, body, foot };
+            }
+            let cur = makePage();
+            const over = () => cur.body.scrollHeight > cur.body.clientHeight + 1;
+            const newPage = () => { cur = makePage(); };
+            const tableShell = (src) => {
+                const t = document.createElement('table');
+                if (src.className) t.className = src.className;
+                const st = src.getAttribute('style');
+                if (st) t.setAttribute('style', st);
+                const thead = src.querySelector('thead');
+                if (thead) t.appendChild(thead.cloneNode(true));
+                t.appendChild(document.createElement('tbody'));
+                return t;
+            };
+            Array.from(source.childNodes).forEach(node => {
+                if (node.nodeType !== 1) return;
+                if (node.tagName === 'TABLE' && node.querySelector('tbody')) {
+                    const rows = Array.from(node.querySelectorAll('tbody > tr'));
+                    if (!rows.length) return;
+                    let shell = null;
+                    rows.forEach(row => {
+                        if (!shell) { shell = tableShell(node); cur.body.appendChild(shell); }
+                        const tb = shell.querySelector('tbody');
+                        tb.appendChild(row.cloneNode(true));
+                        if (over()) {
+                            tb.removeChild(tb.lastElementChild);
+                            if (tb.children.length > 0) {
+                                newPage();
+                                shell = tableShell(node);
+                                cur.body.appendChild(shell);
+                                shell.querySelector('tbody').appendChild(row.cloneNode(true));
+                            } else {
+                                tb.appendChild(row.cloneNode(true));
+                            }
+                        }
+                    });
+                } else {
+                    const clone = node.cloneNode(true);
+                    cur.body.appendChild(clone);
+                    if (over() && cur.body.children.length > 1) {
+                        cur.body.removeChild(clone);
+                        newPage();
+                        cur.body.appendChild(clone);
+                    }
+                }
+            });
+            const pages = Array.from(pagesEl.querySelectorAll('.sheet-page'));
+            pages.forEach((p, i) => {
+                const f = p.querySelector('.sheet-foot');
+                if (f) f.textContent = 'Page ' + (i + 1) + ' of ' + pages.length;
+            });
+            if (source.parentNode) source.parentNode.removeChild(source);
+        }
+
+        function buildDeviationPrintDoc(bodyHtml) {
+            const css = `
+                @page { size: A4 landscape; margin: 0; }
+                * { box-sizing: border-box; }
+                html, body { margin: 0; padding: 0; }
+                body { font-family: Arial, sans-serif; font-size: 8pt; line-height: 1.25; color: #000; background: #e5e7eb; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+                .sheet-page { width: 297mm; height: 209mm; padding: 7mm 7mm 3mm 7mm; background: #fff; margin: 6mm auto; display: flex; flex-direction: column; box-shadow: 0 2px 10px rgba(0,0,0,.25); overflow: hidden; }
+                .page-body { flex: 1 1 auto; min-height: 0; overflow: hidden; }
+                .sheet-foot { flex: 0 0 auto; height: 6mm; margin-top: 1.5mm; padding-top: 1mm; border-top: 1px solid #000; display: flex; align-items: center; justify-content: center; font-size: 8pt; }
+                .pr-header { margin-bottom: 5px; }
+                .pr-header h1 { font-size: 13pt; text-align: center; margin: 0 0 3px; }
+                .pr-work { font-size: 9pt; font-weight: bold; margin: 3px 0; text-align: justify; }
+                table { width: 100%; border-collapse: collapse; margin-bottom: 5px; font-size: 7.4pt; table-layout: fixed; }
+                th, td { border: 1px solid #000; padding: 2px 3px; vertical-align: top; white-space: normal; overflow-wrap: anywhere; word-break: break-word; }
+                th { background: #f0f0f0; font-weight: bold; text-align: center; }
+                thead { display: table-header-group; }
+                tr { page-break-inside: avoid; break-inside: avoid; }
+                .num { text-align: right; }
+                .amount { text-align: right; }
+                .center, .ctr { text-align: center; }
+                .desc { text-align: justify; }
+                .parent-row td { background: #e2e8f0 !important; font-weight: bold; }
+                .subtotal-row td { font-weight: bold; background: #f8f9fa !important; }
+                .grand-row td { font-weight: bold; background: #f8f9fa !important; }
+                .summary-label { text-align: right; font-weight: bold; }
+                .dev-info { margin-bottom: 5px; }
+                .dev-deleg { width: 64%; }
+                .dev-block { margin: 5px 0; font-size: 8pt; }
+                .dev-block ol { margin: 2px 0 0 16px; padding: 0; }
+                .dev-sign td { border: none !important; text-align: center; font-size: 8.5pt; }
+                @media print {
+                    html, body { background: #fff; }
+                    .sheet-page { margin: 0; box-shadow: none; page-break-after: always; break-after: page; }
+                    .sheet-page:last-child { page-break-after: auto; break-after: auto; }
+                }
+            `;
+            return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>DEVIATION ITEM STATEMENT</title><style>${css}</style></head><body>` +
+                `<div id="devSource" style="position:absolute; left:-10000px; top:0; width:283mm;">${printHeaderHtml('DEVIATION ITEM STATEMENT', { workOnly: true })}${bodyHtml}</div>` +
+                `<div id="devPages"></div>` +
+                `<script>(${devPrintPaginate.toString()})();<\/script>` +
+                `</body></html>`;
+        }
+
         function printDeviation() {
             ensureSheetData();
             const displayRows = getDeviationDisplayRows();
@@ -10868,7 +10980,19 @@
                 showToast('Add items to the deviation statement first.', 'error');
                 return;
             }
-            openPrintDoc('DEVIATION ITEM STATEMENT', deviationStatementHtml(), { workOnly: true, arial10: true, landscape: true });
+            const w = window.open('', '_blank');
+            if (!w) {
+                showToast('Popup blocked. Allow popups for this site to print.', 'error');
+                return;
+            }
+            w.document.write(buildDeviationPrintDoc(deviationStatementHtml()));
+            w.document.close();
+            try { w.focus(); } catch (e) { /* ignore */ }
+            try {
+                w.setTimeout(() => { try { w.print(); } catch (e) { /* ignore */ } }, 100);
+            } catch (e) {
+                try { w.print(); } catch (e2) { /* ignore */ }
+            }
             showToast('Opening Deviation Statement — choose Save as PDF in the print dialog', 'info');
         }
 
