@@ -2803,6 +2803,97 @@
             max-width: 100%;
         }
 
+        .dev-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+            gap: 0.65rem 0.8rem;
+            margin-bottom: 0.8rem;
+        }
+        .dev-field {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+            font-size: 0.74rem;
+            color: var(--text-secondary);
+        }
+        .dev-field.wide { grid-column: 1 / -1; }
+        .dev-field input,
+        .dev-field select,
+        .dev-field textarea {
+            width: 100%;
+            padding: 0.42rem 0.5rem;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-size: 0.82rem;
+            font-family: inherit;
+        }
+        .dev-field textarea { min-height: 64px; resize: vertical; }
+        .dev-field input:focus,
+        .dev-field select:focus,
+        .dev-field textarea:focus {
+            outline: none;
+            border-color: var(--accent-strong);
+        }
+        .dev-subhead {
+            margin: 0.9rem 0 0.45rem;
+            font-family: 'Sora', 'Inter', sans-serif;
+            font-size: 0.9rem;
+            color: var(--text-primary);
+        }
+        .dev-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+            gap: 0.5rem;
+            margin-top: 0.3rem;
+        }
+        .dev-summary > div {
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 0.5rem 0.6rem;
+            background: var(--bg-primary);
+            display: flex;
+            flex-direction: column;
+            gap: 0.15rem;
+        }
+        .dev-summary span {
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+        .dev-summary strong { font-size: 0.92rem; color: var(--primary-color); }
+        .dev-pick-search {
+            width: 100%;
+            padding: 0.5rem 0.6rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+        .dev-pick-list {
+            max-height: 300px;
+            overflow-y: auto;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+        }
+        .dev-pick-row {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.45rem 0.6rem;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.8rem;
+        }
+        .dev-pick-row:last-child { border-bottom: none; }
+        .dev-pick-info { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+        .dev-pick-info em { color: var(--text-secondary); font-style: normal; white-space: nowrap; }
+        .dev-head-row td { background: rgba(30, 61, 92, 0.12); font-weight: 700; }
+        .dev-certs { margin: 0.3rem 0 0 1.1rem; font-size: 0.82rem; line-height: 1.6; }
+        .dev-certs li { margin-bottom: 0.25rem; }
+
         .sheet-table-wrap {
             overflow-x: auto;
             overflow-y: hidden;
@@ -4190,6 +4281,7 @@
             <button type="button" class="sheet-tab" data-sheet="measurement" onclick="switchSheetTab('measurement')">📐 Measurement Sheet <span class="tab-badge" id="badgeMeasurement">0</span></button>
             <button type="button" class="sheet-tab" data-sheet="abstract" onclick="switchSheetTab('abstract')">📑 Abstract of Cost</button>
             <button type="button" class="sheet-tab" data-sheet="boq" onclick="switchSheetTab('boq')">📋 Auto BOQ</button>
+            <button type="button" class="sheet-tab" data-sheet="deviation" onclick="switchSheetTab('deviation')">📐 Deviation</button>
         </div>
 
         <div class="workspace-grid" id="workspaceGrid">
@@ -4316,6 +4408,7 @@
         <div class="sheet-panel" id="sheetPanel-steel"></div>
         <div class="sheet-panel" id="sheetPanel-abstract"></div>
         <div class="sheet-panel" id="sheetPanel-boq"></div>
+        <div class="sheet-panel" id="sheetPanel-deviation"></div>
     </div>
 
     <!-- Animated Construction Strip -->
@@ -7314,6 +7407,7 @@
             updateSheetBadges();
             if (activeSheetTab === 'abstract') renderAbstractSheet();
             else if (activeSheetTab === 'boq') renderBoqSheet();
+            else if (activeSheetTab === 'deviation') renderDeviationSheet();
         }
 
         function formatCurrencyWhole(amount) {
@@ -7448,6 +7542,7 @@
                 measurements: currentEstimate.measurements,
                 bbs: currentEstimate.bbs,
                 steel: currentEstimate.steel,
+                deviation: currentEstimate.deviation,
                 mbRound: mbRoundEnabled(),
                 settings: getEstimateSettings(),
                 cloudKey: currentEstimate.cloudKey || cloudKeyFor(currentEstimate.id),
@@ -7560,6 +7655,7 @@
                 measurements: estimateData.measurements,
                 bbs: estimateData.bbs,
                 steel: estimateData.steel,
+                deviation: estimateData.deviation,
                 mbRound: estimateData.mbRound,
                 settings: estimateData.settings,
                 lastSaved: estimateData.lastSaved,
@@ -7730,6 +7826,7 @@
                 measurements: toSheetArray(est.measurements),
                 bbs: toSheetArray(est.bbs),
                 steel: toSheetArray(est.steel),
+                deviation: est.deviation || null,
                 mbRound: est.mbRound !== false,
                 cloudKey: key || cloudKeyFor(est.id),
                 lastSaved: est.lastSaved || ''
@@ -8016,6 +8113,7 @@
             // Add derived sheets (BOQ, Abstract, Measurement, BBS, Structural Steel)
             appendBoqSheet(workbook);
             appendAbstractSheet(workbook);
+            appendDeviationSheet(workbook);
             appendMeasurementSheet(workbook);
             appendBbsSheet(workbook);
             appendSteelSheet(workbook);
@@ -8344,6 +8442,8 @@
             currentEstimate.steel = toSheetArray(currentEstimate.steel);
             currentEstimate.items.forEach(item => { if (item) ensureItemId(item); });
             const ids = new Set(currentEstimate.items.map(it => it && it.itemId).filter(Boolean));
+            currentEstimate.deviation = normalizeDeviationData(currentEstimate.deviation);
+            currentEstimate.deviation.rows = currentEstimate.deviation.rows.filter(r => currentEstimate.items.some(x => x && !x.isParent && x.itemId === r.itemId));
             ['measurements', 'bbs', 'steel'].forEach(key => {
                 currentEstimate[key] = currentEstimate[key].filter(e => e && ids.has(e.itemId));
                 currentEstimate[key].forEach(e => { if (!e.id) e.id = newSheetId(key === 'measurements' ? 'ms' : key); });
@@ -8633,7 +8733,7 @@
             // Measurement sheet has its own Browse DSR button beside Save/Export/Print; hide the top bar copy there.
             const dsrBarBtn = document.getElementById('btnBrowseDsrBar');
             if (dsrBarBtn) dsrBarBtn.style.display = (tab === 'measurement') ? 'none' : '';
-            ['home', 'measurement', 'bbs', 'steel', 'abstract', 'boq'].forEach(name => {
+            ['home', 'measurement', 'bbs', 'steel', 'abstract', 'boq', 'deviation'].forEach(name => {
                 const panel = document.getElementById('sheetPanel-' + name);
                 if (panel) panel.classList.toggle('show', name === tab);
             });
@@ -8644,6 +8744,7 @@
             else if (tab === 'steel') renderSteelSheet();
             else if (tab === 'abstract') renderAbstractSheet();
             else if (tab === 'boq') renderBoqSheet();
+            else if (tab === 'deviation') renderDeviationSheet();
             updateSheetBadges();
         }
 
@@ -8818,6 +8919,7 @@
             else if (activeSheetTab === 'steel') renderSteelSheet();
             else if (activeSheetTab === 'abstract') renderAbstractSheet();
             else if (activeSheetTab === 'boq') renderBoqSheet();
+            else if (activeSheetTab === 'deviation') renderDeviationSheet();
         }
 
         // Rebuild every sheet panel at once so no tab switch is needed after save/load.
@@ -8828,6 +8930,7 @@
             renderSteelSheet();
             renderAbstractSheet();
             renderBoqSheet();
+            renderDeviationSheet();
         }
 
         function sheetItemLabel(item) {
@@ -9681,6 +9784,7 @@
                     <h3>📑 Abstract of Cost</h3>
                     <div class="sheet-actions">
                         <button class="btn-sm" onclick="printAbstract()">🖨️ Print Abstract</button>
+                        <button class="btn-sm btn-primary" onclick="switchSheetTab('deviation')" title="Prepare deviation statement from this abstract">📐 Deviation</button>
                     </div>
                 </div>
                 <p class="sheet-note">This abstract is derived automatically from the Estimate items and the Estimate Summary factors. Saved estimates with manual quantities load as Manual Entry and show the same amounts.</p>`;
@@ -9787,6 +9891,7 @@
             w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${escHtml(title)}</title>
             <style>
                 @page { size: A4; margin: 8mm 10mm 12mm 10mm; }
+                ${opts && opts.landscape ? '@page { size: A4 landscape; margin: 7mm 7mm 9mm 7mm; } body { font-size: 7.5pt; } table { font-size: 7pt; } .dev-table th, .dev-table td { padding: 2px 2px; } .dev-info { margin-bottom: 6px; } .dev-block { margin: 6px 0; font-size: 8.5pt; } .dev-block ol { margin: 3px 0 0 16px; padding: 0; }' : ''}
                 body { font-family: Arial, sans-serif; font-size: 9pt; margin: 0; line-height: 1.25; color: #000; }
                 .pr-header { margin-bottom: 12px; }
                 .pr-header h1 { font-size: 14pt; text-align: center; margin: 0 0 8px; }
@@ -9810,7 +9915,7 @@
                     tr { page-break-inside: avoid; break-inside: avoid; }
                     tr.split, tr.split td { page-break-inside: auto; break-inside: auto; }
                 }
-                ${opts && opts.arial10 ? 'body, table, th, td { font-family: Arial, sans-serif; font-size: 10pt; } .pr-work { font-size: 10pt; }' : ''}
+                ${opts && opts.arial10 ? 'body, table, th, td { font-family: Arial, sans-serif;' + (opts.landscape ? '' : ' font-size: 10pt;') + ' } .pr-work { font-size: ' + (opts.landscape ? '9pt' : '10pt') + '; }' : ''}
             </style></head><body>${printHeaderHtml(title, opts)}${bodyHtml}</body></html>`);
             w.document.close();
             w.focus();
@@ -10103,6 +10208,654 @@
             xlStyleSimpleRow(ws, totalRow, 5, { bold: true, fill: 'F8F9FA', money: [3] });
             extraRows.forEach(er => xlStyleSimpleRow(ws, er, 5, { bold: true, fill: 'F8F9FA', money: [3] }));
             summaryRows.forEach(({ r, opts }) => xlStyleSimpleRow(ws, r, 5, { bold: true, fill: opts.fill, money: [3] }));
+        }
+
+        // ================= Deviation Statement =================
+        let devPickerOpen = false;
+        let devPickerQuery = '';
+
+        function defaultDeviationMeta() {
+            return {
+                statementNo: 'I',
+                agreementNo: '',
+                agency: '',
+                startDate: '',
+                stipEndDate: '',
+                actualEndDate: '',
+                tenderedAmount: '',
+                estimatedCost: '',
+                tenderedPct: '',
+                tenderedPctType: 'Below',
+                aePower: '',
+                eePower: '',
+                sePower: 'Full Power',
+                analysisRef: 'DG/CON/Construction/03 dated 06/12/2023',
+                remark: ''
+            };
+        }
+
+        function normalizeDeviationData(d) {
+            const src = (d && typeof d === 'object') ? d : {};
+            const meta = Object.assign(defaultDeviationMeta(), (src.meta && typeof src.meta === 'object') ? src.meta : {});
+            const rows = (Array.isArray(src.rows) ? src.rows : []).filter(r => r && typeof r === 'object');
+            rows.forEach(r => {
+                if (!r.id) r.id = newSheetId('dev');
+                if (r.actualQty == null) r.actualQty = '';
+                if (r.permissibleQty == null) r.permissibleQty = '';
+                if (r.marketRate == null) r.marketRate = '';
+                if (r.remark == null) r.remark = '';
+            });
+            return { meta, rows };
+        }
+
+        function formatDevPct(p) {
+            const n = Number(p) || 0;
+            return String(Math.round(n * 1000000) / 1000000);
+        }
+
+        // One deviation row calculated as per the CPWD deviation statement rules.
+        // Qty to sanction = |Actual - Agreement|. When a market rate is filled, the qty
+        // within Schedule 'F' limit (Permissible - Agreement) is paid at agreement rate
+        // and the balance at market rate.
+        function computeDeviationRow(raw) {
+            if (!raw) return null;
+            const item = findSheetItem(raw.itemId);
+            const agmt = Number(item ? item.qty : raw.agmtQty) || 0;
+            const permRaw = String(raw.permissibleQty).trim() === '' ? round4(agmt * 2) : (Number(raw.permissibleQty) || 0);
+            const rate = Number(item ? item.rate : raw.rate) || 0;
+            const mkt = Number(raw.marketRate) || 0;
+            const hasActual = String(raw.actualQty).trim() !== '' && isFinite(Number(raw.actualQty));
+            const actual = hasActual ? Number(raw.actualQty) : agmt;
+            const diff = round4(actual - agmt);
+            const sanctionQty = round4(Math.abs(diff));
+            const type = !hasActual ? '—' : (diff > 0 ? 'Excess' : (diff < 0 ? 'Minus' : 'Nil'));
+            let qtyAgmt = 0, qtyMkt = 0;
+            if (hasActual && sanctionQty > 0) {
+                if (mkt > 0) {
+                    const agmtRoom = Math.max(0, round4(permRaw - agmt));
+                    qtyAgmt = Math.min(sanctionQty, agmtRoom);
+                    qtyMkt = round4(sanctionQty - qtyAgmt);
+                } else {
+                    qtyAgmt = sanctionQty;
+                }
+            }
+            const amtAgmt = qtyAgmt * rate;
+            const amtMkt = qtyMkt * mkt;
+            const total = amtAgmt + amtMkt;
+            const excess = hasActual && diff > 0 ? total : 0;
+            const savings = hasActual && diff < 0 ? total : 0;
+            const pct = agmt > 0 && hasActual ? diff / agmt : 0;
+            return {
+                item, agmt, perm: permRaw, actual, hasActual, diff, sanctionQty, type, rate, mkt,
+                qtyAgmt, qtyMkt, amtAgmt, amtMkt, total, excess, savings, pct,
+                desc: item ? item.description : (raw.description || ''),
+                unit: item ? item.unit : (raw.unit || ''),
+                remark: raw.remark || '', raw
+            };
+        }
+
+        function getDeviationTotals(rows) {
+            const excess = rows.reduce((s, r) => s + (r.excess || 0), 0);
+            const savings = rows.reduce((s, r) => s + (r.savings || 0), 0);
+            return { excess, savings, total: excess + savings };
+        }
+
+        function deviationSanctionInfo(totals) {
+            const m = currentEstimate.deviation.meta;
+            const total = totals.total;
+            const aeStr = String(m.aePower == null ? '' : m.aePower).trim();
+            const eeStr = String(m.eePower == null ? '' : m.eePower).trim();
+            const ae = aeStr === '' ? null : (Number(aeStr) || 0);
+            const ee = eeStr === '' ? null : (Number(eeStr) || 0);
+            const authority = String(m.statementNo || 'I') === 'II' ? 'EE' : 'AE';
+            let sanctionedBy = '';
+            if (ae !== null && total <= ae) sanctionedBy = 'Sanctioned by AE';
+            else if (ee !== null && total <= ee) sanctionedBy = 'Submitted to EE for sanction';
+            else if (ee !== null) sanctionedBy = 'Submitted to SE for sanction';
+            return {
+                total, authority, ae, ee,
+                balAe: ae === null ? null : ae - (authority === 'AE' ? total : 0),
+                balEe: ee === null ? null : ee - (authority === 'EE' ? total : 0),
+                sanctionedBy
+            };
+        }
+
+        // Rows in estimate order: parent heads of picked items come first, then the picked item.
+        function getDeviationDisplayRows() {
+            const dev = currentEstimate.deviation;
+            const rawByItem = {};
+            dev.rows.forEach(r => { rawByItem[r.itemId] = r; });
+            const pickedIds = new Set(dev.rows.map(r => r.itemId));
+            if (!pickedIds.size) return [];
+            const out = [];
+            const isAncestorOfPicked = (parent) => {
+                if (!parent || !parent.srNo) return false;
+                const prefix = parent.srNo + '.';
+                return currentEstimate.items.some(it => it && !it.isParent && pickedIds.has(it.itemId) && String(it.srNo || '').indexOf(prefix) === 0);
+            };
+            currentEstimate.items.forEach(item => {
+                if (!item) return;
+                if (item.isParent) {
+                    if (isAncestorOfPicked(item)) out.push({ head: true, item });
+                    return;
+                }
+                if (pickedIds.has(item.itemId) && rawByItem[item.itemId]) {
+                    out.push({ head: false, raw: rawByItem[item.itemId], computed: computeDeviationRow(rawByItem[item.itemId]) });
+                }
+            });
+            return out;
+        }
+
+        function deviationCertificates(count) {
+            const m = currentEstimate.deviation.meta;
+            return [
+                'No undue benefit goes to the contractor due to this / these deviations.',
+                'The rates are net & nothing extra to be added or deducted.',
+                `Analysis as per ${(m.analysisRef || 'the approved analysis of rates')}.`,
+                `The statement contains ${count} item${count === 1 ? '' : 's'} only.`,
+                'No 10CA shall be admissible for the quantities which attract the Market Rate.',
+                'Certified that lowest prevailing market rates have been adopted in the analysis of rates.'
+            ];
+        }
+
+        function deviationSanctionLine(totals, info) {
+            const statementNo = String(currentEstimate.deviation.meta.statementNo || 'I');
+            const amt = formatCurrencyWhole(totals.total);
+            if (info.sanctionedBy === 'Sanctioned by AE') {
+                return `Deviation Item Statement No.- ${statementNo} amounting to ${amt} is hereby sanctioned by Assistant Engineer.`;
+            }
+            if (info.sanctionedBy === 'Submitted to EE for sanction') {
+                return `Deviation Item Statement No.- ${statementNo} amounting to ${amt} is hereby submitted to Executive Engineer for necessary sanction.`;
+            }
+            if (info.sanctionedBy) {
+                return `Deviation Item Statement No.- ${statementNo} amounting to ${amt} is hereby submitted to Superintending Engineer for necessary sanction.`;
+            }
+            return `Deviation Item Statement No.- ${statementNo} amounting to ${amt} is placed for sanction.`;
+        }
+
+        function devFieldHtml(label, key, opts) {
+            const m = currentEstimate.deviation.meta;
+            opts = opts || {};
+            let control;
+            if (opts.options) {
+                control = `<select onchange="${opts.onchange || `updateDeviationMeta('${key}', this.value)`}">${opts.options}</select>`;
+            } else if (opts.textarea) {
+                control = `<textarea placeholder="${escHtml(opts.placeholder || '')}" oninput="updateDeviationMeta('${key}', this.value)">${escHtml(m[key] || '')}</textarea>`;
+            } else {
+                control = `<input type="${opts.type || 'text'}" value="${escHtml(m[key] == null ? '' : m[key])}" placeholder="${escHtml(opts.placeholder || '')}" oninput="updateDeviationMeta('${key}', this.value)">`;
+            }
+            return `<label class="dev-field${opts.wide ? ' wide' : ''}"><span>${escHtml(label)}</span>${control}</label>`;
+        }
+
+        function updateDeviationMeta(key, value) {
+            ensureSheetData();
+            currentEstimate.deviation.meta[key] = value;
+            recalcDeviationDerived();
+        }
+
+        function updateDeviationRow(rowId, field, value) {
+            ensureSheetData();
+            const raw = currentEstimate.deviation.rows.find(r => r.id === rowId);
+            if (!raw) return;
+            raw[field] = value;
+            if (field === 'remark') return;
+            const c = computeDeviationRow(raw);
+            const setTxt = (key, val) => {
+                const el = document.querySelector(`[data-dev-cell="${key}-${rowId}"]`);
+                if (el) el.textContent = val;
+            };
+            setTxt('sanctionQty', c.hasActual ? fmtQty(c.sanctionQty) : '—');
+            setTxt('nature', c.hasActual ? c.type : '—');
+            setTxt('qtyAgmt', c.hasActual ? fmtQty(c.qtyAgmt) : '—');
+            setTxt('qtyMkt', c.hasActual ? fmtQty(c.qtyMkt) : '—');
+            setTxt('amtAgmt', formatCurrency(c.amtAgmt));
+            setTxt('amtMkt', formatCurrency(c.amtMkt));
+            setTxt('excess', c.excess ? formatCurrency(c.excess) : '—');
+            setTxt('savings', c.savings ? formatCurrency(c.savings) : '—');
+            setTxt('pct', c.hasActual ? formatDevPct(c.pct) : '—');
+            recalcDeviationDerived();
+        }
+
+        function recalcDeviationDerived() {
+            ensureSheetData();
+            const dev = currentEstimate.deviation;
+            const rows = dev.rows.map(computeDeviationRow).filter(Boolean);
+            const totals = getDeviationTotals(rows);
+            const info = deviationSanctionInfo(totals);
+            const set = (id, text) => { const el = document.getElementById(id); if (el) el.textContent = text; };
+            set('devTitle', `📐 Deviation Item Statement — Statement No. ${dev.meta.statementNo || 'I'} (${info.authority})`);
+            set('devTotalExcess', formatCurrencyWhole(totals.excess));
+            set('devTotalSavings', formatCurrencyWhole(totals.savings));
+            set('devTotalAB', formatCurrencyWhole(totals.total));
+            set('devAmtStatement', formatCurrencyWhole(totals.total));
+            set('devSanctionBy', info.sanctionedBy || '—');
+            set('devBalAE', info.balAe === null ? '—' : formatCurrencyWhole(info.balAe));
+            set('devBalEE', info.balEe === null ? '—' : formatCurrencyWhole(info.balEe));
+            set('devItemCount', String(rows.length));
+            set('devCertCount', String(rows.length));
+            set('devCertAnalysis', dev.meta.analysisRef || 'the approved analysis of rates');
+        }
+
+        function addDeviationItem(itemId) {
+            ensureSheetData();
+            const item = findSheetItem(itemId);
+            if (!item) return;
+            const dev = currentEstimate.deviation;
+            if (dev.rows.some(r => r.itemId === itemId)) {
+                showToast('This item is already in the deviation statement.', 'info');
+                return;
+            }
+            dev.rows.push({ id: newSheetId('dev'), itemId, actualQty: '', permissibleQty: '', marketRate: '', remark: '' });
+            const order = currentEstimate.items.map(it => it && it.itemId);
+            dev.rows.sort((a, b) => order.indexOf(a.itemId) - order.indexOf(b.itemId));
+            renderDeviationSheet();
+            showToast('Item added to the deviation statement', 'success');
+        }
+
+        function removeDeviationItem(rowId) {
+            ensureSheetData();
+            currentEstimate.deviation.rows = currentEstimate.deviation.rows.filter(r => r.id !== rowId);
+            renderDeviationSheet();
+            showToast('Item removed from deviation statement', 'success');
+        }
+
+        function toggleDevPicker() {
+            devPickerOpen = !devPickerOpen;
+            renderDeviationSheet();
+        }
+
+        function devFilterPicker(q) {
+            devPickerQuery = q || '';
+            renderDeviationPicker();
+        }
+
+        function renderDeviationPicker() {
+            const list = document.getElementById('devPickerList');
+            if (!list) return;
+            ensureSheetData();
+            const picked = new Set(currentEstimate.deviation.rows.map(r => r.itemId));
+            const q = String(devPickerQuery || '').trim().toLowerCase();
+            const items = currentEstimate.items.filter(it => it && !it.isParent);
+            if (!items.length) {
+                list.innerHTML = '<div class="sheet-empty">No items in the Abstract yet. Add DSR items in the Estimate tab first.</div>';
+                return;
+            }
+            const matched = items.filter(it => !q || ((it.srNo || '') + ' ' + (it.description || '')).toLowerCase().indexOf(q) !== -1);
+            if (!matched.length) {
+                list.innerHTML = '<div class="sheet-empty">No item matches your search.</div>';
+                return;
+            }
+            list.innerHTML = matched.map(it => {
+                const idx = currentEstimate.items.indexOf(it);
+                const added = picked.has(it.itemId);
+                const desc = String(it.description || '').replace(/\s+/g, ' ');
+                const shortDesc = desc.length > 170 ? desc.slice(0, 170) + '…' : desc;
+                return `<div class="dev-pick-row"><div class="dev-pick-info"><strong>${escHtml(calculateHierarchicalNumber(idx))}</strong> · DSR ${escHtml(displaySrNo(it) || 'NS')} — ${escHtml(shortDesc)} <em>(${escHtml(fmtQty(it.qty || 0))} ${escHtml(it.unit || '')} @ ${formatCurrency(it.rate || 0)})</em></div>${added ? '<span class="badge badge-linked">✓ Added</span>' : `<button class="btn-sm btn-primary" onclick="addDeviationItem('${escHtml(it.itemId)}')">+ Add</button>`}</div>`;
+            }).join('');
+        }
+
+        function renderDeviationSheet() {
+            const panel = document.getElementById('sheetPanel-deviation');
+            if (!panel) return;
+            ensureSheetData();
+            const dev = currentEstimate.deviation;
+            const m = dev.meta;
+            const displayRows = getDeviationDisplayRows();
+            const computed = displayRows.filter(r => !r.head).map(r => r.computed);
+            const totals = getDeviationTotals(computed);
+            const info = deviationSanctionInfo(totals);
+            const stmtOpts = ['I', 'II', 'III', 'IV'].map(v => `<option value="${v}"${String(m.statementNo || 'I') === v ? ' selected' : ''}>Statement ${v}</option>`).join('');
+            const pctTypeOpts = ['Below', 'Above', 'At Par'].map(v => `<option value="${v}"${(m.tenderedPctType || 'Below') === v ? ' selected' : ''}>${v}</option>`).join('');
+
+            let html = `<div class="sheet-card">
+                <div class="sheet-head">
+                    <h3 id="devTitle">📐 Deviation Item Statement — Statement No. ${escHtml(m.statementNo || 'I')} (${escHtml(info.authority)})</h3>
+                    <div class="sheet-actions">
+                        <button class="btn-sm" onclick="printDeviation()">🖨️ Export PDF</button>
+                        <button class="btn-sm btn-primary" onclick="exportDeviationExcel()">📊 Export Excel</button>
+                    </div>
+                </div>
+                <p class="sheet-note">Fill the work details. Then pick items from the Abstract, enter the <strong>Actual Qty to be executed</strong>, and the statement quantities and amounts are calculated as per the deviation rules (Qty to sanction = Actual − Agreement, split at the Schedule 'F' limit when a market rate is filled). The statement is saved with the estimate and exported with the estimate Excel.</p>
+                <h4 class="dev-subhead">Work Details</h4>
+                <div class="dev-form">
+                    ${devFieldHtml('Agreement No.', 'agreementNo', { placeholder: 'e.g. 01/EE/AMKT/2026-27' })}
+                    ${devFieldHtml('Agency / Contractor', 'agency', { placeholder: 'Name of contractor' })}
+                    ${devFieldHtml('Statement No.', 'statementNo', { options: stmtOpts, onchange: "updateDeviationMeta('statementNo', this.value); renderDeviationSheet();" })}
+                    ${devFieldHtml('Date of Start', 'startDate', { placeholder: 'DD-MM-YYYY' })}
+                    ${devFieldHtml('Stipulated Date of Completion', 'stipEndDate', { placeholder: 'DD-MM-YYYY' })}
+                    ${devFieldHtml('Actual Date of Completion', 'actualEndDate', { placeholder: 'DD-MM-YYYY' })}
+                    ${devFieldHtml('Tendered Amount (₹)', 'tenderedAmount', { type: 'number', placeholder: '0' })}
+                    ${devFieldHtml('Estimated Cost (₹)', 'estimatedCost', { type: 'number', placeholder: '0' })}
+                    ${devFieldHtml('Tendered Percentage', 'tenderedPct', { type: 'number', placeholder: 'e.g. 22.33' })}
+                    ${devFieldHtml('Tendered % Type', 'tenderedPctType', { options: pctTypeOpts })}
+                    ${devFieldHtml('AE Delegated Power (₹)', 'aePower', { type: 'number', placeholder: 'e.g. 180000' })}
+                    ${devFieldHtml('EE Delegated Power (₹)', 'eePower', { type: 'number', placeholder: 'e.g. 3000000' })}
+                    ${devFieldHtml('SE Power', 'sePower', { placeholder: 'Full Power' })}
+                </div>
+                <div class="dev-summary">
+                    <div><span>Amount of this statement</span><strong id="devAmtStatement">${formatCurrencyWhole(totals.total)}</strong></div>
+                    <div><span>Sanctioned by / Submitted to</span><strong id="devSanctionBy">${escHtml(info.sanctionedBy || '—')}</strong></div>
+                    <div><span>Balance Power — AE</span><strong id="devBalAE">${info.balAe === null ? '—' : formatCurrencyWhole(info.balAe)}</strong></div>
+                    <div><span>Balance Power — EE</span><strong id="devBalEE">${info.balEe === null ? '—' : formatCurrencyWhole(info.balEe)}</strong></div>
+                </div>
+            </div>`;
+
+            html += `<div class="sheet-card">
+                <div class="sheet-head">
+                    <h3>➕ Add Items from Abstract</h3>
+                    <div class="sheet-actions">
+                        <button class="btn-sm btn-primary" onclick="toggleDevPicker()">${devPickerOpen ? 'Hide Item List' : 'Browse Abstract Items'}</button>
+                    </div>
+                </div>
+                <div id="devPickerBox" style="${devPickerOpen ? '' : 'display:none;'}">
+                    <input type="text" class="dev-pick-search" placeholder="Search item by DSR No. or description…" value="${escHtml(devPickerQuery)}" oninput="devFilterPicker(this.value)">
+                    <div id="devPickerList" class="dev-pick-list"></div>
+                </div>
+            </div>`;
+
+            html += `<div class="sheet-card">
+                <div class="sheet-head">
+                    <h3>📋 Deviation Items</h3>
+                    <div class="sheet-actions"><span class="sheet-note" style="margin:0;">Items: <strong id="devItemCount">${computed.length}</strong></span></div>
+                </div>`;
+            if (!displayRows.length) {
+                html += `<div class="sheet-empty">No items yet. Use <strong>Browse Abstract Items</strong> above to add items from the Abstract of Cost.</div></div>`;
+                panel.innerHTML = html;
+                recalcDeviationDerived();
+                return;
+            }
+            html += `<div class="sheet-table-wrap"><table class="sheet-table" style="min-width:2000px;"><thead>
+                <tr>
+                    <th rowspan="2" style="width:44px;">Sl. No.</th>
+                    <th rowspan="2" style="width:80px;">Item No.</th>
+                    <th rowspan="2" style="min-width:300px;">Brief Description of Item</th>
+                    <th rowspan="2" style="width:55px;">Unit</th>
+                    <th rowspan="2" style="width:85px;">Qty. as per Agmt.</th>
+                    <th rowspan="2" style="width:95px;">Permissible Qty. of Devi. (Sch. 'F')</th>
+                    <th rowspan="2" style="width:100px;">Actual Qty to be executed</th>
+                    <th rowspan="2" style="width:90px;">Qty. to be sanctioned (6−4) or (4−6)</th>
+                    <th colspan="2">Rate</th>
+                    <th colspan="2">Qty. to be sanctioned</th>
+                    <th rowspan="2" style="width:85px;">Nature of Deviation</th>
+                    <th colspan="2">Amt. to be sanctioned</th>
+                    <th rowspan="2" style="width:90px;">Excess</th>
+                    <th rowspan="2" style="width:90px;">Savings</th>
+                    <th rowspan="2" style="width:85px;">% age of Dev.</th>
+                    <th rowspan="2" style="width:200px;">Remarks</th>
+                    <th rowspan="2" style="width:44px;">—</th>
+                </tr>
+                <tr>
+                    <th style="width:95px;">to be paid on Agmt. Rate i/c Below</th>
+                    <th style="width:95px;">to be paid on Market Rate i/c Below</th>
+                    <th style="width:80px;">to be paid on Agmt. Rate</th>
+                    <th style="width:80px;">to be paid on Market Rate</th>
+                    <th style="width:100px;">to be paid on Agmt. Rate (9×10)</th>
+                    <th style="width:100px;">to be paid on Market Rate</th>
+                </tr>
+            </thead><tbody>`;
+            let sl = 0;
+            displayRows.forEach(entry => {
+                if (entry.head) {
+                    html += `<tr class="dev-head-row"><td></td><td class="ctr">${escHtml(displaySrNo(entry.item) || '')}</td><td colspan="17">${escHtml(String(entry.item.description || '').replace(/\s+/g, ' '))}</td><td></td></tr>`;
+                    return;
+                }
+                sl++;
+                const raw = entry.raw, c = entry.computed, id = raw.id;
+                html += `<tr data-dev-row="${id}">
+                    <td class="ctr">${sl}</td>
+                    <td class="ctr">${escHtml(displaySrNo(c.item) || '')}</td>
+                    <td>${escHtml(String(c.desc || '').replace(/\s+/g, ' '))}</td>
+                    <td class="ctr">${escHtml(c.unit || '')}</td>
+                    <td class="calc">${escHtml(fmtQty(c.agmt))}</td>
+                    <td><input type="number" step="0.01" min="0" value="${escHtml(raw.permissibleQty)}" placeholder="${escHtml(fmtQty(c.perm))}" title="Blank = 2 × Agreement qty" oninput="updateDeviationRow('${id}','permissibleQty',this.value)"></td>
+                    <td><input type="number" step="0.01" min="0" value="${escHtml(raw.actualQty)}" placeholder="Actual qty" oninput="updateDeviationRow('${id}','actualQty',this.value)"></td>
+                    <td class="calc" data-dev-cell="sanctionQty-${id}">${c.hasActual ? escHtml(fmtQty(c.sanctionQty)) : '—'}</td>
+                    <td class="calc">${formatCurrency(c.rate)}</td>
+                    <td><input type="number" step="0.01" min="0" value="${escHtml(raw.marketRate)}" placeholder="0.00" oninput="updateDeviationRow('${id}','marketRate',this.value)"></td>
+                    <td class="calc" data-dev-cell="qtyAgmt-${id}">${c.hasActual ? escHtml(fmtQty(c.qtyAgmt)) : '—'}</td>
+                    <td class="calc" data-dev-cell="qtyMkt-${id}">${c.hasActual ? escHtml(fmtQty(c.qtyMkt)) : '—'}</td>
+                    <td class="ctr" data-dev-cell="nature-${id}">${escHtml(c.hasActual ? c.type : '—')}</td>
+                    <td class="calc" data-dev-cell="amtAgmt-${id}">${formatCurrency(c.amtAgmt)}</td>
+                    <td class="calc" data-dev-cell="amtMkt-${id}">${formatCurrency(c.amtMkt)}</td>
+                    <td class="calc" data-dev-cell="excess-${id}">${c.excess ? formatCurrency(c.excess) : '—'}</td>
+                    <td class="calc" data-dev-cell="savings-${id}">${c.savings ? formatCurrency(c.savings) : '—'}</td>
+                    <td class="ctr" data-dev-cell="pct-${id}">${c.hasActual ? escHtml(formatDevPct(c.pct)) : '—'}</td>
+                    <td><input type="text" value="${escHtml(raw.remark)}" placeholder="Remark for this item" oninput="updateDeviationRow('${id}','remark',this.value)"></td>
+                    <td class="ctr"><button class="btn-sm btn-danger" title="Remove item" onclick="removeDeviationItem('${id}')">✕</button></td>
+                </tr>`;
+            });
+            html += `<tr class="sheet-total-row"><td colspan="15" style="text-align:right;">TOTAL</td><td class="calc" id="devTotalExcess">${formatCurrencyWhole(totals.excess)}</td><td class="calc" id="devTotalSavings">${formatCurrencyWhole(totals.savings)}</td><td colspan="3"></td></tr>
+                <tr class="sheet-total-row"><td colspan="15" style="text-align:right;">(A) Excess &nbsp;+&nbsp; (B) Savings</td><td class="ctr">(A)</td><td class="ctr">(B)</td><td colspan="3"></td></tr>
+                <tr class="sheet-total-row"><td colspan="15" style="text-align:right;">Total = (A + B)</td><td class="calc" colspan="2" id="devTotalAB">${formatCurrencyWhole(totals.total)}</td><td colspan="3"></td></tr>
+            </tbody></table></div>
+            <p class="sheet-note">Permissible qty is blank by default and taken as 2 × agreement qty. Fill a Market Rate only where the market rate applies: the qty within the permissible limit is paid at agreement rate and the rest at market rate.</p>
+            </div>`;
+
+            html += `<div class="sheet-card">
+                <div class="sheet-head"><h3>📝 Certificates &amp; Remark</h3></div>
+                <div class="dev-form">
+                    ${devFieldHtml('Analysis reference', 'analysisRef', { placeholder: 'e.g. DG/CON/Construction/03 dated 06/12/2023' })}
+                    ${devFieldHtml('Statement remark (shown on PDF and Excel)', 'remark', { wide: true, textarea: true, placeholder: 'e.g. Quantity was taken lower side in agreement hence deviated as per site condition.' })}
+                </div>
+                <ol class="dev-certs">
+                    <li>No undue benefit goes to the contractor due to this / these deviations.</li>
+                    <li>The rates are net &amp; nothing extra to be added or deducted.</li>
+                    <li>Analysis as per <span id="devCertAnalysis">${escHtml(m.analysisRef || 'the approved analysis of rates')}</span>.</li>
+                    <li>The statement contains <span id="devCertCount">${computed.length}</span> item(s) only.</li>
+                    <li>No 10CA shall be admissible for the quantities which attract the Market Rate.</li>
+                    <li>Certified that lowest prevailing market rates have been adopted in the analysis of rates.</li>
+                </ol>
+            </div>`;
+
+            panel.innerHTML = html;
+            if (devPickerOpen) renderDeviationPicker();
+            recalcDeviationDerived();
+        }
+
+        function deviationStatementHtml() {
+            const m = currentEstimate.deviation.meta;
+            const displayRows = getDeviationDisplayRows();
+            const computed = displayRows.filter(r => !r.head).map(r => r.computed);
+            const totals = getDeviationTotals(computed);
+            const info = deviationSanctionInfo(totals);
+            const statementNo = String(m.statementNo || 'I');
+            const money = v => formatCurrency(v);
+            const moneyW = v => formatCurrencyWhole(v);
+
+            let h = `<table class="dev-info"><tbody>
+                <tr><td style="width:22%;"><strong>N/W:</strong></td><td colspan="3">${escHtml(currentEstimate.name || '')}</td></tr>
+                <tr><td><strong>Agency:</strong></td><td style="width:30%;">${escHtml(m.agency || '')}</td><td style="width:22%;"><strong>Division / Sub-Division:</strong></td><td>${escHtml([currentEstimate.division, currentEstimate.subDivision].filter(Boolean).join(' / '))}</td></tr>
+                <tr><td><strong>Agreement No.:</strong></td><td>${escHtml(m.agreementNo || '')}</td><td><strong>Statement No.:</strong></td><td>${escHtml(statementNo)} (${escHtml(info.authority)})</td></tr>
+                <tr><td><strong>Date of Start:</strong></td><td>${escHtml(m.startDate || '')}</td><td><strong>Stp. Date of Completion:</strong></td><td>${escHtml(m.stipEndDate || '')}</td></tr>
+                <tr><td><strong>Actual Date of Completion:</strong></td><td>${escHtml(m.actualEndDate || '')}</td><td><strong>Tendered Percentage:</strong></td><td>${String(m.tenderedPct).trim() === '' ? '' : escHtml(m.tenderedPct) + ' % ' + escHtml(m.tenderedPctType || '')}</td></tr>
+                <tr><td><strong>Tendered Amount:</strong></td><td>${String(m.tenderedAmount).trim() === '' ? '' : money(Number(m.tenderedAmount) || 0)}</td><td><strong>Estimated Cost:</strong></td><td>${String(m.estimatedCost).trim() === '' ? '' : money(Number(m.estimatedCost) || 0)}</td></tr>
+            </tbody></table>`;
+
+            h += `<table class="dev-table"><thead>
+                <tr>
+                    <th rowspan="2" style="width:4%;">Sl. No.</th>
+                    <th rowspan="2" style="width:7%;">Item No.</th>
+                    <th rowspan="2" style="width:19%;">Brief Description of Item</th>
+                    <th rowspan="2" style="width:5%;">Unit</th>
+                    <th rowspan="2" style="width:6%;">Qty. as per Agmt.</th>
+                    <th rowspan="2" style="width:7%;">Permissible Qty. Sch. 'F'</th>
+                    <th rowspan="2" style="width:7%;">Actual Qty to be executed</th>
+                    <th rowspan="2" style="width:7%;">Qty. to be sanctioned (6−4)/(4−6)</th>
+                    <th colspan="2">Rate</th>
+                    <th colspan="2">Qty. to be sanctioned</th>
+                    <th rowspan="2" style="width:5%;">Nature of Deviation</th>
+                    <th colspan="2">Amt. to be sanctioned</th>
+                    <th rowspan="2" style="width:6%;">Excess</th>
+                    <th rowspan="2" style="width:6%;">Savings</th>
+                    <th rowspan="2" style="width:5%;">% age of Dev.</th>
+                    <th rowspan="2" style="width:14%;">Remarks</th>
+                </tr>
+                <tr>
+                    <th>Agmt. Rate</th><th>Market Rate</th><th>Agmt. Rate</th><th>Market Rate</th><th>Agmt. Rate</th><th>Market Rate</th>
+                </tr>
+            </thead><tbody>`;
+            let sl = 0;
+            displayRows.forEach(entry => {
+                if (entry.head) {
+                    h += `<tr class="parent-row"><td></td><td class="center">${escHtml(displaySrNo(entry.item) || '')}</td><td colspan="17" class="desc">${escHtml(String(entry.item.description || '').replace(/\s+/g, ' '))}</td></tr>`;
+                    return;
+                }
+                sl++;
+                const c = entry.computed;
+                h += `<tr><td class="center">${sl}</td><td class="center">${escHtml(displaySrNo(c.item) || '')}</td><td class="desc">${escHtml(String(c.desc || '').replace(/\s+/g, ' '))}</td><td class="center">${escHtml(c.unit || '')}</td><td class="num">${escHtml(fmtQty(c.agmt))}</td><td class="num">${escHtml(fmtQty(c.perm))}</td><td class="num">${c.hasActual ? escHtml(fmtQty(c.actual)) : ''}</td><td class="num">${c.hasActual ? escHtml(fmtQty(c.sanctionQty)) : ''}</td><td class="num">${money(c.rate)}</td><td class="num">${c.mkt > 0 ? money(c.mkt) : '0.00'}</td><td class="num">${c.hasActual ? escHtml(fmtQty(c.qtyAgmt)) : ''}</td><td class="num">${c.hasActual ? escHtml(fmtQty(c.qtyMkt)) : ''}</td><td class="center">${escHtml(c.hasActual ? c.type : '')}</td><td class="num">${c.hasActual ? money(c.amtAgmt) : ''}</td><td class="num">${c.hasActual ? money(c.amtMkt) : ''}</td><td class="num">${c.excess ? money(c.excess) : ''}</td><td class="num">${c.savings ? money(c.savings) : ''}</td><td class="center">${c.hasActual ? escHtml(formatDevPct(c.pct)) : ''}</td><td class="desc">${escHtml(c.remark || '')}</td></tr>`;
+            });
+            h += `<tr class="subtotal-row"><td colspan="15" class="summary-label">TOTAL</td><td class="amount">${moneyW(totals.excess)}</td><td class="amount">${moneyW(totals.savings)}</td><td colspan="2"></td></tr>
+                <tr class="subtotal-row"><td colspan="15"></td><td class="center">(A)</td><td class="center">(B)</td><td colspan="2"></td></tr>
+                <tr class="grand-row"><td colspan="15" class="summary-label">Total = (A + B)</td><td colspan="2" class="amount">${moneyW(totals.total)}</td><td colspan="2"></td></tr>
+            </tbody></table>`;
+
+            h += `<table class="dev-deleg"><thead><tr><th colspan="5">Delegations of power</th></tr><tr><th>Statement</th><th>AE</th><th>EE</th><th>SE</th><th>Remarks</th></tr></thead><tbody>
+                <tr><td>Delegated Power</td><td class="num">${info.ae === null ? '' : moneyW(info.ae)}</td><td class="num">${info.ee === null ? '' : moneyW(info.ee)}</td><td class="center">${escHtml(m.sePower || 'Full Power')}</td><td>${escHtml(m.sanctionedBy || '')}</td></tr>
+                <tr><td>Amount of this statement</td><td class="num">${info.authority === 'AE' ? moneyW(totals.total) : ''}</td><td class="num">${info.authority === 'EE' ? moneyW(totals.total) : ''}</td><td></td><td>${escHtml(info.sanctionedBy || '')}</td></tr>
+                <tr><td>Balance Powers</td><td class="num">${info.balAe === null ? '' : moneyW(info.balAe)}</td><td class="num">${info.balEe === null ? '' : moneyW(info.balEe)}</td><td></td><td></td></tr>
+            </tbody></table>`;
+
+            h += `<div class="dev-block"><strong>Certificates :-</strong><ol>${deviationCertificates(computed.length).map(c => `<li>${escHtml(c)}</li>`).join('')}</ol></div>`;
+            if (m.remark) h += `<div class="dev-block"><strong>Remark:</strong> ${escHtml(m.remark)}</div>`;
+            h += `<div class="dev-block">${escHtml(deviationSanctionLine(totals, info))}</div>`;
+            h += `<table class="dev-sign"><tbody><tr><td style="width:55%; border:none;"></td><td style="width:45%; border:none; text-align:center;"><br><br><strong>Assistant Engineer</strong><br>${escHtml(currentEstimate.division || '')}${currentEstimate.subDivision ? ' / ' + escHtml(currentEstimate.subDivision) : ''}</td></tr></tbody></table>`;
+            return h;
+        }
+
+        function printDeviation() {
+            ensureSheetData();
+            const displayRows = getDeviationDisplayRows();
+            if (!displayRows.some(r => !r.head)) {
+                showToast('Add items to the deviation statement first.', 'error');
+                return;
+            }
+            openPrintDoc('DEVIATION ITEM STATEMENT', deviationStatementHtml(), { workOnly: true, arial10: true, landscape: true });
+            showToast('Opening Deviation Statement — choose Save as PDF in the print dialog', 'info');
+        }
+
+        function exportDeviationExcel() {
+            ensureSheetData();
+            const hasRows = getDeviationDisplayRows().some(r => !r.head);
+            if (!hasRows) {
+                showToast('Add items to the deviation statement first.', 'error');
+                return;
+            }
+            const statementNo = String(currentEstimate.deviation.meta.statementNo || 'I');
+            const workbook = XLSX.utils.book_new();
+            appendDeviationSheet(workbook);
+            const safe = String(currentEstimate.name || 'Deviation').replace(/[^a-zA-Z0-9]/g, '_').replace(/^_+|_+$/g, '').slice(0, 60) || 'Deviation';
+            XLSX.writeFile(workbook, `${safe}_deviation_${statementNo}.xlsx`);
+            showToast('📊 Deviation statement exported to Excel', 'success');
+        }
+
+        function appendDeviationSheet(workbook) {
+            ensureSheetData();
+            const dev = currentEstimate.deviation;
+            const displayRows = getDeviationDisplayRows();
+            const computed = displayRows.filter(r => !r.head).map(r => r.computed);
+            if (!computed.length) return;
+            const m = dev.meta;
+            const totals = getDeviationTotals(computed);
+            const info = deviationSanctionInfo(totals);
+            const statementNo = String(m.statementNo || 'I');
+            const COLS = 19;
+            const rows = [], merges = [], heights = [];
+            const pushRow = (cells, h) => { rows.push(cells); heights.push(h || 20); return rows.length - 1; };
+            const rTitle = pushRow([`DEVIATION ITEM STATEMENT - ${statementNo} (${info.authority})`], 28);
+            merges.push({ s: { r: rTitle, c: 0 }, e: { r: rTitle, c: COLS - 1 } });
+            const infoRows = [];
+            const mkInfo = (label, value) => {
+                const rr = pushRow([label, value], 20);
+                merges.push({ s: { r: rr, c: 1 }, e: { r: rr, c: COLS - 1 } });
+                infoRows.push(rr);
+            };
+            mkInfo('N/W:', currentEstimate.name || '');
+            mkInfo('Agency:', m.agency || '');
+            mkInfo('Agreement No.:', m.agreementNo || '');
+            mkInfo('Division / Sub-Division:', [currentEstimate.division, currentEstimate.subDivision].filter(Boolean).join(' / '));
+            mkInfo('Date of Start:', m.startDate || '');
+            mkInfo('Stp. Date of Completion:', m.stipEndDate || '');
+            mkInfo('Actual Date of Completion:', m.actualEndDate || '');
+            mkInfo('Tendered Amount:', String(m.tenderedAmount).trim() === '' ? '' : (Number(m.tenderedAmount) || 0));
+            mkInfo('Estimated Cost:', String(m.estimatedCost).trim() === '' ? '' : (Number(m.estimatedCost) || 0));
+            mkInfo('Tendered Percentage:', String(m.tenderedPct).trim() === '' ? '' : `${m.tenderedPct} % ${m.tenderedPctType || ''}`);
+            pushRow([''], 8);
+            const delTitle = pushRow(['Delegations of power'], 22);
+            merges.push({ s: { r: delTitle, c: 0 }, e: { r: delTitle, c: 4 } });
+            const delHead = pushRow(['Statement', 'AE', 'EE', 'SE', 'Remarks'], 20);
+            const delPower = pushRow(['Delegated Power', info.ae === null ? '' : info.ae, info.ee === null ? '' : info.ee, m.sePower || 'Full Power', ''], 20);
+            const delAmt = pushRow(['Amount of this statement', info.authority === 'AE' ? totals.total : '', info.authority === 'EE' ? totals.total : '', '', info.sanctionedBy || ''], 20);
+            const delBal = pushRow(['Balance Powers', info.balAe === null ? '' : info.balAe, info.balEe === null ? '' : info.balEe, '', ''], 20);
+            pushRow([''], 8);
+            const h1 = pushRow(['Sl. No.', 'Item No.', 'Brief Description of Item', 'Unit', 'Qty. as per Agmt.', "Permissible Qty. of Devi. As per Schedule 'F'", 'Actual Qty to be executed', 'Qty. to be sanctioned (6-4) or (4-6)', 'Rate — to be paid on Agmt. Rate i/c Below', 'Rate — to be paid on Market Rate i/c Below', 'Qty. to be sanctioned — on Agmt. Rate', 'Qty. to be sanctioned — on Market Rate', 'Nature of Deviation', 'Amt. to be sanctioned — on Agmt. Rate', 'Amt. to be sanctioned — on Market Rate', 'Excess', 'Savings', '% age of Dev.', 'Remarks'], 42);
+            const dataRows = [], headRows = [];
+            let sl = 0;
+            displayRows.forEach(entry => {
+                if (entry.head) {
+                    const hr = pushRow(['', displaySrNo(entry.item) || '', String(entry.item.description || '').replace(/\s+/g, ' ')], 20);
+                    merges.push({ s: { r: hr, c: 2 }, e: { r: hr, c: COLS - 1 } });
+                    headRows.push(hr);
+                    return;
+                }
+                sl++;
+                const c = entry.computed;
+                const desc = String(c.desc || '').replace(/\s+/g, ' ');
+                const dr = pushRow([
+                    sl, displaySrNo(c.item) || '', desc, c.unit || '',
+                    c.agmt, c.perm, c.hasActual ? c.actual : '', c.hasActual ? c.sanctionQty : '',
+                    c.rate, c.mkt > 0 ? c.mkt : 0, c.hasActual ? c.qtyAgmt : '', c.hasActual ? c.qtyMkt : '',
+                    c.hasActual ? c.type : '', c.hasActual ? c.amtAgmt : '', c.hasActual ? c.amtMkt : '',
+                    c.excess || '', c.savings || '', c.hasActual ? Math.round(c.pct * 1000000) / 1000000 : '', c.remark || ''
+                ], Math.max(22, Math.ceil(desc.length / 46) * 13 + 8));
+                dataRows.push(dr);
+            });
+            const totalRow = pushRow(['TOTAL', '', '', '', '', '', '', '', '', '', '', '', '', '', '', totals.excess, totals.savings, '', ''], 22);
+            merges.push({ s: { r: totalRow, c: 0 }, e: { r: totalRow, c: 14 } });
+            const abRow = pushRow(['', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '(A)', '(B)', '', ''], 18);
+            merges.push({ s: { r: abRow, c: 0 }, e: { r: abRow, c: 14 } });
+            const totalAbRow = pushRow(['Total = (A + B)', '', '', '', '', '', '', '', '', '', '', '', '', '', '', totals.total, '', '', ''], 22);
+            merges.push({ s: { r: totalAbRow, c: 0 }, e: { r: totalAbRow, c: 14 } });
+            merges.push({ s: { r: totalAbRow, c: 15 }, e: { r: totalAbRow, c: 16 } });
+            pushRow([''], 8);
+            const certTitle = pushRow(['Certificates :-'], 20);
+            merges.push({ s: { r: certTitle, c: 0 }, e: { r: certTitle, c: COLS - 1 } });
+            const certRows = [];
+            deviationCertificates(computed.length).forEach((txt, i) => {
+                const cr = pushRow([`${i + 1}.`, txt], 18);
+                merges.push({ s: { r: cr, c: 1 }, e: { r: cr, c: COLS - 1 } });
+                certRows.push(cr);
+            });
+            pushRow([''], 8);
+            const stmtRow = pushRow([deviationSanctionLine(totals, info)], 22);
+            merges.push({ s: { r: stmtRow, c: 0 }, e: { r: stmtRow, c: COLS - 1 } });
+            const remarkRow = pushRow([`Remark: ${m.remark || ''}`], 24);
+            merges.push({ s: { r: remarkRow, c: 0 }, e: { r: remarkRow, c: COLS - 1 } });
+            const sign1 = pushRow(['', '', '', '', '', '', '', '', '', '', '', '', '', 'Assistant Engineer', 'CPWD', '', '', '', ''], 20);
+            const sign2 = pushRow(['', '', '', '', '', '', '', '', '', '', '', '', '', currentEstimate.division || '', currentEstimate.subDivision || '', '', '', '', ''], 20);
+            const ws = xlAddSimpleSheet(workbook, `Deviation ${statementNo}`, rows, [6, 10, 44, 7, 9, 11, 11, 11, 11, 11, 9, 9, 10, 11, 11, 10, 10, 9, 30], merges, heights);
+            xlStyleSimpleRow(ws, rTitle, COLS, { title: true });
+            infoRows.forEach(rr => {
+                xlStyleSimpleRow(ws, rr, COLS, { wrap: false });
+                const lc = xlEnsureCell(ws, rr, 0);
+                lc.s.font = { name: 'Arial', sz: 9, bold: true, color: { rgb: '000000' } };
+            });
+            xlStyleSimpleRow(ws, delTitle, COLS, { bold: true, fill: 'F0F0F0' });
+            xlStyleSimpleRow(ws, delHead, COLS, { bold: true, fill: 'F0F0F0', align: 'center' });
+            xlStyleSimpleRow(ws, delPower, COLS, { money: [1, 2] });
+            xlStyleSimpleRow(ws, delAmt, COLS, { money: [1, 2] });
+            xlStyleSimpleRow(ws, delBal, COLS, { money: [1, 2] });
+            xlStyleSimpleRow(ws, h1, COLS, { bold: true, fill: 'F0F0F0', align: 'center', wrap: true });
+            headRows.forEach(hr => xlStyleSimpleRow(ws, hr, COLS, { bold: true, fill: 'F0F8FF', wrap: true }));
+            dataRows.forEach(dr => xlStyleSimpleRow(ws, dr, COLS, { wrap: true, money: [8, 9, 13, 14, 15, 16] }));
+            xlStyleSimpleRow(ws, totalRow, COLS, { bold: true, fill: 'F8F9FA', money: [15, 16] });
+            xlStyleSimpleRow(ws, abRow, COLS, { bold: true, fill: 'F8F9FA', align: 'center' });
+            xlStyleSimpleRow(ws, totalAbRow, COLS, { bold: true, fill: 'F8F9FA', money: [15] });
+            xlStyleSimpleRow(ws, certTitle, COLS, { bold: true });
+            certRows.forEach(cr => xlStyleSimpleRow(ws, cr, COLS, { wrap: true }));
+            xlStyleSimpleRow(ws, stmtRow, COLS, { bold: true, wrap: true });
+            xlStyleSimpleRow(ws, remarkRow, COLS, { wrap: true });
+            xlStyleSimpleRow(ws, sign1, COLS, { align: 'center', noBorder: true });
+            xlStyleSimpleRow(ws, sign2, COLS, { align: 'center', noBorder: true });
         }
 
         function appendMeasurementSheet(workbook) {
