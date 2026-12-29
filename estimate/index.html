@@ -2910,11 +2910,36 @@
         .dev-modal-list { max-height: 52vh; overflow-y: auto; border: 1px solid var(--border-color); border-radius: 8px; }
         .dev-group-head { position: sticky; top: 0; z-index: 1; padding: 0.45rem 0.6rem; background: linear-gradient(180deg, #1e3d5c, #17324c); color: #fff; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.4px; }
         .dev-pick-row { cursor: pointer; }
-        .dev-pick-row.added { opacity: 0.6; cursor: default; }
+        .dev-pick-row.added { cursor: pointer; }
+        .dev-pick-row.added .dev-pick-info { opacity: 0.68; }
         .dev-pick-row input[type="checkbox"] { width: 16px; height: 16px; flex: 0 0 auto; accent-color: #d97706; }
         .dev-modal-foot { display: flex; align-items: center; justify-content: flex-end; gap: 0.6rem; margin-top: 0.8rem; }
         .dev-modal-foot .sheet-note { margin-right: auto; }
 
+        .dev-table {
+            width: 100%;
+            min-width: 1020px;
+            table-layout: fixed;
+            font-size: 0.7rem;
+        }
+        .dev-table th,
+        .dev-table td {
+            border: 1px solid var(--border-color) !important;
+            white-space: normal;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+            vertical-align: middle;
+        }
+        .dev-table th {
+            font-size: 0.64rem;
+            padding: 0.3rem 0.2rem;
+            letter-spacing: 0;
+            line-height: 1.22;
+        }
+        .dev-table td { padding: 0.25rem 0.25rem; }
+        .dev-table input,
+        .dev-table select { padding: 0.22rem 0.25rem; font-size: 0.68rem; min-width: 0; }
+        .dev-table .btn-sm { padding: 0.15rem 0.3rem; font-size: 0.7rem; }
         .sheet-table-wrap {
             overflow-x: auto;
             overflow-y: hidden;
@@ -10663,17 +10688,43 @@
         }
 
         function toggleDevModalItem(itemId, checked) {
+            ensureSheetData();
+            const dev = currentEstimate.deviation;
+            const added = dev.rows.some(r => r.itemId === itemId);
+            if (added) {
+                if (!checked) {
+                    dev.rows = dev.rows.filter(r => r.itemId !== itemId);
+                    renderDeviationSheet();
+                    renderDevItemModal();
+                    showToast('Item removed from deviation statement', 'success');
+                }
+                return;
+            }
             if (checked) devModalSelected.add(itemId); else devModalSelected.delete(itemId);
             updateDevModalCount();
             syncDevModalAllBox();
         }
 
         function toggleDevModalAll(checked) {
-            const boxes = document.querySelectorAll('#devModalList input[data-dev-pick]:not(:disabled)');
-            boxes.forEach(b => {
-                b.checked = checked;
-                if (checked) devModalSelected.add(b.dataset.devPick); else devModalSelected.delete(b.dataset.devPick);
-            });
+            ensureSheetData();
+            const dev = currentEstimate.deviation;
+            const boxes = Array.from(document.querySelectorAll('#devModalList input[data-dev-pick]'));
+            if (checked) {
+                boxes.forEach(b => {
+                    const id = b.dataset.devPick;
+                    if (!dev.rows.some(r => r.itemId === id)) devModalSelected.add(id);
+                });
+            } else {
+                const ids = new Set(boxes.map(b => b.dataset.devPick));
+                let removed = 0;
+                ids.forEach(id => { if (dev.rows.some(r => r.itemId === id)) removed++; });
+                if (removed) {
+                    dev.rows = dev.rows.filter(r => !ids.has(r.itemId));
+                    renderDeviationSheet();
+                }
+                ids.forEach(id => devModalSelected.delete(id));
+            }
+            renderDevItemModal();
             updateDevModalCount();
             syncDevModalAllBox();
         }
@@ -10720,8 +10771,8 @@
                         const desc = String(item.description || '').replace(/\s+/g, ' ');
                         const shortDesc = desc.length > 150 ? desc.slice(0, 150) + '…' : desc;
                         const checked = added || devModalSelected.has(item.itemId);
-                        return `<label class="dev-pick-row${added ? ' added' : ''}">
-                            <input type="checkbox" data-dev-pick="${escHtml(item.itemId)}"${checked ? ' checked' : ''}${added ? ' disabled' : ''} onchange="toggleDevModalItem(this.dataset.devPick, this.checked)">
+                        return `<label class="dev-pick-row${added ? ' added' : ''}"${added ? ' title="Untick to remove this item from the deviation statement"' : ''}>
+                            <input type="checkbox" data-dev-pick="${escHtml(item.itemId)}"${checked ? ' checked' : ''} onchange="toggleDevModalItem(this.dataset.devPick, this.checked)">
                             <span class="dev-pick-info"><strong>${escHtml(calculateHierarchicalNumber(index))}</strong> · DSR ${escHtml(displaySrNo(item) || 'NS')} — ${escHtml(shortDesc)} <em>(${escHtml(fmtQty(item.qty || 0))} ${escHtml(item.unit || '')} @ ${formatCurrency(item.rate || 0)})</em></span>
                             ${added ? '<span class="badge badge-linked">✓ Added</span>' : ''}
                         </label>`;
@@ -10822,7 +10873,9 @@
                 recalcDeviationDerived();
                 return;
             }
-            html += `<div class="sheet-table-wrap"><table class="sheet-table" style="min-width:2000px;"><thead>
+            html += `<div class="sheet-table-wrap"><table class="sheet-table dev-table"><colgroup>
+                <col style="width:2.6%"><col style="width:4%"><col style="width:12%"><col style="width:3%"><col style="width:4.6%"><col style="width:5.2%"><col style="width:5.2%"><col style="width:5.2%"><col style="width:4.6%"><col style="width:4.6%"><col style="width:4.6%"><col style="width:4.6%"><col style="width:4.6%"><col style="width:5.2%"><col style="width:5.2%"><col style="width:5.2%"><col style="width:5.2%"><col style="width:4%"><col style="width:6%"><col style="width:2.4%">
+            </colgroup><thead>
                 <tr>
                     <th rowspan="2" style="width:44px;">Sl. No.</th>
                     <th rowspan="2" style="width:80px;">Item No.</th>
@@ -10918,7 +10971,7 @@
             const register = info.register || [];
             const curKey = deviationStatementKey(m.statementNo || 'I');
             const moneyW = v => formatCurrencyWhole(v);
-            let h = `<div class="sheet-table-wrap"><table class="sheet-table" style="min-width:720px;"><thead><tr>
+            let h = `<div class="sheet-table-wrap"><table class="sheet-table dev-table" style="min-width:640px;"><thead><tr>
                 <th>Amount Deviation Statement No.</th><th style="width:80px;">Authority</th><th>AE</th><th>EE</th><th>SE</th><th>Total of this statement</th>
             </tr></thead><tbody>`;
             register.forEach(s => {
