@@ -2903,6 +2903,17 @@
         .dev-head-row td { background: rgba(30, 61, 92, 0.12); font-weight: 700; }
         .dev-certs { margin: 0.3rem 0 0 1.1rem; font-size: 0.82rem; line-height: 1.6; }
         .dev-certs li { margin-bottom: 0.25rem; }
+        .dev-modal-tools { display: flex; gap: 0.6rem; align-items: center; margin-bottom: 0.6rem; flex-wrap: wrap; }
+        .dev-modal-tools .dev-pick-search { margin-bottom: 0; flex: 1; min-width: 200px; }
+        .dev-modal-all { display: flex; align-items: center; gap: 0.35rem; font-size: 0.8rem; color: var(--text-primary); white-space: nowrap; cursor: pointer; }
+        .dev-modal-all input { width: 16px; height: 16px; }
+        .dev-modal-list { max-height: 52vh; overflow-y: auto; border: 1px solid var(--border-color); border-radius: 8px; }
+        .dev-group-head { position: sticky; top: 0; z-index: 1; padding: 0.45rem 0.6rem; background: linear-gradient(180deg, #1e3d5c, #17324c); color: #fff; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.4px; }
+        .dev-pick-row { cursor: pointer; }
+        .dev-pick-row.added { opacity: 0.6; cursor: default; }
+        .dev-pick-row input[type="checkbox"] { width: 16px; height: 16px; flex: 0 0 auto; accent-color: #d97706; }
+        .dev-modal-foot { display: flex; align-items: center; justify-content: flex-end; gap: 0.6rem; margin-top: 0.8rem; }
+        .dev-modal-foot .sheet-note { margin-right: auto; }
 
         .sheet-table-wrap {
             overflow-x: auto;
@@ -4742,6 +4753,27 @@
                 <button type="button" class="est-tab" id="estTabTrash" onclick="switchEstimatesTab('trash')">🗑️ Recycle Bin</button>
             </div>
             <div id="myEstimatesBody"></div>
+        </div>
+    </div>
+
+    <!-- Deviation: pick items from the Abstract of Cost -->
+    <div class="modal" id="devItemModal" onclick="if(event.target===this) closeDevItemModal()">
+        <div class="modal-content" style="max-width: 860px;">
+            <div class="modal-header">
+                <h3 class="modal-title">📑 Add Items from Abstract</h3>
+                <button class="close-btn" onclick="closeDevItemModal()" title="Close">&times;</button>
+            </div>
+            <p class="sheet-note" style="margin-top:-0.5rem;">This box shows the Abstract of Cost of this estimate. Tick the items for the deviation statement. Item No., qty and rate come from the Abstract.</p>
+            <div class="dev-modal-tools">
+                <input type="text" id="devModalSearch" class="dev-pick-search" placeholder="Search item by DSR No. or description…" oninput="devModalFilter(this.value)">
+                <label class="dev-modal-all"><input type="checkbox" id="devModalAll" onchange="toggleDevModalAll(this.checked)"> Select all shown</label>
+            </div>
+            <div id="devModalList" class="dev-modal-list"></div>
+            <div class="dev-modal-foot">
+                <span id="devModalCount" class="sheet-note" style="margin:0;">0 selected</span>
+                <button class="btn-sm" onclick="closeDevItemModal()">Cancel</button>
+                <button class="btn-sm btn-primary" id="devModalAddBtn" onclick="addDevSelectedFromModal()">Add Selected</button>
+            </div>
         </div>
     </div>
 
@@ -10221,8 +10253,8 @@
         }
 
         // ================= Deviation Statement =================
-        let devPickerOpen = false;
-        let devPickerQuery = '';
+        let devModalQuery = '';
+        let devModalSelected = new Set();
 
         function defaultDeviationMeta() {
             return {
@@ -10457,18 +10489,32 @@
             set('devCertAnalysis', dev.meta.analysisRef || 'the approved analysis of rates');
         }
 
+        function addDeviationItems(itemIds) {
+            ensureSheetData();
+            const dev = currentEstimate.deviation;
+            let added = 0;
+            (itemIds || []).forEach(itemId => {
+                const item = findSheetItem(itemId);
+                if (!item || dev.rows.some(r => r.itemId === itemId)) return;
+                dev.rows.push({ id: newSheetId('dev'), itemId, actualQty: '', permissibleQty: '', marketRate: '', remark: '' });
+                added++;
+            });
+            if (added) {
+                const order = currentEstimate.items.map(it => it && it.itemId);
+                dev.rows.sort((a, b) => order.indexOf(a.itemId) - order.indexOf(b.itemId));
+            }
+            return added;
+        }
+
         function addDeviationItem(itemId) {
             ensureSheetData();
             const item = findSheetItem(itemId);
             if (!item) return;
-            const dev = currentEstimate.deviation;
-            if (dev.rows.some(r => r.itemId === itemId)) {
+            if (currentEstimate.deviation.rows.some(r => r.itemId === itemId)) {
                 showToast('This item is already in the deviation statement.', 'info');
                 return;
             }
-            dev.rows.push({ id: newSheetId('dev'), itemId, actualQty: '', permissibleQty: '', marketRate: '', remark: '' });
-            const order = currentEstimate.items.map(it => it && it.itemId);
-            dev.rows.sort((a, b) => order.indexOf(a.itemId) - order.indexOf(b.itemId));
+            addDeviationItems([itemId]);
             renderDeviationSheet();
             showToast('Item added to the deviation statement', 'success');
         }
@@ -10480,39 +10526,112 @@
             showToast('Item removed from deviation statement', 'success');
         }
 
-        function toggleDevPicker() {
-            devPickerOpen = !devPickerOpen;
-            renderDeviationSheet();
+        // ---- Abstract item picker (modal) ----
+        function openDevItemModal() {
+            ensureSheetData();
+            devModalQuery = '';
+            devModalSelected = new Set();
+            const search = document.getElementById('devModalSearch');
+            if (search) search.value = '';
+            const modal = document.getElementById('devItemModal');
+            if (!modal) return;
+            modal.classList.add('show');
+            document.body.style.overflow = 'hidden';
+            renderDevItemModal();
         }
 
-        function devFilterPicker(q) {
-            devPickerQuery = q || '';
-            renderDeviationPicker();
+        function closeDevItemModal() {
+            const modal = document.getElementById('devItemModal');
+            if (modal) modal.classList.remove('show');
+            document.body.style.overflow = '';
+            devModalSelected.clear();
         }
 
-        function renderDeviationPicker() {
-            const list = document.getElementById('devPickerList');
+        function devModalFilter(q) {
+            devModalQuery = q || '';
+            renderDevItemModal();
+        }
+
+        function toggleDevModalItem(itemId, checked) {
+            if (checked) devModalSelected.add(itemId); else devModalSelected.delete(itemId);
+            updateDevModalCount();
+            syncDevModalAllBox();
+        }
+
+        function toggleDevModalAll(checked) {
+            const boxes = document.querySelectorAll('#devModalList input[data-dev-pick]:not(:disabled)');
+            boxes.forEach(b => {
+                b.checked = checked;
+                if (checked) devModalSelected.add(b.dataset.devPick); else devModalSelected.delete(b.dataset.devPick);
+            });
+            updateDevModalCount();
+            syncDevModalAllBox();
+        }
+
+        function syncDevModalAllBox() {
+            const all = document.getElementById('devModalAll');
+            if (!all) return;
+            const boxes = Array.from(document.querySelectorAll('#devModalList input[data-dev-pick]:not(:disabled)'));
+            all.disabled = boxes.length === 0;
+            all.checked = boxes.length > 0 && boxes.every(b => b.checked);
+        }
+
+        function updateDevModalCount() {
+            ensureSheetData();
+            const picked = new Set(currentEstimate.deviation.rows.map(r => r.itemId));
+            const valid = new Set(currentEstimate.items.filter(it => it && !it.isParent && !picked.has(it.itemId)).map(it => it.itemId));
+            Array.from(devModalSelected).forEach(id => { if (!valid.has(id)) devModalSelected.delete(id); });
+            const n = devModalSelected.size;
+            const c = document.getElementById('devModalCount');
+            if (c) c.textContent = `${n} selected`;
+            const btn = document.getElementById('devModalAddBtn');
+            if (btn) { btn.disabled = n === 0; btn.textContent = n ? `Add Selected (${n})` : 'Add Selected'; }
+        }
+
+        function renderDevItemModal() {
+            const list = document.getElementById('devModalList');
             if (!list) return;
             ensureSheetData();
             const picked = new Set(currentEstimate.deviation.rows.map(r => r.itemId));
-            const q = String(devPickerQuery || '').trim().toLowerCase();
-            const items = currentEstimate.items.filter(it => it && !it.isParent);
-            if (!items.length) {
+            const groups = getAbstractGroups();
+            const q = String(devModalQuery || '').trim().toLowerCase();
+            const matchItem = (it) => !q || ((it.srNo || '') + ' ' + (displaySrNo(it) || '') + ' ' + (it.description || '')).toLowerCase().indexOf(q) !== -1;
+            if (!groups.length) {
                 list.innerHTML = '<div class="sheet-empty">No items in the Abstract yet. Add DSR items in the Estimate tab first.</div>';
-                return;
+            } else {
+                let shown = 0;
+                const parts = groups.map(g => {
+                    const its = g.items.filter(({ item }) => matchItem(item));
+                    if (!its.length) return '';
+                    shown += its.length;
+                    const head = `<div class="dev-group-head">${escHtml(g.name)} · ${its.length} item${its.length === 1 ? '' : 's'}</div>`;
+                    const body = its.map(({ item, index }) => {
+                        const added = picked.has(item.itemId);
+                        const desc = String(item.description || '').replace(/\s+/g, ' ');
+                        const shortDesc = desc.length > 150 ? desc.slice(0, 150) + '…' : desc;
+                        const checked = added || devModalSelected.has(item.itemId);
+                        return `<label class="dev-pick-row${added ? ' added' : ''}">
+                            <input type="checkbox" data-dev-pick="${escHtml(item.itemId)}"${checked ? ' checked' : ''}${added ? ' disabled' : ''} onchange="toggleDevModalItem(this.dataset.devPick, this.checked)">
+                            <span class="dev-pick-info"><strong>${escHtml(calculateHierarchicalNumber(index))}</strong> · DSR ${escHtml(displaySrNo(item) || 'NS')} — ${escHtml(shortDesc)} <em>(${escHtml(fmtQty(item.qty || 0))} ${escHtml(item.unit || '')} @ ${formatCurrency(item.rate || 0)})</em></span>
+                            ${added ? '<span class="badge badge-linked">✓ Added</span>' : ''}
+                        </label>`;
+                    }).join('');
+                    return head + body;
+                }).join('');
+                list.innerHTML = shown ? parts : '<div class="sheet-empty">No item matches your search.</div>';
             }
-            const matched = items.filter(it => !q || ((it.srNo || '') + ' ' + (it.description || '')).toLowerCase().indexOf(q) !== -1);
-            if (!matched.length) {
-                list.innerHTML = '<div class="sheet-empty">No item matches your search.</div>';
-                return;
-            }
-            list.innerHTML = matched.map(it => {
-                const idx = currentEstimate.items.indexOf(it);
-                const added = picked.has(it.itemId);
-                const desc = String(it.description || '').replace(/\s+/g, ' ');
-                const shortDesc = desc.length > 170 ? desc.slice(0, 170) + '…' : desc;
-                return `<div class="dev-pick-row"><div class="dev-pick-info"><strong>${escHtml(calculateHierarchicalNumber(idx))}</strong> · DSR ${escHtml(displaySrNo(it) || 'NS')} — ${escHtml(shortDesc)} <em>(${escHtml(fmtQty(it.qty || 0))} ${escHtml(it.unit || '')} @ ${formatCurrency(it.rate || 0)})</em></div>${added ? '<span class="badge badge-linked">✓ Added</span>' : `<button class="btn-sm btn-primary" onclick="addDeviationItem('${escHtml(it.itemId)}')">+ Add</button>`}</div>`;
-            }).join('');
+            syncDevModalAllBox();
+            updateDevModalCount();
+        }
+
+        function addDevSelectedFromModal() {
+            ensureSheetData();
+            const ids = Array.from(devModalSelected);
+            const added = addDeviationItems(ids);
+            closeDevItemModal();
+            renderDeviationSheet();
+            if (added) showToast(`${added} item${added === 1 ? '' : 's'} added to the deviation statement`, 'success');
+            else showToast('Select at least one item to add.', 'warning');
         }
 
         function renderDeviationSheet() {
@@ -10566,15 +10685,12 @@
 
             html += `<div class="sheet-card">
                 <div class="sheet-head">
-                    <h3>➕ Add Items from Abstract</h3>
+                    <h3>📑 Abstract Items</h3>
                     <div class="sheet-actions">
-                        <button class="btn-sm btn-primary" onclick="toggleDevPicker()">${devPickerOpen ? 'Hide Item List' : 'Browse Abstract Items'}</button>
+                        <button class="btn-sm btn-primary" onclick="openDevItemModal()">➕ Add Items from Abstract</button>
                     </div>
                 </div>
-                <div id="devPickerBox" style="${devPickerOpen ? '' : 'display:none;'}">
-                    <input type="text" class="dev-pick-search" placeholder="Search item by DSR No. or description…" value="${escHtml(devPickerQuery)}" oninput="devFilterPicker(this.value)">
-                    <div id="devPickerList" class="dev-pick-list"></div>
-                </div>
+                <p class="sheet-note">Click <strong>Add Items from Abstract</strong> to open this estimate's Abstract of Cost in a box. Tick the items you want and press <strong>Add Selected</strong>.</p>
             </div>`;
 
             html += `<div class="sheet-card">
@@ -10672,7 +10788,6 @@
             </div>`;
 
             panel.innerHTML = html;
-            if (devPickerOpen) renderDeviationPicker();
             recalcDeviationDerived();
         }
 
@@ -11746,6 +11861,8 @@
         // Esc closes open modals and the Create Estimate form.
         document.addEventListener('keydown', function (e) {
             if (e.key !== 'Escape' || e.defaultPrevented) return;
+            const devItemModal = document.getElementById('devItemModal');
+            if (devItemModal && devItemModal.classList.contains('show')) { closeDevItemModal(); return; }
             const unsavedModal = document.getElementById('unsavedModal');
             if (unsavedModal && unsavedModal.classList.contains('show')) { closeUnsavedModal(); return; }
             const profileMenu = document.getElementById('profileDropdown');
