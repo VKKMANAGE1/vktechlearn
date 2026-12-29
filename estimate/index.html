@@ -10273,6 +10273,9 @@
                 aePower: '',
                 eePower: '',
                 sePower: 'Full Power',
+                placeAE: '',
+                placeEE: '',
+                sePlace: '',
                 analysisRef: 'DG/CON/Construction/03 dated 06/12/2023',
                 remark: ''
             };
@@ -10482,17 +10485,49 @@
             return 'Assistant Engineer';
         }
 
+        function amountInWordsIndian(amount) {
+            const n = Math.round(Math.abs(Number(amount) || 0));
+            if (n === 0) return 'Zero';
+            const ones = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen'];
+            const tens = ['', '', 'Twenty', 'Thirty', 'Forty', 'Fifty', 'Sixty', 'Seventy', 'Eighty', 'Ninety'];
+            const two = x => (x < 20 ? ones[x] : tens[Math.floor(x / 10)] + (x % 10 ? '-' + ones[x % 10] : ''));
+            const three = x => {
+                const h = Math.floor(x / 100), r = x % 100;
+                return [h ? ones[h] + ' Hundred' : '', r ? two(r) : ''].filter(Boolean).join(' ');
+            };
+            const parts = [];
+            const crore = Math.floor(n / 10000000), rem1 = n % 10000000;
+            const lakh = Math.floor(rem1 / 100000), rem2 = rem1 % 100000;
+            const thousand = Math.floor(rem2 / 1000), rest = rem2 % 1000;
+            if (crore) parts.push(two(crore) + ' Crore');
+            if (lakh) parts.push(two(lakh) + ' Lakh');
+            if (thousand) parts.push(two(thousand) + ' Thousand');
+            if (rest) parts.push(three(rest));
+            return parts.join(' ').replace(/\s+/g, ' ').trim();
+        }
+
+        function deviationOutcome(totals, info) {
+            const m = currentEstimate.deviation.meta;
+            const statementNo = String(m.statementNo || 'I');
+            const total = totals.total;
+            let mode = 'sanctioned';
+            let signer = info.authority;
+            if (info.authority === 'AE' && info.ae !== null && total > info.ae) { mode = 'forwarded'; signer = 'EE'; }
+            else if (info.authority === 'EE' && info.ee !== null && total > info.ee) { mode = 'forwarded'; signer = 'SE'; }
+            else if (info.authority === 'SE') { mode = 'sanctioned'; signer = 'SE'; }
+            const amt = '₹ ' + cachedNumberFormat(0, 0).format(Math.round(Number(total) || 0)) + '/-';
+            const words = '(Rupees ' + amountInWordsIndian(total) + ' Only)';
+            const sePlace = String(m.sePlace || '').trim();
+            const line = mode === 'forwarded'
+                ? `Deviation Statement No. ${statementNo} amounting to ${amt} ${words} is forwarded to SE${sePlace ? ' ' + sePlace : ''} for sanction, please.`
+                : `Deviation Statement No. ${statementNo} amounting to ${amt} ${words} is hereby sanctioned.`;
+            const placeKey = signer === 'AE' ? 'placeAE' : (signer === 'EE' ? 'placeEE' : 'sePlace');
+            const place = String(m[placeKey] || '').trim();
+            return { mode, signer, signTitle: deviationAuthorityTitle(signer), place, statementNo, line, amt, words };
+        }
+
         function deviationSanctionLine(totals, info) {
-            const statementNo = String(currentEstimate.deviation.meta.statementNo || 'I');
-            const amt = formatCurrencyWhole(totals.total);
-            const base = `Deviation Item Statement No.- ${statementNo} amounting to ${amt} is hereby `;
-            if (info.authority === 'AE' && info.sanctionedBy === 'Sanctioned by AE') {
-                return base + 'sanctioned by Assistant Engineer.';
-            }
-            if ((info.authority === 'AE' && info.sanctionedBy === 'Exceeds AE power — submit to EE') || (info.authority === 'EE' && info.sanctionedBy === 'Submitted to EE for sanction')) {
-                return base + 'submitted to Executive Engineer for necessary sanction.';
-            }
-            return base + 'submitted to Superintending Engineer for necessary sanction.';
+            return deviationOutcome(totals, info).line;
         }
 
         function devFieldHtml(label, key, opts) {
@@ -10549,9 +10584,12 @@
             set('devTitle', `📐 Deviation Item Statement — Statement No. ${dev.meta.statementNo || 'I'} (${info.authority})`);
             set('devTotalExcess', formatCurrencyWhole(totals.excess));
             set('devTotalSavings', formatCurrencyWhole(totals.savings));
+            const outcome = deviationOutcome(totals, info);
             set('devTotalAB', formatCurrencyWhole(totals.total));
             set('devAmtStatement', formatCurrencyWhole(totals.total));
-            set('devSanctionBy', info.sanctionedBy || '—');
+            set('devSanctionBy', outcome.mode === 'forwarded' ? 'Forwarded to SE for sanction' : 'Sanctioned by ' + outcome.signer);
+            set('devSealBy', outcome.signTitle + ' CPWD' + (outcome.place ? ' — ' + outcome.place : ''));
+            set('devSanctionText', outcome.line);
             set('devBalAE', info.balAe === null ? '—' : formatCurrencyWhole(info.balAe));
             set('devBalEE', info.balEe === null ? '—' : formatCurrencyWhole(info.balEe));
             set('devItemCount', String(rows.length));
@@ -10716,6 +10754,7 @@
             const computed = displayRows.filter(r => !r.head).map(r => r.computed);
             const totals = getDeviationTotals(computed);
             const info = deviationSanctionInfo(totals);
+            const outcome = deviationOutcome(totals, info);
             const authOpts = [['AE', 'Assistant Engineer (AE)'], ['EE', 'Executive Engineer (EE)'], ['SE', 'Superintending Engineer (SE)']].map(([v, label]) => `<option value="${v}"${String(info.authority) === v ? ' selected' : ''}>${label}</option>`).join('');
             const pctTypeOpts = ['Below', 'Above', 'At Par'].map(v => `<option value="${v}"${(m.tenderedPctType || 'Below') === v ? ' selected' : ''}>${v}</option>`).join('');
 
@@ -10747,10 +10786,14 @@
                     ${devFieldHtml('AE Delegated Power (₹)', 'aePower', { type: 'number', placeholder: 'e.g. 180000' })}
                     ${devFieldHtml('EE Delegated Power (₹)', 'eePower', { type: 'number', placeholder: 'e.g. 3000000' })}
                     ${devFieldHtml('SE Power', 'sePower', { placeholder: 'Full Power' })}
+                    ${devFieldHtml('AE CPWD Place', 'placeAE', { placeholder: 'e.g. Amarkantak' })}
+                    ${devFieldHtml('EE CPWD Place', 'placeEE', { placeholder: 'e.g. Jabalpur' })}
+                    ${devFieldHtml('SE CPWD Place', 'sePlace', { placeholder: 'e.g. Jabalpur' })}
                 </div>
                 <div class="dev-summary">
                     <div><span>Amount of this statement</span><strong id="devAmtStatement">${formatCurrencyWhole(totals.total)}</strong></div>
-                    <div><span>Sanctioned by / Submitted to</span><strong id="devSanctionBy">${escHtml(info.sanctionedBy || '—')}</strong></div>
+                    <div><span>Sanctioned by / Forwarded</span><strong id="devSanctionBy">${escHtml(outcome.mode === 'forwarded' ? 'Forwarded to SE for sanction' : 'Sanctioned by ' + outcome.signer)}</strong></div>
+                    <div><span>Seal / Signatory</span><strong id="devSealBy">${escHtml(outcome.signTitle + ' CPWD' + (outcome.place ? ' — ' + outcome.place : ''))}</strong></div>
                     <div><span>Balance Power — AE</span><strong id="devBalAE">${info.balAe === null ? '—' : formatCurrencyWhole(info.balAe)}</strong></div>
                     <div><span>Balance Power — EE</span><strong id="devBalEE">${info.balEe === null ? '—' : formatCurrencyWhole(info.balEe)}</strong></div>
                 </div>
@@ -10860,6 +10903,7 @@
                     <li>No 10CA shall be admissible for the quantities which attract the Market Rate.</li>
                     <li>Certified that lowest prevailing market rates have been adopted in the analysis of rates.</li>
                 </ol>
+                <div class="dev-block" style="margin-top:.5rem;"><strong>Sanction / Forward line (shown on PDF and Excel):</strong><div id="devSanctionText" style="margin-top:.3rem;">${escHtml(outcome.line)}</div></div>
             </div>`;
 
             panel.innerHTML = html;
@@ -10926,6 +10970,7 @@
             const computed = displayRows.filter(r => !r.head).map(r => r.computed);
             const totals = getDeviationTotals(computed);
             const info = deviationSanctionInfo(totals);
+            const outcome = deviationOutcome(totals, info);
             const statementNo = String(m.statementNo || 'I');
             const money = v => formatCurrency(v);
             const moneyW = v => formatCurrencyWhole(v);
@@ -10973,7 +11018,8 @@
             h += `<div class="dev-block"><strong>Certificates :-</strong><ol>${deviationCertificates(computed.length).map(c => `<li>${escHtml(c)}</li>`).join('')}</ol></div>`;
             if (m.remark) h += `<div class="dev-block"><strong>Remark:</strong> ${escHtml(m.remark)}</div>`;
             h += `<div class="dev-block">${escHtml(deviationSanctionLine(totals, info))}</div>`;
-            h += `<table class="dev-sign"><tbody><tr><td style="width:55%; border:none;"></td><td style="width:45%; border:none; text-align:center;"><br><br><strong>${escHtml(deviationAuthorityTitle(info.authority))}</strong><br>${escHtml(currentEstimate.division || '')}${currentEstimate.subDivision ? ' / ' + escHtml(currentEstimate.subDivision) : ''}</td></tr></tbody></table>`;
+            const signDiv = [currentEstimate.division, currentEstimate.subDivision].filter(Boolean).join(' / ');
+            h += `<table class="dev-sign"><tbody><tr><td style="width:52%; border:none;"></td><td style="width:48%; border:none; text-align:center;"><br><div class="dev-sign-place"><strong>Place:</strong> ${escHtml(outcome.place || '')}</div><div class="dev-sign-seal">(Seal)</div><br><strong>${escHtml(outcome.signTitle)}</strong><br>CPWD${signDiv ? ', ' + escHtml(signDiv) : ''}</td></tr></tbody></table>`;
             return h;
         }
 
@@ -11083,6 +11129,8 @@
                 .dev-block { margin: 5px 0; font-size: 8pt; }
                 .dev-block ol { margin: 2px 0 0 16px; padding: 0; }
                 .dev-sign td { border: none !important; text-align: center; font-size: 8.5pt; }
+                .dev-sign-place { text-align: left; padding-left: 5mm; }
+                .dev-sign-seal { margin-top: 3mm; }
                 @media print {
                     html, body { background: #fff; }
                     .sheet-page { margin: 0; box-shadow: none; page-break-after: always; break-after: page; }
@@ -11220,11 +11268,13 @@
                 certRows.push(cr);
             });
             pushRow([''], 8);
-            const stmtRow = pushRow([deviationSanctionLine(totals, info)], 22);
+            const outcome = deviationOutcome(totals, info);
+            const stmtRow = pushRow([outcome.line], 22);
             merges.push({ s: { r: stmtRow, c: 0 }, e: { r: stmtRow, c: COLS - 1 } });
             const remarkRow = pushRow([`Remark: ${m.remark || ''}`], 24);
             merges.push({ s: { r: remarkRow, c: 0 }, e: { r: remarkRow, c: COLS - 1 } });
-            const sign1 = pushRow(['', '', '', '', '', '', '', '', '', '', '', '', '', deviationAuthorityTitle(info.authority), 'CPWD', '', '', '', ''], 20);
+            const placeRow = pushRow(['', '', '', '', '', '', '', '', '', '', '', '', '', `Place: ${outcome.place || ''}`, '', '', '', '', ''], 20);
+            const sign1 = pushRow(['', '', '', '', '', '', '', '', '', '', '', '', '', outcome.signTitle, 'CPWD', '', '', '', ''], 20);
             const sign2 = pushRow(['', '', '', '', '', '', '', '', '', '', '', '', '', currentEstimate.division || '', currentEstimate.subDivision || '', '', '', '', ''], 20);
             const ws = xlAddSimpleSheet(workbook, `Deviation ${statementNo}`, rows, [6, 10, 44, 7, 9, 11, 11, 11, 11, 11, 9, 9, 10, 11, 11, 10, 10, 9, 30], merges, heights);
             xlStyleSimpleRow(ws, rTitle, COLS, { title: true });
