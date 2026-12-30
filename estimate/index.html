@@ -11005,8 +11005,7 @@
             const clauseText = m.clause12 ? escHtml(m.clause12) : tenderedPctText;
             return `<div class="dev-hdr-row">
                 <table class="dev-info"><tbody>
-                    <tr><td style="width:22%;"><strong>Work :</strong></td><td colspan="3">${escHtml(currentEstimate.name || '')}</td></tr>
-                    <tr><td><strong>Agency :</strong></td><td style="width:32%;">${escHtml(m.agency || '')}</td><td style="width:22%;"><strong>Division:</strong></td><td>${escHtml([currentEstimate.division, currentEstimate.subDivision].filter(Boolean).join(' / '))}</td></tr>
+                    <tr><td style="width:22%;"><strong>Agency :</strong></td><td style="width:32%;">${escHtml(m.agency || '')}</td><td style="width:22%;"><strong>Division:</strong></td><td>${escHtml([currentEstimate.division, currentEstimate.subDivision].filter(Boolean).join(' / '))}</td></tr>
                     <tr><td><strong>Agreement No. :</strong></td><td>${escHtml(m.agreementNo || '')}</td><td><strong>Date of Start:</strong></td><td>${escHtml(m.startDate || '')}</td></tr>
                     <tr><td><strong>Estimated Cost :</strong></td><td>${String(m.estimatedCost).trim() === '' ? '' : money(Number(m.estimatedCost) || 0)}</td><td><strong>Stipulated Completion:</strong></td><td>${escHtml(m.stipEndDate || '')}</td></tr>
                     <tr><td><strong>Tendered Amount :</strong></td><td>${String(m.tenderedAmount).trim() === '' ? '' : money(Number(m.tenderedAmount) || 0)}</td><td><strong>Actual Completion:</strong></td><td>${escHtml(m.actualEndDate || '')}</td></tr>
@@ -11260,13 +11259,14 @@
             const pushRow = (cells, h) => { rows.push(cells); heights.push(h || 20); return rows.length - 1; };
             const rTitle = pushRow([`DEVIATION ITEM STATEMENT - ${statementNo} (${info.authority})`], 28);
             merges.push({ s: { r: rTitle, c: 0 }, e: { r: rTitle, c: COLS - 1 } });
+            const rWork = pushRow([`Name of Work: ${currentEstimate.name || ''}`], 22);
+            merges.push({ s: { r: rWork, c: 0 }, e: { r: rWork, c: COLS - 1 } });
             const infoRows = [];
             const mkInfo = (label, value) => {
                 const rr = pushRow([label, value], 20);
                 merges.push({ s: { r: rr, c: 1 }, e: { r: rr, c: COLS - 1 } });
                 infoRows.push(rr);
             };
-            mkInfo('N/W:', currentEstimate.name || '');
             mkInfo('Agency:', m.agency || '');
             mkInfo('Agreement No.:', m.agreementNo || '');
             mkInfo('Division / Sub-Division:', [currentEstimate.division, currentEstimate.subDivision].filter(Boolean).join(' / '));
@@ -11341,6 +11341,7 @@
             const sign2 = pushRow(['', '', '', '', '', '', '', '', '', '', '', '', '', currentEstimate.division || '', currentEstimate.subDivision || '', '', '', '', ''], 20);
             const ws = xlAddSimpleSheet(workbook, `Deviation ${statementNo}`, rows, [6, 10, 44, 7, 9, 11, 11, 11, 11, 11, 9, 9, 10, 11, 11, 10, 10, 9, 30], merges, heights);
             xlStyleSimpleRow(ws, rTitle, COLS, { title: true });
+            xlStyleSimpleRow(ws, rWork, COLS, { bold: true, wrap: true });
             infoRows.forEach(rr => {
                 xlStyleSimpleRow(ws, rr, COLS, { wrap: false });
                 const lc = xlEnsureCell(ws, rr, 0);
