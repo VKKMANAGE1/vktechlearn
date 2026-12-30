@@ -10506,7 +10506,7 @@
             const curKey = deviationStatementKey(dev.meta.statementNo || 'I');
             const register = getDeviationRegister();
             let h = `<div class="sheet-table-wrap"><table class="sheet-table dev-table" style="min-width:560px;"><thead><tr>
-                <th>Deviation No.</th><th>Amount</th><th>Sanctioned by / Forwarded</th><th style="width:110px;">Open</th>
+                <th>Deviation No.</th><th>Amount</th><th>Sanctioned by / Forwarded</th><th style="width:180px;">Open / Delete</th>
             </tr></thead><tbody>`;
             register.forEach(s => {
                 const cur = deviationStatementKey(s.no) === curKey;
@@ -10514,7 +10514,7 @@
                     <td>Deviation No. ${escHtml(s.no)}${cur ? ' <span class="badge badge-linked">Current</span>' : ''}</td>
                     <td class="calc">${formatCurrencyWhole(s.total)}</td>
                     <td>${escHtml(deviationRegisterStatus(s))}</td>
-                    <td class="ctr">${cur ? '—' : `<button class="btn-sm" data-dev-open="${escHtml(s.no)}" onclick="openDeviationStatement(this.getAttribute('data-dev-open'))">Open</button>`}</td>
+                    <td class="ctr">${cur ? '—' : `<button class="btn-sm" data-dev-open="${escHtml(s.no)}" onclick="openDeviationStatement(this.getAttribute('data-dev-open'))">Open</button>`} <button class="btn-sm btn-danger" data-dev-delete="${escHtml(s.no)}" onclick="deleteDeviationStatement(this.getAttribute('data-dev-delete'))">Delete</button></td>
                 </tr>`;
             });
             h += `</tbody></table></div>`;
@@ -10569,6 +10569,41 @@
             dev.rows = [];
             ensureSheetData();
             renderDeviationSheet();
+        }
+
+        // Delete a deviation of this work (asks first). If it is the current one, open the nearest remaining deviation.
+        function deleteDeviationStatement(no) {
+            const targetKey = deviationStatementKey(no);
+            if (!targetKey) return;
+            uiDialog(`Delete Deviation No. ${no}? Its items and work details will be removed from this work.`, { confirm: true, title: 'Delete Deviation', okText: 'Delete', cancelText: 'Cancel', danger: true }).then(ok => {
+                if (!ok) return;
+                ensureSheetData();
+                syncDeviationStatement();
+                const dev = currentEstimate.deviation;
+                const curKey = deviationStatementKey(dev.meta.statementNo || 'I');
+                const idx = dev.statements.findIndex(s => deviationStatementKey(s.no) === targetKey);
+                if (idx < 0) return;
+                dev.statements.splice(idx, 1);
+                if (targetKey === curKey) {
+                    if (dev.statements.length) {
+                        const next = dev.statements[Math.min(idx, dev.statements.length - 1)];
+                        const m = Object.assign(defaultDeviationMeta(), cloneDeviationData(next.meta || {}));
+                        m.statementNo = next.no;
+                        m.authority = deviationMetaAuthority(next);
+                        dev.meta = m;
+                        dev.rows = Array.isArray(next.rows) ? cloneDeviationData(next.rows) : [];
+                    } else {
+                        const m = Object.assign(defaultDeviationMeta(), cloneDeviationData(dev.meta));
+                        m.statementNo = 'I';
+                        m.authority = 'AE';
+                        m.remark = '';
+                        dev.meta = m;
+                        dev.rows = [];
+                    }
+                }
+                ensureSheetData();
+                renderDeviationSheet();
+            });
         }
 
         function deviationSanctionInfo(totals) {
@@ -10964,7 +10999,7 @@
                     </div>
                 </div>
                 <div id="devTopList">${deviationTopListHtml()}</div>
-                <p class="sheet-note">Every deviation of this work is linked here. Click <strong>Open</strong> to switch to that deviation. Each deviation keeps its own items, work details and sanction status; the register below adds all deviations for the balance of power.</p>
+                <p class="sheet-note">Every deviation of this work is linked here. Click <strong>Open</strong> to switch to that deviation, or <strong>Delete</strong> to remove it. Each deviation keeps its own items, work details and sanction status; the register below adds all deviations for the balance of power.</p>
             </div>`;
 
             html += `<div class="sheet-card">
@@ -11126,15 +11161,15 @@
             const register = info.register || [];
             const curKey = deviationStatementKey(m.statementNo || 'I');
             const moneyW = v => formatCurrencyWhole(v);
-            let h = `<div class="sheet-table-wrap"><table class="sheet-table dev-table" style="min-width:640px;"><thead><tr>
-                <th>Amount Deviation Statement No.</th><th style="width:80px;">Authority</th><th>AE</th><th>EE</th><th>SE</th><th>Total of this statement</th>
+            let h = `<div class="sheet-table-wrap"><table class="sheet-table dev-table" style="min-width:820px;"><thead><tr>
+                <th>Amount Deviation Statement No.</th><th style="width:80px;">Authority</th><th>AE</th><th>EE</th><th>SE</th><th>Total of this statement</th><th style="width:180px;">Open / Delete</th>
             </tr></thead><tbody>`;
             register.forEach(s => {
                 const cur = deviationStatementKey(s.no) === curKey;
-                h += `<tr${cur ? ' data-dev-reg-current' : ''}><td>Amount Deviation Statement No. ${escHtml(s.no)}${cur ? ' <span class="badge badge-linked">This statement</span>' : ''}</td><td class="ctr">${escHtml(s.authority)}</td><td class="calc">${s.authority === 'AE' ? moneyW(s.total) : '—'}</td><td class="calc">${s.authority === 'EE' ? moneyW(s.total) : '—'}</td><td class="calc">${s.authority === 'SE' ? moneyW(s.total) : '—'}</td><td class="calc">${moneyW(s.total)}</td></tr>`;
+                h += `<tr${cur ? ' data-dev-reg-current' : ''}><td>Amount Deviation Statement No. ${escHtml(s.no)}${cur ? ' <span class="badge badge-linked">This statement</span>' : ''}</td><td class="ctr">${escHtml(s.authority)}</td><td class="calc">${s.authority === 'AE' ? moneyW(s.total) : '—'}</td><td class="calc">${s.authority === 'EE' ? moneyW(s.total) : '—'}</td><td class="calc">${s.authority === 'SE' ? moneyW(s.total) : '—'}</td><td class="calc">${moneyW(s.total)}</td><td class="ctr">${cur ? '—' : `<button class="btn-sm" data-dev-open="${escHtml(s.no)}" onclick="openDeviationStatement(this.getAttribute('data-dev-open'))">Open</button>`} <button class="btn-sm btn-danger" data-dev-delete="${escHtml(s.no)}" onclick="deleteDeviationStatement(this.getAttribute('data-dev-delete'))">Delete</button></td></tr>`;
             });
-            h += `<tr class="sheet-total-row"><td>Total</td><td></td><td class="calc">${moneyW(info.regAe)}</td><td class="calc">${moneyW(info.regEe)}</td><td class="calc">${moneyW(info.regSe)}</td><td class="calc">${moneyW(info.regAe + info.regEe + info.regSe)}</td></tr>`;
-            h += `<tr class="sheet-total-row"><td>Balance Power</td><td></td><td class="calc">${info.balAe === null ? '—' : moneyW(info.balAe)}</td><td class="calc">${info.balEe === null ? '—' : moneyW(info.balEe)}</td><td></td><td></td></tr>`;
+            h += `<tr class="sheet-total-row"><td>Total</td><td></td><td class="calc">${moneyW(info.regAe)}</td><td class="calc">${moneyW(info.regEe)}</td><td class="calc">${moneyW(info.regSe)}</td><td class="calc">${moneyW(info.regAe + info.regEe + info.regSe)}</td><td></td></tr>`;
+            h += `<tr class="sheet-total-row"><td>Balance Power</td><td></td><td class="calc">${info.balAe === null ? '—' : moneyW(info.balAe)}</td><td class="calc">${info.balEe === null ? '—' : moneyW(info.balEe)}</td><td></td><td></td><td></td></tr>`;
             h += `</tbody></table></div>
             <p class="sheet-note">Every statement number filled in this estimate stays in this work's register. The PDF and Excel header shows all statements of this work. With one statement it stays a single-statement header.</p>`;
             return h;
