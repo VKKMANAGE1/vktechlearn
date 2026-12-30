@@ -2925,9 +2925,9 @@
         .dev-table th,
         .dev-table td {
             border: 1px solid var(--border-color) !important;
-            white-space: normal;
-            overflow-wrap: anywhere;
-            word-break: break-word;
+            white-space: normal !important;
+            overflow-wrap: anywhere !important;
+            word-break: break-word !important;
             vertical-align: middle;
         }
         .dev-table th {
@@ -11081,8 +11081,7 @@
             h += `<div class="dev-block"><strong>Certificates :-</strong><ol>${deviationCertificates(computed.length).map(c => `<li>${escHtml(c)}</li>`).join('')}</ol></div>`;
             if (m.remark) h += `<div class="dev-block"><strong>Remark:</strong> ${escHtml(m.remark)}</div>`;
             h += `<div class="dev-block">${escHtml(deviationSanctionLine(totals, info))}</div>`;
-            const signDiv = currentEstimate.division || '';
-            h += `<table class="dev-sign"><tbody><tr><td style="width:52%; border:none;"></td><td style="width:48%; border:none; text-align:center;"><br><div class="dev-sign-place"><strong>Place:</strong> ${escHtml(outcome.place || '')}</div><div class="dev-sign-seal">(Seal)</div><br><strong>${escHtml(outcome.signTitle)}</strong><br>CPWD${signDiv ? ', ' + escHtml(signDiv) : ''}</td></tr></tbody></table>`;
+            h += `<table class="dev-sign"><tbody><tr><td style="width:52%; border:none;"></td><td style="width:48%; border:none; text-align:center;"><br><strong>${escHtml(outcome.signTitle)}</strong><br>CPWD<br>${escHtml(outcome.place || '')}</td></tr></tbody></table>`;
             return h;
         }
 
@@ -11396,9 +11395,9 @@
             merges.push({ s: { r: stmtRow, c: 0 }, e: { r: stmtRow, c: COLS - 1 } });
             const remarkRow = pushRow([`Remark: ${m.remark || ''}`], 24);
             merges.push({ s: { r: remarkRow, c: 0 }, e: { r: remarkRow, c: COLS - 1 } });
-            const placeRow = pushRow(['', '', '', '', '', '', '', '', '', '', '', '', '', `Place: ${outcome.place || ''}`, '', '', '', '', ''], 20);
-            const sign1 = pushRow(['', '', '', '', '', '', '', '', '', '', '', '', '', outcome.signTitle, 'CPWD', '', '', '', ''], 20);
-            const sign2 = pushRow(['', '', '', '', '', '', '', '', '', '', '', '', '', currentEstimate.division || '', currentEstimate.subDivision || '', '', '', '', ''], 20);
+            const sign1 = pushRow(['', '', '', '', '', '', '', '', '', '', '', '', '', outcome.signTitle, '', '', '', '', ''], 20);
+            const sign2 = pushRow(['', '', '', '', '', '', '', '', '', '', '', '', '', 'CPWD', '', '', '', '', ''], 18);
+            const sign3 = pushRow(['', '', '', '', '', '', '', '', '', '', '', '', '', outcome.place || '', '', '', '', ''], 18);
             const ws = xlAddSimpleSheet(workbook, `Deviation ${statementNo}`, rows, [6, 10, 44, 7, 9, 11, 11, 11, 11, 11, 9, 9, 10, 11, 11, 10, 10, 9, 30], merges, heights);
             xlStyleSimpleRow(ws, rTitle, COLS, { title: true });
             xlStyleSimpleRow(ws, rWork, COLS, { bold: true, wrap: true });
@@ -11435,6 +11434,7 @@
             xlStyleSimpleRow(ws, remarkRow, COLS, { wrap: true });
             xlStyleSimpleRow(ws, sign1, COLS, { align: 'center', noBorder: true });
             xlStyleSimpleRow(ws, sign2, COLS, { align: 'center', noBorder: true });
+            xlStyleSimpleRow(ws, sign3, COLS, { align: 'center', noBorder: true });
         }
 
         function appendMeasurementSheet(workbook) {
