@@ -10970,12 +10970,6 @@
             html += `<div class="sheet-card">
                 <div class="sheet-head">
                     <h3 id="devTitle">📐 Deviation Item Statement — Statement No. ${escHtml(m.statementNo || 'I')} (${escHtml(info.authority)})</h3>
-                    <div class="sheet-actions">
-                        <button class="btn-sm btn-primary" onclick="save()" title="Save estimate to VK Cloud">💾 Save</button>
-                        <button class="btn-sm" onclick="openDevItemModal()">➕ Add Items from Abstract</button>
-                        <button class="btn-sm" onclick="printDeviation()">🖨️ Export PDF</button>
-                        <button class="btn-sm btn-primary" onclick="exportDeviationExcel()">📊 Export Excel</button>
-                    </div>
                 </div>
                 <p class="sheet-note">Fill the work details. Then pick items from the Abstract, enter the <strong>Actual Qty to be executed</strong>, and the statement quantities and amounts are calculated as per the deviation rules (Qty to sanction = Actual − Agreement, split at the Schedule 'F' limit when a market rate is filled). The statement is saved with the estimate and exported with the estimate Excel.</p>
                 <div class="dev-ask">
@@ -11015,7 +11009,13 @@
             html += `<div class="sheet-card">
                 <div class="sheet-head">
                     <h3>📋 Deviation Items</h3>
-                    <div class="sheet-actions"><span class="sheet-note" style="margin:0;">Items: <strong id="devItemCount">${computed.length}</strong></span></div>
+                    <div class="sheet-actions">
+                        <span class="sheet-note" style="margin:0;">Items: <strong id="devItemCount">${computed.length}</strong></span>
+                        <button class="btn-sm btn-primary" onclick="save()" title="Save estimate to VK Cloud">💾 Save</button>
+                        <button class="btn-sm" onclick="openDevItemModal()">➕ Add Items from Abstract</button>
+                        <button class="btn-sm" onclick="printDeviation()">🖨️ Export PDF</button>
+                        <button class="btn-sm btn-primary" onclick="exportDeviationExcel()">📊 Export Excel</button>
+                    </div>
                 </div>`;
             if (!displayRows.length) {
                 html += `<div class="sheet-empty">No items yet. Use <strong>Add Items from Abstract</strong> above to add items from the Abstract of Cost.</div></div>`;
