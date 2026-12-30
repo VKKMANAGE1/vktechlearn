@@ -10614,7 +10614,7 @@
             set('devTotalAB', formatCurrencyWhole(totals.total));
             set('devAmtStatement', formatCurrencyWhole(totals.total));
             set('devSanctionBy', outcome.mode === 'forwarded' ? 'Forwarded to SE for sanction' : 'Sanctioned by ' + outcome.signer);
-            set('devSealBy', outcome.signTitle + ' CPWD' + (outcome.place ? ' — ' + outcome.place : ''));
+            set('devSealBy', outcome.signTitle + ' CPWD' + (outcome.place ? ', ' + outcome.place : ''));
             set('devSanctionText', outcome.line);
             set('devBalAE', info.balAe === null ? '—' : formatCurrencyWhole(info.balAe));
             set('devBalEE', info.balEe === null ? '—' : formatCurrencyWhole(info.balEe));
@@ -10847,7 +10847,7 @@
                 <div class="dev-summary">
                     <div><span>Amount of this statement</span><strong id="devAmtStatement">${formatCurrencyWhole(totals.total)}</strong></div>
                     <div><span>Sanctioned by / Forwarded</span><strong id="devSanctionBy">${escHtml(outcome.mode === 'forwarded' ? 'Forwarded to SE for sanction' : 'Sanctioned by ' + outcome.signer)}</strong></div>
-                    <div><span>Seal / Signatory</span><strong id="devSealBy">${escHtml(outcome.signTitle + ' CPWD' + (outcome.place ? ' — ' + outcome.place : ''))}</strong></div>
+                    <div><span>Seal / Signatory</span><strong id="devSealBy">${escHtml(outcome.signTitle + ' CPWD' + (outcome.place ? ', ' + outcome.place : ''))}</strong></div>
                     <div><span>Balance Power — AE</span><strong id="devBalAE">${info.balAe === null ? '—' : formatCurrencyWhole(info.balAe)}</strong></div>
                     <div><span>Balance Power — EE</span><strong id="devBalEE">${info.balEe === null ? '—' : formatCurrencyWhole(info.balEe)}</strong></div>
                 </div>
@@ -11074,7 +11074,7 @@
             h += `<div class="dev-block"><strong>Certificates :-</strong><ol>${deviationCertificates(computed.length).map(c => `<li>${escHtml(c)}</li>`).join('')}</ol></div>`;
             if (m.remark) h += `<div class="dev-block"><strong>Remark:</strong> ${escHtml(m.remark)}</div>`;
             h += `<div class="dev-block">${escHtml(deviationSanctionLine(totals, info))}</div>`;
-            h += `<table class="dev-sign"><tbody><tr><td style="width:52%; border:none;"></td><td style="width:48%; border:none; text-align:center;"><br><strong>${escHtml(outcome.signTitle)}</strong><br>CPWD<br>${escHtml(outcome.place || '')}</td></tr></tbody></table>`;
+            h += `<table class="dev-sign"><tbody><tr><td style="width:52%; border:none;"></td><td style="width:48%; border:none; text-align:center;"><br><strong>${escHtml(outcome.signTitle)}</strong><br>CPWD${outcome.place ? ', ' + escHtml(outcome.place) : ''}</td></tr></tbody></table>`;
             return h;
         }
 
@@ -11389,8 +11389,7 @@
             const remarkRow = pushRow([`Remark: ${m.remark || ''}`], 24);
             merges.push({ s: { r: remarkRow, c: 0 }, e: { r: remarkRow, c: COLS - 1 } });
             const sign1 = pushRow(['', '', '', '', '', '', '', '', '', '', '', '', '', outcome.signTitle, '', '', '', '', ''], 20);
-            const sign2 = pushRow(['', '', '', '', '', '', '', '', '', '', '', '', '', 'CPWD', '', '', '', '', ''], 18);
-            const sign3 = pushRow(['', '', '', '', '', '', '', '', '', '', '', '', '', outcome.place || '', '', '', '', ''], 18);
+            const sign2 = pushRow(['', '', '', '', '', '', '', '', '', '', '', '', '', 'CPWD' + (outcome.place ? ', ' + outcome.place : ''), '', '', '', '', ''], 18);
             const ws = xlAddSimpleSheet(workbook, `Deviation ${statementNo}`, rows, [6, 10, 44, 7, 9, 11, 11, 11, 11, 11, 9, 9, 10, 11, 11, 10, 10, 9, 30], merges, heights);
             xlStyleSimpleRow(ws, rTitle, COLS, { title: true });
             xlStyleSimpleRow(ws, rWork, COLS, { bold: true, wrap: true });
@@ -11428,7 +11427,6 @@
             xlStyleSimpleRow(ws, remarkRow, COLS, { wrap: true });
             xlStyleSimpleRow(ws, sign1, COLS, { align: 'center', noBorder: true });
             xlStyleSimpleRow(ws, sign2, COLS, { align: 'center', noBorder: true });
-            xlStyleSimpleRow(ws, sign3, COLS, { align: 'center', noBorder: true });
         }
 
         function appendMeasurementSheet(workbook) {
