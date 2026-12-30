@@ -10336,8 +10336,9 @@
         }
 
         function formatDevPct(p) {
-            const n = Number(p) || 0;
-            return String(Math.round(n * 1000000) / 1000000);
+            const n = (Number(p) || 0) * 100;
+            const sign = n < 0 ? '-' : '';
+            return sign + (Math.round(Math.abs(n) * 100) / 100).toFixed(2) + '%';
         }
 
         // One deviation row calculated as per the CPWD deviation statement rules.
@@ -10813,6 +10814,8 @@
                 <div class="sheet-head">
                     <h3 id="devTitle">📐 Deviation Item Statement — Statement No. ${escHtml(m.statementNo || 'I')} (${escHtml(info.authority)})</h3>
                     <div class="sheet-actions">
+                        <button class="btn-sm btn-primary" onclick="save()" title="Save estimate to VK Cloud">💾 Save</button>
+                        <button class="btn-sm" onclick="openDevItemModal()">➕ Add Items from Abstract</button>
                         <button class="btn-sm" onclick="printDeviation()">🖨️ Export PDF</button>
                         <button class="btn-sm btn-primary" onclick="exportDeviationExcel()">📊 Export Excel</button>
                     </div>
@@ -10854,21 +10857,11 @@
 
             html += `<div class="sheet-card">
                 <div class="sheet-head">
-                    <h3>📑 Abstract Items</h3>
-                    <div class="sheet-actions">
-                        <button class="btn-sm btn-primary" onclick="openDevItemModal()">➕ Add Items from Abstract</button>
-                    </div>
-                </div>
-                <p class="sheet-note">Click <strong>Add Items from Abstract</strong> to open this estimate's Abstract of Cost in a box. Tick the items you want and press <strong>Add Selected</strong>.</p>
-            </div>`;
-
-            html += `<div class="sheet-card">
-                <div class="sheet-head">
                     <h3>📋 Deviation Items</h3>
                     <div class="sheet-actions"><span class="sheet-note" style="margin:0;">Items: <strong id="devItemCount">${computed.length}</strong></span></div>
                 </div>`;
             if (!displayRows.length) {
-                html += `<div class="sheet-empty">No items yet. Use <strong>Browse Abstract Items</strong> above to add items from the Abstract of Cost.</div></div>`;
+                html += `<div class="sheet-empty">No items yet. Use <strong>Add Items from Abstract</strong> above to add items from the Abstract of Cost.</div></div>`;
                 panel.innerHTML = html;
                 recalcDeviationDerived();
                 return;
@@ -11369,7 +11362,7 @@
                     c.agmt, c.perm, c.hasActual ? c.actual : '', c.hasActual ? c.sanctionQty : '',
                     c.rate, c.mkt > 0 ? c.mkt : 0, c.hasActual ? c.qtyAgmt : '', c.hasActual ? c.qtyMkt : '',
                     c.hasActual ? c.type : '', c.hasActual ? c.amtAgmt : '', c.hasActual ? c.amtMkt : '',
-                    c.excess || '', c.savings || '', c.hasActual ? Math.round(c.pct * 1000000) / 1000000 : '', c.remark || ''
+                    c.excess || '', c.savings || '', c.hasActual ? c.pct : '', c.remark || ''
                 ], Math.max(22, Math.ceil(desc.length / 46) * 13 + 8));
                 dataRows.push(dr);
             });
@@ -11423,6 +11416,7 @@
                     const cell = ws[XLSX.utils.encode_cell({ r: dr, c })];
                     if (!cell || !cell.s) continue;
                     cell.s.alignment = { horizontal: moneyCols.indexOf(c) !== -1 ? 'right' : 'center', vertical: 'top', wrapText: true };
+                    if (c === 17 && typeof cell.v === 'number') { cell.z = '0.00%'; cell.s.numFmt = '0.00%'; }
                 }
             });
             xlStyleSimpleRow(ws, totalRow, COLS, { bold: true, fill: 'F8F9FA', money: [15, 16] });
