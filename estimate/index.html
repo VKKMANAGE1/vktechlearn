@@ -4344,6 +4344,7 @@
             <button type="button" class="sheet-tab" data-sheet="abstract" onclick="switchSheetTab('abstract')">📑 Abstract of Cost</button>
             <button type="button" class="sheet-tab" data-sheet="boq" onclick="switchSheetTab('boq')">📋 Auto BOQ</button>
             <button type="button" class="sheet-tab" data-sheet="deviation" onclick="switchSheetTab('deviation')">📐 Deviation</button>
+            <button type="button" class="sheet-tab" data-sheet="extra" onclick="switchSheetTab('extra')">🧾 Extra Item</button>
         </div>
 
         <div class="workspace-grid" id="workspaceGrid">
@@ -4471,6 +4472,7 @@
         <div class="sheet-panel" id="sheetPanel-abstract"></div>
         <div class="sheet-panel" id="sheetPanel-boq"></div>
         <div class="sheet-panel" id="sheetPanel-deviation"></div>
+        <div class="sheet-panel" id="sheetPanel-extra"></div>
     </div>
 
     <!-- Animated Construction Strip -->
@@ -4814,6 +4816,26 @@
                 <span id="devModalCount" class="sheet-note" style="margin:0;">0 selected</span>
                 <button class="btn-sm" onclick="closeDevItemModal()">Cancel</button>
                 <button class="btn-sm btn-primary" id="devModalAddBtn" onclick="addDevSelectedFromModal()">Add Selected</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Extra item: pick items from the DSR -->
+    <div class="modal" id="exDsrModal" onclick="if(event.target===this) closeExDsrModal()">
+        <div class="modal-content" style="max-width: 900px;">
+            <div class="modal-header">
+                <h3 class="modal-title">🔍 Add Extra Items from DSR</h3>
+                <button class="close-btn" onclick="closeExDsrModal()" title="Close">&times;</button>
+            </div>
+            <p class="sheet-note" style="margin-top:-0.5rem;">Tick the DSR items you need. Item No., Description and Unit come from the DSR. The DSR rate is shown for reference only. After adding, type the Quantity and the AR (Analysis of Rates) rate yourself.</p>
+            <div class="dev-modal-tools">
+                <input type="text" id="exDsrSearch" class="dev-pick-search" placeholder="Search DSR item by DSR No. or description…" oninput="renderExDsrModal(this.value)">
+            </div>
+            <div id="exDsrList" class="dev-modal-list"></div>
+            <div class="dev-modal-foot">
+                <span id="exDsrCount" class="sheet-note" style="margin:0;">0 selected</span>
+                <button class="btn-sm" onclick="closeExDsrModal()">Cancel</button>
+                <button class="btn-sm btn-primary" onclick="addSelectedDsrToExtra()">Add Selected</button>
             </div>
         </div>
     </div>
@@ -7491,6 +7513,7 @@
             if (activeSheetTab === 'abstract') renderAbstractSheet();
             else if (activeSheetTab === 'boq') renderBoqSheet();
             else if (activeSheetTab === 'deviation') renderDeviationSheet();
+            else if (activeSheetTab === 'extra') renderExtraSheet();
         }
 
         function formatCurrencyWhole(amount) {
@@ -7626,6 +7649,7 @@
                 bbs: currentEstimate.bbs,
                 steel: currentEstimate.steel,
                 deviation: currentEstimate.deviation,
+                extraItem: currentEstimate.extraItem,
                 mbRound: mbRoundEnabled(),
                 settings: getEstimateSettings(),
                 cloudKey: currentEstimate.cloudKey || cloudKeyFor(currentEstimate.id),
@@ -7739,6 +7763,7 @@
                 bbs: estimateData.bbs,
                 steel: estimateData.steel,
                 deviation: estimateData.deviation,
+                extraItem: estimateData.extraItem,
                 mbRound: estimateData.mbRound,
                 settings: estimateData.settings,
                 lastSaved: estimateData.lastSaved,
@@ -8197,6 +8222,7 @@
             appendBoqSheet(workbook);
             appendAbstractSheet(workbook);
             appendDeviationSheet(workbook);
+            appendExtraItemSheet(workbook);
             appendMeasurementSheet(workbook);
             appendBbsSheet(workbook);
             appendSteelSheet(workbook);
@@ -8527,6 +8553,7 @@
             const ids = new Set(currentEstimate.items.map(it => it && it.itemId).filter(Boolean));
             currentEstimate.deviation = normalizeDeviationData(currentEstimate.deviation);
             currentEstimate.deviation.rows = currentEstimate.deviation.rows.filter(r => currentEstimate.items.some(x => x && !x.isParent && x.itemId === r.itemId));
+            currentEstimate.extraItem = normalizeExtraItemData(currentEstimate.extraItem);
             ['measurements', 'bbs', 'steel'].forEach(key => {
                 currentEstimate[key] = currentEstimate[key].filter(e => e && ids.has(e.itemId));
                 currentEstimate[key].forEach(e => { if (!e.id) e.id = newSheetId(key === 'measurements' ? 'ms' : key); });
@@ -8816,7 +8843,7 @@
             // Measurement sheet has its own Browse DSR button beside Save/Export/Print; hide the top bar copy there.
             const dsrBarBtn = document.getElementById('btnBrowseDsrBar');
             if (dsrBarBtn) dsrBarBtn.style.display = (tab === 'measurement') ? 'none' : '';
-            ['home', 'measurement', 'bbs', 'steel', 'abstract', 'boq', 'deviation'].forEach(name => {
+            ['home', 'measurement', 'bbs', 'steel', 'abstract', 'boq', 'deviation', 'extra'].forEach(name => {
                 const panel = document.getElementById('sheetPanel-' + name);
                 if (panel) panel.classList.toggle('show', name === tab);
             });
@@ -8828,6 +8855,7 @@
             else if (tab === 'abstract') renderAbstractSheet();
             else if (tab === 'boq') renderBoqSheet();
             else if (tab === 'deviation') renderDeviationSheet();
+            else if (tab === 'extra') renderExtraSheet();
             updateSheetBadges();
         }
 
@@ -9014,6 +9042,7 @@
             renderAbstractSheet();
             renderBoqSheet();
             renderDeviationSheet();
+            renderExtraSheet();
         }
 
         function sheetItemLabel(item) {
@@ -11388,7 +11417,8 @@
             if (source.parentNode) source.parentNode.removeChild(source);
         }
 
-        function buildDeviationPrintDoc(bodyHtml) {
+        function buildDeviationPrintDoc(bodyHtml, docOpts) {
+            docOpts = docOpts || {};
             const css = `
                 @page { size: A4 landscape; margin: 0; }
                 * { box-sizing: border-box; }
@@ -11438,8 +11468,10 @@
                     .sheet-page:last-child { page-break-after: auto; break-after: auto; }
                 }
             `;
-            return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>DEVIATION ITEM STATEMENT</title><style>${css}</style></head><body>` +
-                `<div id="devSource" style="position:absolute; left:-10000px; top:0; width:283mm;">${printHeaderHtml('Deviation statement No. ' + String(currentEstimate.deviation.meta.statementNo || 'I'), { workOnly: true })}${bodyHtml}</div>` +
+            const docTitle = docOpts.title || 'DEVIATION ITEM STATEMENT';
+            const docNote = docOpts.note || ('Deviation statement No. ' + String(currentEstimate.deviation.meta.statementNo || 'I'));
+            return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${escHtml(docTitle)}</title><style>${css}</style></head><body>` +
+                `<div id="devSource" style="position:absolute; left:-10000px; top:0; width:283mm;">${printHeaderHtml(docNote, { workOnly: true })}${bodyHtml}</div>` +
                 `<div id="devPages"></div>` +
                 `<script>(${devPrintPaginate.toString()})();<\/script>` +
                 `</body></html>`;
@@ -11613,6 +11645,783 @@
             xlStyleSimpleRow(ws, totalRow, COLS, { bold: true, fill: 'F8F9FA', money: [15, 16] });
             xlStyleSimpleRow(ws, abRow, COLS, { bold: true, fill: 'F8F9FA', align: 'center' });
             xlStyleSimpleRow(ws, totalAbRow, COLS, { bold: true, fill: 'F8F9FA', money: [15] });
+            xlStyleSimpleRow(ws, certTitle, COLS, { bold: true });
+            certRows.forEach(cr => xlStyleSimpleRow(ws, cr, COLS, { wrap: true }));
+            xlStyleSimpleRow(ws, stmtRow, COLS, { bold: true, wrap: true });
+            xlStyleSimpleRow(ws, remarkRow, COLS, { wrap: true });
+            xlStyleSimpleRow(ws, sign1, COLS, { align: 'center', noBorder: true });
+            xlStyleSimpleRow(ws, sign2, COLS, { align: 'center', noBorder: true });
+        }
+
+        // ================= Extra Item Statement =================
+        // Extra items: not taken from the estimate. Pick items from the DSR browse,
+        // type the qty and the AR (Analysis of Rates) rate yourself. Amount = Qty x Rate.
+        let exDsrSelected = new Set();
+
+        function defaultExtraMeta() {
+            return defaultDeviationMeta();
+        }
+
+        function normalizeExtraItemData(d) {
+            const src = (d && typeof d === 'object') ? d : {};
+            const rawMeta = (src.meta && typeof src.meta === 'object') ? src.meta : {};
+            const meta = Object.assign(defaultExtraMeta(), rawMeta);
+            meta.authority = ['AE', 'EE', 'SE'].includes(String(meta.authority || '').toUpperCase()) ? String(meta.authority).toUpperCase() : 'AE';
+            const normRow = (r) => {
+                const row = Object.assign({}, r);
+                if (!row.id) row.id = newSheetId('exi');
+                row.srNo = row.srNo == null ? (row.itemNo == null ? '' : String(row.itemNo)) : String(row.srNo);
+                row.description = row.description == null ? '' : String(row.description);
+                row.unit = row.unit == null ? '' : String(row.unit);
+                row.qty = row.qty == null ? '' : row.qty;
+                row.rate = row.rate == null ? '' : row.rate;
+                row.remark = row.remark == null ? '' : row.remark;
+                row.dsrRate = Number(row.dsrRate) || 0;
+                return row;
+            };
+            const rows = (Array.isArray(src.rows) ? src.rows : []).filter(r => r && typeof r === 'object').map(normRow);
+            const statements = (Array.isArray(src.statements) ? src.statements : [])
+                .filter(x => x && typeof x === 'object' && String(x.no == null ? '' : x.no).trim() !== '')
+                .map(x => {
+                    const out = {
+                        no: String(x.no),
+                        authority: ['AE', 'EE', 'SE'].includes(String(x.authority || '').toUpperCase()) ? String(x.authority).toUpperCase() : 'AE',
+                        total: Number(x.total) || 0
+                    };
+                    if (x.meta && typeof x.meta === 'object') {
+                        out.meta = Object.assign(defaultExtraMeta(), x.meta);
+                        out.meta.statementNo = out.no;
+                        out.meta.authority = ['AE', 'EE', 'SE'].includes(String(out.meta.authority || '').toUpperCase()) ? String(out.meta.authority).toUpperCase() : 'AE';
+                        out.authority = out.meta.authority;
+                    }
+                    if (Array.isArray(x.rows)) out.rows = x.rows.filter(r => r && typeof r === 'object').map(normRow);
+                    return out;
+                });
+            return { meta, rows, statements };
+        }
+
+        function computeExtraRow(raw) {
+            if (!raw) return null;
+            const qty = (raw.qty === '' || raw.qty == null || !isFinite(Number(raw.qty))) ? 0 : Number(raw.qty);
+            const rate = (raw.rate === '' || raw.rate == null || !isFinite(Number(raw.rate))) ? 0 : Number(raw.rate);
+            return {
+                id: raw.id, srNo: raw.srNo || '', description: raw.description || '', unit: raw.unit || '',
+                qty: raw.qty == null ? '' : raw.qty, rate: raw.rate == null ? '' : raw.rate,
+                remark: raw.remark || '', dsrRate: Number(raw.dsrRate) || 0,
+                qtyNum: qty, rateNum: rate, amount: qty * rate
+            };
+        }
+
+        function getExtraTotals(rows) {
+            return rows.reduce((s, r) => s + ((r && r.amount) || 0), 0);
+        }
+
+        function extraStatementSortKey(no) {
+            const s = String(no == null ? '' : no).trim();
+            if (/^\d+$/.test(s)) return parseInt(s, 10);
+            const roman = { I: 1, II: 2, III: 3, IV: 4, V: 5, VI: 6, VII: 7, VIII: 8, IX: 9, X: 10, XI: 11, XII: 12 };
+            return roman[s.toUpperCase()] || 1000;
+        }
+
+        function getExtraRegister() {
+            const ex = currentEstimate.extraItem;
+            const total = getExtraTotals(ex.rows.map(computeExtraRow).filter(Boolean));
+            const currentKey = deviationStatementKey(ex.meta.statementNo || 'I');
+            const authority = deviationMetaAuthority(ex.meta);
+            const list = [];
+            let found = false;
+            (ex.statements || []).forEach(s => {
+                const k = deviationStatementKey(s.no);
+                if (!k) return;
+                if (k === currentKey) {
+                    list.push({ no: s.no, authority, total, meta: ex.meta });
+                    found = true;
+                } else {
+                    list.push({ no: s.no, authority: deviationMetaAuthority(s), total: Number(s.total) || 0, meta: s.meta || null });
+                }
+            });
+            if (!found) list.push({ no: ex.meta.statementNo || 'I', authority, total, meta: ex.meta });
+            list.sort((a, b) => extraStatementSortKey(a.no) - extraStatementSortKey(b.no));
+            return list;
+        }
+
+        function syncExtraStatement() {
+            ensureSheetData();
+            const ex = currentEstimate.extraItem;
+            const key = deviationStatementKey(ex.meta.statementNo || 'I');
+            const total = getExtraTotals(ex.rows.map(computeExtraRow).filter(Boolean));
+            const authority = deviationMetaAuthority(ex.meta);
+            const entry = (ex.statements || []).find(s => deviationStatementKey(s.no) === key);
+            if (entry) {
+                entry.authority = authority;
+                entry.total = total;
+                entry.meta = cloneDeviationData(ex.meta);
+                entry.rows = cloneDeviationData(ex.rows);
+            } else {
+                ex.statements.push({ no: ex.meta.statementNo || 'I', authority, total, meta: cloneDeviationData(ex.meta), rows: cloneDeviationData(ex.rows) });
+            }
+        }
+
+        function extraRegisterStatus(s) {
+            const cur = currentEstimate.extraItem.meta;
+            const meta = (s && s.meta && typeof s.meta === 'object') ? s.meta : cur;
+            const total = Number(s && s.total) || 0;
+            const authority = deviationMetaAuthority(s);
+            const power = (k) => {
+                const str = String(meta[k] == null ? '' : meta[k]).trim();
+                return str === '' ? null : (Number(str) || 0);
+            };
+            const ae = power('aePower');
+            const ee = power('eePower');
+            if (authority === 'AE' && ae !== null && total > ae) return 'Forwarded to EE';
+            if (authority === 'EE' && ee !== null && total > ee) return 'Forwarded to SE';
+            return 'Sanctioned by ' + authority;
+        }
+
+        function extraTopListHtml() {
+            const ex = currentEstimate.extraItem;
+            const curKey = deviationStatementKey(ex.meta.statementNo || 'I');
+            const register = getExtraRegister();
+            let h = `<div class="sheet-table-wrap"><table class="sheet-table dev-table" style="min-width:560px;"><thead><tr>
+                <th>Statement No.</th><th>Amount</th><th>Sanctioned by / Forwarded</th><th style="width:180px;">Open / Delete</th>
+            </tr></thead><tbody>`;
+            register.forEach(s => {
+                const cur = deviationStatementKey(s.no) === curKey;
+                h += `<tr${cur ? ' data-ex-reg-current' : ''}>
+                    <td>Extra Item Statement No. ${escHtml(s.no)}${cur ? ' <span class="badge badge-linked">Current</span>' : ''}</td>
+                    <td class="calc">${formatCurrencyWhole(s.total)}</td>
+                    <td>${escHtml(extraRegisterStatus(s))}</td>
+                    <td class="ctr">${cur ? '—' : `<button class="btn-sm" data-ex-open="${escHtml(s.no)}" onclick="openExtraStatement(this.getAttribute('data-ex-open'))">Open</button>`} <button class="btn-sm btn-danger" data-ex-delete="${escHtml(s.no)}" onclick="deleteExtraStatement(this.getAttribute('data-ex-delete'))">Delete</button></td>
+                </tr>`;
+            });
+            h += `</tbody></table></div>`;
+            return h;
+        }
+
+        function extraRegisterHtml() {
+            const m = currentEstimate.extraItem.meta;
+            const rows = currentEstimate.extraItem.rows.map(computeExtraRow).filter(Boolean);
+            const total = getExtraTotals(rows);
+            const info = extraSanctionInfo(total);
+            const register = info.register || [];
+            const curKey = deviationStatementKey(m.statementNo || 'I');
+            const moneyW = v => formatCurrencyWhole(v);
+            let h = `<div class="sheet-table-wrap"><table class="sheet-table dev-table" style="min-width:820px;"><thead><tr>
+                <th>Extra Item Statement No.</th><th style="width:80px;">Authority</th><th>AE</th><th>EE</th><th>SE</th><th>Total of this statement</th><th style="width:180px;">Open / Delete</th>
+            </tr></thead><tbody>`;
+            register.forEach(s => {
+                const cur = deviationStatementKey(s.no) === curKey;
+                h += `<tr${cur ? ' data-ex-reg-current' : ''}><td>Extra Item Statement No. ${escHtml(s.no)}${cur ? ' <span class="badge badge-linked">This statement</span>' : ''}</td><td class="ctr">${escHtml(s.authority)}</td><td class="calc">${s.authority === 'AE' ? moneyW(s.total) : '—'}</td><td class="calc">${s.authority === 'EE' ? moneyW(s.total) : '—'}</td><td class="calc">${s.authority === 'SE' ? moneyW(s.total) : '—'}</td><td class="calc">${moneyW(s.total)}</td><td class="ctr">${cur ? '—' : `<button class="btn-sm" data-ex-open="${escHtml(s.no)}" onclick="openExtraStatement(this.getAttribute('data-ex-open'))">Open</button>`} <button class="btn-sm btn-danger" data-ex-delete="${escHtml(s.no)}" onclick="deleteExtraStatement(this.getAttribute('data-ex-delete'))">Delete</button></td></tr>`;
+            });
+            h += `<tr class="sheet-total-row"><td>Total</td><td></td><td class="calc">${moneyW(info.regAe)}</td><td class="calc">${moneyW(info.regEe)}</td><td class="calc">${moneyW(info.regSe)}</td><td class="calc">${moneyW(info.regAe + info.regEe + info.regSe)}</td><td></td></tr>`;
+            h += `<tr class="sheet-total-row"><td>Balance Power</td><td></td><td class="calc">${info.balAe === null ? '—' : moneyW(info.balAe)}</td><td class="calc">${info.balEe === null ? '—' : moneyW(info.balEe)}</td><td></td><td></td><td></td></tr>`;
+            h += `</tbody></table></div>
+            <p class="sheet-note">Every extra item statement of this work stays in this register. The register adds all statements for the balance of power.</p>`;
+            return h;
+        }
+
+        function openExtraStatement(no) {
+            ensureSheetData();
+            const curKey = deviationStatementKey(currentEstimate.extraItem.meta.statementNo || 'I');
+            const targetKey = deviationStatementKey(no);
+            if (!targetKey || targetKey === curKey) return;
+            syncExtraStatement();
+            const ex = currentEstimate.extraItem;
+            const entry = ex.statements.find(s => deviationStatementKey(s.no) === targetKey);
+            if (!entry) return;
+            if (entry.meta && Array.isArray(entry.rows)) {
+                ex.meta = Object.assign(defaultExtraMeta(), cloneDeviationData(entry.meta));
+                ex.meta.statementNo = entry.no;
+                ex.meta.authority = deviationMetaAuthority(entry);
+                ex.rows = cloneDeviationData(entry.rows);
+            } else {
+                const m = cloneDeviationData(ex.meta);
+                m.statementNo = entry.no;
+                m.authority = deviationMetaAuthority(entry);
+                ex.meta = Object.assign(defaultExtraMeta(), m);
+                ex.rows = [];
+            }
+            ensureSheetData();
+            renderExtraSheet();
+        }
+
+        function newExtraStatement() {
+            ensureSheetData();
+            syncExtraStatement();
+            const ex = currentEstimate.extraItem;
+            const keys = new Set(ex.statements.map(s => deviationStatementKey(s.no)));
+            const roman = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV'];
+            let no = roman.find(r => !keys.has(r));
+            if (!no) {
+                let n = ex.statements.length + 1;
+                while (keys.has(String(n))) n++;
+                no = String(n);
+            }
+            const m = Object.assign(defaultExtraMeta(), cloneDeviationData(ex.meta));
+            m.statementNo = no;
+            m.authority = 'AE';
+            m.remark = '';
+            ex.statements.push({ no, authority: 'AE', total: 0, meta: cloneDeviationData(m), rows: [] });
+            ex.meta = Object.assign(defaultExtraMeta(), cloneDeviationData(m));
+            ex.rows = [];
+            ensureSheetData();
+            renderExtraSheet();
+        }
+
+        function deleteExtraStatement(no) {
+            const targetKey = deviationStatementKey(no);
+            if (!targetKey) return;
+            uiDialog(`Delete Extra Item Statement No. ${no}? Its items and work details will be removed from this work.`, { confirm: true, title: 'Delete Extra Item Statement', okText: 'Delete', cancelText: 'Cancel', danger: true }).then(ok => {
+                if (!ok) return;
+                ensureSheetData();
+                syncExtraStatement();
+                const ex = currentEstimate.extraItem;
+                const curKey = deviationStatementKey(ex.meta.statementNo || 'I');
+                const idx = ex.statements.findIndex(s => deviationStatementKey(s.no) === targetKey);
+                if (idx < 0) return;
+                ex.statements.splice(idx, 1);
+                if (targetKey === curKey) {
+                    if (ex.statements.length) {
+                        const next = ex.statements[Math.min(idx, ex.statements.length - 1)];
+                        const m = Object.assign(defaultExtraMeta(), cloneDeviationData(next.meta || {}));
+                        m.statementNo = next.no;
+                        m.authority = deviationMetaAuthority(next);
+                        ex.meta = m;
+                        ex.rows = Array.isArray(next.rows) ? cloneDeviationData(next.rows) : [];
+                    } else {
+                        const m = Object.assign(defaultExtraMeta(), cloneDeviationData(ex.meta));
+                        m.statementNo = 'I';
+                        m.authority = 'AE';
+                        m.remark = '';
+                        ex.meta = m;
+                        ex.rows = [];
+                    }
+                }
+                ensureSheetData();
+                renderExtraSheet();
+            });
+        }
+
+        function extraSanctionInfo(total) {
+            const m = currentEstimate.extraItem.meta;
+            const totalNum = Number(total) || 0;
+            const aeStr = String(m.aePower == null ? '' : m.aePower).trim();
+            const eeStr = String(m.eePower == null ? '' : m.eePower).trim();
+            const ae = aeStr === '' ? null : (Number(aeStr) || 0);
+            const ee = eeStr === '' ? null : (Number(eeStr) || 0);
+            const authority = deviationMetaAuthority(m);
+            const register = getExtraRegister();
+            const regAe = register.reduce((s, x) => s + (x.authority === 'AE' ? x.total : 0), 0);
+            const regEe = register.reduce((s, x) => s + (x.authority === 'EE' ? x.total : 0), 0);
+            const regSe = register.reduce((s, x) => s + (x.authority === 'SE' ? x.total : 0), 0);
+            let sanctionedBy = '';
+            if (authority === 'AE') sanctionedBy = (ae !== null && totalNum > ae) ? 'Exceeds AE power — submit to EE' : 'Sanctioned by AE';
+            else if (authority === 'EE') sanctionedBy = (ee !== null && totalNum > ee) ? 'Exceeds EE power — submit to SE' : 'Submitted to EE for sanction';
+            else sanctionedBy = 'Submitted to SE for sanction';
+            return {
+                total: totalNum, authority, ae, ee, register, regAe, regEe, regSe,
+                balAe: ae === null ? null : ae - regAe,
+                balEe: ee === null ? null : ee - regEe,
+                sanctionedBy
+            };
+        }
+
+        function extraOutcome(total, info) {
+            const m = currentEstimate.extraItem.meta;
+            const statementNo = String(m.statementNo || 'I');
+            const totalNum = Number(total) || 0;
+            let mode = 'sanctioned';
+            const signer = info.authority;
+            if (info.authority === 'AE' && info.ae !== null && totalNum > info.ae) mode = 'forwarded';
+            else if (info.authority === 'EE' && info.ee !== null && totalNum > info.ee) mode = 'forwarded';
+            else if (info.authority === 'SE') mode = 'sanctioned';
+            const amt = '₹ ' + cachedNumberFormat(0, 0).format(Math.round(totalNum)) + '/-';
+            const words = '(Rupees ' + amountInWordsIndian(totalNum) + ' Only)';
+            const target = info.authority === 'AE' ? 'EE' : 'SE';
+            const targetPlace = String(m[target === 'EE' ? 'placeEE' : 'sePlace'] || '').trim();
+            const line = mode === 'forwarded'
+                ? `Extra Item Statement No. ${statementNo} amounting to ${amt} ${words} is forwarded to ${target}${targetPlace ? ' ' + targetPlace : ''} for sanction, please.`
+                : `Extra Item Statement No. ${statementNo} amounting to ${amt} ${words} is hereby sanctioned.`;
+            const placeKey = signer === 'AE' ? 'placeAE' : (signer === 'EE' ? 'placeEE' : 'sePlace');
+            const place = String(m[placeKey] || '').trim();
+            return { mode, target, signer, signTitle: deviationAuthorityTitle(signer), place, statementNo, line };
+        }
+
+        function extraCertificates(count) {
+            const m = currentEstimate.extraItem.meta;
+            return [
+                'No undue benefit goes to the contractor due to this / these extra item(s).',
+                'The rates are net & nothing extra to be added or deducted.',
+                `Analysis as per ${(m.analysisRef || 'the approved analysis of rates')}.`,
+                `The statement contains ${count} item${count === 1 ? '' : 's'} only.`,
+                'Certified that lowest prevailing market rates have been adopted in the analysis of rates.'
+            ];
+        }
+
+        function exFieldHtml(label, key, opts) {
+            const m = currentEstimate.extraItem.meta;
+            opts = opts || {};
+            let control;
+            if (opts.options) {
+                control = `<select onchange="${opts.onchange || `updateExtraMeta('${key}', this.value)`}">${opts.options}</select>`;
+            } else if (opts.textarea) {
+                control = `<textarea placeholder="${escHtml(opts.placeholder || '')}" oninput="updateExtraMeta('${key}', this.value)">${escHtml(m[key] || '')}</textarea>`;
+            } else {
+                control = `<input type="${opts.type || 'text'}" value="${escHtml(m[key] == null ? '' : m[key])}" placeholder="${escHtml(opts.placeholder || '')}" oninput="updateExtraMeta('${key}', this.value)">`;
+            }
+            return `<label class="dev-field${opts.wide ? ' wide' : ''}"><span>${escHtml(label)}</span>${control}</label>`;
+        }
+
+        function updateExtraMeta(key, value) {
+            ensureSheetData();
+            const ex = currentEstimate.extraItem;
+            if (key === 'statementNo') {
+                const prevKey = deviationStatementKey(ex.meta.statementNo || 'I');
+                ex.meta.statementNo = value;
+                const newKey = deviationStatementKey(value || 'I');
+                if (newKey && newKey !== prevKey) {
+                    const entry = ex.statements.find(s => deviationStatementKey(s.no) === prevKey);
+                    const clash = ex.statements.find(s => deviationStatementKey(s.no) === newKey);
+                    if (entry && !clash) {
+                        entry.no = value || 'I';
+                        if (entry.meta) entry.meta.statementNo = entry.no;
+                    }
+                }
+            } else {
+                ex.meta[key] = value;
+            }
+            recalcExtraDerived();
+        }
+
+        function updateExtraRow(rowId, field, value) {
+            ensureSheetData();
+            const raw = currentEstimate.extraItem.rows.find(r => r.id === rowId);
+            if (!raw) return;
+            raw[field] = value;
+            if (field === 'remark' || field === 'description' || field === 'srNo') return;
+            const c = computeExtraRow(raw);
+            const el = document.querySelector(`[data-ex-cell="amount-${rowId}"]`);
+            if (el) el.textContent = formatCurrency(c.amount);
+            recalcExtraDerived();
+        }
+
+        function recalcExtraDerived() {
+            ensureSheetData();
+            const ex = currentEstimate.extraItem;
+            syncExtraStatement();
+            const rows = ex.rows.map(computeExtraRow).filter(Boolean);
+            const total = getExtraTotals(rows);
+            const info = extraSanctionInfo(total);
+            const outcome = extraOutcome(total, info);
+            const set = (id, text) => { const el = document.getElementById(id); if (el) el.textContent = text; };
+            set('exTitle', `🧾 Extra Item Statement — Statement No. ${ex.meta.statementNo || 'I'} (${info.authority})`);
+            set('exAmtStatement', formatCurrencyWhole(total));
+            set('exTotalAmount', formatCurrencyWhole(total));
+            set('exSanctionBy', outcome.mode === 'forwarded' ? 'Forwarded to ' + outcome.target + ' for sanction' : 'Sanctioned by ' + outcome.signer);
+            set('exSealBy', outcome.signTitle + ' CPWD' + (outcome.place ? ', ' + outcome.place : ''));
+            set('exSanctionText', outcome.line);
+            set('exBalAE', info.balAe === null ? '—' : formatCurrencyWhole(info.balAe));
+            set('exBalEE', info.balEe === null ? '—' : formatCurrencyWhole(info.balEe));
+            set('exItemCount', String(rows.length));
+            set('exCertCount', String(rows.length));
+            set('exCertAnalysis', ex.meta.analysisRef || 'the approved analysis of rates');
+            const topEl = document.getElementById('exTopList');
+            if (topEl) topEl.innerHTML = extraTopListHtml();
+            const regEl = document.getElementById('exRegister');
+            if (regEl) regEl.innerHTML = extraRegisterHtml();
+        }
+
+        function removeExtraRow(rowId) {
+            ensureSheetData();
+            currentEstimate.extraItem.rows = currentEstimate.extraItem.rows.filter(r => r.id !== rowId);
+            renderExtraSheet();
+            showToast('Item removed from the extra item statement', 'success');
+        }
+
+        // ---- DSR picker for extra items ----
+        function openExDsrModal() {
+            exDsrSelected = new Set();
+            const modal = document.getElementById('exDsrModal');
+            if (!modal) return;
+            const search = document.getElementById('exDsrSearch');
+            if (search) search.value = '';
+            modal.classList.add('show');
+            document.body.style.overflow = 'hidden';
+            renderExDsrModal('');
+        }
+
+        function closeExDsrModal() {
+            const modal = document.getElementById('exDsrModal');
+            if (modal) modal.classList.remove('show');
+            document.body.style.overflow = '';
+            exDsrSelected.clear();
+        }
+
+        function exDsrItemsFor(query) {
+            const q = String(query || '').trim().toLowerCase();
+            const out = [];
+            if (!Array.isArray(dsrData) || !dsrData.length) return out;
+            dsrData.forEach((it, idx) => {
+                if (!it || it.isParent) return;
+                if (!(Number(it.rate) > 0)) return;
+                if (q) {
+                    const sr = String(it.srNo || '').toLowerCase();
+                    const ds = String(it.description || '').toLowerCase();
+                    if (!sr.includes(q) && !ds.includes(q)) return;
+                }
+                out.push(idx);
+            });
+            return out;
+        }
+
+        function renderExDsrModal(query) {
+            const listEl = document.getElementById('exDsrList');
+            const countEl = document.getElementById('exDsrCount');
+            if (!listEl) return;
+            const all = exDsrItemsFor(query);
+            const shown = all.slice(0, 200);
+            if (!shown.length) {
+                listEl.innerHTML = `<div class="sheet-empty">${Array.isArray(dsrData) && dsrData.length ? 'No DSR item matches this search.' : 'DSR data is still loading. Close this box and open it again in a moment.'}</div>`;
+            } else {
+                let h = `<table class="sheet-table dev-table"><thead><tr><th style="width:80px;">DSR No.</th><th>Description</th><th style="width:60px;">Unit</th><th style="width:95px;">DSR Rate (₹)</th><th style="width:60px;">Select</th></tr></thead><tbody>`;
+                shown.forEach(idx => {
+                    const it = dsrData[idx];
+                    h += `<tr><td class="ctr">${escHtml(it.srNo || '')}</td><td>${escHtml(String(it.description || '').replace(/\s+/g, ' '))}</td><td class="ctr">${escHtml(it.unit || '')}</td><td class="calc">${formatCurrency(Number(it.rate) || 0)}</td><td class="ctr"><input type="checkbox" data-exdsr-idx="${idx}" ${exDsrSelected.has(idx) ? 'checked' : ''} onchange="exDsrToggle(${idx}, this.checked)"></td></tr>`;
+                });
+                h += `</tbody></table>`;
+                listEl.innerHTML = h;
+            }
+            if (countEl) countEl.textContent = `${exDsrSelected.size} selected` + (all.length > shown.length ? ` (showing first ${shown.length} of ${all.length}; type to search more)` : '');
+        }
+
+        function exDsrToggle(idx, checked) {
+            if (checked) exDsrSelected.add(idx); else exDsrSelected.delete(idx);
+            const countEl = document.getElementById('exDsrCount');
+            if (countEl) countEl.textContent = `${exDsrSelected.size} selected`;
+        }
+
+        function addSelectedDsrToExtra() {
+            if (!exDsrSelected.size) {
+                showToast('Select DSR item(s) first', 'warning');
+                return;
+            }
+            ensureSheetData();
+            const ex = currentEstimate.extraItem;
+            let added = 0, skipped = 0;
+            Array.from(exDsrSelected).sort((a, b) => a - b).forEach(idx => {
+                const it = dsrData[idx];
+                if (!it) return;
+                if (ex.rows.some(r => String(r.srNo || '').trim() === String(it.srNo || '').trim())) { skipped++; return; }
+                ex.rows.push({
+                    id: newSheetId('exi'), srNo: String(it.srNo || ''), description: String(it.description || ''),
+                    unit: String(it.unit || ''), qty: '', rate: '', dsrRate: Number(it.rate) || 0, remark: ''
+                });
+                added++;
+            });
+            closeExDsrModal();
+            renderExtraSheet();
+            if (added === 0 && skipped > 0) {
+                showToast('The selected DSR item(s) are already in the Extra Item list.', 'error');
+                return;
+            }
+            showToast(`${added} item(s) added to Extra Item. Type the quantity and the AR rate.`, 'success');
+        }
+
+        function extraColgroupHtml() {
+            const w = [9, 34, 8, 5, 9, 11, 20, 4];
+            const sum = w.reduce((a, b) => a + b, 0);
+            return `<colgroup>${w.map(x => `<col style="width:${(x / sum * 100).toFixed(2)}%">`).join('')}</colgroup>`;
+        }
+
+        function renderExtraSheet() {
+            const panel = document.getElementById('sheetPanel-extra');
+            if (!panel) return;
+            ensureSheetData();
+            const ex = currentEstimate.extraItem;
+            const m = ex.meta;
+            const rows = ex.rows.map(computeExtraRow).filter(Boolean);
+            const total = getExtraTotals(rows);
+            const info = extraSanctionInfo(total);
+            const outcome = extraOutcome(total, info);
+            const authOpts = [['AE', 'Assistant Engineer (AE)'], ['EE', 'Executive Engineer (EE)'], ['SE', 'Superintending Engineer (SE)']].map(([v, label]) => `<option value="${v}"${String(info.authority) === v ? ' selected' : ''}>${label}</option>`).join('');
+
+            let html = `<div class="sheet-card">
+                <div class="sheet-head">
+                    <h3>📑 All Extra Item Statements of This Work</h3>
+                    <div class="sheet-actions">
+                        <button class="btn-sm btn-primary" onclick="newExtraStatement()">➕ New Extra Item Statement</button>
+                    </div>
+                </div>
+                <div id="exTopList">${extraTopListHtml()}</div>
+                <p class="sheet-note">Every extra item statement of this work is linked here. Click <strong>Open</strong> to switch to that statement, or <strong>Delete</strong> to remove it.</p>
+            </div>`;
+
+            html += `<div class="sheet-card">
+                <div class="sheet-head">
+                    <h3 id="exTitle">🧾 Extra Item Statement — Statement No. ${escHtml(m.statementNo || 'I')} (${escHtml(info.authority)})</h3>
+                </div>
+                <p class="sheet-note">These items do not come from the estimate. Pick items from the DSR, then type the quantity and the AR (Analysis of Rates) rate yourself. Rate is the AR rate, not the DSR rate. Amount = Quantity × Rate.</p>
+                <div class="dev-ask">
+                    <label class="dev-field"><span>Statement No.</span><input type="text" value="${escHtml(m.statementNo || '')}" placeholder="e.g. I" oninput="updateExtraMeta('statementNo', this.value)"></label>
+                    <label class="dev-field"><span>Statement is for (authority)</span><select onchange="updateExtraMeta('authority', this.value); renderExtraSheet();">${authOpts}</select></label>
+                </div>
+                <h4 class="dev-subhead">Work Details</h4>
+                <div class="dev-form">
+                    ${exFieldHtml('Agreement No.', 'agreementNo', { placeholder: 'e.g. 01/EE/AMKT/2026-27' })}
+                    ${exFieldHtml('Agency / Contractor', 'agency', { placeholder: 'Name of contractor' })}
+                    ${exFieldHtml('Date of Start', 'startDate', { placeholder: 'DD-MM-YYYY' })}
+                    ${exFieldHtml('Stipulated Date of Completion', 'stipEndDate', { placeholder: 'DD-MM-YYYY' })}
+                    ${exFieldHtml('Actual Date of Completion', 'actualEndDate', { placeholder: 'DD-MM-YYYY' })}
+                    ${exFieldHtml('Tendered Amount (₹)', 'tenderedAmount', { type: 'number', placeholder: '0' })}
+                    ${exFieldHtml('Estimated Cost (₹)', 'estimatedCost', { type: 'number', placeholder: '0' })}
+                    ${exFieldHtml('AE Delegated Power (₹)', 'aePower', { type: 'number', placeholder: 'e.g. 180000' })}
+                    ${exFieldHtml('EE Delegated Power (₹)', 'eePower', { type: 'number', placeholder: 'e.g. 3000000' })}
+                    ${exFieldHtml('SE Power', 'sePower', { placeholder: 'Full Power' })}
+                    ${exFieldHtml('AE CPWD Place', 'placeAE', { placeholder: 'e.g. Amarkantak' })}
+                    ${exFieldHtml('EE CPWD Place', 'placeEE', { placeholder: 'e.g. Jabalpur' })}
+                    ${exFieldHtml('SE CPWD Place', 'sePlace', { placeholder: 'e.g. Jabalpur' })}
+                </div>
+                <div class="dev-summary">
+                    <div><span>Amount of this statement</span><strong id="exAmtStatement">${formatCurrencyWhole(total)}</strong></div>
+                    <div><span>Sanctioned by / Forwarded</span><strong id="exSanctionBy">${escHtml(outcome.mode === 'forwarded' ? 'Forwarded to ' + outcome.target + ' for sanction' : 'Sanctioned by ' + outcome.signer)}</strong></div>
+                    <div><span>Seal / Signatory</span><strong id="exSealBy">${escHtml(outcome.signTitle + ' CPWD' + (outcome.place ? ', ' + outcome.place : ''))}</strong></div>
+                    <div><span>Balance Power — AE</span><strong id="exBalAE">${info.balAe === null ? '—' : formatCurrencyWhole(info.balAe)}</strong></div>
+                    <div><span>Balance Power — EE</span><strong id="exBalEE">${info.balEe === null ? '—' : formatCurrencyWhole(info.balEe)}</strong></div>
+                </div>
+                <h4 class="dev-subhead">Extra Item Statement Register (all statements of this work)</h4>
+                <div id="exRegister">${extraRegisterHtml()}</div>
+            </div>`;
+
+            html += `<div class="sheet-card">
+                <div class="sheet-head">
+                    <h3>🧾 Extra Items</h3>
+                    <div class="sheet-actions">
+                        <span class="sheet-note" style="margin:0;">Items: <strong id="exItemCount">${rows.length}</strong></span>
+                        <button class="btn-sm btn-primary" onclick="save()" title="Save estimate to VK Cloud">💾 Save</button>
+                        <button class="btn-sm" onclick="openExDsrModal()">🔍 Add Items from DSR</button>
+                        <button class="btn-sm" onclick="printExtraItems()">🖨️ Export PDF</button>
+                        <button class="btn-sm btn-primary" onclick="exportExtraItemExcel()">📊 Export Excel</button>
+                    </div>
+                </div>`;
+            if (!rows.length) {
+                html += `<div class="sheet-empty">No items yet. Use <strong>Add Items from DSR</strong> above to pick items from the DSR.</div></div>`;
+                panel.innerHTML = html;
+                recalcExtraDerived();
+                return;
+            }
+            html += `<div class="sheet-table-wrap dev-scroll-wrap"><table class="sheet-table dev-table" style="min-width:900px;">${extraColgroupHtml()}<thead>
+                <tr>
+                    <th>Item No.</th><th>Description</th><th>Quantity</th><th>Unit</th><th>Rate</th><th>Amount</th><th>Remarks</th><th style="width:44px;">—</th>
+                </tr></thead><tbody>`;
+            rows.forEach(c => {
+                const id = c.id;
+                const rateHint = c.dsrRate > 0 ? ` title="DSR rate: ${escHtml(formatCurrency(c.dsrRate))} (reference only — type the AR rate)"` : ' title="Type the AR (Analysis of Rates) rate"';
+                html += `<tr data-ex-row="${id}">
+                    <td><input type="text" value="${escHtml(c.srNo || '')}" placeholder="e.g. E1-2/1" oninput="updateExtraRow('${id}','srNo',this.value)"></td>
+                    <td><textarea rows="2" placeholder="Description" oninput="updateExtraRow('${id}','description',this.value)">${escHtml(String(c.description || '').replace(/\s+/g, ' '))}</textarea></td>
+                    <td><input type="number" step="0.01" min="0" value="${escHtml(c.qty)}" placeholder="Qty" oninput="updateExtraRow('${id}','qty',this.value)"></td>
+                    <td class="ctr">${escHtml(c.unit || '')}</td>
+                    <td><input type="number" step="0.01" min="0" value="${escHtml(c.rate)}" placeholder="AR rate"${rateHint} oninput="updateExtraRow('${id}','rate',this.value)"></td>
+                    <td class="calc" data-ex-cell="amount-${id}">${formatCurrency(c.amount)}</td>
+                    <td><input type="text" value="${escHtml(c.remark || '')}" placeholder="Remarks" oninput="updateExtraRow('${id}','remark',this.value)"></td>
+                    <td class="ctr"><button class="btn-sm btn-danger" title="Remove item" onclick="removeExtraRow('${id}')">✕</button></td>
+                </tr>`;
+            });
+            html += `<tr class="sheet-total-row"><td colspan="5" style="text-align:right;">TOTAL</td><td class="calc" id="exTotalAmount">${formatCurrencyWhole(total)}</td><td colspan="2"></td></tr>
+            </tbody></table></div>
+            <p class="sheet-note">Item No., Description and Unit come from the picked DSR item. You can edit the Item No., Description, Quantity, AR Rate and Remarks. Amount = Quantity × Rate.</p>
+            </div>`;
+
+            html += `<div class="sheet-card">
+                <div class="sheet-head"><h3>📝 Certificates &amp; Remark</h3></div>
+                <div class="dev-form">
+                    ${exFieldHtml('Analysis reference', 'analysisRef', { placeholder: 'e.g. DG/CON/Construction/03 dated 06/12/2023' })}
+                    ${exFieldHtml('Statement remark (shown on PDF and Excel)', 'remark', { wide: true, textarea: true, placeholder: 'e.g. These extra items are proposed as per site requirement.' })}
+                </div>
+                <ol class="dev-certs">
+                    <li>No undue benefit goes to the contractor due to this / these extra item(s).</li>
+                    <li>The rates are net &amp; nothing extra to be added or deducted.</li>
+                    <li>Analysis as per <span id="exCertAnalysis">${escHtml(m.analysisRef || 'the approved analysis of rates')}</span>.</li>
+                    <li>The statement contains <span id="exCertCount">${rows.length}</span> item(s) only.</li>
+                    <li>Certified that lowest prevailing market rates have been adopted in the analysis of rates.</li>
+                </ol>
+                <div class="dev-block" style="margin-top:.5rem;"><strong>Sanction / Forward line (shown on PDF and Excel):</strong><div id="exSanctionText" style="margin-top:.3rem;">${escHtml(outcome.line)}</div></div>
+            </div>`;
+
+            panel.innerHTML = html;
+            recalcExtraDerived();
+        }
+
+        function extraHeaderHtml() {
+            const m = currentEstimate.extraItem.meta;
+            const rows = currentEstimate.extraItem.rows.map(computeExtraRow).filter(Boolean);
+            const total = getExtraTotals(rows);
+            const info = extraSanctionInfo(total);
+            const statementNo = String(m.statementNo || 'I');
+            const curKey = deviationStatementKey(statementNo);
+            const moneyR = v => (v === null || v === undefined || v === '' ? '' : '₹ ' + cachedNumberFormat(0, 0).format(Math.round(Number(v) || 0)));
+            const money = v => formatCurrency(v);
+            const register = info.register || [];
+            const others = register.filter(s => deviationStatementKey(s.no) !== curKey);
+            return `<div class="dev-hdr-row">
+                <table class="dev-info"><tbody>
+                    <tr><td style="width:22%;"><strong>Agency :</strong></td><td style="width:32%;">${escHtml(m.agency || '')}</td><td style="width:22%;"><strong>Division:</strong></td><td>${escHtml(currentEstimate.division || '')}</td></tr>
+                    <tr><td><strong>Agreement No. :</strong></td><td>${escHtml(m.agreementNo || '')}</td><td><strong>Date of Start:</strong></td><td>${escHtml(m.startDate || '')}</td></tr>
+                    <tr><td><strong>Estimated Cost :</strong></td><td>${String(m.estimatedCost == null ? '' : m.estimatedCost).trim() === '' ? '' : money(Number(m.estimatedCost) || 0)}</td><td><strong>Stipulated Completion:</strong></td><td>${escHtml(m.stipEndDate || '')}</td></tr>
+                    <tr><td><strong>Tendered Amount :</strong></td><td>${String(m.tenderedAmount == null ? '' : m.tenderedAmount).trim() === '' ? '' : money(Number(m.tenderedAmount) || 0)}</td><td><strong>Actual Completion:</strong></td><td>${escHtml(m.actualEndDate || '')}</td></tr>
+                </tbody></table>
+                <table class="dev-sched"><thead><tr><th></th><th>AE</th><th>EE</th><th>SE</th></tr></thead><tbody>
+                    <tr><td class="sched-lbl">Financial Power</td><td class="num">${moneyR(info.ae)}</td><td class="num">${moneyR(info.ee)}</td><td class="center">${escHtml(m.sePower || 'Full Power')}</td></tr>
+                    ${others.map(s => `<tr><td class="sched-lbl">Amount Extra Item Statement No. ${escHtml(s.no)}</td><td class="num">${s.authority === 'AE' ? moneyR(s.total) : '—'}</td><td class="num">${s.authority === 'EE' ? moneyR(s.total) : '—'}</td><td class="num">${s.authority === 'SE' ? moneyR(s.total) : '—'}</td></tr>`).join('')}
+                    <tr><td class="sched-lbl">Amount of This Extra Item Statement No. ${escHtml(statementNo)}</td><td class="num">${info.authority === 'AE' ? moneyR(total) : '—'}</td><td class="num">${info.authority === 'EE' ? moneyR(total) : '—'}</td><td class="num">${info.authority === 'SE' ? moneyR(total) : '—'}</td></tr>
+                    <tr class="subtotal-row"><td class="sched-lbl">Total</td><td class="num">${moneyR(info.regAe)}</td><td class="num">${moneyR(info.regEe)}</td><td class="num">${moneyR(info.regSe)}</td></tr>
+                    <tr><td class="sched-lbl">Balance Power</td><td class="num">${info.balAe === null ? '' : moneyR(info.balAe)}</td><td class="num">${info.balEe === null ? '' : moneyR(info.balEe)}</td><td></td></tr>
+                </tbody></table>
+            </div>`;
+        }
+
+        function extraPrintHtml() {
+            const m = currentEstimate.extraItem.meta;
+            const rows = currentEstimate.extraItem.rows.map(computeExtraRow).filter(Boolean);
+            const total = getExtraTotals(rows);
+            const info = extraSanctionInfo(total);
+            const outcome = extraOutcome(total, info);
+            const money = v => formatCurrency(v);
+            const moneyW = v => formatCurrencyWhole(v);
+            const curBox = txt => {
+                const s = String(txt == null ? '' : txt).replace(/^\u20B9\s*/, '');
+                return s ? `<span class="amt-box"><span class="sym">\u20B9</span><span class="val">${escHtml(s)}</span></span>` : '';
+            };
+            let h = extraHeaderHtml();
+            h += `<table class="dev-table"><colgroup><col style="width:8%"><col style="width:40%"><col style="width:10%"><col style="width:6%"><col style="width:11%"><col style="width:13%"><col style="width:12%"></colgroup><thead><tr>
+                <th>Item No.</th><th>Description</th><th>Quantity</th><th>Unit</th><th>Rate</th><th>Amount</th><th>Remarks</th>
+            </tr></thead><tbody>`;
+            rows.forEach(c => {
+                h += `<tr><td class="center">${escHtml(c.srNo || '')}</td><td class="desc">${escHtml(String(c.description || '').replace(/\s+/g, ' '))}</td><td class="center">${c.qty === '' ? '' : escHtml(fmtQty(c.qtyNum))}</td><td class="center">${escHtml(c.unit || '')}</td><td class="center">${c.rate === '' ? '' : curBox(money(c.rateNum))}</td><td class="center">${curBox(money(c.amount))}</td><td class="center">${escHtml(c.remark || '')}</td></tr>`;
+            });
+            h += `<tr class="subtotal-row"><td colspan="5" class="summary-label">TOTAL</td><td class="center">${curBox(moneyW(total))}</td><td></td></tr></tbody></table>`;
+            h += `<div class="dev-block"><strong>Certificates :-</strong><ol>${extraCertificates(rows.length).map(c => `<li>${escHtml(c)}</li>`).join('')}</ol></div>`;
+            if (m.remark) h += `<div class="dev-block"><strong>Remark:</strong> ${escHtml(m.remark)}</div>`;
+            h += `<div class="dev-block">${escHtml(outcome.line)}</div>`;
+            h += `<table class="dev-sign"><tbody><tr><td style="width:52%; border:none;"></td><td style="width:48%; border:none; text-align:center;"><br><strong>${escHtml(outcome.signTitle)}</strong><br>CPWD${outcome.place ? ', ' + escHtml(outcome.place) : ''}</td></tr></tbody></table>`;
+            return h;
+        }
+
+        function printExtraItems() {
+            ensureSheetData();
+            if (!currentEstimate.extraItem.rows.length) {
+                showToast('Add items to the extra item statement first.', 'error');
+                return;
+            }
+            const w = window.open('', '_blank');
+            if (!w) {
+                showToast('Popup blocked. Allow popups for this site to print.', 'error');
+                return;
+            }
+            w.document.write(buildDeviationPrintDoc(extraPrintHtml(), { title: 'EXTRA ITEM STATEMENT', note: 'Extra Item Statement No. ' + String(currentEstimate.extraItem.meta.statementNo || 'I') }));
+            w.document.close();
+            try { w.focus(); } catch (e) { /* ignore */ }
+            try {
+                w.setTimeout(() => { try { w.print(); } catch (e) { /* ignore */ } }, 100);
+            } catch (e) {
+                try { w.print(); } catch (e2) { /* ignore */ }
+            }
+            showToast('Opening Extra Item Statement — choose Save as PDF in the print dialog', 'info');
+        }
+
+        function exportExtraItemExcel() {
+            ensureSheetData();
+            if (!currentEstimate.extraItem.rows.length) {
+                showToast('Add items to the extra item statement first.', 'error');
+                return;
+            }
+            const statementNo = String(currentEstimate.extraItem.meta.statementNo || 'I');
+            const workbook = XLSX.utils.book_new();
+            appendExtraItemSheet(workbook);
+            const safe = String(currentEstimate.name || 'Extra_Item').replace(/[^a-zA-Z0-9]/g, '_').replace(/^_+|_+$/g, '').slice(0, 60) || 'Extra_Item';
+            XLSX.writeFile(workbook, `${safe}_extra_item_${statementNo}.xlsx`);
+            showToast('📊 Extra item statement exported to Excel', 'success');
+        }
+
+        function appendExtraItemSheet(workbook) {
+            ensureSheetData();
+            const ex = currentEstimate.extraItem;
+            const exRows = ex.rows.map(computeExtraRow).filter(Boolean);
+            if (!exRows.length) return;
+            const m = ex.meta;
+            const total = getExtraTotals(exRows);
+            const info = extraSanctionInfo(total);
+            const outcome = extraOutcome(total, info);
+            const statementNo = String(m.statementNo || 'I');
+            const COLS = 7;
+            const rows = [], merges = [], heights = [];
+            const pushRow = (cells, h) => { rows.push(cells); heights.push(h || 20); return rows.length - 1; };
+            const rTitle = pushRow([`EXTRA ITEM STATEMENT - ${statementNo} (${info.authority})`], 28);
+            merges.push({ s: { r: rTitle, c: 0 }, e: { r: rTitle, c: COLS - 1 } });
+            const rWork = pushRow([`Name of Work: ${currentEstimate.name || ''}`], 22);
+            merges.push({ s: { r: rWork, c: 0 }, e: { r: rWork, c: COLS - 1 } });
+            const infoRows = [];
+            const mkInfo = (label, value) => {
+                const rr = pushRow([label, value], 20);
+                merges.push({ s: { r: rr, c: 1 }, e: { r: rr, c: COLS - 1 } });
+                infoRows.push(rr);
+            };
+            mkInfo('Agency:', m.agency || '');
+            mkInfo('Agreement No.:', m.agreementNo || '');
+            mkInfo('Division:', currentEstimate.division || '');
+            mkInfo('Date of Start:', m.startDate || '');
+            mkInfo('Stp. Date of Completion:', m.stipEndDate || '');
+            mkInfo('Actual Date of Completion:', m.actualEndDate || '');
+            mkInfo('Tendered Amount:', String(m.tenderedAmount == null ? '' : m.tenderedAmount).trim() === '' ? '' : (Number(m.tenderedAmount) || 0));
+            mkInfo('Estimated Cost:', String(m.estimatedCost == null ? '' : m.estimatedCost).trim() === '' ? '' : (Number(m.estimatedCost) || 0));
+            mkInfo('Authority:', info.authority);
+            mkInfo('AE Delegated Power:', info.ae === null ? '' : info.ae);
+            mkInfo('EE Delegated Power:', info.ee === null ? '' : info.ee);
+            mkInfo('SE Power:', m.sePower || 'Full Power');
+            pushRow([''], 8);
+            const h1 = pushRow(['Item No.', 'Description', 'Quantity', 'Unit', 'Rate', 'Amount', 'Remarks'], 24);
+            const dataRows = [];
+            exRows.forEach(c => {
+                const desc = String(c.description || '').replace(/\s+/g, ' ');
+                const dr = pushRow([c.srNo || '', desc, c.qty === '' ? '' : c.qtyNum, c.unit || '', c.rate === '' ? '' : c.rateNum, c.amount, c.remark || ''], Math.max(22, Math.ceil(desc.length / 58) * 13 + 8));
+                dataRows.push(dr);
+            });
+            const totalRow = pushRow(['TOTAL', '', '', '', '', total, ''], 22);
+            merges.push({ s: { r: totalRow, c: 0 }, e: { r: totalRow, c: 4 } });
+            pushRow([''], 8);
+            const certTitle = pushRow(['Certificates :-'], 20);
+            merges.push({ s: { r: certTitle, c: 0 }, e: { r: certTitle, c: COLS - 1 } });
+            const certRows = [];
+            extraCertificates(exRows.length).forEach((txt, i) => {
+                const cr = pushRow([`${i + 1}.`, txt], 18);
+                merges.push({ s: { r: cr, c: 1 }, e: { r: cr, c: COLS - 1 } });
+                certRows.push(cr);
+            });
+            pushRow([''], 8);
+            const stmtRow = pushRow([outcome.line], 22);
+            merges.push({ s: { r: stmtRow, c: 0 }, e: { r: stmtRow, c: COLS - 1 } });
+            const remarkRow = pushRow([`Remark: ${m.remark || ''}`], 24);
+            merges.push({ s: { r: remarkRow, c: 0 }, e: { r: remarkRow, c: COLS - 1 } });
+            const sign1 = pushRow(['', '', '', '', '', outcome.signTitle, ''], 20);
+            const sign2 = pushRow(['', '', '', '', '', 'CPWD' + (outcome.place ? ', ' + outcome.place : ''), ''], 18);
+            const ws = xlAddSimpleSheet(workbook, `Extra Item ${statementNo}`, rows, [10, 52, 11, 7, 12, 15, 30], merges, heights);
+            xlStyleSimpleRow(ws, rTitle, COLS, { title: true });
+            xlStyleSimpleRow(ws, rWork, COLS, { bold: true, wrap: true });
+            infoRows.forEach(rr => {
+                xlStyleSimpleRow(ws, rr, COLS, { wrap: false });
+                const lc = xlEnsureCell(ws, rr, 0);
+                lc.s.font = { name: 'Arial', sz: 9, bold: true, color: { rgb: '000000' } };
+            });
+            xlStyleSimpleRow(ws, h1, COLS, { bold: true, fill: 'F0F0F0', align: 'center', wrap: true });
+            dataRows.forEach(dr => {
+                xlStyleSimpleRow(ws, dr, COLS, { wrap: true, money: [4, 5] });
+                for (let c = 2; c < COLS; c++) {
+                    const cell = ws[XLSX.utils.encode_cell({ r: dr, c })];
+                    if (!cell || !cell.s) continue;
+                    cell.s.alignment = { horizontal: (c === 4 || c === 5) ? 'right' : (c === 6 ? 'left' : 'center'), vertical: 'top', wrapText: true };
+                }
+            });
+            xlStyleSimpleRow(ws, totalRow, COLS, { bold: true, fill: 'F8F9FA', money: [5] });
             xlStyleSimpleRow(ws, certTitle, COLS, { bold: true });
             certRows.forEach(cr => xlStyleSimpleRow(ws, cr, COLS, { wrap: true }));
             xlStyleSimpleRow(ws, stmtRow, COLS, { bold: true, wrap: true });
@@ -12485,6 +13294,8 @@
         // Esc closes open modals and the Create Estimate form.
         document.addEventListener('keydown', function (e) {
             if (e.key !== 'Escape' || e.defaultPrevented) return;
+            const exDsrModal = document.getElementById('exDsrModal');
+            if (exDsrModal && exDsrModal.classList.contains('show')) { closeExDsrModal(); return; }
             const devItemModal = document.getElementById('devItemModal');
             if (devItemModal && devItemModal.classList.contains('show')) { closeDevItemModal(); return; }
             const unsavedModal = document.getElementById('unsavedModal');
