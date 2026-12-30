@@ -4840,26 +4840,6 @@
         </div>
     </div>
 
-    <!-- Extra item: pick items from the DSR -->
-    <div class="modal" id="exDsrModal" onclick="if(event.target===this) closeExDsrModal()">
-        <div class="modal-content" style="max-width: 900px;">
-            <div class="modal-header">
-                <h3 class="modal-title">🔍 Add Extra Items from DSR</h3>
-                <button class="close-btn" onclick="closeExDsrModal()" title="Close">&times;</button>
-            </div>
-            <p class="sheet-note" style="margin-top:-0.5rem;">Tick the DSR items you need. Item No., Description and Unit come from the DSR. The DSR rate is shown for reference only. After adding, type the Quantity and the AR (Analysis of Rates) rate yourself.</p>
-            <div class="dev-modal-tools">
-                <input type="text" id="exDsrSearch" class="dev-pick-search" placeholder="Search DSR item by DSR No. or description…" oninput="renderExDsrModal(this.value)">
-            </div>
-            <div id="exDsrList" class="dev-modal-list"></div>
-            <div class="dev-modal-foot">
-                <span id="exDsrCount" class="sheet-note" style="margin:0;">0 selected</span>
-                <button class="btn-sm" onclick="closeExDsrModal()">Cancel</button>
-                <button class="btn-sm btn-primary" onclick="addSelectedDsrToExtra()">Add Selected</button>
-            </div>
-        </div>
-    </div>
-
     <!-- Save before leaving modal (new estimate / logout) -->
     <div class="modal" id="unsavedModal">
         <div class="modal-content unsaved-modal">
@@ -5497,6 +5477,7 @@
         
         // Selection tracking - maintain selected items across filters
         let selectedDSRItems = new Set(); // Track selected DSR indices
+        let dsrPickTarget = 'estimate'; // 'estimate' or 'extra' — the full DSR page adds to this sheet
 
         // No fallback data - Firebase connection required
 
@@ -6099,6 +6080,11 @@
 
         // Simple DSR modal opening function
         function openDSRModal() {
+            dsrPickTarget = 'estimate';
+            selectedDSRItems.clear();
+            updateSelectionCounter();
+            const title = document.querySelector('#dsrModal .modal-title');
+            if (title) title.textContent = '📊 DSR Items Browser';
             // Always allow opening since we have fallback data
             populateDSRModal();
             document.getElementById('dsrModal').classList.add('show');
@@ -6852,8 +6838,13 @@
             
             // Update selection tracking
             if (checkbox.checked) {
-                // Do not allow the same DSR item twice in one estimate
-                const alreadySelected = currentEstimate.items.some(item =>
+                // Do not allow the same DSR item twice in one estimate / extra item list
+                let targetRows = currentEstimate.items;
+                if (dsrPickTarget === 'extra') {
+                    ensureSheetData();
+                    targetRows = currentEstimate.extraItem.rows;
+                }
+                const alreadySelected = targetRows.some(item =>
                     String(item.srNo || '').trim() === String(selectedItem.srNo || '').trim()
                 );
                 if (alreadySelected) {
@@ -6861,7 +6852,9 @@
                     selectedDSRItems.delete(index);
                     row.style.backgroundColor = '';
                     updateSelectionCounter();
-                    showToast(`Already selected: DSR item ${selectedItem.srNo} is already in the estimate.`, 'error');
+                    showToast(dsrPickTarget === 'extra'
+                        ? `Already added: DSR item ${selectedItem.srNo} is already in the Extra Item list.`
+                        : `Already selected: DSR item ${selectedItem.srNo} is already in the estimate.`, 'error');
                     return;
                 }
                 selectedDSRItems.add(index);
@@ -6958,6 +6951,12 @@
             // Use the tracked selections instead of just visible checkboxes
             if (selectedDSRItems.size === 0) {
                 showToast('Please select items to import', 'warning');
+                return;
+            }
+
+            // When opened from the Extra Item tab, add to the extra item statement
+            if (dsrPickTarget === 'extra') {
+                addSelectedDSRItemsToExtra();
                 return;
             }
 
@@ -11676,8 +11675,6 @@
         // ================= Extra Item Statement =================
         // Extra items: not taken from the estimate. Pick items from the DSR browse,
         // type the qty and the AR (Analysis of Rates) rate yourself. Amount = Qty x Rate.
-        let exDsrSelected = new Set();
-
         function defaultExtraMeta() {
             return defaultDeviationMeta();
         }
@@ -11697,6 +11694,8 @@
                 row.rate = row.rate == null ? '' : row.rate;
                 row.remark = row.remark == null ? '' : row.remark;
                 row.dsrRate = Number(row.dsrRate) || 0;
+                row.isParent = !!row.isParent;
+                if (row.isParent) { row.unit = ''; row.qty = ''; row.rate = ''; row.dsrRate = 0; }
                 return row;
             };
             const rows = (Array.isArray(src.rows) ? src.rows : []).filter(r => r && typeof r === 'object').map(normRow);
@@ -11722,12 +11721,15 @@
 
         function computeExtraRow(raw) {
             if (!raw) return null;
-            const qty = (raw.qty === '' || raw.qty == null || !isFinite(Number(raw.qty))) ? 0 : Number(raw.qty);
-            const rate = (raw.rate === '' || raw.rate == null || !isFinite(Number(raw.rate))) ? 0 : Number(raw.rate);
+            const isParent = !!raw.isParent;
+            const qty = isParent ? 0 : ((raw.qty === '' || raw.qty == null || !isFinite(Number(raw.qty))) ? 0 : Number(raw.qty));
+            const rate = isParent ? 0 : ((raw.rate === '' || raw.rate == null || !isFinite(Number(raw.rate))) ? 0 : Number(raw.rate));
             return {
-                id: raw.id, srNo: raw.srNo || '', description: raw.description || '', unit: raw.unit || '',
-                qty: raw.qty == null ? '' : raw.qty, rate: raw.rate == null ? '' : raw.rate,
-                remark: raw.remark || '', dsrRate: Number(raw.dsrRate) || 0,
+                id: raw.id, srNo: raw.srNo || '', description: raw.description || '',
+                unit: isParent ? '' : (raw.unit || ''),
+                qty: isParent ? '' : (raw.qty == null ? '' : raw.qty),
+                rate: isParent ? '' : (raw.rate == null ? '' : raw.rate),
+                remark: raw.remark || '', dsrRate: isParent ? 0 : (Number(raw.dsrRate) || 0), isParent,
                 qtyNum: qty, rateNum: rate, amount: qty * rate
             };
         }
@@ -12030,6 +12032,7 @@
             const ex = currentEstimate.extraItem;
             syncExtraStatement();
             const rows = ex.rows.map(computeExtraRow).filter(Boolean);
+            const itemCount = rows.filter(r => !r.isParent).length;
             const total = getExtraTotals(rows);
             const info = extraSanctionInfo(total);
             const outcome = extraOutcome(total, info);
@@ -12042,8 +12045,8 @@
             set('exSanctionText', outcome.line);
             set('exBalAE', info.balAe === null ? '—' : formatCurrencyWhole(info.balAe));
             set('exBalEE', info.balEe === null ? '—' : formatCurrencyWhole(info.balEe));
-            set('exItemCount', String(rows.length));
-            set('exCertCount', String(rows.length));
+            set('exItemCount', String(itemCount));
+            set('exCertCount', String(itemCount));
             set('exCertAnalysis', ex.meta.analysisRef || 'the approved analysis of rates');
             const topEl = document.getElementById('exTopList');
             if (topEl) topEl.innerHTML = extraTopListHtml();
@@ -12051,103 +12054,98 @@
             if (regEl) regEl.innerHTML = extraRegisterHtml();
         }
 
+        function pruneExtraHeadRows(rows) {
+            return rows.filter(r => {
+                if (!r || !r.isParent) return true;
+                const sr = String(r.srNo || '').trim();
+                if (!sr) return true;
+                return rows.some(x => x && !x.isParent && String(x.srNo || '').trim().indexOf(sr + '.') === 0);
+            });
+        }
+
         function removeExtraRow(rowId) {
             ensureSheetData();
-            currentEstimate.extraItem.rows = currentEstimate.extraItem.rows.filter(r => r.id !== rowId);
+            const ex = currentEstimate.extraItem;
+            ex.rows = pruneExtraHeadRows(ex.rows.filter(r => r.id !== rowId));
             renderExtraSheet();
             showToast('Item removed from the extra item statement', 'success');
         }
 
-        // ---- DSR picker for extra items ----
+        // ---- DSR picker for extra items (same full-page browser as the estimate) ----
         function openExDsrModal() {
-            exDsrSelected = new Set();
-            const modal = document.getElementById('exDsrModal');
-            if (!modal) return;
-            const search = document.getElementById('exDsrSearch');
-            if (search) search.value = '';
-            modal.classList.add('show');
+            ensureSheetData();
+            dsrPickTarget = 'extra';
+            selectedDSRItems.clear();
+            updateSelectionCounter();
+            const title = document.querySelector('#dsrModal .modal-title');
+            if (title) title.textContent = '📊 DSR Items Browser — Extra Item';
+            populateDSRModal();
+            document.getElementById('dsrModal').classList.add('show');
             document.body.style.overflow = 'hidden';
-            renderExDsrModal('');
+            resetDSRScroll();
         }
 
-        function closeExDsrModal() {
-            const modal = document.getElementById('exDsrModal');
-            if (modal) modal.classList.remove('show');
-            document.body.style.overflow = '';
-            exDsrSelected.clear();
-        }
-
-        function exDsrItemsFor(query) {
-            const q = String(query || '').trim().toLowerCase();
-            const out = [];
-            if (!Array.isArray(dsrData) || !dsrData.length) return out;
-            dsrData.forEach((it, idx) => {
-                if (!it || it.isParent) return;
-                if (!(Number(it.rate) > 0)) return;
-                if (q) {
-                    const sr = String(it.srNo || '').toLowerCase();
-                    const ds = String(it.description || '').toLowerCase();
-                    if (!sr.includes(q) && !ds.includes(q)) return;
+        // Head and sub-head rows (all parents of the DSR number) for an extra item.
+        // The caller must call ensureSheetData() first; do not re-normalize here,
+        // because ensureSheetData() replaces currentEstimate.extraItem.
+        function addExtraParentHierarchy(dsrNo, addedParents) {
+            const rows = currentEstimate.extraItem.rows;
+            const parts = String(dsrNo || '').split('.');
+            for (let i = 1; i < parts.length; i++) {
+                const parentDsrNo = parts.slice(0, i).join('.');
+                if (addedParents.has(parentDsrNo)) continue;
+                if (rows.some(row => String(row.srNo || '').trim() === parentDsrNo)) { addedParents.add(parentDsrNo); continue; }
+                let parentItem = dsrData.find(item => item && String(item.srNo || '').trim() === parentDsrNo);
+                if (!parentItem) {
+                    const mainCategory = parts[0];
+                    const catName = (typeof DSR_CATEGORY_NAMES !== 'undefined' && DSR_CATEGORY_NAMES[mainCategory]) || ('Category ' + mainCategory);
+                    parentItem = { srNo: parentDsrNo, description: i === 1 ? catName : ('Sub-category ' + parentDsrNo) };
                 }
-                out.push(idx);
-            });
-            return out;
-        }
-
-        function renderExDsrModal(query) {
-            const listEl = document.getElementById('exDsrList');
-            const countEl = document.getElementById('exDsrCount');
-            if (!listEl) return;
-            const all = exDsrItemsFor(query);
-            const shown = all.slice(0, 200);
-            if (!shown.length) {
-                listEl.innerHTML = `<div class="sheet-empty">${Array.isArray(dsrData) && dsrData.length ? 'No DSR item matches this search.' : 'DSR data is still loading. Close this box and open it again in a moment.'}</div>`;
-            } else {
-                let h = '';
-                shown.forEach(idx => {
-                    const it = dsrData[idx];
-                    const desc = String(it.description || '').replace(/\s+/g, ' ');
-                    h += `<label class="dev-pick-row">
-                        <input type="checkbox" data-exdsr-idx="${idx}" ${exDsrSelected.has(idx) ? 'checked' : ''} onchange="exDsrToggle(${idx}, this.checked)">
-                        <span class="dev-pick-info"><strong>${escHtml(it.srNo || '')}</strong> — ${escHtml(desc)} <em>(${escHtml(it.unit || '')} @ ${formatCurrency(Number(it.rate) || 0)})</em></span>
-                    </label>`;
+                rows.push({
+                    id: newSheetId('exi'), srNo: parentDsrNo, description: String(parentItem.description || ''),
+                    unit: '', qty: '', rate: '', dsrRate: 0, remark: '', isParent: true
                 });
-                listEl.innerHTML = h;
+                addedParents.add(parentDsrNo);
             }
-            if (countEl) countEl.textContent = `${exDsrSelected.size} selected` + (all.length > shown.length ? ` (showing first ${shown.length} of ${all.length}; type to search more)` : '');
         }
 
-        function exDsrToggle(idx, checked) {
-            if (checked) exDsrSelected.add(idx); else exDsrSelected.delete(idx);
-            const countEl = document.getElementById('exDsrCount');
-            if (countEl) countEl.textContent = `${exDsrSelected.size} selected`;
-        }
-
-        function addSelectedDsrToExtra() {
-            if (!exDsrSelected.size) {
-                showToast('Select DSR item(s) first', 'warning');
+        function addSelectedDSRItemsToExtra() {
+            if (selectedDSRItems.size === 0) {
+                showToast('Please select items to import', 'warning');
                 return;
             }
             ensureSheetData();
             const ex = currentEstimate.extraItem;
-            let added = 0, skipped = 0;
-            Array.from(exDsrSelected).sort((a, b) => a - b).forEach(idx => {
-                const it = dsrData[idx];
-                if (!it) return;
-                if (ex.rows.some(r => String(r.srNo || '').trim() === String(it.srNo || '').trim())) { skipped++; return; }
-                ex.rows.push({
-                    id: newSheetId('exi'), srNo: String(it.srNo || ''), description: String(it.description || ''),
-                    unit: String(it.unit || ''), qty: '', rate: '', dsrRate: Number(it.rate) || 0, remark: ''
-                });
-                added++;
+            let addedCount = 0, skippedCount = 0;
+            const addedParents = new Set();
+            Array.from(selectedDSRItems).forEach(index => {
+                const dsrItem = dsrData[index];
+                if (!dsrItem) return;
+                const alreadyExists = ex.rows.some(row =>
+                    String(row.srNo || '').trim() === String(dsrItem.srNo || '').trim()
+                );
+                if (alreadyExists) { skippedCount++; return; }
+                addExtraParentHierarchy(dsrItem.srNo, addedParents);
+                if (dsrItem.rate > 0 && !dsrItem.isParent) {
+                    ex.rows.push({
+                        id: newSheetId('exi'), srNo: String(dsrItem.srNo || ''), description: String(dsrItem.description || ''),
+                        unit: String(dsrItem.unit || ''), qty: '', rate: '', dsrRate: Number(dsrItem.rate) || 0, remark: '', isParent: false
+                    });
+                    addedCount++;
+                }
             });
-            closeExDsrModal();
-            renderExtraSheet();
-            if (added === 0 && skipped > 0) {
-                showToast('The selected DSR item(s) are already in the Extra Item list.', 'error');
+            ex.rows.sort((a, b) => compareDsrNo(a.srNo, b.srNo));
+            selectedDSRItems.clear();
+            updateSelectionCounter();
+            if (addedCount === 0 && skippedCount > 0) {
+                populateDSRModal();
+                showToast('Already added: the chosen DSR item(s) are already in the Extra Item list.', 'error');
                 return;
             }
-            showToast(`${added} item(s) added to Extra Item. Type the quantity and the AR rate.`, 'success');
+            closeDSRModal();
+            renderExtraSheet();
+            const skippedNote = skippedCount > 0 ? ` (${skippedCount} already added skipped)` : '';
+            showToast(`${addedCount} item(s) added to Extra Item with head and sub-head. Type the quantity and the AR rate.${skippedNote}`, skippedCount > 0 ? 'warning' : 'success');
         }
 
         function extraColgroupHtml() {
@@ -12163,6 +12161,7 @@
             const ex = currentEstimate.extraItem;
             const m = ex.meta;
             const rows = ex.rows.map(computeExtraRow).filter(Boolean);
+            const itemRows = rows.filter(r => !r.isParent);
             const total = getExtraTotals(rows);
             const info = extraSanctionInfo(total);
             const outcome = extraOutcome(total, info);
@@ -12183,7 +12182,7 @@
                 <div class="sheet-head">
                     <h3 id="exTitle">🧾 Extra Item Statement — Statement No. ${escHtml(m.statementNo || 'I')} (${escHtml(info.authority)})</h3>
                 </div>
-                <p class="sheet-note">These items do not come from the estimate. Pick items from the DSR, then type the quantity and the AR (Analysis of Rates) rate yourself. Rate is the AR rate, not the DSR rate. Amount = Quantity × Rate.</p>
+                <p class="sheet-note">These items do not come from the estimate. Pick items from the DSR, then type the quantity and the AR (Analysis of Rates) rate yourself. Rate is the AR rate, not the DSR rate. Amount = Quantity × Rate. Each picked item comes with its head and sub-head rows.</p>
                 <div class="dev-ask">
                     <label class="dev-field"><span>Statement No.</span><input type="text" value="${escHtml(m.statementNo || '')}" placeholder="e.g. I" oninput="updateExtraMeta('statementNo', this.value)"></label>
                     <label class="dev-field"><span>Statement is for (authority)</span><select onchange="updateExtraMeta('authority', this.value); renderExtraSheet();">${authOpts}</select></label>
@@ -12219,14 +12218,14 @@
                 <div class="sheet-head">
                     <h3>🧾 Extra Items</h3>
                     <div class="sheet-actions">
-                        <span class="sheet-note" style="margin:0;">Items: <strong id="exItemCount">${rows.length}</strong></span>
+                        <span class="sheet-note" style="margin:0;">Items: <strong id="exItemCount">${itemRows.length}</strong></span>
                         <button class="btn-sm btn-primary" onclick="save()" title="Save estimate to VK Cloud">💾 Save</button>
                         <button class="btn-sm" onclick="openExDsrModal()">🔍 Add Items from DSR</button>
                         <button class="btn-sm" onclick="printExtraItems()">🖨️ Export PDF</button>
                         <button class="btn-sm btn-primary" onclick="exportExtraItemExcel()">📊 Export Excel</button>
                     </div>
                 </div>`;
-            if (!rows.length) {
+            if (!itemRows.length) {
                 html += `<div class="sheet-empty">No items yet. Use <strong>Add Items from DSR</strong> above to pick items from the DSR.</div></div>`;
                 panel.innerHTML = html;
                 recalcExtraDerived();
@@ -12238,6 +12237,10 @@
                 </tr></thead><tbody>`;
             rows.forEach(c => {
                 const id = c.id;
+                if (c.isParent) {
+                    html += `<tr class="dev-head-row ex-head-row" data-ex-head="${id}"><td class="ctr">${escHtml(c.srNo || '')}</td><td colspan="6"><strong>${escHtml(String(c.description || '').replace(/\s+/g, ' '))}</strong></td><td class="ctr"></td></tr>`;
+                    return;
+                }
                 const rateHint = c.dsrRate > 0 ? ` title="DSR rate: ${escHtml(formatCurrency(c.dsrRate))} (reference only — type the AR rate)"` : ' title="Type the AR (Analysis of Rates) rate"';
                 html += `<tr data-ex-row="${id}">
                     <td><input type="text" value="${escHtml(c.srNo || '')}" placeholder="e.g. E1-2/1" oninput="updateExtraRow('${id}','srNo',this.value)"></td>
@@ -12252,7 +12255,7 @@
             });
             html += `<tr class="sheet-total-row"><td colspan="5" style="text-align:right;">TOTAL</td><td class="calc" id="exTotalAmount">${formatCurrencyWhole(total)}</td><td colspan="2"></td></tr>
             </tbody></table></div>
-            <p class="sheet-note">Item No., Description and Unit come from the picked DSR item. You can edit the Item No., Description, Quantity, AR Rate and Remarks. Amount = Quantity × Rate.</p>
+            <p class="sheet-note">Item No., Description and Unit come from the picked DSR item. Head and sub-head rows come with the item. You can edit the Item No., Description, Quantity, AR Rate and Remarks. Amount = Quantity × Rate.</p>
             </div>`;
 
             html += `<div class="sheet-card">
@@ -12265,7 +12268,7 @@
                     <li>No undue benefit goes to the contractor due to this / these extra item(s).</li>
                     <li>The rates are net &amp; nothing extra to be added or deducted.</li>
                     <li>Analysis as per <span id="exCertAnalysis">${escHtml(m.analysisRef || 'the approved analysis of rates')}</span>.</li>
-                    <li>The statement contains <span id="exCertCount">${rows.length}</span> item(s) only.</li>
+                    <li>The statement contains <span id="exCertCount">${itemRows.length}</span> item(s) only.</li>
                     <li>Certified that lowest prevailing market rates have been adopted in the analysis of rates.</li>
                 </ol>
                 <div class="dev-block" style="margin-top:.5rem;"><strong>Sanction / Forward line (shown on PDF and Excel):</strong><div id="exSanctionText" style="margin-top:.3rem;">${escHtml(outcome.line)}</div></div>
@@ -12327,10 +12330,16 @@
                 <th>Item No.</th><th>Description</th><th>Quantity</th><th>Unit</th><th>Rate</th><th>Amount</th><th>Remarks</th>
             </tr></thead><tbody>`;
             rows.forEach(c => {
-                h += `<tr><td class="center">${escHtml(c.srNo || '')}</td><td class="desc">${escHtml(String(c.description || '').replace(/\s+/g, ' '))}</td><td class="center">${c.qty === '' ? '' : escHtml(fmtQty(c.qtyNum))}</td><td class="center">${escHtml(c.unit || '')}</td><td class="center">${c.rate === '' ? '' : curBox(money(c.rateNum))}</td><td class="center">${curBox(money(c.amount))}</td><td class="center">${escHtml(c.remark || '')}</td></tr>`;
+                const desc = String(c.description || '').replace(/\s+/g, ' ');
+                if (c.isParent) {
+                    h += `<tr class="dev-head-row parent-row"><td class="center">${escHtml(c.srNo || '')}</td><td class="desc" colspan="6"><strong>${escHtml(desc)}</strong></td></tr>`;
+                    return;
+                }
+                h += `<tr><td class="center">${escHtml(c.srNo || '')}</td><td class="desc">${escHtml(desc)}</td><td class="center">${c.qty === '' ? '' : escHtml(fmtQty(c.qtyNum))}</td><td class="center">${escHtml(c.unit || '')}</td><td class="center">${c.rate === '' ? '' : curBox(money(c.rateNum))}</td><td class="center">${curBox(money(c.amount))}</td><td class="center">${escHtml(c.remark || '')}</td></tr>`;
             });
             h += `<tr class="subtotal-row"><td colspan="5" class="summary-label">TOTAL</td><td class="center">${curBox(moneyW(total))}</td><td></td></tr></tbody></table>`;
-            h += `<div class="dev-block"><strong>Certificates :-</strong><ol>${extraCertificates(rows.length).map(c => `<li>${escHtml(c)}</li>`).join('')}</ol></div>`;
+            const itemCount = rows.filter(r => !r.isParent).length;
+            h += `<div class="dev-block"><strong>Certificates :-</strong><ol>${extraCertificates(itemCount).map(c => `<li>${escHtml(c)}</li>`).join('')}</ol></div>`;
             if (m.remark) h += `<div class="dev-block"><strong>Remark:</strong> ${escHtml(m.remark)}</div>`;
             h += `<div class="dev-block">${escHtml(outcome.line)}</div>`;
             h += `<table class="dev-sign"><tbody><tr><td style="width:52%; border:none;"></td><td style="width:48%; border:none; text-align:center;"><br><strong>${escHtml(outcome.signTitle)}</strong><br>CPWD${outcome.place ? ', ' + escHtml(outcome.place) : ''}</td></tr></tbody></table>`;
@@ -12339,7 +12348,7 @@
 
         function printExtraItems() {
             ensureSheetData();
-            if (!currentEstimate.extraItem.rows.length) {
+            if (!currentEstimate.extraItem.rows.some(r => !r.isParent)) {
                 showToast('Add items to the extra item statement first.', 'error');
                 return;
             }
@@ -12361,7 +12370,7 @@
 
         function exportExtraItemExcel() {
             ensureSheetData();
-            if (!currentEstimate.extraItem.rows.length) {
+            if (!currentEstimate.extraItem.rows.some(r => !r.isParent)) {
                 showToast('Add items to the extra item statement first.', 'error');
                 return;
             }
@@ -12377,7 +12386,8 @@
             ensureSheetData();
             const ex = currentEstimate.extraItem;
             const exRows = ex.rows.map(computeExtraRow).filter(Boolean);
-            if (!exRows.length) return;
+            const itemCount = exRows.filter(r => !r.isParent).length;
+            if (!itemCount) return;
             const m = ex.meta;
             const total = getExtraTotals(exRows);
             const info = extraSanctionInfo(total);
@@ -12410,9 +12420,17 @@
             mkInfo('SE Power:', m.sePower || 'Full Power');
             pushRow([''], 8);
             const h1 = pushRow(['Item No.', 'Description', 'Quantity', 'Unit', 'Rate', 'Amount', 'Remarks'], 24);
-            const dataRows = [];
+            const dataRows = [], headRows = [];
             exRows.forEach(c => {
                 const desc = String(c.description || '').replace(/\s+/g, ' ');
+                if (c.isParent) {
+                    const headCells = new Array(COLS).fill('');
+                    headCells[0] = c.srNo || '';
+                    headCells[1] = desc;
+                    const hr = pushRow(headCells, Math.max(20, Math.ceil(desc.length / 58) * 13 + 8));
+                    headRows.push(hr);
+                    return;
+                }
                 const dr = pushRow([c.srNo || '', desc, c.qty === '' ? '' : c.qtyNum, c.unit || '', c.rate === '' ? '' : c.rateNum, c.amount, c.remark || ''], Math.max(22, Math.ceil(desc.length / 58) * 13 + 8));
                 dataRows.push(dr);
             });
@@ -12422,7 +12440,7 @@
             const certTitle = pushRow(['Certificates :-'], 20);
             merges.push({ s: { r: certTitle, c: 0 }, e: { r: certTitle, c: COLS - 1 } });
             const certRows = [];
-            extraCertificates(exRows.length).forEach((txt, i) => {
+            extraCertificates(itemCount).forEach((txt, i) => {
                 const cr = pushRow([`${i + 1}.`, txt], 18);
                 merges.push({ s: { r: cr, c: 1 }, e: { r: cr, c: COLS - 1 } });
                 certRows.push(cr);
@@ -12443,6 +12461,7 @@
                 lc.s.font = { name: 'Arial', sz: 9, bold: true, color: { rgb: '000000' } };
             });
             xlStyleSimpleRow(ws, h1, COLS, { bold: true, fill: 'F0F0F0', align: 'center', wrap: true });
+            headRows.forEach(hr => xlStyleSimpleRow(ws, hr, COLS, { bold: true, fill: 'F0F8FF', wrap: true }));
             dataRows.forEach(dr => {
                 xlStyleSimpleRow(ws, dr, COLS, { wrap: true, money: [4, 5] });
                 for (let c = 2; c < COLS; c++) {
@@ -13324,8 +13343,6 @@
         // Esc closes open modals and the Create Estimate form.
         document.addEventListener('keydown', function (e) {
             if (e.key !== 'Escape' || e.defaultPrevented) return;
-            const exDsrModal = document.getElementById('exDsrModal');
-            if (exDsrModal && exDsrModal.classList.contains('show')) { closeExDsrModal(); return; }
             const devItemModal = document.getElementById('devItemModal');
             if (devItemModal && devItemModal.classList.contains('show')) { closeDevItemModal(); return; }
             const unsavedModal = document.getElementById('unsavedModal');
