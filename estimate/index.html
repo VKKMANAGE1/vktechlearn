@@ -10325,13 +10325,31 @@
             });
             const statements = (Array.isArray(src.statements) ? src.statements : [])
                 .filter(x => x && typeof x === 'object' && String(x.no == null ? '' : x.no).trim() !== '')
-                .map(x => ({
-                    no: String(x.no),
-                    authority: ['AE', 'EE', 'SE'].includes(String(x.authority || '').toUpperCase()) ? String(x.authority).toUpperCase() : 'AE',
-                    excess: Number(x.excess) || 0,
-                    savings: Number(x.savings) || 0,
-                    total: Number(x.total) || 0
-                }));
+                .map(x => {
+                    const out = {
+                        no: String(x.no),
+                        authority: ['AE', 'EE', 'SE'].includes(String(x.authority || '').toUpperCase()) ? String(x.authority).toUpperCase() : 'AE',
+                        excess: Number(x.excess) || 0,
+                        savings: Number(x.savings) || 0,
+                        total: Number(x.total) || 0
+                    };
+                    if (x.meta && typeof x.meta === 'object') {
+                        out.meta = Object.assign(defaultDeviationMeta(), x.meta);
+                        out.meta.statementNo = out.no;
+                        out.meta.authority = ['AE', 'EE', 'SE'].includes(String(out.meta.authority || '').toUpperCase()) ? String(out.meta.authority).toUpperCase() : 'AE';
+                        out.authority = out.meta.authority;
+                    }
+                    if (Array.isArray(x.rows)) out.rows = x.rows.filter(r => r && typeof r === 'object').map(r => {
+                        const row = Object.assign({}, r);
+                        if (!row.id) row.id = newSheetId('dev');
+                        if (row.actualQty == null) row.actualQty = '';
+                        if (row.permissibleQty == null) row.permissibleQty = '';
+                        if (row.marketRate == null) row.marketRate = '';
+                        if (row.remark == null) row.remark = '';
+                        return row;
+                    });
+                    return out;
+                });
             return { meta, rows, statements };
         }
 
@@ -10409,13 +10427,13 @@
                 const k = deviationStatementKey(s.no);
                 if (!k) return;
                 if (k === currentKey) {
-                    list.push({ no: s.no, authority, excess: totals.excess, savings: totals.savings, total: totals.total });
+                    list.push({ no: s.no, authority, excess: totals.excess, savings: totals.savings, total: totals.total, meta: dev.meta });
                     found = true;
                 } else {
-                    list.push({ no: s.no, authority: deviationMetaAuthority(s), excess: Number(s.excess) || 0, savings: Number(s.savings) || 0, total: Number(s.total) || 0 });
+                    list.push({ no: s.no, authority: deviationMetaAuthority(s), excess: Number(s.excess) || 0, savings: Number(s.savings) || 0, total: Number(s.total) || 0, meta: s.meta || null });
                 }
             });
-            if (!found) list.push({ no: dev.meta.statementNo || 'I', authority, excess: totals.excess, savings: totals.savings, total: totals.total });
+            if (!found) list.push({ no: dev.meta.statementNo || 'I', authority, excess: totals.excess, savings: totals.savings, total: totals.total, meta: dev.meta });
             const sortKey = (no) => {
                 const s = String(no == null ? '' : no).trim();
                 if (/^\d+$/.test(s)) return parseInt(s, 10);
@@ -10438,9 +10456,103 @@
                 entry.excess = totals.excess;
                 entry.savings = totals.savings;
                 entry.total = totals.total;
+                entry.meta = cloneDeviationData(dev.meta);
+                entry.rows = cloneDeviationData(dev.rows);
             } else {
-                dev.statements.push({ no: dev.meta.statementNo || 'I', authority, excess: totals.excess, savings: totals.savings, total: totals.total });
+                dev.statements.push({ no: dev.meta.statementNo || 'I', authority, excess: totals.excess, savings: totals.savings, total: totals.total, meta: cloneDeviationData(dev.meta), rows: cloneDeviationData(dev.rows) });
             }
+        }
+
+        function cloneDeviationData(v) {
+            try { return JSON.parse(JSON.stringify(v)); } catch (e) { return null; }
+        }
+
+        // Status text of a register entry: Sanctioned by AE / EE / SE, or Forwarded to EE / SE.
+        function deviationRegisterStatus(s) {
+            const cur = currentEstimate.deviation.meta;
+            const meta = (s && s.meta && typeof s.meta === 'object') ? s.meta : cur;
+            const total = Number(s && s.total) || 0;
+            const authority = deviationMetaAuthority(s);
+            const power = (k) => {
+                const str = String(meta[k] == null ? '' : meta[k]).trim();
+                return str === '' ? null : (Number(str) || 0);
+            };
+            const ae = power('aePower');
+            const ee = power('eePower');
+            if (authority === 'AE' && ae !== null && total > ae) return 'Forwarded to EE';
+            if (authority === 'EE' && ee !== null && total > ee) return 'Forwarded to SE';
+            return 'Sanctioned by ' + authority;
+        }
+
+        // Top list of all deviations of this work; each row can open that deviation.
+        function deviationTopListHtml() {
+            const dev = currentEstimate.deviation;
+            const curKey = deviationStatementKey(dev.meta.statementNo || 'I');
+            const register = getDeviationRegister();
+            let h = `<div class="sheet-table-wrap"><table class="sheet-table dev-table" style="min-width:560px;"><thead><tr>
+                <th>Deviation No.</th><th>Amount</th><th>Sanctioned by / Forwarded</th><th style="width:110px;">Open</th>
+            </tr></thead><tbody>`;
+            register.forEach(s => {
+                const cur = deviationStatementKey(s.no) === curKey;
+                h += `<tr${cur ? ' data-dev-reg-current' : ''}>
+                    <td>Deviation No. ${escHtml(s.no)}${cur ? ' <span class="badge badge-linked">Current</span>' : ''}</td>
+                    <td class="calc">${formatCurrencyWhole(s.total)}</td>
+                    <td>${escHtml(deviationRegisterStatus(s))}</td>
+                    <td class="ctr">${cur ? '—' : `<button class="btn-sm" data-dev-open="${escHtml(s.no)}" onclick="openDeviationStatement(this.getAttribute('data-dev-open'))">Open</button>`}</td>
+                </tr>`;
+            });
+            h += `</tbody></table></div>`;
+            return h;
+        }
+
+        // Switch the editor to another deviation of this work (saves the current one first).
+        function openDeviationStatement(no) {
+            ensureSheetData();
+            const curKey = deviationStatementKey(currentEstimate.deviation.meta.statementNo || 'I');
+            const targetKey = deviationStatementKey(no);
+            if (!targetKey || targetKey === curKey) return;
+            syncDeviationStatement();
+            const dev = currentEstimate.deviation;
+            const entry = dev.statements.find(s => deviationStatementKey(s.no) === targetKey);
+            if (!entry) return;
+            if (entry.meta && Array.isArray(entry.rows)) {
+                dev.meta = Object.assign(defaultDeviationMeta(), cloneDeviationData(entry.meta));
+                dev.meta.statementNo = entry.no;
+                dev.meta.authority = deviationMetaAuthority(entry);
+                dev.rows = cloneDeviationData(entry.rows);
+            } else {
+                const m = cloneDeviationData(dev.meta);
+                m.statementNo = entry.no;
+                m.authority = deviationMetaAuthority(entry);
+                dev.meta = Object.assign(defaultDeviationMeta(), m);
+                dev.rows = [];
+            }
+            ensureSheetData();
+            renderDeviationSheet();
+        }
+
+        // Create the next deviation statement (for example after I, II...) and open it.
+        function newDeviationStatement() {
+            ensureSheetData();
+            syncDeviationStatement();
+            const dev = currentEstimate.deviation;
+            const keys = new Set(dev.statements.map(s => deviationStatementKey(s.no)));
+            const roman = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV'];
+            let no = roman.find(r => !keys.has(r));
+            if (!no) {
+                let n = dev.statements.length + 1;
+                while (keys.has(String(n))) n++;
+                no = String(n);
+            }
+            const m = Object.assign(defaultDeviationMeta(), cloneDeviationData(dev.meta));
+            m.statementNo = no;
+            m.authority = 'AE';
+            m.remark = '';
+            dev.statements.push({ no, authority: 'AE', excess: 0, savings: 0, total: 0, meta: cloneDeviationData(m), rows: [] });
+            dev.meta = Object.assign(defaultDeviationMeta(), cloneDeviationData(m));
+            dev.rows = [];
+            ensureSheetData();
+            renderDeviationSheet();
         }
 
         function deviationSanctionInfo(totals) {
@@ -10573,7 +10685,22 @@
 
         function updateDeviationMeta(key, value) {
             ensureSheetData();
-            currentEstimate.deviation.meta[key] = value;
+            const dev = currentEstimate.deviation;
+            if (key === 'statementNo') {
+                const prevKey = deviationStatementKey(dev.meta.statementNo || 'I');
+                dev.meta.statementNo = value;
+                const newKey = deviationStatementKey(value || 'I');
+                if (newKey && newKey !== prevKey) {
+                    const entry = dev.statements.find(s => deviationStatementKey(s.no) === prevKey);
+                    const clash = dev.statements.find(s => deviationStatementKey(s.no) === newKey);
+                    if (entry && !clash) {
+                        entry.no = value || 'I';
+                        if (entry.meta) entry.meta.statementNo = entry.no;
+                    }
+                }
+            } else {
+                dev.meta[key] = value;
+            }
             recalcDeviationDerived();
         }
 
@@ -10622,6 +10749,8 @@
             set('devItemCount', String(rows.length));
             set('devCertCount', String(rows.length));
             set('devCertAnalysis', dev.meta.analysisRef || 'the approved analysis of rates');
+            const topEl = document.getElementById('devTopList');
+            if (topEl) topEl.innerHTML = deviationTopListHtml();
             const regEl = document.getElementById('devRegister');
             if (regEl) regEl.innerHTML = deviationRegisterHtml();
         }
@@ -10812,6 +10941,17 @@
             const pctTypeOpts = ['Below', 'Above', 'At Par'].map(v => `<option value="${v}"${(m.tenderedPctType || 'Below') === v ? ' selected' : ''}>${v}</option>`).join('');
 
             let html = `<div class="sheet-card">
+                <div class="sheet-head">
+                    <h3>📑 All Deviations of This Work</h3>
+                    <div class="sheet-actions">
+                        <button class="btn-sm btn-primary" onclick="newDeviationStatement()">➕ New Deviation</button>
+                    </div>
+                </div>
+                <div id="devTopList">${deviationTopListHtml()}</div>
+                <p class="sheet-note">Every deviation of this work is linked here. Click <strong>Open</strong> to switch to that deviation. Each deviation keeps its own items, work details and sanction status; the register below adds all deviations for the balance of power.</p>
+            </div>`;
+
+            html += `<div class="sheet-card">
                 <div class="sheet-head">
                     <h3 id="devTitle">📐 Deviation Item Statement — Statement No. ${escHtml(m.statementNo || 'I')} (${escHtml(info.authority)})</h3>
                     <div class="sheet-actions">
