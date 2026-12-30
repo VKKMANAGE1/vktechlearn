@@ -11005,7 +11005,7 @@
             const clauseText = m.clause12 ? escHtml(m.clause12) : tenderedPctText;
             return `<div class="dev-hdr-row">
                 <table class="dev-info"><tbody>
-                    <tr><td style="width:22%;"><strong>Agency :</strong></td><td style="width:32%;">${escHtml(m.agency || '')}</td><td style="width:22%;"><strong>Division:</strong></td><td>${escHtml([currentEstimate.division, currentEstimate.subDivision].filter(Boolean).join(' / '))}</td></tr>
+                    <tr><td style="width:22%;"><strong>Agency :</strong></td><td style="width:32%;">${escHtml(m.agency || '')}</td><td style="width:22%;"><strong>Division:</strong></td><td>${escHtml(currentEstimate.division || '')}</td></tr>
                     <tr><td><strong>Agreement No. :</strong></td><td>${escHtml(m.agreementNo || '')}</td><td><strong>Date of Start:</strong></td><td>${escHtml(m.startDate || '')}</td></tr>
                     <tr><td><strong>Estimated Cost :</strong></td><td>${String(m.estimatedCost).trim() === '' ? '' : money(Number(m.estimatedCost) || 0)}</td><td><strong>Stipulated Completion:</strong></td><td>${escHtml(m.stipEndDate || '')}</td></tr>
                     <tr><td><strong>Tendered Amount :</strong></td><td>${String(m.tenderedAmount).trim() === '' ? '' : money(Number(m.tenderedAmount) || 0)}</td><td><strong>Actual Completion:</strong></td><td>${escHtml(m.actualEndDate || '')}</td></tr>
@@ -11031,6 +11031,11 @@
             const statementNo = String(m.statementNo || 'I');
             const money = v => formatCurrency(v);
             const moneyW = v => formatCurrencyWhole(v);
+            // Currency cell: rupee symbol at the left edge, amount at the right edge of the cell.
+            const curBox = txt => {
+                const s = String(txt == null ? '' : txt).replace(/^\u20B9\s*/, '');
+                return s ? `<span class="amt-box"><span class="sym">\u20B9</span><span class="val">${escHtml(s)}</span></span>` : '';
+            };
 
             let h = deviationHeaderHtml();
 
@@ -11060,22 +11065,23 @@
             let sl = 0;
             displayRows.forEach(entry => {
                 if (entry.head) {
-                    h += `<tr class="parent-row"><td></td><td class="center">${escHtml(displaySrNo(entry.item) || '')}</td><td colspan="17" class="desc">${escHtml(String(entry.item.description || '').replace(/\s+/g, ' '))}</td></tr>`;
+                    // Nomenclature stays in its own description cell with wrap text (not merged across the row).
+                    h += `<tr class="parent-row"><td></td><td class="center">${escHtml(displaySrNo(entry.item) || '')}</td><td>${escHtml(String(entry.item.description || '').replace(/\s+/g, ' '))}</td>${'<td></td>'.repeat(16)}</tr>`;
                     return;
                 }
                 sl++;
                 const c = entry.computed;
-                h += `<tr><td class="center">${sl}</td><td class="center">${escHtml(displaySrNo(c.item) || '')}</td><td class="desc">${escHtml(String(c.desc || '').replace(/\s+/g, ' '))}</td><td class="center">${escHtml(c.unit || '')}</td><td class="num">${escHtml(fmtQty(c.agmt))}</td><td class="num">${escHtml(fmtQty(c.perm))}</td><td class="num">${c.hasActual ? escHtml(fmtQty(c.actual)) : ''}</td><td class="num">${c.hasActual ? escHtml(fmtQty(c.sanctionQty)) : ''}</td><td class="num">${money(c.rate)}</td><td class="num">${c.mkt > 0 ? money(c.mkt) : '0.00'}</td><td class="num">${c.hasActual ? escHtml(fmtQty(c.qtyAgmt)) : ''}</td><td class="num">${c.hasActual ? escHtml(fmtQty(c.qtyMkt)) : ''}</td><td class="center">${escHtml(c.hasActual ? c.type : '')}</td><td class="num">${c.hasActual ? money(c.amtAgmt) : ''}</td><td class="num">${c.hasActual ? money(c.amtMkt) : ''}</td><td class="num">${c.excess ? money(c.excess) : ''}</td><td class="num">${c.savings ? money(c.savings) : ''}</td><td class="center">${c.hasActual ? escHtml(formatDevPct(c.pct)) : ''}</td><td class="desc">${escHtml(c.remark || '')}</td></tr>`;
+                h += `<tr><td class="center">${sl}</td><td class="center">${escHtml(displaySrNo(c.item) || '')}</td><td class="desc">${escHtml(String(c.desc || '').replace(/\s+/g, ' '))}</td><td class="center">${escHtml(c.unit || '')}</td><td class="center">${escHtml(fmtQty(c.agmt))}</td><td class="center">${escHtml(fmtQty(c.perm))}</td><td class="center">${c.hasActual ? escHtml(fmtQty(c.actual)) : ''}</td><td class="center">${c.hasActual ? escHtml(fmtQty(c.sanctionQty)) : ''}</td><td class="center">${curBox(money(c.rate))}</td><td class="center">${curBox(money(c.mkt > 0 ? c.mkt : 0))}</td><td class="center">${c.hasActual ? escHtml(fmtQty(c.qtyAgmt)) : ''}</td><td class="center">${c.hasActual ? escHtml(fmtQty(c.qtyMkt)) : ''}</td><td class="center">${escHtml(c.hasActual ? c.type : '')}</td><td class="center">${c.hasActual ? curBox(money(c.amtAgmt)) : ''}</td><td class="center">${c.hasActual ? curBox(money(c.amtMkt)) : ''}</td><td class="center">${c.excess ? curBox(money(c.excess)) : ''}</td><td class="center">${c.savings ? curBox(money(c.savings)) : ''}</td><td class="center">${c.hasActual ? escHtml(formatDevPct(c.pct)) : ''}</td><td class="center">${escHtml(c.remark || '')}</td></tr>`;
             });
-            h += `<tr class="subtotal-row"><td colspan="15" class="summary-label">TOTAL</td><td class="amount">${moneyW(totals.excess)}</td><td class="amount">${moneyW(totals.savings)}</td><td colspan="2"></td></tr>
+            h += `<tr class="subtotal-row"><td colspan="15" class="summary-label">TOTAL</td><td class="center">${curBox(moneyW(totals.excess))}</td><td class="center">${curBox(moneyW(totals.savings))}</td><td colspan="2"></td></tr>
                 <tr class="subtotal-row"><td colspan="15"></td><td class="center">(A)</td><td class="center">(B)</td><td colspan="2"></td></tr>
-                <tr class="grand-row"><td colspan="15" class="summary-label">Total = (A + B)</td><td colspan="2" class="amount">${moneyW(totals.total)}</td><td colspan="2"></td></tr>
+                <tr class="grand-row"><td colspan="15" class="summary-label">Total = (A + B)</td><td colspan="2" class="center">${curBox(moneyW(totals.total))}</td><td colspan="2"></td></tr>
             </tbody></table>`;
 
             h += `<div class="dev-block"><strong>Certificates :-</strong><ol>${deviationCertificates(computed.length).map(c => `<li>${escHtml(c)}</li>`).join('')}</ol></div>`;
             if (m.remark) h += `<div class="dev-block"><strong>Remark:</strong> ${escHtml(m.remark)}</div>`;
             h += `<div class="dev-block">${escHtml(deviationSanctionLine(totals, info))}</div>`;
-            const signDiv = [currentEstimate.division, currentEstimate.subDivision].filter(Boolean).join(' / ');
+            const signDiv = currentEstimate.division || '';
             h += `<table class="dev-sign"><tbody><tr><td style="width:52%; border:none;"></td><td style="width:48%; border:none; text-align:center;"><br><div class="dev-sign-place"><strong>Place:</strong> ${escHtml(outcome.place || '')}</div><div class="dev-sign-seal">(Seal)</div><br><strong>${escHtml(outcome.signTitle)}</strong><br>CPWD${signDiv ? ', ' + escHtml(signDiv) : ''}</td></tr></tbody></table>`;
             return h;
         }
@@ -11100,6 +11106,33 @@
             let cur = makePage();
             const over = () => cur.body.scrollHeight > cur.body.clientHeight + 1;
             const newPage = () => { cur = makePage(); };
+            // Fills the current page with part of a tall row and returns the rest of the row for the next page.
+            function splitRow(row, tb) {
+                const cells = Array.from(row.children);
+                let best = -1, bestWords = null;
+                cells.forEach((td, i) => {
+                    const words = td.textContent.replace(/\s+/g, ' ').trim().split(' ').filter(Boolean);
+                    if (words.length > (bestWords ? bestWords.length : 0)) { best = i; bestWords = words; }
+                });
+                if (best < 0 || !bestWords || bestWords.length < 4) return null;
+                const total = bestWords.length;
+                let lo = 1, hi = total - 1, fit = 0;
+                while (lo <= hi) {
+                    const mid = (lo + hi) >> 1;
+                    const probe = row.cloneNode(true);
+                    probe.children[best].textContent = bestWords.slice(0, mid).join(' ') + ' \u2026';
+                    tb.appendChild(probe);
+                    const ok = !over();
+                    tb.removeChild(probe);
+                    if (ok) { fit = mid; lo = mid + 1; } else { hi = mid - 1; }
+                }
+                if (fit < 1) return null;
+                const head = row.cloneNode(true);
+                head.children[best].textContent = bestWords.slice(0, fit).join(' ') + ' \u2026';
+                const tail = row.cloneNode(true);
+                tail.children[best].textContent = '\u2026 ' + bestWords.slice(fit).join(' ');
+                return { head: head, tail: tail };
+            }
             const tableShell = (src) => {
                 const t = document.createElement('table');
                 if (src.className) t.className = src.className;
@@ -11118,20 +11151,39 @@
                     const rows = Array.from(node.querySelectorAll('tbody > tr'));
                     if (!rows.length) return;
                     let shell = null;
+                    let tb = null;
+                    const freshShell = () => {
+                        shell = tableShell(node);
+                        cur.body.appendChild(shell);
+                        tb = shell.querySelector('tbody');
+                    };
                     rows.forEach(row => {
-                        if (!shell) { shell = tableShell(node); cur.body.appendChild(shell); }
-                        const tb = shell.querySelector('tbody');
-                        tb.appendChild(row.cloneNode(true));
-                        if (over()) {
-                            tb.removeChild(tb.lastElementChild);
+                        if (!shell) freshShell();
+                        let pending = row;
+                        let guard = 0;
+                        while (pending && guard++ < 200) {
+                            const clone = pending.cloneNode(true);
+                            tb.appendChild(clone);
+                            if (!over()) { pending = null; break; }
+                            tb.removeChild(clone);
+                            // Row does not fit in the space left: fill this page with the first part
+                            // and move only the rest to the next page.
+                            const parts = splitRow(pending, tb);
+                            if (parts) {
+                                tb.appendChild(parts.head);
+                                pending = parts.tail;
+                                newPage();
+                                freshShell();
+                                continue;
+                            }
                             if (tb.children.length > 0) {
                                 newPage();
-                                shell = tableShell(node);
-                                cur.body.appendChild(shell);
-                                shell.querySelector('tbody').appendChild(row.cloneNode(true));
-                            } else {
-                                tb.appendChild(row.cloneNode(true));
+                                freshShell();
+                                continue;
                             }
+                            // Row alone is taller than a full page and cannot be split further.
+                            tb.appendChild(clone);
+                            pending = null;
                         }
                     });
                 } else {
@@ -11173,6 +11225,9 @@
                 .amount { text-align: right; }
                 .center, .ctr { text-align: center; }
                 .desc { text-align: justify; }
+                .amt-box { display: flex; justify-content: space-between; align-items: baseline; gap: 1px; width: 100%; }
+                .amt-box .sym { flex: 0 0 auto; }
+                .amt-box .val { flex: 0 1 auto; text-align: right; }
                 .parent-row td { background: #e2e8f0 !important; font-weight: bold; }
                 .subtotal-row td { font-weight: bold; background: #f8f9fa !important; }
                 .grand-row td { font-weight: bold; background: #f8f9fa !important; }
@@ -11269,7 +11324,7 @@
             };
             mkInfo('Agency:', m.agency || '');
             mkInfo('Agreement No.:', m.agreementNo || '');
-            mkInfo('Division / Sub-Division:', [currentEstimate.division, currentEstimate.subDivision].filter(Boolean).join(' / '));
+            mkInfo('Division:', currentEstimate.division || '');
             mkInfo('Date of Start:', m.startDate || '');
             mkInfo('Stp. Date of Completion:', m.stipEndDate || '');
             mkInfo('Actual Date of Completion:', m.actualEndDate || '');
@@ -11297,8 +11352,13 @@
             let sl = 0;
             displayRows.forEach(entry => {
                 if (entry.head) {
-                    const hr = pushRow(['', displaySrNo(entry.item) || '', String(entry.item.description || '').replace(/\s+/g, ' ')], 20);
-                    merges.push({ s: { r: hr, c: 2 }, e: { r: hr, c: COLS - 1 } });
+                    // Nomenclature: wrap text in its own Description cell, not merged across the row.
+                    const headDesc = String(entry.item.description || '').replace(/\s+/g, ' ');
+                    const headCells = new Array(COLS).fill('');
+                    headCells[0] = '';
+                    headCells[1] = displaySrNo(entry.item) || '';
+                    headCells[2] = headDesc;
+                    const hr = pushRow(headCells, Math.max(20, Math.ceil(headDesc.length / 46) * 13 + 8));
                     headRows.push(hr);
                     return;
                 }
@@ -11356,7 +11416,16 @@
             xlStyleSimpleRow(ws, delBal, COLS, { money: [1, 2] });
             xlStyleSimpleRow(ws, h1, COLS, { bold: true, fill: 'F0F0F0', align: 'center', wrap: true });
             headRows.forEach(hr => xlStyleSimpleRow(ws, hr, COLS, { bold: true, fill: 'F0F8FF', wrap: true }));
-            dataRows.forEach(dr => xlStyleSimpleRow(ws, dr, COLS, { wrap: true, money: [8, 9, 13, 14, 15, 16] }));
+            // Columns from Unit to Remarks stay centered; money columns stay right-aligned in currency format.
+            const moneyCols = [8, 9, 13, 14, 15, 16];
+            dataRows.forEach(dr => {
+                xlStyleSimpleRow(ws, dr, COLS, { wrap: true, money: moneyCols });
+                for (let c = 3; c < COLS; c++) {
+                    const cell = ws[XLSX.utils.encode_cell({ r: dr, c })];
+                    if (!cell || !cell.s) continue;
+                    cell.s.alignment = { horizontal: moneyCols.indexOf(c) !== -1 ? 'right' : 'center', vertical: 'top', wrapText: true };
+                }
+            });
             xlStyleSimpleRow(ws, totalRow, COLS, { bold: true, fill: 'F8F9FA', money: [15, 16] });
             xlStyleSimpleRow(ws, abRow, COLS, { bold: true, fill: 'F8F9FA', align: 'center' });
             xlStyleSimpleRow(ws, totalAbRow, COLS, { bold: true, fill: 'F8F9FA', money: [15] });
