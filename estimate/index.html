@@ -10543,13 +10543,14 @@
             else if (info.authority === 'SE') { mode = 'sanctioned'; }
             const amt = '₹ ' + cachedNumberFormat(0, 0).format(Math.round(Number(total) || 0)) + '/-';
             const words = '(Rupees ' + amountInWordsIndian(total) + ' Only)';
-            const sePlace = String(m.sePlace || '').trim();
+            const target = info.authority === 'AE' ? 'EE' : 'SE';
+            const targetPlace = String(m[target === 'EE' ? 'placeEE' : 'sePlace'] || '').trim();
             const line = mode === 'forwarded'
-                ? `Deviation Statement No. ${statementNo} amounting to ${amt} ${words} is forwarded to SE${sePlace ? ' ' + sePlace : ''} for sanction, please.`
+                ? `Deviation Statement No. ${statementNo} amounting to ${amt} ${words} is forwarded to ${target}${targetPlace ? ' ' + targetPlace : ''} for sanction, please.`
                 : `Deviation Statement No. ${statementNo} amounting to ${amt} ${words} is hereby sanctioned.`;
             const placeKey = signer === 'AE' ? 'placeAE' : (signer === 'EE' ? 'placeEE' : 'sePlace');
             const place = String(m[placeKey] || '').trim();
-            return { mode, signer, signTitle: deviationAuthorityTitle(signer), place, statementNo, line, amt, words };
+            return { mode, target, signer, signTitle: deviationAuthorityTitle(signer), place, statementNo, line, amt, words };
         }
 
         function deviationSanctionLine(totals, info) {
@@ -10613,7 +10614,7 @@
             const outcome = deviationOutcome(totals, info);
             set('devTotalAB', formatCurrencyWhole(totals.total));
             set('devAmtStatement', formatCurrencyWhole(totals.total));
-            set('devSanctionBy', outcome.mode === 'forwarded' ? 'Forwarded to SE for sanction' : 'Sanctioned by ' + outcome.signer);
+            set('devSanctionBy', outcome.mode === 'forwarded' ? 'Forwarded to ' + outcome.target + ' for sanction' : 'Sanctioned by ' + outcome.signer);
             set('devSealBy', outcome.signTitle + ' CPWD' + (outcome.place ? ', ' + outcome.place : ''));
             set('devSanctionText', outcome.line);
             set('devBalAE', info.balAe === null ? '—' : formatCurrencyWhole(info.balAe));
@@ -10846,7 +10847,7 @@
                 </div>
                 <div class="dev-summary">
                     <div><span>Amount of this statement</span><strong id="devAmtStatement">${formatCurrencyWhole(totals.total)}</strong></div>
-                    <div><span>Sanctioned by / Forwarded</span><strong id="devSanctionBy">${escHtml(outcome.mode === 'forwarded' ? 'Forwarded to SE for sanction' : 'Sanctioned by ' + outcome.signer)}</strong></div>
+                    <div><span>Sanctioned by / Forwarded</span><strong id="devSanctionBy">${escHtml(outcome.mode === 'forwarded' ? 'Forwarded to ' + outcome.target + ' for sanction' : 'Sanctioned by ' + outcome.signer)}</strong></div>
                     <div><span>Seal / Signatory</span><strong id="devSealBy">${escHtml(outcome.signTitle + ' CPWD' + (outcome.place ? ', ' + outcome.place : ''))}</strong></div>
                     <div><span>Balance Power — AE</span><strong id="devBalAE">${info.balAe === null ? '—' : formatCurrencyWhole(info.balAe)}</strong></div>
                     <div><span>Balance Power — EE</span><strong id="devBalEE">${info.balEe === null ? '—' : formatCurrencyWhole(info.balEe)}</strong></div>
