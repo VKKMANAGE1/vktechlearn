@@ -2951,6 +2951,22 @@
             background: var(--bg-primary);
         }
 
+        /* Deviation table: scroll inside the table first, then the page. Header stays at the top. */
+        .dev-scroll-wrap {
+            overflow-y: auto;
+            max-height: 70vh;
+            overscroll-behavior-y: auto;
+        }
+        .dev-scroll-wrap .dev-table thead {
+            position: sticky;
+            top: 0;
+            z-index: 3;
+        }
+        .dev-scroll-wrap .dev-table thead th {
+            background: linear-gradient(180deg, #1e3d5c, #17324c);
+            box-shadow: inset 0 -1px 0 var(--border-color);
+        }
+
         .sheet-table {
             width: 100%;
             border-collapse: collapse;
@@ -11007,7 +11023,7 @@
                 recalcDeviationDerived();
                 return;
             }
-            html += `<div class="sheet-table-wrap"><table class="sheet-table dev-table">${deviationColgroupHtml(true)}<thead>
+            html += `<div class="sheet-table-wrap dev-scroll-wrap"><table class="sheet-table dev-table">${deviationColgroupHtml(true)}<thead>
                 <tr>
                     <th rowspan="2" style="width:44px;">Sl. No.</th>
                     <th rowspan="2" style="width:80px;">Item No.</th>
@@ -12461,6 +12477,28 @@
             const fields = Array.prototype.slice.call(panel.querySelectorAll('.sheet-table input, .sheet-table select'));
             const next = fields[fields.indexOf(target) + 1];
             if (next) next.focus();
+        });
+
+        // Press Tab inside a sheet to move to the next box of that same sheet (Shift+Tab moves back).
+        document.addEventListener('keydown', function (e) {
+            if (e.key !== 'Tab' || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+            const target = e.target;
+            if (!target || typeof target.closest !== 'function') return;
+            const panel = target.closest('.sheet-panel');
+            if (!panel) return;
+            const fields = Array.prototype.slice.call(panel.querySelectorAll('input:not([type="hidden"]):not([disabled]), select:not([disabled]), textarea:not([disabled]), button:not([disabled])'))
+                .filter(el => !el.closest('[hidden]'));
+            if (!fields.length) return;
+            const idx = fields.indexOf(target);
+            if (idx === -1) return;
+            e.preventDefault();
+            const nextIdx = e.shiftKey ? (idx - 1 + fields.length) % fields.length : (idx + 1) % fields.length;
+            const next = fields[nextIdx];
+            if (!next) return;
+            next.focus();
+            if (next.tagName === 'INPUT' && /^(text|number|search|tel|url|email)$/i.test(next.type)) {
+                try { next.select(); } catch (err) {}
+            }
         });
 
         // Pagination controls
