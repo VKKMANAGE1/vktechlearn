@@ -10538,9 +10538,9 @@
             const total = totals.total;
             let mode = 'sanctioned';
             let signer = info.authority;
-            if (info.authority === 'AE' && info.ae !== null && total > info.ae) { mode = 'forwarded'; signer = 'EE'; }
-            else if (info.authority === 'EE' && info.ee !== null && total > info.ee) { mode = 'forwarded'; signer = 'SE'; }
-            else if (info.authority === 'SE') { mode = 'sanctioned'; signer = 'SE'; }
+            if (info.authority === 'AE' && info.ae !== null && total > info.ae) { mode = 'forwarded'; }
+            else if (info.authority === 'EE' && info.ee !== null && total > info.ee) { mode = 'forwarded'; }
+            else if (info.authority === 'SE') { mode = 'sanctioned'; }
             const amt = '₹ ' + cachedNumberFormat(0, 0).format(Math.round(Number(total) || 0)) + '/-';
             const words = '(Rupees ' + amountInWordsIndian(total) + ' Only)';
             const sePlace = String(m.sePlace || '').trim();
