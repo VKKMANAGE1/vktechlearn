@@ -86,7 +86,7 @@
   .vkbot-bubble pre code{background:none;padding:0;color:#e2e8f0;}
   .vkbot-bubble blockquote{margin:.4rem 0;padding:.3rem .6rem;border-left:3px solid #38e8ff;background:rgba(0,229,255,.07);color:#b9cbe0;}
   .vkbot-bubble table{border-collapse:collapse;width:100%;margin:.45rem 0;font-size:.8rem;display:block;overflow-x:auto;}
-  .vkbot-bubble th,.vkbot-bubble td{border:1px solid rgba(0,229,255,.18);padding:.28rem .45rem;text-align:left;vertical-align:top;}
+  .vkbot-bubble th,.vkbot-bubble td{border:1px solid rgba(0,229,255,.18);padding:.28rem .45rem;text-align:left;vertical-align:top;min-width:72px;}
   .vkbot-bubble th{background:rgba(0,229,255,.1);color:#7ff3ff;}
   .vkbot-typing{display:inline-flex;gap:.25rem;align-items:center;padding:.2rem 0;}
   .vkbot-typing i{width:6px;height:6px;border-radius:50%;background:#7ff3ff;display:inline-block;animation:vkbotTyping 1.1s infinite ease-in-out;}
@@ -316,7 +316,8 @@
       });
       bubble.appendChild(src);
     }
-    if (!msg.pending && (msg.error || msg.content)) {
+    var isWelcome = index === 0 && msg.role === 'assistant' && msg.content === WELCOME;
+    if (!msg.pending && !isWelcome && (msg.error || msg.content)) {
       var acts = document.createElement('div');
       acts.className = 'vkbot-actions';
       if (msg.content && !msg.error) {

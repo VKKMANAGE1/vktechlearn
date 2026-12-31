@@ -75,6 +75,7 @@ function originOk(env, origin) {
     allowedOrigins(env).includes(origin) ||
     origin.endsWith(".style.dev") ||
     origin.endsWith(".freebuff.page") ||
+    origin.endsWith(".freebuff.site") ||
     origin.startsWith("http://localhost") ||
     origin.startsWith("http://127.0.0.1")
   );
@@ -1059,7 +1060,8 @@ LANGUAGE:
 
 WEBSITE ANSWERS (most important):
 - The numbered WEBSITE CONTEXT below comes from real pages of VKTechLearn. Use it first.
-- When you use a page, link it with its full URL from the context, e.g. [Article title](https://vktechlearn.online/posts/slug.html).
+- When you use a page, link it inline with its full URL from the context, e.g. [Article title](https://vktechlearn.online/posts/slug.html).
+- Do NOT add a separate "Sources" / "स्रोत" list at the end of your answer — the chat interface already shows a clickable Sources section from these pages.
 - NEVER invent article titles, tool names, features or URLs that are not in the context.
 - If the context does not contain the answer, say honestly that this information was not found on VKTechLearn. Then, if you know the general answer, give it briefly and clearly label it as general knowledge (not from the website). You may suggest the closest related VKTechLearn pages from the context.
 - Do not claim to have searched the web or read pages that are not in the context.
