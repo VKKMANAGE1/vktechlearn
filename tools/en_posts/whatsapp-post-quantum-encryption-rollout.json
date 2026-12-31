@@ -1,0 +1,11 @@
+{
+  "slug": "whatsapp-post-quantum-encryption-rollout",
+  "title": "WhatsApp Post-Quantum Encryption Rollout: What Changes for You",
+  "description": "WhatsApp is rolling out post-quantum encryption on Android, iOS and Web for individual text chats, on by default. Here is what changes and what you need to do.",
+  "published": "2026-12-30T10:00:00+05:30",
+  "labels": ["Tech News", "WhatsApp", "Cyber Security", "Privacy"],
+  "hero": "img/posts/tech-news-dec-20-whatsapp.jpg",
+  "hero_width": 900,
+  "hero_height": 506,
+  "hero_caption": "WhatsApp is rolling out post-quantum encryption on Android, iOS and Web, starting with text messages in individual chats. (Photo: microsiervos, CC BY 2.0, via Wikimedia Commons)"
+}

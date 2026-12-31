@@ -1,0 +1,201 @@
+<p>WhatsApp ने Android, iOS और Web पर <strong>post-quantum encryption</strong> roll out करना शुरू कर दिया है। शुरुआती रिपोर्ट्स के मुताबिक यह सुविधा पहले select users को मिल रही है और शुरुआत individual chats के text messages से हुई है। सबसे ज़रूरी बात यह है कि यह encryption by default on रहता है, यानी आपको कोई अलग setting बदलने की ज़रूरत नहीं है।</p>
+
+<p>आम तौर पर WhatsApp की end-to-end encryption की खबरें हम रोज़ सुनते हैं, लेकिन “post-quantum” शब्द नया लग सकता है। इसका सीधा मतलब है — ऐसी encryption जो आने वाले quantum computers के हमलों को ध्यान में रखकर बनाई गई है। कंपनी ने यह कदम इसलिए उठाया है कि आज की encryption कुछ दशकों बाद quantum computers के सामने कमज़ोर पड़ सकती है।</p>
+
+<p>इस पोस्ट में मैं समझाऊँगा कि post-quantum encryption क्या है, WhatsApp ने कहाँ-कहाँ इसे चालू किया है, आपको कुछ करना है या नहीं, और इसका असर आपकी रोज़ की chatting पर क्या पड़ेगा। साथ ही यह भी देखेंगे कि group chats, photos और calls का क्या होगा।</p>
+
+<blockquote>
+<p><strong>छोटा जवाब:</strong> WhatsApp Android, iOS और Web पर select users के लिए post-quantum encryption roll out कर रहा है। शुरुआत individual chats के text messages से हुई है और यह by default on रहता है, इसलिए user को कोई setting नहीं बदलनी है। यह encryption quantum computers के हमलों से बचाने के लिए है। अभी group chats, media और calls पर इसका दायरा साफ़ नहीं है और WhatsApp ने पूरे roll out की official timeline नहीं बताई है।</p>
+</blockquote>
+
+<h2>WhatsApp post-quantum encryption क्या है?</h2>
+
+<p>Post-quantum encryption को quantum-resistant encryption भी कहा जाता है। इसका मतलब है ऐसी encryption technique जिसे quantum computer भी आसानी से नहीं तोड़ सके। आज WhatsApp में जो end-to-end encryption है, वह Signal Protocol पर आधारित है और आम computers के लिए इसे तोड़ना बहुत मुश्किल है। लेकिन quantum computers की गति अलग तरह की होती है, इसलिए security experts पहले से ही ऐसे algorithms पर काम कर रहे हैं जो quantum हमलों को झेल सकें।</p>
+
+<h3>Quantum computer से encryption को क्या खतरा है?</h3>
+
+<p>आज की कई encryption systems में math की ऐसी problems इस्तेमाल होती हैं जिन्हें साधारण computer सालों में भी नहीं हल कर सकता। Quantum computer कुछ खास math problems को बहुत तेज़ी से हल कर सकता है, जिससे पुराने algorithms कमज़ोर पड़ सकते हैं। यह खतरा आज हर मोबाइल पर मौजूद नहीं है, लेकिन security की तैयारी हमेशा पहले से की जाती है।</p>
+
+<p>इसीलिए दुनिया भर की standards bodies ने post-quantum algorithms चुनने पर काम किया है। NIST जैसी संस्थाओं ने कुछ algorithms को standard बनाया है, जिनमें lattice-based cryptography जैसे तरीके शामिल हैं। WhatsApp का यह roll out उसी दिशा में एक कदम है — communication को भविष्य के खतरों के लिए तैयार करना।</p>
+
+<h3>“Harvest now, decrypt later” क्या है?</h3>
+
+<p>Security में एक शब्द बहुत चलता है — harvest now, decrypt later। मतलब, कोई हमलावर आज की encrypted messages को चुपचाप इकट्ठा कर ले और कुछ साल बाद quantum computer मिलने पर उन्हें decrypt करने की कोशिश करे। यह उन लोगों के लिए खतरा है जिनकी बातचीत लंबे समय तक गुप्त रहनी चाहिए। Post-quantum encryption इसी खतरे को कम करने के लिए है।</p>
+
+<p>एक आम user के लिए यह सुनने में दूर की बात लग सकती है, लेकिन यह उसी तरह की तैयारी है जैसे आज हम अपने फोन में automatic updates रखते हैं। कंपनी पहले से मज़बूत ताला लगा देती है, ताकि बाद में पूरा system बदलने की नौबत न आए।</p>
+
+<figure>
+<img src="../img/posts/whatsapp-ai-policy-meta-hq.jpg" alt="WhatsApp post-quantum encryption roll out — Meta का Menlo Park मुख्यालय, जहाँ से WhatsApp की security policy तय होती है" width="1000" height="562" loading="lazy" decoding="async">
+<figcaption>WhatsApp की security से जुड़े फैसले Meta के Menlo Park मुख्यालय से तय होते हैं; post-quantum encryption उसी दिशा में एक नया कदम है। (Photo: InvadingInvader, CC BY-SA 4.0, via Wikimedia Commons)</figcaption>
+</figure>
+
+<h2>Roll out कहाँ-कहाँ हुआ है?</h2>
+
+<p>रिपोर्ट्स के मुताबिक WhatsApp ने Android, iOS और Web — तीनों platforms पर post-quantum encryption देना शुरू किया है। यह एक साथ सभी users को नहीं मिल रहा, बल्कि शुरुआत select users से हुई है। कंपनियाँ अक्सर ऐसी बड़ी security changes को पहले छोटे समूह पर test करती हैं, फिर धीरे-धीरे सबके लिए खोलती हैं।</p>
+
+<h3>Select users का मतलब क्या है?</h3>
+
+<p>Select users यानी अभी सिर्फ कुछ लोगों को यह feature मिल रहा है। हो सकता है कि कुछ लोगों के WhatsApp में यह अपने आप चालू हो और कुछ के पास अभी पुरानी encryption ही चले। इसमें user को कोई अलग से बटन या invite नहीं मिलता। कंपनी जब roll out बढ़ाती है, तो बाकी users के पास भी यह अपने आप आ जाता है।</p>
+
+<p>अगर आप WhatsApp beta use करते हैं, तो संभावना है कि नए security features आपके पास पहले आएँ। लेकिन यह गारंटी नहीं है, क्योंकि beta में भी हर feature सबको एक साथ नहीं मिलता। बीच-बीच में app update करते रहना ही सबसे भरोसेमंद तरीका है।</p>
+
+<h3>क्या यह WhatsApp का official announcement है?</h3>
+
+<p>इस roll out की जानकारी रिपोर्ट्स से आई है, जिनमें Gadgets 360 जैसी tech websites शामिल हैं। WhatsApp ने अभी इस बारे में एक विस्तृत public blog post जारी नहीं किया है, इसलिए कौन-कौन से devices, कौन से app version और कितने users को यह मिलेगा — इनकी सटीक जानकारी का इंतज़ार है। जब कंपनी official details देगी, तब तस्वीर और साफ़ होगी।</p>
+
+<h3>Individual chats के text messages से शुरुआत क्यों?</h3>
+
+<p>WhatsApp में बहुत तरह की चीज़ें चलती हैं — one-to-one chats, groups, photos, videos, voice notes, calls और channels। सब कुछ एक साथ बदलना मुश्किल होता है, क्योंकि हर चीज़ के लिए अलग तरह की keys और protocols काम करते हैं। इसलिए कंपनी ने शुरुआत सबसे आम और सबसे सीधे हिस्से से की — दो लोगों की individual chat के text messages से।</p>
+
+<h3>Text messages क्यों सबसे पहले?</h3>
+
+<p>Text messages में सिर्फ लिखा हुआ शब्द होता है, इसलिए उसे encrypt करना और नई encryption पर shift करना तुलना में आसान है। इसके अलावा, text chats का इस्तेमाल सबसे ज़्यादा होता है। जब यह हिस्सा ठीक से काम करने लगे, तो बाकी चीज़ों पर काम करना आसान हो जाता है।</p>
+
+<p>एक practical वजह यह भी है कि media files बड़ी होती हैं और calls को real time में encrypt करना पड़ता है। इनमें एक छोटी सी गड़बड़ी भी call की quality या media के delivery को खराब कर सकती है। इसलिए कंपनियाँ पहले text पर feature test करती हैं, फिर उसे बाकी जगह ले जाती हैं।</p>
+
+<h3>क्या यह “by default on” है?</h3>
+
+<p>हाँ, रिपोर्ट्स के मुताबिक यह encryption by default on रहता है। यानी जिन users को यह feature मिल गया है, उन्हें Settings में जाकर इसे चालू नहीं करना पड़ेगा। यह एक अच्छा design है, क्योंकि security features तभी काम आते हैं जब आम user को उनके बारे में सोचना न पड़े।</p>
+
+<p>कई apps में security features optional होते हैं और ज़्यादातर लोग उन्हें चालू ही नहीं करते। WhatsApp ने यहाँ उल्टा रास्ता चुना — सुरक्षा पहले से चालू, और user को बस app अपडेट रखना है।</p>
+
+<h2>आपको क्या करना है?</h2>
+
+<p>अगर आप आम WhatsApp user हैं, तो आपको कुछ खास नहीं करना है। आपकी individual chats के text messages जब इस feature के दायरे में आएँगे, तो encryption अपने आप मज़बूत हो जाएगी। आपको कोई नया बटन, कोई subscription या कोई अलग app नहीं चाहिए।</p>
+
+<h3>App को update रखें</h3>
+
+<p>सबसे ज़रूरी काम है WhatsApp को अपडेट रखना। Android पर Google Play Store और iPhone पर App Store से latest version इंस्टॉल करें। WhatsApp Web इस्तेमाल करते हैं, तो browser में page refresh करते रहें, ताकि नया version लोड हो जाए। पुराने version पर नए security features अपने आप नहीं आते।</p>
+
+<h3>Beta channel के बारे में जानें</h3>
+
+<p>WhatsApp beta use करने वालों को नए features जल्दी मिलते हैं, लेकिन beta में कभी-कभी bugs भी होते हैं। अगर आप beta पर हैं और आपकी chatting में कोई दिक्कत आए, तो सबसे पहले app update करें और फोन restart करें। फिर भी problem रहे, तो WhatsApp की official help page देखें या stable version पर वापस आने के बारे में सोचें।</p>
+
+<h3>कोई extra setting नहीं ढूँढें</h3>
+
+<p>कई लोग Settings में “post-quantum” नाम का option ढूँढने लगते हैं। रिपोर्ट्स के मुताबिक ऐसा कोई अलग toggle नहीं है, क्योंकि यह default रूप से चालू होता है। अगर आपको कहीं “Quantum” नाम का कोई option दिखे भी, तो उसे बदलने की ज़रूरत नहीं है।</p>
+
+<h2>पुरानी encryption और post-quantum encryption में फ़र्क़</h2>
+
+<p>यह समझने के लिए कि नया बदलाव क्यों मायने रखता है, एक नज़र डालें कि पुरानी और नई encryption में क्या अंतर है। नीचे दी गई table दोनों के बीच का basic फ़र्क़ दिखाती है।</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>बात</th><th>आज की end-to-end encryption</th><th>Post-quantum encryption</th></tr>
+</thead>
+<tbody>
+<tr><td>किससे बचाव</td><td>आम computers और आज के हमलों से</td><td>भविष्य के quantum computers से भी</td></tr>
+<tr><td>कैसे काम करती है</td><td>Math problems जिन्हें आज तोड़ना मुश्किल है</td><td>ऐसी problems जिन्हें quantum computer भी आसानी से नहीं तोड़ सकता</td></tr>
+<tr><td>WhatsApp पर status</td><td>पहले से चालू, सभी chats पर</td><td>शुरुआत select users और individual text chats से</td></tr>
+<tr><td>User को setting</td><td>कोई नहीं, अपने आप चालू</td><td>कोई नहीं, by default on</td></tr>
+<tr><td>App speed पर असर</td><td>आम इस्तेमाल में महसूस नहीं होता</td><td>नई encryption भी आम तौर पर हल्की रखी जाती है</td></tr>
+<tr><td>पुराने messages</td><td>जब भेजे गए थे, तब की encryption</td><td>नए messages पर लागू; पुराने अपने आप नहीं बदलते</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>ध्यान रखें कि encryption तभी काम करती है जब दोनों तरफ़ की app इसे समझ सके। अगर आपका फोन नई encryption भेज रहा है और सामने वाले का WhatsApp बहुत पुराना है, तो app अपने आप ऐसा रास्ता चुन सकती है जो दोनों को चले। इसलिए दोनों लोगों का WhatsApp अपडेट रहना अच्छा है।</p>
+
+<h2>Group chats, media और calls पर क्या असर?</h2>
+
+<p>रिपोर्ट्स के मुताबिक अभी यह roll out individual chats के text messages तक सीमित है। इसका मतलब यह नहीं कि groups या media पर encryption नहीं है — उन पर पहले से WhatsApp की end-to-end encryption चालू है। बस post-quantum वाली extra परत अभी उन पर लागू होने की official पुष्टि नहीं है।</p>
+
+<h3>Group chats</h3>
+
+<p>Group chats में कई लोग होते हैं और हर बार कोई सदस्य जुड़ने या हटने पर keys बदलती हैं। इसे संभालना individual chat से ज़्यादा जटिल है। इसलिए यह मानना ठीक है कि group chats पर post-quantum encryption कुछ समय बाद आ सकता है, लेकिन अभी इसकी कोई तारीख announce नहीं हुई है।</p>
+
+<h3>Photos, videos और voice notes</h3>
+
+<p>Media files बड़ी होती हैं। उन्हें encrypt करने में फोन का processor और battery ज़्यादा लगती है। कंपनियाँ पहले यह देखती हैं कि नई encryption से battery और speed पर कितना असर पड़ता है, फिर उसे media पर लागू करती हैं। अभी इस बारे में कोई official जानकारी नहीं है।</p>
+
+<h3>Calls</h3>
+
+<p>Voice और video calls real time में चलती हैं, इसलिए वहाँ हर मिलीसेकंड मायने रखता है। Post-quantum encryption को calls में लाने से पहले कंपनी को यह सुनिश्चित करना होगा कि call की quality खराब न हो। यह भी भविष्य की बात है, अभी की नहीं।</p>
+
+<h2>क्या इससे मेरी पूरी privacy सुरक्षित हो जाएगी?</h2>
+
+<p>नहीं। Encryption आपके message के अंदर की बात को सुरक्षित रखती है, लेकिन WhatsApp को यह फिर भी पता होता है कि आपने किसे message भेजा, कब भेजा और कितनी बार भेजा। इसे metadata कहते हैं। Post-quantum encryption metadata को छिपाने का काम नहीं करती।</p>
+
+<h3>Metadata फिर भी दिखता है</h3>
+
+<p>आम तौर पर messaging apps को delivery के लिए यह जानकारी चाहिए होती है कि message कहाँ जाना है। इसलिए contact number, समय और message की frequency जैसी चीज़ें system के लिए ज़रूरी होती हैं। Encryption का काम सिर्फ content को छिपाना है, पूरे communication pattern को गायब करना नहीं।</p>
+
+<h3>Backups का अलग नियम है</h3>
+
+<p>WhatsApp के Google Drive या iCloud backups पर end-to-end encryption का हर हिस्सा अपने आप लागू नहीं होता। WhatsApp पर backup के लिए अलग से end-to-end encrypted backup option होता है। अगर आप चाहते हैं कि आपका chat backup भी सुरक्षित रहे, तो उसे Settings में जाकर चालू करें या कम से कम यह जान लें कि आपका backup कैसे सुरक्षित है।</p>
+
+<figure>
+<img src="../img/posts/https-padlock-hindi.jpg" alt="WhatsApp post-quantum encryption और डिजिटल ताला — encryption की परतें और उनका मतलब" width="1392" height="752" loading="lazy" decoding="async">
+<figcaption>Encryption का ताला सिर्फ़ message के अंदर की बात छिपाता है; आपकी device, backup और app की settings भी security का हिस्सा हैं।</figcaption>
+</figure>
+
+<h2>Quantum computers का खतरा कितना करीब है?</h2>
+
+<p>आज ऐसा quantum computer आम तौर पर उपलब्ध नहीं है जो WhatsApp की मौजूदा encryption को तोड़ सके। लेकिन technology तेज़ी से बदल रही है और बड़ी कंपनियाँ, सरकारें और research labs इस पर काम कर रहे हैं। Security में हमेशा यह मानकर चला जाता है कि हमलावर के पास ज़्यादा समय और नई technology हो सकती है।</p>
+
+<h3>तैयारी पहले क्यों?</h3>
+
+<p>Encryption बदलना कोई एक दिन का काम नहीं है। इसमें app, server, protocol और दोनों तरफ़ के devices को एक साथ काम करना पड़ता है। अगर कंपनी खतरे का इंतज़ार करेगी, तो देर हो जाएगी। इसलिए कंपनियाँ आज ही नई encryption को धीरे-धीरे roll out करती हैं, जबकि पुराने systems भी चलते रहते हैं।</p>
+
+<h3>क्या पुराने messages भी सुरक्षित होंगे?</h3>
+
+<p>Post-quantum encryption उन messages पर लागू होगी जो नई system के ज़रिए भेजे जाएँगे। पुराने messages जिन encryption के साथ भेजे गए थे, वे उसी तरह रहते हैं। यह हर encryption upgrade में होता है — नई सुरक्षा आगे के communication के लिए होती है, पुराने data को अपने आप नहीं बदलती।</p>
+
+<h3>Beta users और आम users के लिए practical steps</h3>
+
+<p>अगर आप WhatsApp beta use करते हैं, तो यह खबर आपके लिए खास है। आपको नया security feature सबसे पहले मिल सकता है। लेकिन इसके साथ कुछ आदतें अपनाना भी ज़रूरी है, ताकि नई सुविधा का पूरा फ़ायदा मिले।</p>
+
+<ul>
+<li><strong>App अपडेट रखें:</strong> Google Play Store या App Store से latest update लगाएँ।</li>
+<li><strong>Phone और app दोनों update रखें:</strong> पुराने operating system पर नए security features अधूरे काम कर सकते हैं।</li>
+<li><strong>Official source देखें:</strong> WhatsApp से जुड़ी बड़ी खबरें WhatsApp Blog और WhatsApp Help Center पर जाँचें।</li>
+<li><strong>Backup सुरक्षित करें:</strong> WhatsApp के end-to-end encrypted backup option को Settings में देखें।</li>
+<li><strong>Device lock मज़बूत रखें:</strong> Screen lock, fingerprint या face unlock के बिना encryption का फ़ायदा कम हो जाता है।</li>
+<li><strong>OTP और links पर ध्यान दें:</strong> Encryption होने के बाद भी phishing और scam messages आपको धोखा दे सकते हैं।</li>
+</ul>
+
+<p><strong>Beta में कोई दिक्कत आए तो?</strong></p>
+
+<p>Beta version में कभी-कभी नए features की वजह से app slow हो सकती है या battery ज़्यादा लग सकती है। अगर आपको ऐसा लगे, तो app को update करें और फोन restart करें। समस्या बनी रहे, तो WhatsApp की official help page पर report करें। ज़रूरत पड़े तो beta program से बाहर निकलकर stable version इस्तेमाल करें।</p>
+
+<h3>आगे क्या देखना चाहिए?</h3>
+
+<p>अभी यह roll out शुरुआती दौर में है। आने वाले हफ़्तों और महीनों में WhatsApp से यह जानने की कोशिश करें कि यह feature कितने users तक पहुँचा, किन devices पर यह चालू है और कब group chats व media पर आएगा। कंपनी जब official blog post डालेगी, तो उसमें technical details और availability की सही जानकारी मिलेगी।</p>
+
+<p><strong>क्या यूज़र को कोई नोटिफिकेशन मिलेगा?</strong></p>
+
+<p>यह साफ़ नहीं है कि WhatsApp हर user को “post-quantum encryption on हो गया” जैसा कोई notification देगा या नहीं। चूँकि यह by default चालू होता है, हो सकता है कि ज़्यादातर लोगों को पता भी न चले और encryption चुपचाप मज़बूत हो जाए। यही security features का सही तरीका भी है — user को परेशान किए बिना सुरक्षा बढ़ती रहे।</p>
+
+<p><strong>क्या दूसरी apps भी ऐसा कर रही हैं?</strong></p>
+
+<p>हाँ, messaging और security की दुनिया में post-quantum encryption पर काम तेज़ हुआ है। कई बड़ी कंपनियाँ अपने apps में quantum-resistant key exchange लाने की तैयारी कर रही हैं। WhatsApp का यह कदम इस बात का संकेत है कि अब encryption सिर्फ “आज के हमलों” से बचाने के लिए नहीं, बल्कि “कल के हमलों” को ध्यान में रखकर बनाई जा रही है।</p>
+
+<h2>अक्सर पूछे जाने वाले सवाल</h2>
+
+<h3>WhatsApp की post-quantum encryption किन platforms पर आ रही है?</h3>
+<p>रिपोर्ट्स के मुताबिक यह Android, iOS और Web — तीनों पर roll out हो रही है, शुरुआत select users से हुई है।</p>
+
+<h3>क्या मुझे कोई setting बदलनी होगी?</h3>
+<p>नहीं। यह by default on रहती है, इसलिए user को कोई अलग option चालू नहीं करना है। बस WhatsApp अपडेट रखें।</p>
+
+<h3>क्या यह group chats और media पर भी लागू है?</h3>
+<p>शुरुआती जानकारी के मुताबिक यह अभी individual chats के text messages तक सीमित है। Groups, media और calls पर इसकी official पुष्टि अभी नहीं है।</p>
+
+<h3>क्या post-quantum encryption से मेरी पूरी privacy सुरक्षित हो जाएगी?</h3>
+<p>नहीं। यह message के content को सुरक्षित रखती है, लेकिन metadata, backup और आपकी device की security अलग से देखनी पड़ती है।</p>
+
+<h3>क्या पुराने messages भी नई encryption में बदल जाएँगे?</h3>
+<p>नहीं। नई encryption नए messages पर लागू होती है; पहले भेजे गए messages उसी पुरानी encryption पर रहते हैं।</p>
+
+<h2>निष्कर्ष</h2>
+
+<p>WhatsApp का post-quantum encryption roll out एक बड़ा security कदम है, भले ही अभी यह सिर्फ select users और individual text chats तक सीमित हो। सबसे अच्छी बात यह है कि इसे चालू करने के लिए user को कुछ नहीं करना पड़ता — सुरक्षा अपने आप मिल जाती है। जैसे-जैसे roll out बढ़ेगा, ज़्यादा लोगों की chats quantum हमलों के लिए तैयार होंगी।</p>
+
+<p>मैंने इस खबर से जो सबसे काम की बात नोट की, वह यह है कि security अब “अभी की ज़रूरत” नहीं, बल्कि “आने वाले खतरे की तैयारी” बन गई है। आम user के लिए सबक सीधा है — app अपडेट रखें, device का lock मज़बूत रखें और WhatsApp की official जानकारी पर भरोसा करें। बाकी encryption का काम WhatsApp अपने आप कर रहा है।</p>
+
+<p>WhatsApp से जुड़ी और खबरें पढ़ने के लिए हमारी ये पोस्ट देखें — <a href="/posts/whatsapp-media-hub-beta-android.html">WhatsApp Media Hub beta</a>, <a href="/posts/whatsapp-scam-alert-on-device-ai.html">WhatsApp Scam Alert</a> और <a href="/posts/whatsapp-sim-binding-rule-january-2027.html">WhatsApp SIM-binding rule</a>।</p>
+
+<p><strong>स्रोत:</strong> <a href="https://www.whatsapp.com/security/" target="_blank" rel="noopener nofollow">WhatsApp Security — official page</a> (WhatsApp की end-to-end encryption और security सुविधाओं के लिए); <a href="https://blog.whatsapp.com/" target="_blank" rel="noopener nofollow">WhatsApp Blog — official announcements</a> (नई सुविधाओं की official जानकारी के लिए)। Post-quantum encryption roll out की खबर Gadgets 360 की रिपोर्ट पर आधारित है; quantum computing और post-quantum algorithms की सामान्य जानकारी NIST जैसी standards bodies की public सामग्री पर आधारित है।</p>
+
+<p><em>यह पोस्ट 30 दिसंबर 2026 तक की उपलब्ध जानकारी पर आधारित है। Roll out अभी शुरुआती दौर में है, इसलिए availability, platforms और feature का दायरा बदल सकता है। WhatsApp की official जानकारी ही आख़िरी मानें।</em></p>
