@@ -1,0 +1,15 @@
+{
+  "slug": "vpn-vlan-lan-kya-hai-hindi",
+  "title": "VPN, VLAN और LAN क्या है? पूरा फ़र्क आसान भाषा में",
+  "description": "LAN, VLAN और VPN क्या है और इनमें क्या फ़र्क है? घर और ऑफिस के आसान उदाहरण, तुलना टेबल और किसे कब चाहिए — पूरी हिंदी गाइड।",
+  "published": "2026-12-31T12:30:00+05:30",
+  "labels": [
+    "Networking",
+    "Cyber Security",
+    "Computer Basics"
+  ],
+  "hero": "img/posts/vpn-vlan-lan-kya-hai-hindi.jpg",
+  "hero_width": 1280,
+  "hero_height": 691,
+  "hero_caption": "तीनों नाम नेटवर्क से जुड़े हैं, पर तीनों का काम अलग है — LAN जगह जोड़ता है, VLAN उसी जगह को टुकड़ों में बाँटता है, और VPN दूर से सुरक्षित रास्ता बनाता है (AI-generated image)"
+}

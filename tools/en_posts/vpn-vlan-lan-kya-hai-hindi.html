@@ -1,0 +1,144 @@
+<p>The moment you set up a new laptop or take over the network in a small office, three names show up again and again: LAN, VLAN and VPN. All three end in "N" for network, so people often assume they are three words for the same thing. They are not. Each one does a different job. LAN tells you which devices are connected in one place. VLAN splits those same devices into groups, like a staff network and a guest network in one office. VPN builds an encrypted tunnel over the internet so you can reach a network safely from somewhere else.</p>
+
+<p><strong>Short answer:</strong> A LAN is the network of devices connected in one place — a home, an office, a shop. A VLAN is a logical division inside that same LAN, made on a switch, and it needs a managed switch. A VPN is an encrypted tunnel that connects a device far away to a network or to the internet safely. A simple way to remember it: LAN is the place, VLAN is the split, VPN is the tunnel.</p>
+
+<h2>What is a LAN? A network for one place</h2>
+
+<p>LAN stands for <strong>Local Area Network</strong>. It is a network spread over a limited area: a home, a shop, a school computer lab or one floor of an office. Your home Wi-Fi router, the laptop connected to it, two phones, a printer and a smart TV — together they form one LAN. Any of these devices can talk to another directly, even without the internet. That is the real mark of a LAN: devices connected to each other, in one place, under one owner's control.</p>
+
+<figure>
+<img src="../img/posts/lan-kya-hai-hindi.jpg" alt="Simple LAN illustration: a home Wi-Fi router connected to a laptop, a phone and a printer inside a house" width="1280" height="691" loading="lazy" decoding="async">
+<figcaption>A home LAN: one router and a few devices connected to it — that is all it takes, and it is the most used network in the world (AI-generated image)</figcaption>
+</figure>
+
+<p>Three things run a home LAN. First, the <strong>router</strong> — the door of your home network. It talks to your devices on one side and to your internet provider (ISP) on the other. Second, the <strong>switch</strong> — if you want to connect several computers by cable, a switch does that job; many home routers have a small switch built in, which you see as four or five LAN ports. Third, <strong>Wi-Fi</strong> — the way to connect through the air instead of a cable. A wired LAN is faster and steadier; Wi-Fi is more convenient.</p>
+
+<h3>What an IP address means on a LAN</h3>
+
+<p>Every device on a LAN gets an address called an IP address. Inside a home these usually look like <code>192.168.1.x</code> — the router at <code>192.168.1.1</code> and a laptop at <code>192.168.1.5</code>. These are <strong>private IP</strong> addresses, which means the same address can exist in another home without any clash, because it only matters inside your LAN. When traffic goes out to the internet, the router gives all your devices its own single public IP.</p>
+
+<p>Three ranges are set aside for private IPs — <code>10.0.0.0/8</code>, <code>172.16.0.0/12</code> and <code>192.168.0.0/16</code>. This is written in the IETF's official document <a href="https://datatracker.ietf.org/doc/html/rfc1918" rel="nofollow noopener" target="_blank">RFC 1918</a>, and that is why the same kinds of addresses keep showing up in homes all over the world. If this topic is new to you, read <a href="/posts/internet-kaise-kaam-karta-hai-hindi.html">how the internet works</a> first; this article will feel twice as easy after that.</p>
+
+<h3>The natural limit of a LAN</h3>
+
+<p>The bigger a LAN grows, the harder it gets to manage. When 200 school computers, teachers' laptops, printers and CCTV cameras all sit in one LAN, trouble starts. If one student does something wrong, they can reach everyone else. There is no wall between a teacher's computer and a student's computer. Anyone can send anything to the printer. The answer to this problem is the VLAN.</p>
+
+<h2>What is a VLAN? Splitting one LAN into many</h2>
+
+<p>VLAN stands for <strong>Virtual Local Area Network</strong>. In plain words, it is several separate virtual networks running on the same physical switch. Picture an office with one 24-port switch, and the same switch connects staff computers, the guest Wi-Fi and the servers. Without VLANs, all of it sits in one network. After adding VLANs, you can say ports 1–12 belong to the "Staff VLAN", ports 13–18 to the "Guest VLAN" and ports 19–24 to the "Server VLAN". Now a guest's phone cannot see a staff computer, even though its cable is plugged into the same switch.</p>
+
+<figure>
+<img src="../img/posts/vlan-kya-hai-hindi.jpg" alt="VLAN illustration: one switch with three coloured lines going to three separate groups of devices" width="1280" height="691" loading="lazy" decoding="async">
+<figcaption>Three separate worlds coming out of one switch — each colour is a VLAN, and each VLAN has its own boundary (AI-generated image)</figcaption>
+</figure>
+
+<h3>How a VLAN works inside</h3>
+
+<p>A VLAN is not just a paper division. A special technique called <strong>802.1Q tagging</strong> does the work inside the switch. On every network packet the switch adds a small tag that says which VLAN the packet belongs to. The VLAN ID has 12 bits of room, so IDs from 1 to 4094 can be used. This method is defined in the IEEE standard <a href="https://standards.ieee.org/ieee/802.1Q/10323/" rel="nofollow noopener" target="_blank">IEEE 802.1Q</a>, and almost every managed switch and good office router supports it.</p>
+
+<p>A switch has two kinds of ports. An <strong>access port</strong> serves a device that does not understand tags — an ordinary computer or printer. The switch delivers the packet to that device without the tag. A <strong>trunk port</strong> sits between two switches, or between a switch and a router, and on this port packets from all VLANs can travel with their tags. When those packets reach the second switch, the same VLAN carries on. That is why one VLAN can live on two floors of an office even when the devices are plugged into different switches.</p>
+
+<h3>What a VLAN really gives an office</h3>
+
+<ul>
+<li><strong>Security:</strong> Guests, staff and servers stay apart. A guest network cannot reach the servers directly.</li>
+<li><strong>Less noise:</strong> Broadcasts from one VLAN do not reach another. A busy computer does not slow the rest of the network.</li>
+<li><strong>Simple rules:</strong> On the router or firewall you decide which VLAN may talk to which, and which one only gets the internet.</li>
+<li><strong>Changes without re-cabling:</strong> A new room is added, so you move its cable to a port in another VLAN — the job is done.</li>
+</ul>
+
+<p>Know the limit too: a VLAN works only inside that switch (or switches joined by trunks), and it needs a switch that supports VLANs. Cheap home routers often lack full VLAN support. Their "Guest Network" option gives a simple separate network, which is enough for most homes.</p>
+
+<h2>What is a VPN? A secure tunnel over the internet</h2>
+
+<p>VPN stands for <strong>Virtual Private Network</strong>. It builds an encrypted tunnel between your device and another network, over the top of the internet. "Encrypted" means the data is scrambled on the way so nobody sitting in the middle can read it. A VPN is used for two very different jobs, and this is the part people mix up the most.</p>
+
+<figure>
+<img src="../img/posts/vpn-kya-hai-hindi.jpg" alt="VPN illustration: a laptop sending a glowing tunnel with padlock icons to a distant server rack" width="1280" height="691" loading="lazy" decoding="async">
+<figcaption>A VPN tunnel: from outside you only see one encrypted stream; the data inside stays behind the padlocks (AI-generated image)</figcaption>
+</figure>
+
+<h3>1. Remote access VPN: reaching the office from far away</h3>
+
+<p>Suppose your company's office is in one building, with its LAN, VLANs and servers inside. You want to work from home or another city on those same servers. You switch on the VPN on your laptop, type your username and password (or an OTP), and within seconds your laptop is connected as if it were sitting in the office. You can then open the same folders, printers and internal websites that are only available on the office network. On the way out your data is encrypted, travels over the internet to the office VPN server, and from there enters your VLAN.</p>
+
+<h3>2. Consumer VPN: hiding your trail on the internet</h3>
+
+<p>The second kind is the one you see in ads on TV and YouTube. Here you connect your phone or laptop to a VPN company's server. Your traffic now travels encrypted to that server first, and from there goes out to the internet. This gives two benefits. First, your Wi-Fi or ISP only sees that you talked to the VPN server; it cannot see which websites you opened. Second, a website sees the VPN server's IP instead of your real IP — so many people use it to watch content from another country or to stay safer on public Wi-Fi.</p>
+
+<p>One honest point here: a VPN does not make you invisible. If you are logged in to a website, that website still knows who you are, because the account is yours. The VPN company can also see your traffic on its own server, so avoid free VPNs — they often earn money from your data. And websites with HTTPS (almost every big site today) already encrypt their data; a VPN adds one more layer on top. You can read the basics of general safety in the <a href="/posts/cybersecurity-basics-hindi.html">cybersecurity basics</a> article.</p>
+
+<h2>VPN vs VLAN vs LAN: the difference at a glance</h2>
+
+<table>
+<thead>
+<tr><th>Point</th><th>LAN</th><th>VLAN</th><th>VPN</th></tr>
+</thead>
+<tbody>
+<tr><td>Full name</td><td>Local Area Network</td><td>Virtual Local Area Network</td><td>Virtual Private Network</td></tr>
+<tr><td>Job</td><td>Connect devices in one place</td><td>Split that place into groups</td><td>Build a secure tunnel over the internet</td></tr>
+<tr><td>Where it lives</td><td>One building or campus</td><td>Inside the same switch</td><td>Anywhere, over the internet</td></tr>
+<tr><td>What it needs</td><td>Router, switch, Wi-Fi</td><td>A managed switch that supports 802.1Q</td><td>A VPN client plus a VPN server or service</td></tr>
+<tr><td>Security</td><td>No encryption by itself</td><td>Separates networks, but gives no encryption</td><td>Encryption along the whole path</td></tr>
+<tr><td>Main benefit</td><td>Cheap and fast local connection</td><td>Keeps guests, staff and servers apart</td><td>Office network from outside, or safety on public Wi-Fi</td></tr>
+<tr><td>Common myth</td><td>"Wi-Fi is the LAN" — no, wired networks are LANs too</td><td>"A VLAN gives security by itself" — rules must be set on the firewall</td><td>"A VPN gives complete privacy" — no, logged-in sites still know you</td></tr>
+</tbody>
+</table>
+
+<h2>How all three work together</h2>
+
+<p>Take a small office with 15 staff, two servers and Wi-Fi for guests. All three technologies run side by side here, and none does another's job.</p>
+
+<ol>
+<li><strong>LAN:</strong> The router and two switches in the office form one physical network. Every computer, printer, CCTV camera and server connects through their cables or Wi-Fi.</li>
+<li><strong>VLAN:</strong> On that same switch, three VLANs are made — VLAN 10 (Staff), VLAN 20 (Guest) and VLAN 30 (Servers). The guest Wi-Fi lands straight in VLAN 20, so guests cannot reach staff computers or servers. Staff in VLAN 10 can open the parts of VLAN 30 they need, and the firewall decides which port stays open.</li>
+<li><strong>VPN:</strong> When a staff member works from home, they connect to the office router over VPN. The VPN server places them in VLAN 10, so from home they get the same access they get in the office — and still no access to Guest VLAN or the rest of the servers.</li>
+</ol>
+
+<p>Notice that the VPN did not replace the VLAN, and the VLAN did not replace the LAN. Each works at its own layer: the LAN handled the cables and Wi-Fi, the VLAN built walls inside one network, and the VPN brought a person sitting outside safely inside those same walls.</p>
+
+<h2>What a home or small office needs</h2>
+
+<p><strong>For a home</strong>, you usually need nothing extra. A good Wi-Fi router already runs a LAN. If you have tenants or many guests, switch on the router's "Guest Network" option — it is a simple form of VLAN and keeps guests away from your laptop and NAS. A home needs a VPN when you want to reach your home computer or CCTV from outside, or when you work on many public Wi-Fi networks. For keeping Wi-Fi fast and safe, see the <a href="/posts/wifi-speed-boost-tips-slow-wi-fi-5.html">slow Wi-Fi tips</a> article as well.</p>
+
+<p><strong>For a small office</strong>, plan a little before buying. First decide which groups you must keep apart — the most common three are staff, guest and server/CCTV. Then pick a router or switch that supports VLANs; every managed switch or business-grade router has it, while home routers often do not. If people work remotely, turn on VPN in the router itself so you do not have to install separate software on each computer.</p>
+
+<h3>Mistakes beginners make</h3>
+
+<ul>
+<li><strong>Creating VLANs on the switch but adding no firewall.</strong> If traffic is routed between VLANs and the firewall has no rules, you get only half the benefit.</li>
+<li><strong>Leaving everything in default VLAN 1.</strong> On many switches all ports start in VLAN 1; if you never made your own VLAN, nothing is actually split.</li>
+<li><strong>Trusting a free VPN.</strong> A service that charges nothing often earns by selling your browsing data.</li>
+<li><strong>Treating a VPN as antivirus.</strong> A VPN only protects the path; it does not stop a virus from getting onto your phone or computer.</li>
+<li><strong>Sharing the main Wi-Fi password with everyone and skipping the guest network.</strong> Giving a guest the main Wi-Fi password means making them part of your LAN.</li>
+</ul>
+
+<h2>What I learned: keep the layers separate, even on a small network</h2>
+
+<p>Once I was fixing the network at a small shop and found that the billing computer, the CCTV recorder and the customer Wi-Fi all sat on one cheap router in one network. A customer had only received the Wi-Fi password, yet could open the shared folder on the billing computer. Without any big spending, we switched on the router's guest network and put passwords on the shared folders. My lesson was simple: LAN, VLAN and VPN are not only for big companies. Even in a small place you need to think about who can see whom — and putting the right layer in the right place stops half the problems before they start.</p>
+
+<p>If you are new to computers and want to build the base first, start with the <a href="/courses/basic-computer/">Basic Computer course</a>, where basic networking ideas are also explained in easy language.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Are VPN and VLAN the same thing?</h3>
+<p>No. A VLAN splits the network on a switch in one place into groups. A VPN builds an encrypted tunnel over the internet to give access to a network from far away. They can be used together, as in the office example above.</p>
+
+<h3>Can a home router create VLANs?</h3>
+<p>Many cheap home routers do not support full VLANs. They offer a "Guest Network" option, which is enough to keep guests apart. For full VLANs you need a managed switch or a business router.</p>
+
+<h3>Is a free VPN safe?</h3>
+<p>Be careful. Free VPNs often run at the cost of your data and are slower too. A paid, trusted VPN or a VPN set up on your own office router is a safer choice.</p>
+
+<h3>What is the difference between LAN and Wi-Fi?</h3>
+<p>LAN is a network; Wi-Fi is one way to connect to it. Wired computers are part of the LAN too. Wi-Fi is convenient, while a wired connection is faster and steadier.</p>
+
+<h3>Why does the internet slow down when I turn on a VPN?</h3>
+<p>Because your data is first encrypted, then sent to the VPN server and from there to the internet. This extra path and encryption costs a little speed. A good VPN makes the difference small.</p>
+
+<h2>Sources</h2>
+
+<ul>
+  <li><a href="https://standards.ieee.org/ieee/802.1Q/10323/" rel="nofollow noopener" target="_blank">IEEE 802.1Q — official standard for VLAN tagging</a></li>
+  <li><a href="https://datatracker.ietf.org/doc/html/rfc1918" rel="nofollow noopener" target="_blank">IETF RFC 1918 — private IP address ranges</a></li>
+</ul>

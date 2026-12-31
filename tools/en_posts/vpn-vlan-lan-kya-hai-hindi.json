@@ -1,0 +1,15 @@
+{
+  "slug": "vpn-vlan-lan-kya-hai-hindi",
+  "title": "VPN vs VLAN vs LAN: What Each One Is and When to Use It",
+  "description": "VPN, VLAN and LAN explained in simple words: what each one does, how they differ, a comparison table and which one your home or office really needs.",
+  "published": "2026-12-31T12:30:00+05:30",
+  "labels": [
+    "Networking",
+    "Cyber Security",
+    "Computer Basics"
+  ],
+  "hero": "img/posts/vpn-vlan-lan-kya-hai-hindi.jpg",
+  "hero_caption": "All three names belong to networking, but each does a different job: LAN connects a place, VLAN splits that place into groups, and VPN builds a secure path from far away (AI-generated image)",
+  "hero_width": 1280,
+  "hero_height": 691
+}

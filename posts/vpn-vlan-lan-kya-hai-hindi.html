@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VPN, VLAN और LAN क्या है? पूरा फ़र्क आसान भाषा में — VK Tech Learn</title>
+<meta name="description" content="LAN, VLAN और VPN क्या है और इनमें क्या फ़र्क है? घर और ऑफिस के आसान उदाहरण, तुलना टेबल और किसे कब चाहिए — पूरी हिंदी गाइड।">
+<meta property="og:type" content="article">
+<meta property="og:title" content="VPN, VLAN और LAN क्या है? पूरा फ़र्क आसान भाषा में">
+<meta property="og:description" content="LAN, VLAN और VPN क्या है और इनमें क्या फ़र्क है? घर और ऑफिस के आसान उदाहरण, तुलना टेबल और किसे कब चाहिए — पूरी हिंदी गाइड।">
+<meta property="og:url" content="https://vktechlearn.online/posts/vpn-vlan-lan-kya-hai-hindi.html">
+<link rel="canonical" href="https://vktechlearn.online/posts/vpn-vlan-lan-kya-hai-hindi.html">
+<link rel="alternate" hreflang="en" href="https://vktechlearn.online/posts/en/vpn-vlan-lan-kya-hai-hindi.html">
+<!--seo:start-->
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#05070d">
+<meta name="keywords" content="Networking, Cyber Security, Computer Basics">
+<meta property="og:site_name" content="VK Tech Learn">
+<meta property="og:locale" content="hi_IN">
+<meta property="og:image" content="https://vktechlearn.online/img/posts/vpn-vlan-lan-kya-hai-hindi.jpg">
+<meta property="og:image:alt" content="VPN, VLAN और LAN क्या है? पूरा फ़र्क आसान भाषा में">
+<meta property="article:published_time" content="2026-12-31T12:30:00+05:30">
+<meta property="article:modified_time" content="2026-12-31T12:30:00+05:30">
+<meta property="article:author" content="Vïnâý Kúshwâhå">
+<meta property="article:section" content="Networking">
+<meta property="article:tag" content="Networking">
+<meta property="article:tag" content="Cyber Security">
+<meta property="article:tag" content="Computer Basics">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="VPN, VLAN और LAN क्या है? पूरा फ़र्क आसान भाषा में">
+<meta name="twitter:description" content="LAN, VLAN और VPN क्या है और इनमें क्या फ़र्क है? घर और ऑफिस के आसान उदाहरण, तुलना टेबल और किसे कब चाहिए — पूरी हिंदी गाइड।">
+<meta name="twitter:image" content="https://vktechlearn.online/img/posts/vpn-vlan-lan-kya-hai-hindi.jpg">
+<meta name="twitter:image:alt" content="VPN, VLAN और LAN क्या है? पूरा फ़र्क आसान भाषा में">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"VPN, VLAN और LAN क्या है? पूरा फ़र्क आसान भाषा में","description":"LAN, VLAN और VPN क्या है और इनमें क्या फ़र्क है? घर और ऑफिस के आसान उदाहरण, तुलना टेबल और किसे कब चाहिए — पूरी हिंदी गाइड।","inLanguage":"hi","mainEntityOfPage":{"@type":"WebPage","@id":"https://vktechlearn.online/posts/vpn-vlan-lan-kya-hai-hindi.html"},"author":{"@type":"Person","name":"Vïnâý Kúshwâhå","url":"https://vktechlearn.online/profile.html"},"publisher":{"@type":"Organization","name":"VK Tech Learn","url":"https://vktechlearn.online/","logo":{"@type":"ImageObject","url":"https://vktechlearn.online/img/posts/publisher-logo.png"}},"url":"https://vktechlearn.online/posts/vpn-vlan-lan-kya-hai-hindi.html","image":[{"@type":"ImageObject","url":"https://vktechlearn.online/img/posts/vpn-vlan-lan-kya-hai-hindi.jpg"}],"thumbnailUrl":"https://vktechlearn.online/img/posts/vpn-vlan-lan-kya-hai-hindi.jpg","datePublished":"2026-12-31T12:30:00+05:30","dateModified":"2026-12-31T12:30:00+05:30","articleSection":"Networking","keywords":"Networking, Cyber Security, Computer Basics"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://vktechlearn.online/"},{"@type":"ListItem","position":2,"name":"VPN, VLAN और LAN क्या है? पूरा फ़र्क आसान भाषा में","item":"https://vktechlearn.online/posts/vpn-vlan-lan-kya-hai-hindi.html"}]},{"@type":"FAQPage","@id":"https://vktechlearn.online/posts/vpn-vlan-lan-kya-hai-hindi.html#faq","url":"https://vktechlearn.online/posts/vpn-vlan-lan-kya-hai-hindi.html","mainEntity":[{"@type":"Question","name":"क्या VPN और VLAN एक ही चीज़ है?","acceptedAnswer":{"@type":"Answer","text":"नहीं। VLAN एक ही जगह के switch पर नेटवर्क को समूहों में बाँटता है। VPN इंटरनेट के ऊपर एन्क्रिप्टेड सुरंग बनाकर दूर से किसी नेटवर्क तक पहुँच देता है। दोनों साथ इस्तेमाल हो सकते हैं, जैसे ऑफिस के उदाहरण में हुआ।"}},{"@type":"Question","name":"क्या घर के router पर VLAN बन सकता है?","acceptedAnswer":{"@type":"Answer","text":"बहुत से सस्ते घरेलू routers में पूरा VLAN नहीं होता। उनमें \"Guest Network\" वाला विकल्प मिलता है, जो मेहमानों को अलग रखने के लिए काफ़ी है। पूरा VLAN चाहिए तो managed switch या business router लेना पड़ता है।"}},{"@type":"Question","name":"क्या मुफ़्त VPN सुरक्षित है?","acceptedAnswer":{"@type":"Answer","text":"सावधानी बरतें। मुफ़्त VPN अक्सर आपके डेटा की कीमत पर चलते हैं और उनकी speed भी कम होती है। पैसे देकर लिया गया भरोसेमंद VPN, या ऑफिस के लिए अपने router पर लगाया गया VPN, ज़्यादा सुरक्षित विकल्प है।"}},{"@type":"Question","name":"LAN और Wi-Fi में क्या फ़र्क है?","acceptedAnswer":{"@type":"Answer","text":"LAN एक नेटवर्क है, Wi-Fi उस नेटवर्क से जुड़ने का एक तरीका है। तार से जुड़े कंप्यूटर भी LAN का ही हिस्सा होते हैं। Wi-Fi सुविधाजनक है, तार वाला कनेक्शन तेज़ और स्थिर।"}},{"@type":"Question","name":"VPN चालू करने से इंटरनेट धीमा क्यों होता है?","acceptedAnswer":{"@type":"Answer","text":"क्योंकि आपका डेटा पहले एन्क्रिप्ट होता है, फिर VPN server तक जाता है और वहाँ से आगे। इस अतिरिक्त रास्ते और एन्क्रिप्शन की वजह से थोड़ी speed कम होती है। अच्छे VPN में यह अंतर कम महसूस होता है।"}}]}]}</script>
+<!--seo:end-->
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Mukta:wght@400;500;600;700&family=Sora:wght@600;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../post.min.css?v=2">
+<link rel="stylesheet" href="../theme.css">
+<script src="../theme.js"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6586397768938605"
+     crossorigin="anonymous"></script>
+<!-- Google Analytics 4: page views per post and per tool -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZH3J4L1TH4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ZH3J4L1TH4');
+</script>
+<link rel="stylesheet" href="/particles-bg.css">
+</head>
+<body>
+<div id="particles-js" aria-hidden="true"></div>
+<header class="post-head">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../img/logo.png" alt="" width="116" height="40" aria-hidden="true" decoding="async" /><span class="brand-name brand-glitch" data-text="VK TECH LEARN">VK <span>TECH</span> LEARN</span></a>
+    <div class="post-actions">
+      <a class="lang-switch" href="en/vpn-vlan-lan-kya-hai-hindi.html" hreflang="en" lang="en">Read in English</a>
+      <a class="back" href="../index.html#latest">&larr; All posts</a>
+    </div>
+  </div>
+</header>
+<main class="post">
+  <div class="wrap">
+    <div class="meta">
+      <span class="tag">Networking</span><span class="tag">Cyber Security</span>
+      <time datetime="2026-12-31T12:30:00+05:30">31 December 2026</time>
+      <span class="author" style="color: var(--muted); font-size: .78rem;">by <a href="/profile.html">Vïnâý Kúshwâhå</a></span>
+    </div>
+    <h1 class="post-title">VPN, VLAN और LAN क्या है? पूरा फ़र्क आसान भाषा में</h1>
+        <figure class="post-hero">
+      <img src="../img/posts/vpn-vlan-lan-kya-hai-hindi.jpg" alt="VPN, VLAN और LAN क्या है? पूरा फ़र्क आसान भाषा में" width="1280" height="691" loading="eager" decoding="async" fetchpriority="high">
+      <figcaption>तीनों नाम नेटवर्क से जुड़े हैं, पर तीनों का काम अलग है — LAN जगह जोड़ता है, VLAN उसी जगह को टुकड़ों में बाँटता है, और VPN दूर से सुरक्षित रास्ता बनाता है (AI-generated image)</figcaption>
+    </figure>
+    <div class="share-bar" role="group" aria-label="यह पोस्ट शेयर करें">
+      <span class="share-label">यह पोस्ट शेयर करें</span>
+      <a class="share-btn share-wa" href="https://wa.me/?text=VPN%2C%20VLAN%20%E0%A4%94%E0%A4%B0%20LAN%20%E0%A4%95%E0%A5%8D%E0%A4%AF%E0%A4%BE%20%E0%A4%B9%E0%A5%88%3F%20%E0%A4%AA%E0%A5%82%E0%A4%B0%E0%A4%BE%20%E0%A4%AB%E0%A4%BC%E0%A4%B0%E0%A5%8D%E0%A4%95%20%E0%A4%86%E0%A4%B8%E0%A4%BE%E0%A4%A8%20%E0%A4%AD%E0%A4%BE%E0%A4%B7%E0%A4%BE%20%E0%A4%AE%E0%A5%87%E0%A4%82%20https%3A%2F%2Fvktechlearn.online%2Fposts%2Fvpn-vlan-lan-kya-hai-hindi.html" target="_blank" rel="noopener nofollow" aria-label="WhatsApp यह पोस्ट शेयर करें" title="WhatsApp यह पोस्ट शेयर करें"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path></svg></a>
+      <a class="share-btn share-fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fvktechlearn.online%2Fposts%2Fvpn-vlan-lan-kya-hai-hindi.html" target="_blank" rel="noopener nofollow" aria-label="Facebook यह पोस्ट शेयर करें" title="Facebook यह पोस्ट शेयर करें"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"></path></svg></a>
+      <a class="share-btn share-x" href="https://x.com/intent/post?text=VPN%2C%20VLAN%20%E0%A4%94%E0%A4%B0%20LAN%20%E0%A4%95%E0%A5%8D%E0%A4%AF%E0%A4%BE%20%E0%A4%B9%E0%A5%88%3F%20%E0%A4%AA%E0%A5%82%E0%A4%B0%E0%A4%BE%20%E0%A4%AB%E0%A4%BC%E0%A4%B0%E0%A5%8D%E0%A4%95%20%E0%A4%86%E0%A4%B8%E0%A4%BE%E0%A4%A8%20%E0%A4%AD%E0%A4%BE%E0%A4%B7%E0%A4%BE%20%E0%A4%AE%E0%A5%87%E0%A4%82&amp;url=https%3A%2F%2Fvktechlearn.online%2Fposts%2Fvpn-vlan-lan-kya-hai-hindi.html" target="_blank" rel="noopener nofollow" aria-label="X (Twitter) यह पोस्ट शेयर करें" title="X (Twitter) यह पोस्ट शेयर करें"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"></path></svg></a>
+      <a class="share-btn share-tg" href="https://t.me/share/url?url=https%3A%2F%2Fvktechlearn.online%2Fposts%2Fvpn-vlan-lan-kya-hai-hindi.html&amp;text=VPN%2C%20VLAN%20%E0%A4%94%E0%A4%B0%20LAN%20%E0%A4%95%E0%A5%8D%E0%A4%AF%E0%A4%BE%20%E0%A4%B9%E0%A5%88%3F%20%E0%A4%AA%E0%A5%82%E0%A4%B0%E0%A4%BE%20%E0%A4%AB%E0%A4%BC%E0%A4%B0%E0%A5%8D%E0%A4%95%20%E0%A4%86%E0%A4%B8%E0%A4%BE%E0%A4%A8%20%E0%A4%AD%E0%A4%BE%E0%A4%B7%E0%A4%BE%20%E0%A4%AE%E0%A5%87%E0%A4%82" target="_blank" rel="noopener nofollow" aria-label="Telegram यह पोस्ट शेयर करें" title="Telegram यह पोस्ट शेयर करें"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"></path></svg></a>
+      <a class="share-btn share-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fvktechlearn.online%2Fposts%2Fvpn-vlan-lan-kya-hai-hindi.html" target="_blank" rel="noopener nofollow" aria-label="LinkedIn यह पोस्ट शेयर करें" title="LinkedIn यह पोस्ट शेयर करें"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"></path></svg></a>
+      <button class="share-btn share-copy" type="button" data-url="https://vktechlearn.online/posts/vpn-vlan-lan-kya-hai-hindi.html" data-copied="कॉपी हो गया" aria-label="लिंक कॉपी करें" title="लिंक कॉपी करें"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg></button>
+    </div>
+    <script>
+(function () {
+  if (window.vkShareReady) return;
+  window.vkShareReady = true;
+  function fallbackCopy(url, done) {
+    var ta = document.createElement("textarea");
+    ta.value = url;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); done(); } catch (err) {}
+    document.body.removeChild(ta);
+  }
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest ? e.target.closest(".share-copy") : null;
+    if (!btn) return;
+    var url = btn.getAttribute("data-url") || location.href;
+    var original = btn.getAttribute("aria-label") || "Copy link";
+    var done = function () {
+      btn.classList.add("copied");
+      btn.setAttribute("aria-label", btn.getAttribute("data-copied") || "Copied");
+      setTimeout(function () {
+        btn.classList.remove("copied");
+        btn.setAttribute("aria-label", original);
+      }, 1800);
+    };
+    e.preventDefault();
+    if (navigator.share) {
+      navigator.share({ title: document.title, url: url }).then(done, function () {});
+      return;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done, function () { fallbackCopy(url, done); });
+    } else {
+      fallbackCopy(url, done);
+    }
+  });
+})();
+</script>
+    <article class="post-body">
+      <p>जब भी कोई नया लैपटॉप लेते हैं या ऑफिस में नेटवर्क का काम सँभालते हैं, ये तीन नाम ज़रूर सामने आते हैं — LAN, VLAN और VPN। तीनों में "N" यानी network है, इसलिए लोग इन्हें एक ही चीज़ का तीन रूप समझ लेते हैं। असल में तीनों का काम बिल्कुल अलग है। LAN बताता है कि कौन-से डिवाइस एक ही जगह आपस में जुड़े हैं। VLAN उसी जगह के डिवाइसों को समूहों में बाँटता है, जैसे एक ही ऑफिस में staff का नेटवर्क और मेहमानों का नेटवर्क। और VPN इंटरनेट के ऊपर से एक सुरक्षित सुरंग बनाता है, जिससे आप कहीं से भी अपने ऑफिस के नेटवर्क में घुस सकें।</p>
+      <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
+
+      <p><strong>छोटा जवाब:</strong> LAN एक जगह (घर, ऑफिस, दुकान) में जुड़े सभी डिवाइसों का नेटवर्क है। VLAN उसी LAN के अंदर का तार्किक बँटवारा है, जो एक switch पर बनता है और मुफ़्त नहीं — इसके लिए managed switch चाहिए। VPN एक एन्क्रिप्टेड (सुरक्षित) सुरंग है, जो इंटरनेट पर दूर बैठे डिवाइस को किसी नेटवर्क से या इंटरनेट से सुरक्षित तरीके से जोड़ती है। याद रखने का आसान तरीका: LAN = जगह, VLAN = बँटवारा, VPN = सुरंग।</p>
+
+      <h2>LAN क्या है? — एक जगह का अपना नेटवर्क</h2>
+
+      <p>LAN का पूरा नाम <strong>Local Area Network</strong> है। इसका मतलब है ऐसा नेटवर्क जो एक सीमित जगह में फैला हो — एक घर, एक दुकान, एक स्कूल का कंप्यूटर लैब, या एक ऑफिस का फ़्लोर। आपके घर का Wi-Fi router, उससे जुड़ा लैपटॉप, दो मोबाइल, प्रिंटर और स्मार्ट TV — ये सब मिलकर एक LAN बनाते हैं। इन डिवाइसों में से कोई भी दूसरे से सीधे बात कर सकता है, बिना इंटरनेट के भी। यही LAN की असली पहचान है: आपस में जुड़े डिवाइस, एक ही जगह, एक ही मालिक के नियंत्रण में।</p>
+
+      <figure>
+      <img src="../img/posts/lan-kya-hai-hindi.jpg" alt="LAN का आसान चित्र — घर के अंदर Wi-Fi router से जुड़े लैपटॉप, मोबाइल और प्रिंटर" loading="lazy" decoding="async">
+      <figcaption>घर का LAN: एक router और उससे जुड़े कुछ डिवाइस — बस इतना ही, पर यही सबसे ज़्यादा इस्तेमाल होने वाला नेटवर्क है (AI-generated image)</figcaption>
+      </figure>
+
+      <p>घर के LAN को चलाने के लिए तीन चीज़ें काम करती हैं। पहला, <strong>router</strong> — यह आपके घर के नेटवर्क का दरवाज़ा है। यह एक तरफ़ आपके डिवाइसों से बात करता है और दूसरी तरफ़ इंटरनेट कंपनी (ISP) से। दूसरा, <strong>switch</strong> — अगर आपको कई कंप्यूटर तार से जोड़ने हैं तो switch लगता है; कई घरेलू routers में यह अंदर ही बना होता है, जिसे हम 4 या 5 LAN ports के रूप में देखते हैं। तीसरा, <strong>Wi-Fi</strong> — यह तार की जगह हवा से जुड़ने का रास्ता है। तार वाला LAN तेज़ और स्थिर होता है, Wi-Fi सुविधाजनक।</p>
+
+      <h3>LAN में IP address का मतलब</h3>
+
+      <p>LAN के हर डिवाइस को एक पता मिलता है, जिसे IP address कहते हैं। घर के अंदर ये आम तौर पर <code>192.168.1.x</code> जैसे दिखते हैं — जैसे router <code>192.168.1.1</code> पर और लैपटॉप <code>192.168.1.5</code> पर। ये <strong>private IP</strong> होते हैं, यानी दुनिया के किसी दूसरे घर में भी वही पता मौजूद हो सकता है और इससे कोई टकराव नहीं होता, क्योंकि ये सिर्फ़ आपके LAN के अंदर मायने रखते हैं। इंटरनेट पर बाहर निकलते समय router आपके सभी डिवाइसों को अपना एक सार्वजनिक (public) IP देता है।</p>
+
+      <p>Private IP के लिए तीन रेंज तय हैं — <code>10.0.0.0/8</code>, <code>172.16.0.0/12</code> और <code>192.168.0.0/16</code>। यह बात IETF के official document <a href="https://datatracker.ietf.org/doc/html/rfc1918" rel="nofollow noopener" target="_blank">RFC 1918</a> में लिखी है, और यही वजह है कि दुनिया भर के घरों में एक ही तरह के IP बार-बार दिखते हैं। अगर आपको यह विषय नया लग रहा है तो पहले <a href="/posts/internet-kaise-kaam-karta-hai-hindi.html">इंटरनेट कैसे काम करता है</a> वाला लेख पढ़ लें, उसके बाद यह लेख दोगुना आसान लगेगा।</p>
+
+      <h3>LAN की अपनी limit क्या है</h3>
+
+      <p>LAN जितना बड़ा होता है, उसे सँभालना उतना मुश्किल होता है। एक ही LAN में स्कूल के 200 कंप्यूटर, शिक्षकों के लैपटॉप, प्रिंटर और CCTV कैमरे सब एक साथ जुड़े हों तो दिक्कतें शुरू होती हैं। कोई एक छात्र अगर कोई गलत काम करता है तो उसकी पहुँच बाकी सब तक होती है। शिक्षकों के कंप्यूटर और छात्रों के कंप्यूटर में कोई दीवार नहीं होती। प्रिंटर पर कोई भी कुछ भी प्रिंट कर सकता है। इसी समस्या का जवाब है VLAN।</p>
+
+      <h2>VLAN क्या है? — एक LAN को कई हिस्सों में बाँटना</h2>
+
+    <aside class="free-tools" aria-label="Free tools">
+      <p class="ft-title">🛠️ काम आने वाले फ्री टूल्स</p>
+      <ul>
+      <li><a href="/pdfcraft/" target="_blank" rel="noopener noreferrer">PdfCraft</a> — PDF मर्ज, कंप्रेस, साइन और एडिट — सीधे ब्राउज़र में।</li>
+      <li><a href="/pdf/" target="_blank" rel="noopener noreferrer">PDF टूल्स</a> — 20+ अलग PDF टूल्स — मर्ज, स्प्लिट, OCR, JPG↔PDF, साइन</li>
+      <li><a href="/wordcraft/" target="_blank" rel="noopener noreferrer">WordCraft</a> — डॉक्यूमेंट लिखें, फॉर्मेट करें और PDF/DOCX में सेव करें।</li>
+      </ul>
+      <p class="ft-note">सारे टूल्स आपके ब्राउज़र में ही चलते हैं — फाइल सर्वर पर अपलोड नहीं होती, इंस्टॉल या लॉगिन की ज़रूरत नहीं।</p>
+    </aside>
+
+      <p>VLAN का पूरा नाम <strong>Virtual Local Area Network</strong> है। इसे सीधे शब्दों में समझें तो यह एक ही physical switch पर बने कई अलग-अलग नकली (virtual) नेटवर्क हैं। मान लीजिए ऑफिस में एक switch है जिसमें 24 पोर्ट हैं और उसी switch से staff के कंप्यूटर, मेहमानों के लिए Wi-Fi और server भी जुड़े हैं। VLAN के बिना ये सब एक ही नेटवर्क में हैं। VLAN लगाने के बाद आप कह सकते हैं कि पोर्ट 1–12 "Staff VLAN" में हैं, पोर्ट 13–18 "Guest VLAN" में और पोर्ट 19–24 "Server VLAN" में। अब मेहमानों का फ़ोन staff के कंप्यूटर को नहीं देख सकता, भले ही उसका केबल उसी switch में लगा हो।</p>
+
+      <figure>
+      <img src="../img/posts/vlan-kya-hai-hindi.jpg" alt="VLAN का चित्र — एक switch से तीन अलग-अलग रंग की लाइनें अलग-अलग डिवाइस समूहों तक जाती हुई" loading="lazy" decoding="async">
+      <figcaption>एक ही switch से निकलती तीन अलग दुनियाँ — हर रंग एक VLAN, और हर VLAN का अपना दायरा (AI-generated image)</figcaption>
+      </figure>
+
+      <h3>VLAN अंदर से कैसे काम करता है</h3>
+
+      <p>VLAN सिर्फ़ कागज़ी बँटवारा नहीं है, इसके लिए switch में एक ख़ास तकनीक काम करती है जिसे <strong>802.1Q tagging</strong> कहते हैं। हर network packet पर switch एक छोटा सा tag जोड़ देता है, जिसमें लिखा होता है कि यह packet किस VLAN का है। VLAN की पहचान के लिए 12-बिट की जगह होती है, यानी 1 से 4094 तक के VLAN ID इस्तेमाल हो सकते हैं। यह तरीका IEEE के standard <a href="https://standards.ieee.org/ieee/802.1Q/10323/" rel="nofollow noopener" target="_blank">IEEE 802.1Q</a> में तय है, और लगभग हर managed switch और अच्छे ऑफिस router इसे सपोर्ट करते हैं।</p>
+
+      <p>Switch पर दो तरह के पोर्ट होते हैं। <strong>Access port</strong> उस डिवाइस के लिए होता है जिसे tag की समझ नहीं है — जैसे आम कंप्यूटर या प्रिंटर। Switch उस packet को बिना tag के डिवाइस तक पहुँचा देता है। <strong>Trunk port</strong> दो switches या switch और router के बीच होता है, और इस पर सभी VLAN के packet tag के साथ आ-जा सकते हैं। दूसरे switch तक पहुँचकर वही VLAN आगे फैलता है — इसलिए दो फ़्लोर वाले ऑफिस में भी एक ही VLAN दोनों फ़्लोर पर रह सकता है, चाहे डिवाइस अलग switch पर लगे हों।</p>
+
+      <h3>ऑफिस में VLAN का असली फ़ायदा</h3>
+
+      <ul>
+      <li><strong>सुरक्षा:</strong> मेहमान, staff और server तीनों अलग रहते हैं। मेहमानों के नेटवर्क से server तक पहुँचना सीधे संभव नहीं।</li>
+      <li><strong>कम शोर:</strong> एक VLAN के broadcast दूसरे VLAN तक नहीं जाते। कंप्यूटर का शोर बढ़ने पर भी बाकी नेटवर्क नहीं थमता।</li>
+      <li><strong>आसान नियम:</strong> router या firewall पर आप तय कर सकते हैं कि कौन-सा VLAN किससे बात कर सकता है और किसे सिर्फ़ इंटरनेट जाना है।</li>
+      <li><strong>बिना तार बदले बदलाव:</strong> नया कमरा जुड़ा है तो उसका केबल switch के जिस पोर्ट में है, वही पोर्ट दूसरे VLAN में डाल दें — काम हो गया।</li>
+      </ul>
+
+      <p>VLAN की एक सीमा भी समझ लें: यह सिर्फ़ उसी switch (या trunk से जुड़े switches) के अंदर काम करता है, और इसके लिए ऐसा switch चाहिए जो VLAN सपोर्ट करता हो। घर के सस्ते routers में अक्सर पूरा VLAN नहीं होता — उनमें "Guest Network" वाला विकल्प एक सरल तरह का अलग नेटवर्क देता है, जो ज़्यादातर घरों के लिए काफ़ी है।</p>
+
+      <h2>VPN क्या है? — इंटरनेट पर सुरक्षित सुरंग</h2>
+
+      <p>VPN का पूरा नाम <strong>Virtual Private Network</strong> है। यह आपके डिवाइस और किसी दूसरे नेटवर्क के बीच इंटरनेट के ऊपर एक एन्क्रिप्टेड सुरंग बनाता है। "एन्क्रिप्टेड" का मतलब है कि रास्ते में डेटा ऐसे बदल दिया जाता है कि बीच में बैठा कोई भी उसे न पढ़ सके। VPN दो बिल्कुल अलग कामों के लिए इस्तेमाल होता है, और यही बात लोग सबसे ज़्यादा भ्रमित होकर भूल जाते हैं।</p>
+
+      <figure>
+      <img src="../img/posts/vpn-kya-hai-hindi.jpg" alt="VPN का चित्र — लैपटॉप से ताले वाली चमकती सुरंग दूर के server तक जाती हुई" loading="lazy" decoding="async">
+      <figcaption>VPN सुरंग: बाहर से देखने पर सिर्फ़ एक एन्क्रिप्टेड धारा दिखती है, अंदर का डेटा तालों के पीछे (AI-generated image)</figcaption>
+      </figure>
+
+      <h3>1. Remote access VPN — ऑफिस से दूर बैठकर ऑफिस में आना</h3>
+
+      <p>मान लीजिए आपकी कंपनी का ऑफिस एक इमारत में है और उसका LAN, VLAN और server वहीं लगे हैं। आप घर से या दूसरे शहर से उसी server पर काम करना चाहते हैं। आप laptop में VPN चालू करते हैं, अपना username और password (या OTP) डालते हैं, और कुछ सेकंड में आपका laptop ऐसे जुड़ जाता है जैसे वो ऑफिस में ही रखा हो। तब आप उन्हीं folders, printers और internal websites तक पहुँच सकते हैं जो सिर्फ़ ऑफिस नेटवर्क पर उपलब्ध हैं। बाहर से आपका डेटा पहले एन्क्रिप्ट होता है, फिर इंटरनेट से होकर ऑफिस के VPN server तक जाता है, और वहाँ से आपके VLAN में।</p>
+      <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
+
+      <h3>2. Consumer VPN — इंटरनेट पर अपनी पहचान छिपाना</h3>
+
+      <p>दूसरा रूप वो है जिसका विज्ञापन TV और YouTube पर दिखता है। इसमें आप अपने फ़ोन या लैपटॉप का VPN किसी VPN कंपनी के server से जोड़ते हैं। अब आपका ट्रैफ़िक पहले उस कंपनी के server तक एन्क्रिप्ट होकर जाता है और वहाँ से आगे इंटरनेट पर निकलता है। इससे दो फ़ायदे होते हैं। पहला, आपके Wi-Fi या ISP को सिर्फ़ यह दिखता है कि आपने VPN server से बात की है; वे आपकी असली वेबसाइट नहीं देख पाते। दूसरा, वेबसाइट को आपका असली IP नहीं, VPN server का IP दिखता है — इसलिए कई लोग दूसरे देश की सामग्री देखने या सार्वजनिक Wi-Fi पर सुरक्षा के लिए इसका इस्तेमाल करते हैं।</p>
+
+      <p>यहाँ एक ईमानदार बात ज़रूरी है: VPN आपको "अदृश्य" नहीं बनाता। अगर आप किसी वेबसाइट पर लॉगिन हैं तो वह वेबसाइट फिर भी जानती है कि आप कौन हैं, क्योंकि आपका account वही है। VPN कंपनी भी आपका ट्रैफ़िक अपने server पर देख सकती है, इसलिए मुफ़्त VPN से बचना चाहिए — उनकी कमाई अक्सर आपके डेटा से ही होती है। और जिन websites पर HTTPS लगा है (आज लगभग हर बड़ी साइट पर है), उनका डेटा पहले से ही एन्क्रिप्टेड होता है; VPN उसमें एक और परत जोड़ता है। VPN और सामान्य सुरक्षा की बुनियादी बातें <a href="/posts/cybersecurity-basics-hindi.html">cybersecurity basics</a> वाले लेख में विस्तार से पढ़ सकते हैं।</p>
+
+      <h2>VPN, VLAN और LAN में फ़र्क — एक नज़र में</h2>
+
+      <table>
+      <thead>
+      <tr><th>बात</th><th>LAN</th><th>VLAN</th><th>VPN</th></tr>
+      </thead>
+      <tbody>
+      <tr><td>पूरा नाम</td><td>Local Area Network</td><td>Virtual Local Area Network</td><td>Virtual Private Network</td></tr>
+      <tr><td>काम</td><td>एक जगह के डिवाइस जोड़ना</td><td>उसी जगह को समूहों में बाँटना</td><td>इंटरनेट पर सुरक्षित सुरंग बनाना</td></tr>
+      <tr><td>जगह</td><td>एक इमारत या परिसर</td><td>उसी switch के अंदर</td><td>कहीं भी, इंटरनेट के ऊपर</td></tr>
+      <tr><td>क्या चाहिए</td><td>router, switch, Wi-Fi</td><td>Managed switch जो 802.1Q सपोर्ट करे</td><td>VPN client + VPN server/सेवा</td></tr>
+      <tr><td>सुरक्षा</td><td>अपने आप में कोई एन्क्रिप्शन नहीं</td><td>Network अलग करता है, एन्क्रिप्शन नहीं देता</td><td>पूरे रास्ते का एन्क्रिप्शन</td></tr>
+      <tr><td>असली फ़ायदा</td><td>सस्ता और तेज़ आपसी कनेक्शन</td><td>एक नेटवर्क में मेहमान, staff और server अलग रखना</td><td>बाहर से ऑफिस का नेटवर्क, या सार्वजनिक Wi-Fi पर सुरक्षा</td></tr>
+      <tr><td>आम गलतफ़हमी</td><td>"Wi-Fi ही LAN है" — नहीं, तार वाला भी LAN है</td><td>"VLAN से सुरक्षा अपने आप आती है" — नियम firewall पर बनाने पड़ते हैं</td><td>"VPN से पूरी गोपनीयता मिल जाती है" — नहीं, लॉगिन वेबसाइट आपको पहचानती है</td></tr>
+      </tbody>
+      </table>
+
+      <h2>तीनों एक साथ कैसे काम करते हैं</h2>
+
+      <p>एक छोटे ऑफिस का उदाहरण लीजिए जिसमें 15 staff, 2 server और मेहमानों के लिए Wi-Fi है। यहाँ तीनों तकनीकें एक साथ चलती हैं और एक-दूसरे का काम नहीं करतीं।</p>
+
+      <ol>
+      <li><strong>LAN:</strong> ऑफिस में लगा router और दो switches मिलकर एक physical नेटवर्क बनाते हैं। सारे कंप्यूटर, प्रिंटर, CCTV और servers इन्हीं के तार या Wi-Fi से जुड़े हैं।</li>
+      <li><strong>VLAN:</strong> उसी switch पर तीन VLAN बनते हैं — VLAN 10 (Staff), VLAN 20 (Guest) और VLAN 30 (Servers)। मेहमानों का Wi-Fi सीधे VLAN 20 में गिरता है, इसलिए वो staff के कंप्यूटर या server तक नहीं पहुँच सकते। Staff VLAN 10 के लोग server VLAN 30 का ज़रूरी हिस्सा देख सकते हैं, और firewall तय करता है कि कौन-सा port खुला है।</li>
+      <li><strong>VPN:</strong> जब कोई staff घर से काम करता है, तो वो VPN से ऑफिस के router में जुड़ता है। VPN server उसे असल में VLAN 10 में डाल देता है, इसलिए घर बैठे उसे वही पहुँच मिलती है जो ऑफिस में मिलती है — और वह भी Guest VLAN या server के बाकी हिस्से तक नहीं।</li>
+      </ol>
+
+      <p>ध्यान दें कि यहाँ VPN ने VLAN की जगह नहीं ली और VLAN ने LAN की जगह नहीं ली। तीनों की परतें अलग हैं: LAN ने केबल और Wi-Fi का काम किया, VLAN ने एक ही नेटवर्क में दीवारें खड़ी कीं, और VPN ने बाहर बैठे इंसान को उन्हीं दीवारों के अंदर सुरक्षित तरीके से लाया।</p>
+
+      <h2>घर और छोटे ऑफिस के लिए क्या चाहिए</h2>
+
+      <p><strong>घर के लिए</strong> आम तौर पर अलग से कुछ नहीं चाहिए। एक अच्छा Wi-Fi router LAN ही चलाता है। अगर घर में किराएदार हैं या बहुत मेहमान आते हैं, तो router का "Guest Network" वाला विकल्प चालू कर दें — यह VLAN का ही सरल रूप है और मेहमानों को आपके लैपटॉप और NAS से दूर रखता है। घर के लिए VPN की ज़रूरत तब पड़ती है जब आप बाहर से घर के कंप्यूटर या CCTV तक पहुँचना चाहें, या बहुत सार्वजनिक Wi-Fi पर काम करते हों। Wi-Fi को तेज़ और सुरक्षित रखने के तरीकों के लिए <a href="/posts/wifi-speed-boost-tips-slow-wi-fi-5.html">slow Wi-Fi tips</a> वाला लेख भी देखें।</p>
+
+      <p><strong>छोटे ऑफिस के लिए</strong> योजना थोड़ी सोच-समझकर बनाएँ। पहले तय करें कि आपको कौन-कौन से समूह अलग रखने हैं — सबसे आम तीन हैं staff, guest और server/CCTV। फिर ऐसा router या switch चुनें जिसमें VLAN का सपोर्ट हो; हर managed switch या business-grade router में यह मिल जाता है, पर घरेलू router में अक्सर नहीं। अगर दूर से काम करने वाले लोग हैं तो VPN को router में ही चालू करें, ताकि हर कंप्यूटर पर अलग software लगाने की ज़रूरत न पड़े।</p>
+
+      <h3>आम गलतियाँ जो नए लोग करते हैं</h3>
+
+      <ul>
+      <li><strong>VLAN सिर्फ़ switch पर बना देना और firewall नहीं लगाना।</strong> अगर switch से लेकर router तक traffic route हो रहा है और firewall पर नियम नहीं हैं, तो VLAN का फ़ायदा आधा ही रहता है।</li>
+      <li><strong>सब कुछ default VLAN 1 में छोड़ देना।</strong> कई switches में सारे पोर्ट पहले से VLAN 1 में होते हैं; अगर आपने अपना VLAN नहीं बनाया तो बँटवारा हुआ ही नहीं।</li>
+      <li><strong>मुफ़्त VPN पर भरोसा।</strong> जो सेवा पैसे नहीं लेती, वो अक्सर आपका browsing डेटा बेचकर कमाई करती है।</li>
+      <li><strong>VPN को antivirus समझ लेना।</strong> VPN सिर्फ़ रास्ता सुरक्षित करता है; फ़ोन या कंप्यूटर में virus आने से वो नहीं रोकता।</li>
+      <li><strong>Wi-Fi password सबको देना और guest नेटवर्क न बनाना।</strong> मेहमान को मुख्य Wi-Fi का password देना यानी उसे अपने LAN का हिस्सा बना देना।</li>
+      </ul>
+
+      <h2>मेरी सीख: छोटे नेटवर्क में भी परतें अलग रखें</h2>
+
+      <p>एक बार मैंने एक दुकान के लिए नेटवर्क ठीक करते हुए देखा कि वहाँ बिलिंग का कंप्यूटर, CCTV की DVR और ग्राहकों के लिए Wi-Fi, तीनों एक ही सस्ते router पर एक ही नेटवर्क में थे। किसी ग्राहक को सिर्फ़ Wi-Fi का password मिला था, पर उससे वो बिलिंग कंप्यूटर के shared folder तक पहुँच सकता था। कुछ बड़ा खर्च किए बिना हमने router का guest network चालू किया और shared folders पर password लगाया। मेरी सीख यही रही: LAN, VLAN और VPN सिर्फ़ बड़ी कंपनियों की बातें नहीं हैं। छोटी जगह पर भी यह सोच ज़रूरी है कि कौन किसे देख सकता है — और सही जगह पर सही परत लगाने से आधी समस्याएँ शुरू होने से पहले ही रुक जाती हैं।</p>
+
+      <p>अगर आप computer basics की तरफ़ नए हैं और पहले पूरा आधार बनाना चाहते हैं, तो <a href="/courses/basic-computer/">Basic Computer course</a> से शुरुआत कर सकते हैं, जहाँ networking की बुनियादी बातें भी आसान भाषा में समझाई गई हैं।</p>
+
+      <h2>अक्सर पूछे जाने वाले सवाल</h2>
+
+      <h3>क्या VPN और VLAN एक ही चीज़ है?</h3>
+      <p>नहीं। VLAN एक ही जगह के switch पर नेटवर्क को समूहों में बाँटता है। VPN इंटरनेट के ऊपर एन्क्रिप्टेड सुरंग बनाकर दूर से किसी नेटवर्क तक पहुँच देता है। दोनों साथ इस्तेमाल हो सकते हैं, जैसे ऑफिस के उदाहरण में हुआ।</p>
+
+      <h3>क्या घर के router पर VLAN बन सकता है?</h3>
+      <p>बहुत से सस्ते घरेलू routers में पूरा VLAN नहीं होता। उनमें "Guest Network" वाला विकल्प मिलता है, जो मेहमानों को अलग रखने के लिए काफ़ी है। पूरा VLAN चाहिए तो managed switch या business router लेना पड़ता है।</p>
+
+      <h3>क्या मुफ़्त VPN सुरक्षित है?</h3>
+      <p>सावधानी बरतें। मुफ़्त VPN अक्सर आपके डेटा की कीमत पर चलते हैं और उनकी speed भी कम होती है। पैसे देकर लिया गया भरोसेमंद VPN, या ऑफिस के लिए अपने router पर लगाया गया VPN, ज़्यादा सुरक्षित विकल्प है।</p>
+
+      <h3>LAN और Wi-Fi में क्या फ़र्क है?</h3>
+      <p>LAN एक नेटवर्क है, Wi-Fi उस नेटवर्क से जुड़ने का एक तरीका है। तार से जुड़े कंप्यूटर भी LAN का ही हिस्सा होते हैं। Wi-Fi सुविधाजनक है, तार वाला कनेक्शन तेज़ और स्थिर।</p>
+
+      <h3>VPN चालू करने से इंटरनेट धीमा क्यों होता है?</h3>
+      <p>क्योंकि आपका डेटा पहले एन्क्रिप्ट होता है, फिर VPN server तक जाता है और वहाँ से आगे। इस अतिरिक्त रास्ते और एन्क्रिप्शन की वजह से थोड़ी speed कम होती है। अच्छे VPN में यह अंतर कम महसूस होता है।</p>
+
+      <h2>स्रोत</h2>
+
+      <ul>
+        <li><a href="https://standards.ieee.org/ieee/802.1Q/10323/" rel="nofollow noopener" target="_blank">IEEE 802.1Q — VLAN tagging का official standard</a></li>
+        <li><a href="https://datatracker.ietf.org/doc/html/rfc1918" rel="nofollow noopener" target="_blank">IETF RFC 1918 — private IP address ranges</a></li>
+      </ul>
+      <div class="ad-slot" style="margin:1.9rem 0;padding:.2rem 0;text-align:center;min-height:100px;clear:both"><span style="display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8ea0b8;opacity:.65;margin-bottom:.35rem">Advertisement</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-6586397768938605" data-ad-slot="8337060098" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+    </article>
+    <div class="share-bar" role="group" aria-label="पसंद आया? दोस्तों को भेजें">
+      <span class="share-label">पसंद आया? दोस्तों को भेजें</span>
+      <a class="share-btn share-wa" href="https://wa.me/?text=VPN%2C%20VLAN%20%E0%A4%94%E0%A4%B0%20LAN%20%E0%A4%95%E0%A5%8D%E0%A4%AF%E0%A4%BE%20%E0%A4%B9%E0%A5%88%3F%20%E0%A4%AA%E0%A5%82%E0%A4%B0%E0%A4%BE%20%E0%A4%AB%E0%A4%BC%E0%A4%B0%E0%A5%8D%E0%A4%95%20%E0%A4%86%E0%A4%B8%E0%A4%BE%E0%A4%A8%20%E0%A4%AD%E0%A4%BE%E0%A4%B7%E0%A4%BE%20%E0%A4%AE%E0%A5%87%E0%A4%82%20https%3A%2F%2Fvktechlearn.online%2Fposts%2Fvpn-vlan-lan-kya-hai-hindi.html" target="_blank" rel="noopener nofollow" aria-label="WhatsApp पसंद आया? दोस्तों को भेजें" title="WhatsApp पसंद आया? दोस्तों को भेजें"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path></svg></a>
+      <a class="share-btn share-fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fvktechlearn.online%2Fposts%2Fvpn-vlan-lan-kya-hai-hindi.html" target="_blank" rel="noopener nofollow" aria-label="Facebook पसंद आया? दोस्तों को भेजें" title="Facebook पसंद आया? दोस्तों को भेजें"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"></path></svg></a>
+      <a class="share-btn share-x" href="https://x.com/intent/post?text=VPN%2C%20VLAN%20%E0%A4%94%E0%A4%B0%20LAN%20%E0%A4%95%E0%A5%8D%E0%A4%AF%E0%A4%BE%20%E0%A4%B9%E0%A5%88%3F%20%E0%A4%AA%E0%A5%82%E0%A4%B0%E0%A4%BE%20%E0%A4%AB%E0%A4%BC%E0%A4%B0%E0%A5%8D%E0%A4%95%20%E0%A4%86%E0%A4%B8%E0%A4%BE%E0%A4%A8%20%E0%A4%AD%E0%A4%BE%E0%A4%B7%E0%A4%BE%20%E0%A4%AE%E0%A5%87%E0%A4%82&amp;url=https%3A%2F%2Fvktechlearn.online%2Fposts%2Fvpn-vlan-lan-kya-hai-hindi.html" target="_blank" rel="noopener nofollow" aria-label="X (Twitter) पसंद आया? दोस्तों को भेजें" title="X (Twitter) पसंद आया? दोस्तों को भेजें"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"></path></svg></a>
+      <a class="share-btn share-tg" href="https://t.me/share/url?url=https%3A%2F%2Fvktechlearn.online%2Fposts%2Fvpn-vlan-lan-kya-hai-hindi.html&amp;text=VPN%2C%20VLAN%20%E0%A4%94%E0%A4%B0%20LAN%20%E0%A4%95%E0%A5%8D%E0%A4%AF%E0%A4%BE%20%E0%A4%B9%E0%A5%88%3F%20%E0%A4%AA%E0%A5%82%E0%A4%B0%E0%A4%BE%20%E0%A4%AB%E0%A4%BC%E0%A4%B0%E0%A5%8D%E0%A4%95%20%E0%A4%86%E0%A4%B8%E0%A4%BE%E0%A4%A8%20%E0%A4%AD%E0%A4%BE%E0%A4%B7%E0%A4%BE%20%E0%A4%AE%E0%A5%87%E0%A4%82" target="_blank" rel="noopener nofollow" aria-label="Telegram पसंद आया? दोस्तों को भेजें" title="Telegram पसंद आया? दोस्तों को भेजें"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"></path></svg></a>
+      <a class="share-btn share-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fvktechlearn.online%2Fposts%2Fvpn-vlan-lan-kya-hai-hindi.html" target="_blank" rel="noopener nofollow" aria-label="LinkedIn पसंद आया? दोस्तों को भेजें" title="LinkedIn पसंद आया? दोस्तों को भेजें"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"></path></svg></a>
+      <button class="share-btn share-copy" type="button" data-url="https://vktechlearn.online/posts/vpn-vlan-lan-kya-hai-hindi.html" data-copied="कॉपी हो गया" aria-label="लिंक कॉपी करें" title="लिंक कॉपी करें"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg></button>
+    </div>
+    <script>
+(function () {
+  if (window.vkShareReady) return;
+  window.vkShareReady = true;
+  function fallbackCopy(url, done) {
+    var ta = document.createElement("textarea");
+    ta.value = url;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); done(); } catch (err) {}
+    document.body.removeChild(ta);
+  }
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest ? e.target.closest(".share-copy") : null;
+    if (!btn) return;
+    var url = btn.getAttribute("data-url") || location.href;
+    var original = btn.getAttribute("aria-label") || "Copy link";
+    var done = function () {
+      btn.classList.add("copied");
+      btn.setAttribute("aria-label", btn.getAttribute("data-copied") || "Copied");
+      setTimeout(function () {
+        btn.classList.remove("copied");
+        btn.setAttribute("aria-label", original);
+      }, 1800);
+    };
+    e.preventDefault();
+    if (navigator.share) {
+      navigator.share({ title: document.title, url: url }).then(done, function () {});
+      return;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done, function () { fallbackCopy(url, done); });
+    } else {
+      fallbackCopy(url, done);
+    }
+  });
+})();
+</script>
+    <div class="post-foot">
+      <a href="../index.html#latest">&larr; Back to all posts</a>
+    </div>
+  </div>
+</main>
+<footer class="site-foot">
+  <div class="wrap">&copy; 2026 VK Tech Learn &middot; All rights reserved &middot; <a href="../index.html">vktechlearn</a></div>
+</footer>
+<script src="../visits.js" defer></script>
+<script>
+  (function () {
+    try {
+      var m = /[/]posts[/]([a-z0-9-]+)[.]html$/i.exec(location.pathname);
+      if (!m) return;
+      var slug = m[1];
+      var key = "vk-post-views";
+      var seen = "vk-viewed:" + slug;
+      if (sessionStorage.getItem(seen)) return;
+      var map = JSON.parse(localStorage.getItem(key) || "{}");
+      map[slug] = (map[slug] || 0) + 1;
+      localStorage.setItem(key, JSON.stringify(map));
+      sessionStorage.setItem(seen, "1");
+      fetch("https://vktechlearn-views-api-ptsde1-preview.freebuff.site/api/view", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ slug: slug }),
+        keepalive: true
+      }).catch(function () {});
+    } catch (e) {}
+  })();
+</script>
+<script src="/particles-bg.js" defer></script>
+</body>
+</html>
