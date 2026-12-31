@@ -36,6 +36,9 @@ jobs:
       - name: Rebuild homepage search index
         run: python3 tools/build_site_search.py
 
+      - name: Rebuild AI Assistant knowledge base
+        run: python3 tools/build_chatbot_kb.py
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
 

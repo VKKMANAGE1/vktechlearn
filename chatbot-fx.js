@@ -1,98 +1,728 @@
-/* VK Tech Learn — corner chatbot animation, site-wide.
-   Plays the "Live chatbot" Lottie animation in the screen's bottom-right corner.
-   Loaded from theme.js so every page that already loads theme.js gets it. */
+/* VKTechLearn AI Assistant — floating robot launcher + chat window, site-wide.
+ * Uses the uploaded "Live chatbot" Lottie animation as the launcher button.
+ * Answers come from the website knowledge base through the Cloudflare Worker
+ * endpoint /api/site-chat (see ai-worker/worker.js). No API key lives here.
+ */
 (function () {
   if (window.__vkChatbotFx) return;
   window.__vkChatbotFx = true;
   if (!document || !document.createElement) return;
 
-  var CDN_URL = 'https://cdn.jsdelivr.net/npm/lottie-web@5.12.2/build/player/lottie_light.min.js';
-  var HOST_ID = 'chbfx';
+  var API_BASE = 'https://site-d28594350583452e987524c38e89b7a9.freebuff.page';
+  var SITE = 'https://vktechlearn.online';
+  var LOTTIE_CDN = 'https://cdn.jsdelivr.net/npm/lottie-web@5.12.2/build/player/lottie_light.min.js';
+  var ANIM_URL = '/assets/animations/live-chatbot.json';
+  var STORE_KEY = 'vkbot-chat-v1';
+  var LAUNCHER_ID = 'vkbot-launcher';
+  var PANEL_ID = 'vkbot-panel';
+  var MAX_HISTORY = 10;
+
+  var WELCOME = 'Namaste! \uD83D\uDC4B\n\nWelcome to VKTechLearn!\n\nMain aapka AI Assistant hoon. Aap mujhse Hindi, English ya kisi bhi language mein sawal pooch sakte hain.\n\nAaj main aapki kya madad kar sakta hoon?';
+  var START_CHIPS = [
+    'Explore VKTechLearn',
+    'Find Technology Tutorials',
+    'Explore AI Articles',
+    'Find Useful Tools',
+    'Help me understand an article'
+  ];
+  var FOLLOW_CHIPS = [
+    'Related articles dikhao',
+    'Aur detail me samjhao',
+    'Hindi me batao',
+    'Kaunse free tools available hain?'
+  ];
 
   var CSS = `
-  .chbfx {
-    position: fixed; right: .9rem; bottom: 4.7rem; z-index: 74;
-    width: 120px; height: 100px; pointer-events: none;
+  .vkbot-launcher{position:fixed;right:.9rem;bottom:4.4rem;z-index:9990;display:flex;align-items:center;gap:.5rem;pointer-events:none;}
+  .vkbot-launcher[hidden]{display:none!important;}
+  .vkbot-launch{pointer-events:auto;position:relative;width:120px;height:100px;padding:0;border:0;background:transparent;cursor:pointer;display:grid;place-items:center;transition:transform .2s ease;filter:drop-shadow(0 0 10px rgba(0,229,255,.38)) drop-shadow(0 8px 14px rgba(0,0,0,.35));}
+  .vkbot-launch:hover{transform:translateY(-3px) scale(1.06);filter:drop-shadow(0 0 16px rgba(0,229,255,.6)) drop-shadow(0 10px 16px rgba(0,0,0,.4));}
+  .vkbot-launch:active{transform:scale(.97);}
+  .vkbot-launch:focus-visible{outline:2px solid #00e5ff;outline-offset:4px;border-radius:22px;}
+  .vkbot-launch-glow{position:absolute;inset:14%;border-radius:50%;background:radial-gradient(circle,rgba(0,229,255,.32),rgba(0,229,255,0) 70%);animation:vkbotPulse 2.8s ease-in-out infinite;pointer-events:none;}
+  .vkbot-lottie{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+  .vkbot-lottie svg{width:100%;height:100%;display:block;overflow:visible;filter:none!important;}
+  .vkbot-fallback{display:none;font-size:2.4rem;line-height:1;}
+  .vkbot-launch.is-fallback .vkbot-fallback{display:block;}
+  .vkbot-launch.is-fallback .vkbot-lottie{display:none;}
+  .vkbot-tip{pointer-events:none;position:absolute;right:calc(100% + .25rem);top:50%;transform:translateY(-50%);white-space:nowrap;background:rgba(9,16,31,.94);color:#dbe6f5;border:1px solid rgba(0,229,255,.35);border-radius:10px;padding:.5rem .7rem;font:600 .78rem/1.2 Inter,Mukta,"Segoe UI",system-ui,sans-serif;box-shadow:0 10px 24px -12px rgba(0,0,0,.6);opacity:0;transition:opacity .2s ease;}
+  .vkbot-tip small{display:block;font-weight:500;color:#8fa9c9;margin-top:.15rem;}
+  .vkbot-launcher:hover .vkbot-tip,.vkbot-launch:focus-visible + .vkbot-tip{opacity:1;}
+  .vkbot-tip b{color:#7ff3ff;}
+  @keyframes vkbotPulse{0%,100%{opacity:.55;transform:scale(.92);}50%{opacity:1;transform:scale(1.08);}}
+
+  .vkbot-panel{position:fixed;right:1rem;bottom:1rem;z-index:9995;width:380px;height:550px;max-width:calc(100vw - 1.5rem);max-height:calc(100vh - 1.5rem);display:flex;flex-direction:column;overflow:hidden;border-radius:18px;background:#0b1324;color:#dbe6f5;border:1px solid rgba(0,229,255,.28);box-shadow:0 28px 60px -20px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.02);font-family:Inter,Mukta,"Segoe UI",system-ui,sans-serif;font-size:.88rem;line-height:1.5;transform-origin:bottom right;opacity:0;transform:translateY(18px) scale(.96);transition:opacity .22s ease,transform .22s cubic-bezier(.2,.9,.3,1);}
+  .vkbot-panel[hidden]{display:none!important;}
+  .vkbot-panel.is-open{opacity:1;transform:none;}
+  .vkbot-head{display:flex;align-items:center;gap:.6rem;padding:.7rem .8rem;background:linear-gradient(135deg,#0e7490 0%,#4338ca 52%,#7e22ce 100%);color:#fff;flex:0 0 auto;}
+  .vkbot-avatar{width:38px;height:38px;flex:0 0 38px;border-radius:50%;background:rgba(5,12,24,.4);border:1px solid rgba(255,255,255,.35);overflow:hidden;display:grid;place-items:center;}
+  .vkbot-avatar .vkbot-lottie{position:static;width:100%;height:100%;}
+  .vkbot-avatar .vkbot-fallback{display:block;font-size:1.2rem;}
+  .vkbot-head-txt{min-width:0;flex:1 1 auto;}
+  .vkbot-head-title{font-weight:800;font-size:.92rem;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .vkbot-head-status{display:flex;align-items:center;gap:.32rem;font-size:.7rem;opacity:.92;}
+  .vkbot-dot{width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 8px #4ade80;animation:vkbotBlinkDot 2s ease-in-out infinite;}
+  @keyframes vkbotBlinkDot{50%{opacity:.55;}}
+  .vkbot-head-btn{flex:0 0 auto;width:28px;height:28px;border-radius:8px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.1);color:#fff;font-size:.9rem;line-height:1;display:grid;place-items:center;cursor:pointer;transition:background .15s ease;}
+  .vkbot-head-btn:hover{background:rgba(255,255,255,.24);}
+  .vkbot-head-btn:focus-visible{outline:2px solid #fff;outline-offset:2px;}
+
+  .vkbot-body{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;padding:.85rem .8rem .5rem;display:flex;flex-direction:column;gap:.7rem;scroll-behavior:smooth;background:radial-gradient(120% 80% at 100% 0%,rgba(67,56,202,.16),transparent 60%),#0b1324;}
+  .vkbot-msg{display:flex;gap:.45rem;max-width:100%;}
+  .vkbot-msg.user{justify-content:flex-end;}
+  .vkbot-bubble{max-width:86%;padding:.55rem .75rem;border-radius:14px;word-wrap:break-word;overflow-wrap:anywhere;}
+  .vkbot-msg.assistant .vkbot-bubble{background:#14213a;border:1px solid rgba(0,229,255,.16);border-top-left-radius:5px;color:#dbe6f5;}
+  .vkbot-msg.user .vkbot-bubble{background:linear-gradient(135deg,#0e7490,#4338ca);border-top-right-radius:5px;color:#fff;white-space:pre-wrap;}
+  .vkbot-bubble p{margin:.35rem 0;}
+  .vkbot-bubble p:first-child{margin-top:0;}
+  .vkbot-bubble p:last-child{margin-bottom:0;}
+  .vkbot-bubble h1,.vkbot-bubble h2,.vkbot-bubble h3,.vkbot-bubble h4{margin:.55rem 0 .25rem;font-size:.95rem;color:#7ff3ff;line-height:1.3;}
+  .vkbot-bubble ul,.vkbot-bubble ol{margin:.3rem 0;padding-left:1.15rem;}
+  .vkbot-bubble li{margin:.15rem 0;}
+  .vkbot-bubble a{color:#38e8ff;text-decoration:underline;text-underline-offset:2px;}
+  .vkbot-bubble a:hover{color:#9af5ff;}
+  .vkbot-bubble code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.8em;background:rgba(0,229,255,.12);color:#a5f3fc;padding:.08em .35em;border-radius:5px;}
+  .vkbot-bubble pre{position:relative;margin:.45rem 0;padding:.6rem .65rem;background:#060b16;border:1px solid rgba(0,229,255,.18);border-radius:10px;overflow-x:auto;}
+  .vkbot-bubble pre code{background:none;padding:0;color:#e2e8f0;}
+  .vkbot-bubble blockquote{margin:.4rem 0;padding:.3rem .6rem;border-left:3px solid #38e8ff;background:rgba(0,229,255,.07);color:#b9cbe0;}
+  .vkbot-bubble table{border-collapse:collapse;width:100%;margin:.45rem 0;font-size:.8rem;display:block;overflow-x:auto;}
+  .vkbot-bubble th,.vkbot-bubble td{border:1px solid rgba(0,229,255,.18);padding:.28rem .45rem;text-align:left;vertical-align:top;}
+  .vkbot-bubble th{background:rgba(0,229,255,.1);color:#7ff3ff;}
+  .vkbot-typing{display:inline-flex;gap:.25rem;align-items:center;padding:.2rem 0;}
+  .vkbot-typing i{width:6px;height:6px;border-radius:50%;background:#7ff3ff;display:inline-block;animation:vkbotTyping 1.1s infinite ease-in-out;}
+  .vkbot-typing i:nth-child(2){animation-delay:.15s;}
+  .vkbot-typing i:nth-child(3){animation-delay:.3s;}
+  @keyframes vkbotTyping{0%,60%,100%{transform:translateY(0);opacity:.45;}30%{transform:translateY(-4px);opacity:1;}}
+  .vkbot-src{margin-top:.45rem;padding-top:.4rem;border-top:1px dashed rgba(0,229,255,.22);}
+  .vkbot-src-t{font-size:.68rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#8fa9c9;margin-bottom:.2rem;}
+  .vkbot-src a{display:block;font-size:.76rem;line-height:1.35;margin:.15rem 0;color:#38e8ff;}
+  .vkbot-src a:before{content:"\\2022  ";color:#8fa9c9;}
+  .vkbot-actions{display:flex;gap:.35rem;margin-top:.4rem;flex-wrap:wrap;}
+  .vkbot-act{border:1px solid rgba(0,229,255,.25);background:rgba(0,229,255,.06);color:#9fd8e8;border-radius:8px;font:600 .7rem/1 Inter,Mukta,system-ui,sans-serif;padding:.32rem .5rem;cursor:pointer;display:inline-flex;align-items:center;gap:.25rem;}
+  .vkbot-act:hover{background:rgba(0,229,255,.16);color:#fff;}
+  .vkbot-act:focus-visible{outline:2px solid #00e5ff;outline-offset:2px;}
+  .vkbot-err{color:#fecaca;background:rgba(220,38,38,.16);border:1px solid rgba(248,113,113,.4);border-radius:10px;padding:.5rem .6rem;margin-top:.35rem;font-size:.8rem;}
+
+  .vkbot-chips{flex:0 0 auto;display:flex;gap:.35rem;flex-wrap:wrap;padding:.35rem .7rem .45rem;background:#0b1324;border-top:1px solid rgba(255,255,255,.06);}
+  .vkbot-chip{border:1px solid rgba(0,229,255,.3);background:rgba(0,229,255,.07);color:#bfe9f5;border-radius:999px;font:600 .73rem/1.2 Inter,Mukta,system-ui,sans-serif;padding:.4rem .65rem;cursor:pointer;transition:background .15s ease,color .15s ease;}
+  .vkbot-chip:hover{background:rgba(0,229,255,.2);color:#fff;}
+  .vkbot-chip:focus-visible{outline:2px solid #00e5ff;outline-offset:2px;}
+  .vkbot-foot{flex:0 0 auto;display:flex;align-items:flex-end;gap:.45rem;padding:.55rem .7rem .65rem;background:#0d1729;border-top:1px solid rgba(255,255,255,.08);}
+  .vkbot-input{flex:1 1 auto;resize:none;min-height:38px;max-height:112px;height:38px;padding:.55rem .65rem;border-radius:12px;border:1px solid rgba(0,229,255,.22);background:#0a1120;color:#dbe6f5;font:500 .86rem/1.4 Inter,Mukta,"Segoe UI",system-ui,sans-serif;outline:none;}
+  .vkbot-input:focus{border-color:#00e5ff;box-shadow:0 0 0 3px rgba(0,229,255,.16);}
+  .vkbot-input::placeholder{color:#6f86a3;}
+  .vkbot-send{flex:0 0 auto;width:40px;height:40px;border-radius:12px;border:0;background:linear-gradient(135deg,#0e7490,#4338ca);color:#fff;font-size:1.05rem;display:grid;place-items:center;cursor:pointer;transition:transform .15s ease,filter .15s ease;}
+  .vkbot-send:hover{filter:brightness(1.15);}
+  .vkbot-send:active{transform:scale(.95);}
+  .vkbot-send:disabled{opacity:.5;cursor:not-allowed;}
+  .vkbot-send:focus-visible{outline:2px solid #00e5ff;outline-offset:2px;}
+  .vkbot-foot-note{display:none;}
+
+  html[data-theme="day"] .vkbot-panel{background:#ffffff;color:#16233a;border-color:rgba(0,119,143,.25);box-shadow:0 28px 60px -24px rgba(20,40,70,.45);}
+  html[data-theme="day"] .vkbot-body{background:radial-gradient(120% 80% at 100% 0%,rgba(91,33,182,.07),transparent 60%),#f6f9fd;}
+  html[data-theme="day"] .vkbot-msg.assistant .vkbot-bubble{background:#ffffff;border-color:rgba(20,40,70,.14);color:#16233a;}
+  html[data-theme="day"] .vkbot-bubble h1,html[data-theme="day"] .vkbot-bubble h2,html[data-theme="day"] .vkbot-bubble h3,html[data-theme="day"] .vkbot-bubble h4{color:#0e5f73;}
+  html[data-theme="day"] .vkbot-bubble a,html[data-theme="day"] .vkbot-src a{color:#00778f;}
+  html[data-theme="day"] .vkbot-bubble code{background:rgba(0,119,143,.1);color:#0d3f4a;}
+  html[data-theme="day"] .vkbot-bubble pre{background:#eef3fa;border-color:rgba(20,40,70,.16);}
+  html[data-theme="day"] .vkbot-bubble pre code{color:#16233a;}
+  html[data-theme="day"] .vkbot-bubble blockquote{background:rgba(0,119,143,.07);color:#25384f;border-left-color:#00778f;}
+  html[data-theme="day"] .vkbot-bubble th,html[data-theme="day"] .vkbot-bubble td{border-color:rgba(20,40,70,.16);}
+  html[data-theme="day"] .vkbot-bubble th{background:rgba(0,119,143,.08);color:#0d3f4a;}
+  html[data-theme="day"] .vkbot-typing i{background:#00778f;}
+  html[data-theme="day"] .vkbot-src{border-top-color:rgba(20,40,70,.16);}
+  html[data-theme="day"] .vkbot-src-t{color:#55688a;}
+  html[data-theme="day"] .vkbot-act{border-color:rgba(0,119,143,.3);background:rgba(0,119,143,.06);color:#0e5f73;}
+  html[data-theme="day"] .vkbot-act:hover{background:rgba(0,119,143,.14);color:#053b47;}
+  html[data-theme="day"] .vkbot-chips{background:#ffffff;border-top-color:rgba(20,40,70,.1);}
+  html[data-theme="day"] .vkbot-chip{border-color:rgba(0,119,143,.35);background:rgba(0,119,143,.07);color:#0e5f73;}
+  html[data-theme="day"] .vkbot-chip:hover{background:rgba(0,119,143,.16);color:#053b47;}
+  html[data-theme="day"] .vkbot-foot{background:#f1f6fc;border-top-color:rgba(20,40,70,.12);}
+  html[data-theme="day"] .vkbot-input{background:#ffffff;color:#16233a;border-color:rgba(20,40,70,.2);}
+  html[data-theme="day"] .vkbot-input::placeholder{color:#7b8aa3;}
+  html[data-theme="day"] .vkbot-tip{background:#ffffff;color:#16233a;border-color:rgba(0,119,143,.35);}
+  html[data-theme="day"] .vkbot-tip small{color:#55688a;}
+  html[data-theme="day"] .vkbot-tip b{color:#00778f;}
+
+  @media (max-width:640px){
+    .vkbot-launcher{right:.55rem;bottom:4.2rem;}
+    .vkbot-launch{width:96px;height:80px;}
+    .vkbot-tip{display:none;}
+    .vkbot-panel{right:.5rem;left:.5rem;bottom:.5rem;width:auto;height:min(78vh,560px);max-width:none;max-height:calc(100vh - 1rem);border-radius:16px;}
+    .vkbot-bubble{max-width:92%;}
+    .vkbot-input{font-size:16px;}
   }
-  .chbfx svg { display: block; width: 100%; height: 100%; overflow: visible; }
-  @media (max-width: 640px) {
-    .chbfx { right: .55rem; bottom: 4.5rem; width: 96px; height: 80px; }
+  @media print{.vkbot-launcher,.vkbot-panel{display:none!important;}}
+  @media (prefers-reduced-motion:reduce){
+    .vkbot-launch,.vkbot-panel,.vkbot-tip{transition:none!important;}
+    .vkbot-launch-glow,.vkbot-dot,.vkbot-typing i{animation:none!important;}
+    .vkbot-body{scroll-behavior:auto;}
   }
-  @media print { .chbfx { display: none !important; } }
   `;
 
-  function prefersReducedMotion() {
+  var state = {
+    open: false,
+    busy: false,
+    messages: [],
+    chips: START_CHIPS.slice(),
+    lottieReady: false
+  };
+  var els = {};
+
+  function prefersReduced() {
     return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   }
 
   function addStyle() {
-    if (document.getElementById('chbfx-css')) return;
+    if (document.getElementById('vkbot-css')) return;
     var s = document.createElement('style');
-    s.id = 'chbfx-css';
+    s.id = 'vkbot-css';
     s.textContent = CSS;
     (document.head || document.documentElement).appendChild(s);
   }
 
-  function dataUrl() {
-    var tag = document.getElementById('vk-chatbot-js');
-    if (tag && tag.dataset && tag.dataset.src) return tag.dataset.src;
-    return '/live-chatbot.json';
+  function esc(text) {
+    return String(text == null ? '' : text)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  /* ---------- small markdown renderer (safe: input is escaped first) ---------- */
+  function inlineMd(text) {
+    var held = [];
+    var keep = function (html) { held.push(html); return '\u0001' + (held.length - 1) + '\u0001'; };
+    var out = String(text);
+    out = out.replace(/`([^`\n]+)`/g, function (m, c) { return keep('<code>' + c + '</code>'); });
+    out = out.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, function (m, label, url) {
+      return keep('<a href="' + url + '" target="_blank" rel="noopener">' + label + '</a>');
+    });
+    out = out.replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g, function (m, pre, url) {
+      return pre + keep('<a href="' + url + '" target="_blank" rel="noopener">' + url + '</a>');
+    });
+    out = out.replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>');
+    out = out.replace(/(^|[^*])\*([^*\n]+)\*(?!\*)/g, '$1<em>$2</em>');
+    out = out.replace(/\u0001(\d+)\u0001/g, function (m, i) { return held[Number(i)] || ''; });
+    return out;
+  }
+
+  function mdToHtml(src) {
+    var text = esc(src);
+    var blocks = [];
+    text = text.replace(/```([\w#+.-]*)\n([\s\S]*?)```/g, function (m, lang, code) {
+      blocks.push('<pre><code>' + code.replace(/\n$/, '') + '</code></pre>');
+      return '\u0002B' + (blocks.length - 1) + '\u0002';
+    });
+    var lines = text.split('\n');
+    var html = [];
+    var i = 0;
+    var para = [];
+    function flushPara() {
+      if (para.length) { html.push('<p>' + inlineMd(para.join('<br>')) + '</p>'); para = []; }
+    }
+    while (i < lines.length) {
+      var line = lines[i];
+      var t = line.trim();
+      var bm = /^\u0002B(\d+)\u0002$/.exec(t);
+      if (bm) { flushPara(); html.push(blocks[Number(bm[1])]); i++; continue; }
+      if (!t) { flushPara(); i++; continue; }
+      var hm = /^(#{1,4})\s+(.*)$/.exec(t);
+      if (hm) { flushPara(); html.push('<h3>' + inlineMd(hm[2].replace(/^#+\s*/, '')) + '</h3>'); i++; continue; }
+      if (/^(-{3,}|\*{3,}|_{3,})$/.test(t)) { flushPara(); html.push('<hr>'); i++; continue; }
+      if (/^&gt;\s?/.test(t)) {
+        flushPara();
+        var q = [];
+        while (i < lines.length && /^\s*&gt;\s?/.test(lines[i])) { q.push(lines[i].trim().replace(/^&gt;\s?/, '')); i++; }
+        html.push('<blockquote>' + inlineMd(q.join('<br>')) + '</blockquote>');
+        continue;
+      }
+      // table
+      if (t.charAt(0) === '|' && i + 1 < lines.length && /^\s*\|?[\s:|-]+\|?\s*$/.test(lines[i + 1]) && lines[i + 1].indexOf('-') !== -1) {
+        flushPara();
+        var splitRow = function (row) {
+          return row.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(function (c) { return c.trim(); });
+        };
+        var head = splitRow(lines[i]);
+        i += 2;
+        var rows = [];
+        while (i < lines.length && lines[i].trim().charAt(0) === '|') { rows.push(splitRow(lines[i])); i++; }
+        var tbl = '<table><thead><tr>' + head.map(function (c) { return '<th>' + inlineMd(c) + '</th>'; }).join('') + '</tr></thead><tbody>';
+        tbl += rows.map(function (r) { return '<tr>' + r.map(function (c) { return '<td>' + inlineMd(c) + '</td>'; }).join('') + '</tr>'; }).join('');
+        html.push(tbl + '</tbody></table>');
+        continue;
+      }
+      // lists
+      if (/^\s*([-*+]|\d+\.)\s+/.test(line)) {
+        flushPara();
+        var ordered = /^\s*\d+\.\s+/.test(line);
+        var items = [];
+        while (i < lines.length && /^\s*([-*+]|\d+\.)\s+/.test(lines[i])) {
+          items.push('<li>' + inlineMd(lines[i].trim().replace(/^([-*+]|\d+\.)\s+/, '')) + '</li>');
+          i++;
+        }
+        html.push((ordered ? '<ol>' : '<ul>') + items.join('') + (ordered ? '</ol>' : '</ul>'));
+        continue;
+      }
+      para.push(line);
+      i++;
+    }
+    flushPara();
+    return html.join('');
+  }
+
+  /* ---------------------------- message rendering ---------------------------- */
+  function fullUrl(u) {
+    if (/^https?:\/\//i.test(u)) return u;
+    return SITE + (u.charAt(0) === '/' ? u : '/' + u);
+  }
+
+  function buildBubble(msg, index) {
+    var row = document.createElement('div');
+    row.className = 'vkbot-msg ' + msg.role;
+    row.dataset.index = String(index);
+    var bubble = document.createElement('div');
+    bubble.className = 'vkbot-bubble';
+    row.appendChild(bubble);
+    return { row: row, bubble: bubble };
+  }
+
+  function renderMsgContent(msg, bubble, index) {
+    if (msg.role === 'user') {
+      bubble.textContent = msg.content;
+      return;
+    }
+    if (msg.pending && !msg.content) {
+      bubble.innerHTML = '<span class="vkbot-typing" aria-label="AI is typing"><i></i><i></i><i></i></span>';
+      return;
+    }
+    var html = mdToHtml(msg.content || '');
+    if (msg.error) {
+      html += '<div class="vkbot-err">' + esc(msg.error) + '</div>';
+    }
+    bubble.innerHTML = html || (msg.pending ? '<span class="vkbot-typing"><i></i><i></i><i></i></span>' : '');
+    if (msg.sources && msg.sources.length) {
+      var src = document.createElement('div');
+      src.className = 'vkbot-src';
+      var title = document.createElement('div');
+      title.className = 'vkbot-src-t';
+      title.textContent = 'Sources';
+      src.appendChild(title);
+      msg.sources.slice(0, 6).forEach(function (s) {
+        var a = document.createElement('a');
+        a.href = fullUrl(s.u);
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.textContent = s.t || s.u;
+        src.appendChild(a);
+      });
+      bubble.appendChild(src);
+    }
+    if (!msg.pending && (msg.error || msg.content)) {
+      var acts = document.createElement('div');
+      acts.className = 'vkbot-actions';
+      if (msg.content && !msg.error) {
+        var copy = document.createElement('button');
+        copy.type = 'button';
+        copy.className = 'vkbot-act';
+        copy.textContent = '\u2398 Copy';
+        copy.addEventListener('click', function () {
+          var text = msg.content;
+          var done = function () { copy.textContent = '\u2713 Copied'; setTimeout(function () { copy.textContent = '\u2398 Copy'; }, 1400); };
+          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function () {});
+          else {
+            var ta = document.createElement('textarea');
+            ta.value = text; document.body.appendChild(ta); ta.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            document.body.removeChild(ta); done();
+          }
+        });
+        acts.appendChild(copy);
+      }
+      var isLast = index === state.messages.length - 1;
+      if (isLast && !state.busy) {
+        var regen = document.createElement('button');
+        regen.type = 'button';
+        regen.className = 'vkbot-act';
+        regen.textContent = '\u21bb Regenerate';
+        regen.addEventListener('click', function () { regenerate(); });
+        acts.appendChild(regen);
+      }
+      if (msg.error) {
+        var retry = document.createElement('button');
+        retry.type = 'button';
+        retry.className = 'vkbot-act';
+        retry.textContent = '\u21bb Retry';
+        retry.addEventListener('click', function () { regenerate(); });
+        acts.appendChild(retry);
+      }
+      bubble.appendChild(acts);
+    }
+  }
+
+  var renderQueued = false;
+  function renderMessages() {
+    if (!els.msgs) return;
+    els.msgs.innerHTML = '';
+    state.messages.forEach(function (msg, index) {
+      var parts = buildBubble(msg, index);
+      els.msgs.appendChild(parts.row);
+      renderMsgContent(msg, parts.bubble, index);
+    });
+    scrollDown();
+  }
+
+  function updateLastMessage() {
+    if (renderQueued) return;
+    renderQueued = true;
+    var run = function () {
+      renderQueued = false;
+      var last = state.messages.length - 1;
+      var row = els.msgs && els.msgs.querySelector('.vkbot-msg[data-index="' + last + '"]');
+      if (!row) { renderMessages(); return; }
+      renderMsgContent(state.messages[last], row.querySelector('.vkbot-bubble'), last);
+      scrollDown();
+    };
+    if (window.requestAnimationFrame) window.requestAnimationFrame(run); else setTimeout(run, 50);
+  }
+
+  function scrollDown() {
+    if (els.body) els.body.scrollTop = els.body.scrollHeight;
+  }
+
+  function renderChips() {
+    if (!els.chips) return;
+    els.chips.innerHTML = '';
+    var list = state.chips || [];
+    if (state.busy || !list.length) { els.chips.style.display = 'none'; return; }
+    els.chips.style.display = 'flex';
+    list.slice(0, 6).forEach(function (label) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'vkbot-chip';
+      b.textContent = label;
+      b.addEventListener('click', function () { sendMessage(label); });
+      els.chips.appendChild(b);
+    });
+  }
+
+  /* ------------------------------- chat logic ------------------------------- */
+  function save() {
+    try {
+      sessionStorage.setItem(STORE_KEY, JSON.stringify({
+        messages: state.messages.map(function (m) { return { role: m.role, content: m.content, sources: m.sources || null }; }),
+        chips: state.chips
+      }));
+    } catch (e) {}
+  }
+
+  function load() {
+    try {
+      var raw = sessionStorage.getItem(STORE_KEY);
+      if (!raw) return false;
+      var data = JSON.parse(raw);
+      if (data && Array.isArray(data.messages) && data.messages.length) {
+        state.messages = data.messages.filter(function (m) { return (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string'; });
+        state.chips = Array.isArray(data.chips) && data.chips.length ? data.chips : FOLLOW_CHIPS.slice();
+        return state.messages.length > 0;
+      }
+    } catch (e) {}
+    return false;
+  }
+
+  function resetChat() {
+    state.messages = [{ role: 'assistant', content: WELCOME }];
+    state.chips = START_CHIPS.slice();
+    state.busy = false;
+    save();
+    renderMessages();
+    renderChips();
+  }
+
+  function apiMessages() {
+    return state.messages
+      .filter(function (m, i) { return !(i === 0 && m.role === 'assistant' && m.content === WELCOME); })
+      .filter(function (m) { return m.content && !m.error; })
+      .slice(-MAX_HISTORY)
+      .map(function (m) { return { role: m.role, content: m.content }; });
+  }
+
+  function regenerate() {
+    if (state.busy) return;
+    var last = state.messages[state.messages.length - 1];
+    if (last && last.role === 'assistant') {
+      state.messages.pop();
+      if (state.messages.length && state.messages[state.messages.length - 1].role === 'user') {
+        var question = state.messages.pop().content;
+        renderMessages();
+        ask(question);
+      } else {
+        renderMessages();
+      }
+    }
+  }
+
+  function sendMessage(text) {
+    var q = String(text || '').trim();
+    if (!q || state.busy) return;
+    ask(q);
+  }
+
+  function ask(question) {
+    state.messages.push({ role: 'user', content: question });
+    state.chips = [];
+    state.busy = true;
+    var answer = { role: 'assistant', content: '', sources: null, pending: true };
+    state.messages.push(answer);
+    els.input.value = '';
+    autoGrow();
+    renderMessages();
+    renderChips();
+    save();
+    streamAnswer(answer);
+  }
+
+  function streamAnswer(answer) {
+    var payload = { messages: apiMessages(), page: location.href };
+    fetch(API_BASE + '/api/site-chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    }).then(function (res) {
+      if (!res.ok) {
+        return res.json().catch(function () { return {}; }).then(function (data) {
+          throw new Error(data.error || ('Server error ' + res.status));
+        });
+      }
+      if (!res.body || !res.body.getReader) {
+        return res.text().then(function (text) { handleSseText(text, answer); });
+      }
+      var reader = res.body.getReader();
+      var decoder = new TextDecoder();
+      var buffer = '';
+      var pump = function () {
+        return reader.read().then(function (chunk) {
+          if (chunk.done) { finishAnswer(answer); return; }
+          buffer += decoder.decode(chunk.value, { stream: true });
+          var parts = buffer.split('\n\n');
+          buffer = parts.pop() || '';
+          parts.forEach(function (part) { handleFrame(part, answer); });
+          return pump();
+        });
+      };
+      return pump();
+    }).catch(function (error) {
+      answer.pending = false;
+      answer.error = (error && error.message ? error.message : 'Connection failed') + ' — internet check karein ya thodi der baad Retry karein.';
+      state.busy = false;
+      updateLastMessage();
+      renderChips();
+    });
+  }
+
+  function handleFrame(part, answer) {
+    part.split('\n').forEach(function (line) {
+      var t = line.trim();
+      if (t.indexOf('data:') !== 0) return;
+      var data = t.slice(5).trim();
+      if (!data || data === '[DONE]') return;
+      var frame;
+      try { frame = JSON.parse(data); } catch (e) { return; }
+      if (frame.sources) answer.sources = frame.sources;
+      if (frame.delta) { answer.content += frame.delta; answer.pending = false; updateLastMessage(); }
+      if (frame.error) { answer.error = String(frame.error); answer.pending = false; }
+    });
+  }
+
+  function handleSseText(text, answer) {
+    text.split('\n\n').forEach(function (part) { handleFrame(part, answer); });
+    finishAnswer(answer);
+  }
+
+  function finishAnswer(answer) {
+    if (!state.busy) return;
+    answer.pending = false;
+    state.busy = false;
+    if (!answer.content && !answer.error) {
+      answer.error = 'Koi jawab nahi mila. Retry karein.';
+    }
+    if (answer.content && !answer.error) {
+      state.chips = FOLLOW_CHIPS.slice();
+    }
+    updateLastMessage();
+    renderChips();
+    save();
+  }
+
+  /* ------------------------------ open / close ------------------------------ */
+  function openChat() {
+    if (state.open) return;
+    state.open = true;
+    els.panel.hidden = false;
+    els.launcher.hidden = true;
+    els.btn.setAttribute('aria-expanded', 'true');
+    if (window.requestAnimationFrame) requestAnimationFrame(function () { els.panel.classList.add('is-open'); });
+    else els.panel.classList.add('is-open');
+    renderMessages();
+    renderChips();
+    setTimeout(function () { try { els.input.focus({ preventScroll: true }); } catch (e) { els.input.focus(); } }, 180);
+  }
+
+  function closeChat() {
+    if (!state.open) return;
+    state.open = false;
+    els.panel.classList.remove('is-open');
+    els.btn.setAttribute('aria-expanded', 'false');
+    var done = function () {
+      if (state.open) return;
+      els.panel.hidden = true;
+      els.launcher.hidden = false;
+    };
+    if (prefersReduced()) done(); else setTimeout(done, 200);
+  }
+
+  function autoGrow() {
+    var ta = els.input;
+    if (!ta) return;
+    ta.style.height = '38px';
+    ta.style.height = Math.min(ta.scrollHeight, 112) + 'px';
+  }
+
+  function buildUi() {
+    addStyle();
+    // Launcher (robot animation is the button)
+    var launcher = document.createElement('div');
+    launcher.className = 'vkbot-launcher';
+    launcher.id = LAUNCHER_ID;
+    launcher.innerHTML =
+      '<button class="vkbot-launch" id="vkbot-btn" type="button" aria-label="Open VKTechLearn AI Assistant chat" aria-haspopup="dialog" aria-expanded="false" title="Chat with VKTechLearn AI">' +
+        '<span class="vkbot-launch-glow" aria-hidden="true"></span>' +
+        '<span class="vkbot-lottie" id="vkbot-launch-lottie" aria-hidden="true"></span>' +
+        '<span class="vkbot-fallback" aria-hidden="true">\uD83E\uDD16</span>' +
+      '</button>' +
+      '<span class="vkbot-tip" id="vkbot-tip" role="tooltip"><b>Chat with VKTechLearn AI</b><small>Namaste! Ask me anything.</small></span>';
+    var panel = document.createElement('section');
+    panel.className = 'vkbot-panel';
+    panel.id = PANEL_ID;
+    panel.setAttribute('role', 'dialog');
+    panel.setAttribute('aria-label', 'VKTechLearn AI Assistant');
+    panel.setAttribute('aria-modal', 'false');
+    panel.hidden = true;
+    panel.innerHTML =
+      '<div class="vkbot-head">' +
+        '<div class="vkbot-avatar" aria-hidden="true"><span class="vkbot-lottie" id="vkbot-head-lottie"></span><span class="vkbot-fallback">\uD83E\uDD16</span></div>' +
+        '<div class="vkbot-head-txt">' +
+          '<div class="vkbot-head-title">VKTechLearn AI Assistant</div>' +
+          '<div class="vkbot-head-status"><span class="vkbot-dot" aria-hidden="true"></span><span>Online \u2022 Hindi, English &amp; more</span></div>' +
+        '</div>' +
+        '<button type="button" class="vkbot-head-btn" id="vkbot-clear" title="Clear chat" aria-label="Clear chat">\u21ba</button>' +
+        '<button type="button" class="vkbot-head-btn" id="vkbot-min" title="Minimize" aria-label="Minimize chat">\u2013</button>' +
+        '<button type="button" class="vkbot-head-btn" id="vkbot-close" title="Close" aria-label="Close chat">\u2715</button>' +
+      '</div>' +
+      '<div class="vkbot-body" id="vkbot-body"><div id="vkbot-msgs" aria-live="polite"></div></div>' +
+      '<div class="vkbot-chips" id="vkbot-chips"></div>' +
+      '<div class="vkbot-foot">' +
+        '<textarea class="vkbot-input" id="vkbot-input" rows="1" placeholder="Apna sawal likhein… (Hindi / English)" aria-label="Type your question"></textarea>' +
+        '<button type="button" class="vkbot-send" id="vkbot-send" aria-label="Send message" title="Send">\u27A4</button>' +
+      '</div>';
+    document.body.appendChild(launcher);
+    document.body.appendChild(panel);
+
+    els.launcher = launcher;
+    els.btn = document.getElementById('vkbot-btn');
+    els.tip = document.getElementById('vkbot-tip');
+    els.panel = panel;
+    els.body = document.getElementById('vkbot-body');
+    els.msgs = document.getElementById('vkbot-msgs');
+    els.chips = document.getElementById('vkbot-chips');
+    els.input = document.getElementById('vkbot-input');
+    els.send = document.getElementById('vkbot-send');
+
+    els.btn.addEventListener('click', function (e) { e.preventDefault(); openChat(); });
+    els.btn.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openChat(); }
+    });
+    document.getElementById('vkbot-close').addEventListener('click', closeChat);
+    document.getElementById('vkbot-min').addEventListener('click', closeChat);
+    document.getElementById('vkbot-clear').addEventListener('click', function () { if (!state.busy) resetChat(); });
+    els.send.addEventListener('click', function () { sendMessage(els.input.value); });
+    els.input.addEventListener('input', autoGrow);
+    els.input.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
+        e.preventDefault();
+        sendMessage(els.input.value);
+      }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && state.open) closeChat();
+    });
+  }
+
+  function mountLottie(containerId, extra) {
+    var box = document.getElementById(containerId);
+    if (!box || !window.lottie || typeof window.lottie.loadAnimation !== 'function') return;
+    try {
+      var reduced = prefersReduced();
+      var anim = window.lottie.loadAnimation({
+        container: box,
+        renderer: 'svg',
+        loop: true,
+        autoplay: !reduced,
+        path: ANIM_URL,
+        rendererSettings: { preserveAspectRatio: 'xMidYMid meet' }
+      });
+      anim.addEventListener('DOMLoaded', function () {
+        if (reduced) { try { anim.goToAndStop(30, true); } catch (e) {} }
+      });
+      if (extra && extra.onReady) anim.addEventListener('DOMLoaded', extra.onReady);
+    } catch (e) {}
+  }
+
+  function startLottie() {
+    var mounted = false;
+    var run = function () {
+      if (mounted) return;
+      mounted = true;
+      if (typeof window.lottie !== 'object' || !window.lottie) {
+        els.btn.classList.add('is-fallback');
+        return;
+      }
+      mountLottie('vkbot-launch-lottie');
+      mountLottie('vkbot-head-lottie');
+      state.lottieReady = true;
+    };
+    var loadLib = function () {
+      if (typeof window.lottie === 'object' && window.lottie) { run(); return; }
+      var existing = document.querySelector('script[data-vk-lottie-lib]');
+      if (existing) {
+        if (existing.dataset.loaded === '1') run();
+        else existing.addEventListener('load', run, { once: true });
+        return;
+      }
+      var script = document.createElement('script');
+      script.src = LOTTIE_CDN;
+      script.async = true;
+      script.setAttribute('data-vk-lottie-lib', '1');
+      script.addEventListener('load', function () { script.dataset.loaded = '1'; run(); }, { once: true });
+      script.addEventListener('error', function () { els.btn.classList.add('is-fallback'); }, { once: true });
+      (document.head || document.documentElement).appendChild(script);
+    };
+    if (window.requestIdleCallback) {
+      window.requestIdleCallback(loadLib, { timeout: 1500 });
+    } else {
+      setTimeout(loadLib, 300);
+    }
   }
 
   function init() {
-    if (document.getElementById(HOST_ID)) return;
-    if (typeof window.lottie !== 'object' || !window.lottie || typeof window.lottie.loadAnimation !== 'function') return;
-    addStyle();
-    var host = document.createElement('div');
-    host.className = 'chbfx';
-    host.id = HOST_ID;
-    host.setAttribute('aria-hidden', 'true');
-    document.body.appendChild(host);
-    try {
-      window.lottie.loadAnimation({
-        container: host,
-        renderer: 'svg',
-        loop: true,
-        autoplay: !document.hidden,
-        path: dataUrl(),
-        rendererSettings: { preserveAspectRatio: 'xMidYMid meet' }
-      });
-    } catch (e) { /* ignore */ }
-  }
-
-  function loadLibrary(callback) {
-    if (window.lottie && typeof window.lottie.loadAnimation === 'function') {
-      callback();
-      return;
-    }
-    var existing = document.querySelector('script[data-vk-lottie-lib]');
-    if (existing) {
-      if (existing.dataset.loaded === '1') callback();
-      else existing.addEventListener('load', callback, { once: true });
-      return;
-    }
-    var script = document.createElement('script');
-    script.src = CDN_URL;
-    script.async = true;
-    script.setAttribute('data-vk-lottie-lib', '1');
-    script.addEventListener('load', function () {
-      script.dataset.loaded = '1';
-      callback();
-    }, { once: true });
-    script.addEventListener('error', function () {
-      // CDN blocked / offline: leave the page as it is, no console noise.
-    }, { once: true });
-    (document.head || document.documentElement).appendChild(script);
-  }
-
-  function start() {
-    if (prefersReducedMotion()) return;
-    loadLibrary(init);
+    if (document.getElementById(PANEL_ID)) return;
+    buildUi();
+    if (!load()) resetChat();
+    else { renderMessages(); renderChips(); }
+    startLottie();
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', start, { once: true });
+    document.addEventListener('DOMContentLoaded', init, { once: true });
   } else {
-    start();
+    init();
   }
 })();

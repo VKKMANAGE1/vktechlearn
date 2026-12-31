@@ -1035,6 +1035,343 @@ async function visitsBump(env) {
   return visitsRead(env);
 }
 
+/* ======================================================================
+ * VKTechLearn AI Assistant — website knowledge base (RAG).
+ * POST /api/site-chat  { messages: [{role, content}], page?: url }
+ * Loads chatbot-kb.json (built by tools/build_chatbot_kb.py), finds the best
+ * matching page chunks (BM25 keyword search) and streams an answer that is
+ * grounded in those chunks. SSE frames: {sources}, {delta}, {done}, {error}.
+ * ====================================================================== */
+const SITE_CHAT_LIMIT = 30;
+const SITE_CHAT_MAX_CHARS = 4000;
+const SITE_CHAT_MAX_TURNS = 12;
+const SITE_CHAT_MAX_TOKENS = 1600;
+const KB_URL_DEFAULT = "https://vktechlearn.online/chatbot-kb.json";
+const KB_TTL_MS = 30 * 60_000;
+const SITE_CHAT_SYSTEM = `You are the VKTechLearn AI Assistant for the website https://vktechlearn.online/ (VK Tech Learn).
+You help visitors understand and use the website: its articles, tutorials, technology guides, courses, free tools and pages.
+
+LANGUAGE:
+- Reply in the SAME language the visitor used in their last message.
+- Hindi (Devanagari), English, Hinglish (Hindi in Latin letters) and mixed Hindi-English must all work. Match the visitor's script and style naturally.
+- If the visitor asks to switch language, switch. For other languages (Bengali, Marathi, Tamil, Telugu, Gujarati, Urdu, etc.) reply in that language.
+- Be warm, clear and helpful, like a friendly human guide. Short paragraphs; use lists or steps when useful.
+
+WEBSITE ANSWERS (most important):
+- The numbered WEBSITE CONTEXT below comes from real pages of VKTechLearn. Use it first.
+- When you use a page, link it with its full URL from the context, e.g. [Article title](https://vktechlearn.online/posts/slug.html).
+- NEVER invent article titles, tool names, features or URLs that are not in the context.
+- If the context does not contain the answer, say honestly that this information was not found on VKTechLearn. Then, if you know the general answer, give it briefly and clearly label it as general knowledge (not from the website). You may suggest the closest related VKTechLearn pages from the context.
+- Do not claim to have searched the web or read pages that are not in the context.
+- If the visitor sends a short follow-up ("aur batao", "explain in Hindi", "is there any tool for this"), use the earlier messages in this chat to understand what they mean.
+- Do not repeat the same answer word for word; go deeper or offer a related page.
+- Keep answers focused and moderately short unless asked for detail. No filler.`;
+
+const SITE_KB = { at: 0, pages: [], chunks: [], df: new Map(), avgdl: 1 };
+const siteHits = new Map();
+const SITE_STOP = new Set([
+  "the", "and", "for", "with", "that", "this", "from", "have", "has", "had", "was", "were", "are", "is", "am", "be", "been", "being",
+  "you", "your", "yours", "me", "my", "mine", "i", "we", "our", "us", "it", "its", "they", "them", "their", "he", "she", "his", "her",
+  "what", "how", "why", "which", "who", "whom", "when", "where", "can", "could", "should", "would", "will", "shall", "may", "might", "do", "does", "did", "done",
+  "about", "tell", "give", "show", "find", "any", "some", "there", "here", "please", "pls", "thanks", "thank", "want", "need", "know", "say", "said", "one", "two", "also", "but", "not", "all", "more", "most", "very", "just", "get", "got", "let", "help",
+  "of", "to", "in", "on", "at", "by", "as", "or", "an", "a", "if", "so", "no", "yes", "up", "out", "off", "than", "then", "into", "over", "under",
+  "ke", "ki", "ka", "ko", "se", "me", "mein", "mai", "main", "hai", "hain", "tha", "the", "thi", "ho", "hoon", "hu", "hun", "kya", "kyaa", "kaise", "kaisa", "kyu", "kyun", "kyon", "mujhe", "muje", "mera", "meri", "mere", "aap", "aapka", "aapke", "aapki", "tum", "tumhare", "apna", "apne",
+  "is", "us", "ye", "yeh", "wo", "woh", "bhi", "aur", "ya", "par", "tak", "liye", "kuch", "koi", "konsa", "kaunsa", "kaunse", "kaun", "kahan", "kab", "batao", "bataye", "bataen", "bataiye", "chahiye", "chaiye", "kar", "karo", "karna", "karte", "sakte", "sakta", "sakti", "raha", "rahi", "rahe", "na", "nahi", "nhi", "mat", "ab", "abhi", "phir", "fir", "aur", "ek", "do",
+  "की", "के", "का", "को", "से", "में", "मैं", "है", "हैं", "था", "थे", "थी", "हो", "हूं", "हूँ", "क्या", "कैसे", "क्यों", "मुझे", "मेरा", "मेरी", "मेरे", "आप", "आपका", "आपके", "आपकी", "तुम", "इस", "उस", "ये", "यह", "वो", "वह", "भी", "और", "या", "पर", "तक", "लिए", "कुछ", "कोई", "कौन", "कौनसा", "कहाँ", "कब", "बताओ", "बताएं", "बताइए", "चाहिए", "कर", "करो", "करना", "करते", "सकते", "सकता", "रहा", "रही", "रहे", "नहीं", "अब", "अभी", "फिर", "एक", "दो",
+]);
+const SITE_SYNONYMS = {
+  tutorial: ["guide", "tutorial", "seekhein", "sikhein", "learn"], tutorials: ["guide", "tutorial", "learn"],
+  guide: ["tutorial", "guide"], article: ["post", "article", "blog"], articles: ["post", "article", "blog"], blog: ["post", "blog"],
+  tool: ["tool", "toolkit", "free"], tools: ["tool", "toolkit", "free"], utility: ["tool", "toolkit"],
+  price: ["price", "keemat", "kimat", "rs", "inr"], cost: ["price", "cost"],
+  ai: ["ai", "artificial", "intelligence", "chatbot", "machine"],
+  यंत्र: ["tool"], टूल: ["tool", "toolkit"], "औजार": ["tool", "toolkit"], "ट्यूटोरियल": ["tutorial", "guide"], "गाइड": ["guide", "tutorial"], "लेख": ["post", "article"], "आर्टिकल": ["article", "post"], "ब्लॉग": ["blog", "post"], "कीमत": ["price"], "दाम": ["price"], "फोन": ["phone", "smartphone"], "मोबाइल": ["mobile", "phone", "smartphone"], "लैपटॉप": ["laptop"], "नौकरी": ["job", "career"], "पढ़ाई": ["study", "course"], "कोर्स": ["course"], "सीखें": ["learn", "guide"], "सीखो": ["learn", "guide"], "कैसे": ["how"], "फायदे": ["benefits"], "नुकसान": ["disadvantages"], "बैटरी": ["battery"], "सिक्योरिटी": ["security"], "सुरक्षा": ["security"], "प्राइस": ["price"], "समाचार": ["news"], "खबर": ["news"], "खबरें": ["news"],
+};
+
+function siteHitsAllowed(ip) {
+  const now = Date.now();
+  const bucket = (siteHits.get(ip) || []).filter((time) => now - time < 3600_000);
+  if (bucket.length >= SITE_CHAT_LIMIT) {
+    siteHits.set(ip, bucket);
+    return false;
+  }
+  bucket.push(now);
+  siteHits.set(ip, bucket);
+  if (siteHits.size > 5000) siteHits.clear();
+  return true;
+}
+
+function siteTokens(text) {
+  const raw = String(text || "").toLowerCase().match(/[\u0900-\u097F]+|[a-z0-9]+/g) || [];
+  const out = [];
+  for (let word of raw) {
+    if (word.length < 2 || SITE_STOP.has(word)) continue;
+    if (/^[a-z]+$/.test(word) && word.length > 3) {
+      if (word.endsWith("ies")) word = word.slice(0, -3) + "y";
+      else if (word.endsWith("es") && word.length > 4) word = word.slice(0, -2);
+      else if (word.endsWith("s") && !word.endsWith("ss")) word = word.slice(0, -1);
+    }
+    out.push(word);
+  }
+  return out;
+}
+
+function siteQueryTokens(text) {
+  const base = siteTokens(text);
+  const expanded = new Set(base);
+  for (const word of base) {
+    for (const extra of SITE_SYNONYMS[word] || []) {
+      const tokens = siteTokens(extra);
+      for (const token of tokens) expanded.add(token);
+    }
+  }
+  return [...expanded];
+}
+
+function indexKb(data) {
+  const pages = Array.isArray(data && data.pages) ? data.pages : [];
+  const chunks = [];
+  const df = new Map();
+  let total = 0;
+  pages.forEach((page, pi) => {
+    const title = String(page.t || "").slice(0, 200);
+    const desc = String(page.d || "").slice(0, 240);
+    const titleTokens = new Set(siteTokens(title));
+    (Array.isArray(page.c) ? page.c : []).forEach((text, ci) => {
+      const body = String(text || "").slice(0, 1200);
+      const tokens = siteTokens(title + " " + title + " " + desc + " " + body);
+      const tf = new Map();
+      for (const token of tokens) tf.set(token, (tf.get(token) || 0) + 1);
+      for (const token of tf.keys()) df.set(token, (df.get(token) || 0) + 1);
+      total += tokens.length;
+      chunks.push({ pi, ci, tf, dl: tokens.length, titleTokens });
+    });
+  });
+  return { at: Date.now(), pages, chunks, df, avgdl: chunks.length ? total / chunks.length : 1 };
+}
+
+async function loadKb(env) {
+  if (SITE_KB.pages.length && Date.now() - SITE_KB.at < KB_TTL_MS) return SITE_KB;
+  const url = env.KB_URL || KB_URL_DEFAULT;
+  let data = null;
+  try {
+    const cache = typeof caches !== "undefined" && caches.default ? caches.default : null;
+    let res = cache ? await cache.match(new Request(url)).catch(() => null) : null;
+    if (!res) {
+      res = await fetch(url, { headers: { "User-Agent": "VKTechLearnBot/1.0", Accept: "application/json" } });
+      if (!res.ok) throw new Error(`KB ${res.status}`);
+      const text = await res.text();
+      data = JSON.parse(text);
+      if (cache) {
+        cache.put(new Request(url), new Response(text, { headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=1800" } })).catch(() => {});
+      }
+    } else {
+      data = await res.json();
+    }
+  } catch (error) {
+    if (!SITE_KB.pages.length) throw error;
+    return SITE_KB;
+  }
+  const next = indexKb(data);
+  SITE_KB.at = next.at;
+  SITE_KB.pages = next.pages;
+  SITE_KB.chunks = next.chunks;
+  SITE_KB.df = next.df;
+  SITE_KB.avgdl = next.avgdl;
+  return SITE_KB;
+}
+
+function searchKb(query, limitPages = 5) {
+  const tokens = siteQueryTokens(query).slice(0, 24);
+  if (!tokens.length || !SITE_KB.chunks.length) return { pages: [], entries: [] };
+  const N = SITE_KB.chunks.length;
+  const k1 = 1.2;
+  const b = 0.75;
+  const scored = [];
+  for (const chunk of SITE_KB.chunks) {
+    let score = 0;
+    for (const token of tokens) {
+      const f = chunk.tf.get(token) || 0;
+      if (!f) continue;
+      const df = SITE_KB.df.get(token) || 0;
+      const idf = Math.log(1 + (N - df + 0.5) / (df + 0.5));
+      score += idf * ((f * (k1 + 1)) / (f + k1 * (1 - b + (b * chunk.dl) / SITE_KB.avgdl)));
+      if (chunk.titleTokens.has(token)) score += idf * 1.6;
+    }
+    if (score > 0) scored.push({ chunk, score });
+  }
+  scored.sort((x, y) => y.score - x.score);
+  const picked = [];
+  const perPage = new Map();
+  for (const item of scored) {
+    const pi = item.chunk.pi;
+    if ((perPage.get(pi) || 0) >= 2) continue;
+    perPage.set(pi, (perPage.get(pi) || 0) + 1);
+    picked.push(item);
+    if (new Set(picked.map((x) => x.chunk.pi)).size >= limitPages) break;
+  }
+  const entries = [];
+  const pageUrls = [];
+  const byPage = new Map();
+  for (const item of picked) {
+    const pi = item.chunk.pi;
+    if (!byPage.has(pi)) {
+      const page = SITE_KB.pages[pi] || {};
+      const entry = { u: String(page.u || "/"), t: String(page.t || "").slice(0, 160), d: String(page.d || "").slice(0, 220), chunks: [], score: item.score };
+      byPage.set(pi, entry);
+      entries.push(entry);
+    }
+    const page = SITE_KB.pages[pi] || {};
+    byPage.get(pi).chunks.push(String((page.c || [])[item.chunk.ci] || "").slice(0, 900));
+  }
+  for (const entry of entries) pageUrls.push({ t: entry.t, u: entry.u });
+  return { pages: pageUrls, entries };
+}
+
+function siteContextText(entries) {
+  return entries
+    .map((entry, i) => {
+      const url = entry.u.startsWith("http") ? entry.u : `https://vktechlearn.online${entry.u}`;
+      return `[${i + 1}] ${entry.t || entry.u}\nURL: ${url}${entry.d ? `\nSummary: ${entry.d}` : ""}\n${entry.chunks.join("\n")}`;
+    })
+    .join("\n\n");
+}
+
+async function handleSiteChat(request, env, headers) {
+  if (request.method !== "POST") return Response.json({ error: "Use POST" }, { status: 405, headers });
+  const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+  if (!siteHitsAllowed(ip)) {
+    return Response.json({ error: "Ek ghante me 30 sawal ki seema poori ho gayi. Thodi der baad koshish karein." }, { status: 429, headers });
+  }
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return Response.json({ error: "Kripya pehle kuch likhein." }, { status: 400, headers });
+  }
+  const rawMessages = Array.isArray(body.messages) ? body.messages : [];
+  const messages = rawMessages
+    .map((m) => ({ role: m.role === "assistant" ? "assistant" : "user", content: String(m.content || "").slice(0, SITE_CHAT_MAX_CHARS).trim() }))
+    .filter((m) => m.content)
+    .slice(-SITE_CHAT_MAX_TURNS);
+  if (!messages.length || messages[messages.length - 1].role !== "user") {
+    return Response.json({ error: "Kripya pehle kuch likhein." }, { status: 400, headers });
+  }
+  const sseHeaders = { ...headers, "Content-Type": "text/event-stream", "Cache-Control": "no-cache", "X-Accel-Buffering": "no" };
+  if (!env.AI_API_KEY) {
+    const demo = "Namaste! Main VKTechLearn AI Assistant hoon. Server par abhi AI key set nahi hai, isliye main sach ka jawab nahi de sakta. Key lagte hi saare sawalon ke jawab milne lagenge.";
+    return new Response(sse({ delta: demo }) + sse({ done: true }), { headers: sseHeaders });
+  }
+
+  const latestQuestion = messages[messages.length - 1].content;
+  let retrievalQuery = latestQuestion;
+  if (latestQuestion.length < 60) {
+    const prevUser = [...messages].reverse().find((m, i) => i > 0 && m.role === "user");
+    if (prevUser) retrievalQuery = `${prevUser.content} ${latestQuestion}`;
+  }
+
+  let found = { pages: [], entries: [] };
+  try {
+    await loadKb(env);
+    found = searchKb(retrievalQuery, 5);
+  } catch (error) {
+    found = { pages: [], entries: [] };
+  }
+
+  const pageUrl = typeof body.page === "string" && /^https:\/\/vktechlearn\.online\//.test(body.page) ? body.page.slice(0, 200) : "";
+
+  const addPage = (url, maxChunks) => {
+    if (!url || found.entries.some((entry) => entry.u === url)) return;
+    const page = SITE_KB.pages.find((item) => item.u === url);
+    if (!page) return;
+    const chunks = (Array.isArray(page.c) ? page.c : []).slice(0, maxChunks).map((text) => String(text).slice(0, 900));
+    if (!chunks.length) return;
+    found.entries.unshift({ u: page.u, t: page.t || page.u, d: page.d || "", chunks });
+    found.pages.unshift({ t: page.t || page.u, u: page.u });
+  };
+  try {
+    // The page the visitor is reading (for "explain this article" style questions).
+    if (pageUrl) {
+      const path = new URL(pageUrl).pathname;
+      if (path !== "/") addPage(path, 2);
+    }
+    // Overview questions ("/" text is thin, so also add the toolkit and about pages).
+    const overview = /(vk\s*tech\s*learn|vktechlearn|this (web)?site|is (web)?site|your (web)?site|website (par|me|ke baare|kya)|this site|overview|what.*(available|offer|milta)|kya kya (milta|hai|milte)|about (this|the) (web)?site|वेबसाइट|साइट (पर|में|के बारे))/i.test(latestQuestion);
+    if (overview || !found.entries.length) {
+      addPage("/", 3);
+      addPage("/toolkit/", 2);
+      addPage("/about.html", 1);
+    }
+  } catch (error) { /* ignore */ }
+  found.entries = found.entries.slice(0, 6);
+  found.pages = found.entries.map((entry) => ({ t: entry.t, u: entry.u }));
+
+  const guidance = found.entries.length
+    ? `WEBSITE CONTEXT (real pages from VKTechLearn):\n\n${siteContextText(found.entries)}`
+    : "WEBSITE CONTEXT: nothing relevant was found on VKTechLearn for this question. Say honestly that this information was not found on VKTechLearn; then you may add a short general-knowledge answer, clearly marked as general knowledge. Suggest browsing https://vktechlearn.online/ or the site search for related content. Do not invent any page or URL.";
+  const system = `${SITE_CHAT_SYSTEM}\n\n${guidance}${pageUrl ? `\n\nThe visitor is currently reading this page: ${pageUrl}` : ""}`;
+  const base = (env.AI_BASE_URL || DEFAULT_BASE).replace(/\/+$/, "");
+  const model = env.AI_MODEL || DEFAULT_MODEL;
+  const upstream = await fetch(`${base}/chat/completions`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${env.AI_API_KEY}`, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      model,
+      messages: [{ role: "system", content: system }, ...messages],
+      temperature: 0.4,
+      max_tokens: SITE_CHAT_MAX_TOKENS,
+      stream: true,
+    }),
+  }).catch(() => null);
+
+  if (!upstream || !upstream.ok || !upstream.body) {
+    const status = upstream ? upstream.status : 0;
+    const detail = upstream ? (await upstream.text().catch(() => "")).slice(0, 200) : "";
+    return new Response(sse({ sources: found.pages }) + sse({ error: `AI service ne ${status} lauta diya. ${detail}` }), { headers: sseHeaders });
+  }
+
+  const reader = upstream.body.getReader();
+  const decoder = new TextDecoder();
+  const encoder = new TextEncoder();
+  const stream = new ReadableStream({
+    async start(controller) {
+      controller.enqueue(encoder.encode(sse({ sources: found.pages })));
+      let buffer = "";
+      try {
+        while (true) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          buffer += decoder.decode(value, { stream: true });
+          const parts = buffer.split("\n\n");
+          buffer = parts.pop() || "";
+          for (const part of parts) {
+            const line = part.trim();
+            if (!line.startsWith("data:")) continue;
+            const data = line.slice(5).trim();
+            if (!data || data === "[DONE]") continue;
+            let chunk;
+            try {
+              chunk = JSON.parse(data);
+            } catch {
+              continue;
+            }
+            const delta = chunk.choices?.[0]?.delta || {};
+            if (delta.content) controller.enqueue(encoder.encode(sse({ delta: delta.content })));
+          }
+        }
+        controller.enqueue(encoder.encode(sse({ done: true })));
+      } catch (error) {
+        controller.enqueue(encoder.encode(sse({ error: "Jawab ke beech me dikkat aa gayi." })));
+      }
+      controller.close();
+    },
+    cancel() {
+      reader.cancel().catch(() => {});
+    },
+  });
+  return new Response(stream, { headers: sseHeaders });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -1047,7 +1384,7 @@ export default {
 
     if (url.pathname === "/health") {
       return Response.json(
-        { status: "ok", model, vision: env.AI_VISION_MODEL || DEFAULT_VISION_MODEL, image: IMAGE_MODEL, demo: !env.AI_API_KEY, search: true, news: "gdelt+rss", exa: Boolean(env.EXA_API_KEY), tavily: Boolean(env.TAVILY_API_KEY) },
+        { status: "ok", model, vision: env.AI_VISION_MODEL || DEFAULT_VISION_MODEL, image: IMAGE_MODEL, demo: !env.AI_API_KEY, search: true, news: "gdelt+rss", siteChat: true, exa: Boolean(env.EXA_API_KEY), tavily: Boolean(env.TAVILY_API_KEY) },
         { headers },
       );
     }
@@ -1797,6 +2134,10 @@ export default {
       } catch (error) {
         return Response.json({ error: "इमेज सेवा से कनेक्ट नहीं हो सका।" }, { status: 502, headers });
       }
+    }
+
+    if (url.pathname === "/api/site-chat") {
+      return handleSiteChat(request, env, headers);
     }
 
     if (url.pathname !== "/api/chat" || request.method !== "POST") {

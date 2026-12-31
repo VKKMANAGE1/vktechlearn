@@ -58,8 +58,8 @@
     if (!document.getElementById("vk-chatbot-js")) {
       var fx = document.createElement("script");
       fx.id = "vk-chatbot-js";
-      fx.src = base + "chatbot-fx.js?v=1";
-      fx.dataset.src = base + "live-chatbot.json";
+      fx.src = "/chatbot-fx.js?v=2";
+      fx.dataset.src = "/assets/animations/live-chatbot.json";
       fx.defer = true;
       (document.head || document.documentElement).appendChild(fx);
     }
