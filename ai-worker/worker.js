@@ -1088,6 +1088,19 @@ const SITE_SYNONYMS = {
   यंत्र: ["tool"], टूल: ["tool", "toolkit"], "औजार": ["tool", "toolkit"], "ट्यूटोरियल": ["tutorial", "guide"], "गाइड": ["guide", "tutorial"], "लेख": ["post", "article"], "आर्टिकल": ["article", "post"], "ब्लॉग": ["blog", "post"], "कीमत": ["price"], "दाम": ["price"], "फोन": ["phone", "smartphone"], "मोबाइल": ["mobile", "phone", "smartphone"], "लैपटॉप": ["laptop"], "नौकरी": ["job", "career"], "पढ़ाई": ["study", "course"], "कोर्स": ["course"], "सीखें": ["learn", "guide"], "सीखो": ["learn", "guide"], "कैसे": ["how"], "फायदे": ["benefits"], "नुकसान": ["disadvantages"], "बैटरी": ["battery"], "सिक्योरिटी": ["security"], "सुरक्षा": ["security"], "प्राइस": ["price"], "समाचार": ["news"], "खबर": ["news"], "खबरें": ["news"],
 };
 
+const HINGLISH_WORDS = new Set([
+  "kya", "kyaa", "kaise", "kaisa", "kaisi", "mujhe", "muje", "chahiye", "chaiye", "hai", "hain", "ke", "ki", "ka", "ko", "se", "me", "mein", "batao", "bataye", "bataen", "karo", "kar", "kaun", "konsa", "kaunsa", "kitna", "kitne", "acha", "accha", "nahi", "nhi", "ho", "hoon", "hu", "aap", "tum", "mera", "meri", "mere", "kuch", "kaam", "liye", "aur", "ya", "par", "tha", "the", "thi", "wala", "wali", "hota", "hoti", "hote", "karna", "karte", "sakte", "sakta", "bhai", "yaar", "please", "dijiye", "dijiye", "dena", "do", "de", "ek", "abhi", "kaisa", "samjhao", "samjha", "dikhao", "dikha", "wale", "wala", "walo", "bina", "jaisa", "jaise", "sab", "sabhi", "kab", "kahan", "kyu", "kyun", "kyon", "matlab", "bata", "bolo", "sunao"
+]);
+
+function detectVisitorLang(text) {
+  const raw = String(text || "");
+  if (/[\u0900-\u097F]/.test(raw)) return { name: "Hindi (Devanagari script)", code: "hi" };
+  const words = raw.toLowerCase().match(/[a-z]+/g) || [];
+  const hits = words.filter((word) => HINGLISH_WORDS.has(word)).length;
+  if (words.length && hits >= 1 && hits >= words.length * 0.18) return { name: "Hinglish (Hindi written in Latin letters)", code: "hinglish" };
+  return { name: "English", code: "en" };
+}
+
 function siteHitsAllowed(ip) {
   const now = Date.now();
   const bucket = (siteHits.get(ip) || []).filter((time) => now - time < 3600_000);
@@ -1309,7 +1322,13 @@ async function handleSiteChat(request, env, headers) {
   const guidance = found.entries.length
     ? `WEBSITE CONTEXT (real pages from VKTechLearn):\n\n${siteContextText(found.entries)}`
     : "WEBSITE CONTEXT: nothing relevant was found on VKTechLearn for this question. Say honestly that this information was not found on VKTechLearn; then you may add a short general-knowledge answer, clearly marked as general knowledge. Suggest browsing https://vktechlearn.online/ or the site search for related content. Do not invent any page or URL.";
-  const system = `${SITE_CHAT_SYSTEM}\n\n${guidance}${pageUrl ? `\n\nThe visitor is currently reading this page: ${pageUrl}` : ""}`;
+  const visitorLang = detectVisitorLang(latestQuestion);
+  const langRule = visitorLang.code === "en"
+    ? "The visitor's last message is in ENGLISH. You MUST reply in English only (do not reply in Hindi)."
+    : visitorLang.code === "hinglish"
+      ? "The visitor's last message is in HINGLISH (Hindi in Latin letters). Reply in natural Hinglish, like the example in the system prompt."
+      : "The visitor's last message is in HINDI (Devanagari). Reply in simple, natural Hindi.";
+  const system = `${SITE_CHAT_SYSTEM}\n\nLANGUAGE FOR THIS REPLY: ${langRule}\n\n${guidance}${pageUrl ? `\n\nThe visitor is currently reading this page: ${pageUrl}` : ""}`;
   const base = (env.AI_BASE_URL || DEFAULT_BASE).replace(/\/+$/, "");
   const model = env.AI_MODEL || DEFAULT_MODEL;
   const upstream = await fetch(`${base}/chat/completions`, {
