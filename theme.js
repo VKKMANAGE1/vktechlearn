@@ -50,6 +50,21 @@
     apply(root.getAttribute("data-theme") === "day" ? "day" : theme());
   }
 
+  /* Site-wide corner chatbot animation (see chatbot-fx.js). Loaded from this
+     file so every page that already loads theme.js gets it without extra tags. */
+  try {
+    var self = document.currentScript;
+    var base = self && self.src ? self.src.replace(/theme\.js(\?.*)?$/, "") : "";
+    if (!document.getElementById("vk-chatbot-js")) {
+      var fx = document.createElement("script");
+      fx.id = "vk-chatbot-js";
+      fx.src = base + "chatbot-fx.js?v=1";
+      fx.dataset.src = base + "live-chatbot.json";
+      fx.defer = true;
+      (document.head || document.documentElement).appendChild(fx);
+    }
+  } catch (e) { /* ignore */ }
+
   /* Author name: every mention links to the profile page. */
   (function () {
     var NAME = "V\u00efn\u00e2\u00fd K\u00fashw\u00e2h\u00e5";
