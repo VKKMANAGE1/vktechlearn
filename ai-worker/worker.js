@@ -1285,19 +1285,52 @@ function searchKb(query, limitPages = 5) {
   const wantsGuide = HOWTO_RE.test(String(query || ""));
   if (wantsGuide) {
     const topic = core.filter((token) => !HOWTO_WORD_RE.test(token));
+    // Topic coverage is idf-weighted: matching only a common word like "slow" counts little,
+    // matching the specific word like "wifi" or "laptop" counts more.
+    let topicWeight = 0;
+    const topicIdf = new Map();
+    // "slow", "best", "free" etc. describe the question, they are not the subject. The rarest
+    // subject word (e.g. "laptop", "wifi", "typing") in the page title makes it a real source.
+    const generic = /^(slow|fast|quick|best|good|better|new|old|latest|easy|simple|free|top|big|small|fix|fixed|problem|problems|issue|issues|tips|trick|tricks|guide|kaise|kya|hai|kare|karein|\u0927\u0940\u092e\u093e|\u092c\u0947\u0939\u0924\u0930|\u0928\u092f\u093e|\u0928\u0908|\u0906\u0938\u093e\u0928|\u092b\u094d\u0930\u0940|\u0938\u092e\u0938\u094d\u092f\u093e)$/i;
+    let rarest = "";
+    for (const token of topic) {
+      const w = idfOf(token);
+      topicIdf.set(token, w);
+      topicWeight += w;
+      if (generic.test(token)) continue;
+      if (!rarest || w > (topicIdf.get(rarest) || 0)) rarest = token;
+    }
     for (const item of scored) {
       let cover = 1;
-      if (topic.length) {
-        let hits = 0;
-        for (const token of topic) if (item.chunk.tf.has(token)) hits += 1;
-        cover = hits / topic.length;
+      let hits = 0;
+      let titleHits = 0;
+      if (topicWeight > 0) {
+        let matched = 0;
+        for (const token of topic) {
+          if (item.chunk.tf.has(token)) {
+            matched += topicIdf.get(token) || 0;
+            hits += 1;
+          }
+          if (item.chunk.titleTokens.has(token)) titleHits += 1;
+        }
+        cover = matched / topicWeight;
       }
       // Full topic match: guides/tools 1.5x, news 0.7x. Weak topic match: guides ~0.3x, news ~0.35x.
       const kind = item.chunk.kind;
       let factor;
       if (kind === "tool" || kind === "guide") factor = 0.3 + 1.2 * cover;
-      else if (kind === "news") factor = 0.35 + 0.35 * cover;
+      else if (kind === "news") factor = 0.2 + 0.25 * cover;
       else factor = 0.5 + 0.5 * cover;
+      // A page is a real source only if its title names part of the topic and the page covers
+      // the whole topic, or its title has most of the topic words. Example: "wifi slow" must
+      // not return a page that only says "slow" (database indexing, slow charging, etc.).
+      if (topic.length >= 2) {
+        const goodTitle = titleHits >= 1 && cover >= 0.55 && (titleHits >= Math.ceil(topic.length * 0.6) || hits === topic.length || (rarest && item.chunk.titleTokens.has(rarest)));
+        if (!goodTitle) {
+          factor *= 0.12;
+          item.offTopic = true;
+        }
+      }
       item.score *= factor;
     }
     scored.sort((x, y) => y.score - x.score);
@@ -1305,11 +1338,12 @@ function searchKb(query, limitPages = 5) {
   // Hide weak matches: drop pages far below the best page (keep at least 2 when available).
   const hasScore = scored.length ? Math.max(0, scored[0].score) : 0;
   const cutoff = hasScore * 0.5;
-  let strong = scored.filter((item) => item.score >= cutoff);
+  let strong = scored.filter((item) => item.score >= cutoff && !item.offTopic);
   const strongPages = new Set(strong.map((item) => item.chunk.pi)).size;
   if (strongPages < 2) {
-    strong = scored.slice();
-    if (scored.length && scored[0].score > 0 && scored[1] && scored[1].score < scored[0].score * 0.15) strong = scored.slice(0, 1);
+    // Few strong pages: do not fill the list with off-topic ones just to reach two.
+    const onTopic = scored.filter((item) => !item.offTopic);
+    strong = onTopic.length ? onTopic : scored.slice(0, 1);
   }
   const picked = [];
   const perPage = new Map();
