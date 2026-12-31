@@ -1143,12 +1143,29 @@ function siteQueryTokens(text) {
   return [...expanded];
 }
 
+// Page type: "tool"/"course" (tools, courses), "guide" (how-to, tips, kya hai, review), "news" (launch, price, specs, rollout).
+function pageKind(url, title) {
+  const u = String(url || "").toLowerCase();
+  if (/^\/(courses|toolkit|pdf|img|estimate)\//.test(u)) return "tool";
+  const s = `${u} ${String(title || "").toLowerCase()}`;
+  if (/(kaise|how[- ]to|guide|tips|tutorial|seekhein|sikhein|kya[- ]hai|basics|complete|steps|fix|trick|banaye|banayein|use[- ]kare|chalaye|vs-|review|best|top[- ]|free[- ])/.test(s)) return "guide";
+  if (/(launch|price|specs|rollout|giveaway|hike|leak|beta|first[- ]look|sale|offer|deal|record|award|announce|incoming|update|exclusive|roundup|news|date|report)/.test(s)) return "news";
+  return "other";
+}
+
+// Asking words that do not name the topic (removed when checking if a page is on topic).
+const HOWTO_WORD_RE = /^(kaise|kese|kare|karein|karu|karun|karna|karne|karte|tips|trick|tricks|improve|better|badhaye|badhaein|banaye|banayein|seekhein|sikhein|sikhe|sikho|guide|how|to|steps|step|fix|solve|madad|help|best|top|course|tutorial|tutorials|courses|chalaye|problem|solution|theek|thik|sahi|\u0915\u0948\u0938\u0947|\u0915\u094d\u092f\u094b\u0902|\u0915\u094d\u092f\u093e|\u091f\u093f\u092a\u094d\u0938|\u0938\u0941\u0927\u093e\u0930|\u092c\u0922\u093f\u093c\u093e\u090f\u0902|\u092c\u0922\u093f\u093c\u093e\u090f|\u092c\u0922\u093c\u093e\u0928\u093e|\u0938\u0940\u0916\u0947\u0902|\u0938\u0940\u0916\u0947|\u0917\u093e\u0907\u0921|\u0938\u092e\u0938\u094d\u092f\u093e|\u0924\u0930\u0940\u0915\u093e|\u0924\u0930\u0940\u0915\u0947|\u092e\u0926\u0926|\u0920\u0940\u0915|\u0915\u0930\u0947\u0902|\u0915\u0930\u0947)$/i;
+
+// Question words that ask for steps, tips or help (Hindi, Hinglish, English).
+const HOWTO_RE = /(kaise|kese|kare|karein|karu|karun|karna|karne|tips|trick|tricks|improve|better|badhaye|badhaein|banaye|banayein|seekhein|sikhein|sikhe|guide|how to|steps|fix|solve|madad|help|best|top|course|tutorial|chalaye|problem|solution|\u0915\u0948\u0938\u0947|\u0915\u094d\u092f\u094b\u0902|\u091f\u093f\u092a\u094d\u0938|\u0938\u0941\u0927\u093e\u0930|\u092c\u0922\u093f\u093c\u093e|\u092c\u0922\u093c\u093e\u0928\u093e|\u0938\u0940\u0916\u0947\u0902|\u0938\u0940\u0916\u0947|\u0917\u093e\u0907\u0921|\u0938\u092e\u0938\u094d\u092f\u093e|\u0924\u0930\u0940\u0915\u093e|\u0924\u0930\u0940\u0915\u0947|\u092e\u0926\u0926)/i;
+
 function indexKb(data) {
   const pages = Array.isArray(data && data.pages) ? data.pages : [];
   const chunks = [];
   const df = new Map();
   let total = 0;
   pages.forEach((page, pi) => {
+    const kind = pageKind(page.u, page.t);
     const title = String(page.t || "").slice(0, 200);
     const desc = String(page.d || "").slice(0, 240);
     const titleTokens = new Set(siteTokens(title));
@@ -1160,7 +1177,7 @@ function indexKb(data) {
       for (const token of tf.keys()) df.set(token, (df.get(token) || 0) + 1);
       total += tokens.length;
       const hay = (title + " " + desc + " " + body).toLowerCase();
-      chunks.push({ pi, ci, tf, dl: tokens.length, titleTokens, hay });
+      chunks.push({ pi, ci, tf, dl: tokens.length, titleTokens, hay, kind });
     });
   });
   return { at: Date.now(), pages, chunks, df, avgdl: chunks.length ? total / chunks.length : 1 };
@@ -1222,13 +1239,15 @@ function searchKb(query, limitPages = 5) {
       const weight = coreSet.has(token) ? 1 : 0.55;
       score += weight * idf * ((f * (k1 + 1)) / (f + k1 * (1 - b + (b * chunk.dl) / SITE_KB.avgdl)));
       if (chunk.titleTokens.has(token)) score += weight * idf * 1.8;
+      // Rare words (product names, tools like "gta" or "vlookup") are strong signals.
+      if (weight === 1 && (SITE_KB.df.get(token) || 0) <= 24) score += idf;
     }
     // Pages whose title has more of the question's words are usually the right ones.
     let titleHits = 0;
     for (const token of coreSet) {
       if (chunk.titleTokens.has(token)) titleHits += 1;
     }
-    if (titleHits >= 2) score += 6 + 2 * titleHits;
+    if (titleHits >= 2) score += 3 + 1.5 * titleHits;
     // Word order matters: words written together in the question (e.g. "post quantum") get a bonus.
     if (pairs.length && chunk.hay) {
       for (const pair of pairs) {
@@ -1261,9 +1280,40 @@ function searchKb(query, limitPages = 5) {
     }
     scored.sort((x, y) => y.score - x.score);
   }
+  // For how-to / tips / help questions, show guides, courses and tools above news posts.
+  // Pages that do not match the topic at all (only the asking words like "kaise") are pushed down first.
+  const wantsGuide = HOWTO_RE.test(String(query || ""));
+  if (wantsGuide) {
+    const topic = core.filter((token) => !HOWTO_WORD_RE.test(token));
+    for (const item of scored) {
+      let cover = 1;
+      if (topic.length) {
+        let hits = 0;
+        for (const token of topic) if (item.chunk.tf.has(token)) hits += 1;
+        cover = hits / topic.length;
+      }
+      // Full topic match: guides/tools 1.5x, news 0.7x. Weak topic match: guides ~0.3x, news ~0.35x.
+      const kind = item.chunk.kind;
+      let factor;
+      if (kind === "tool" || kind === "guide") factor = 0.3 + 1.2 * cover;
+      else if (kind === "news") factor = 0.35 + 0.35 * cover;
+      else factor = 0.5 + 0.5 * cover;
+      item.score *= factor;
+    }
+    scored.sort((x, y) => y.score - x.score);
+  }
+  // Hide weak matches: drop pages far below the best page (keep at least 2 when available).
+  const hasScore = scored.length ? Math.max(0, scored[0].score) : 0;
+  const cutoff = hasScore * 0.5;
+  let strong = scored.filter((item) => item.score >= cutoff);
+  const strongPages = new Set(strong.map((item) => item.chunk.pi)).size;
+  if (strongPages < 2) {
+    strong = scored.slice();
+    if (scored.length && scored[0].score > 0 && scored[1] && scored[1].score < scored[0].score * 0.15) strong = scored.slice(0, 1);
+  }
   const picked = [];
   const perPage = new Map();
-  for (const item of scored) {
+  for (const item of strong) {
     const pi = item.chunk.pi;
     if ((perPage.get(pi) || 0) >= 2) continue;
     perPage.set(pi, (perPage.get(pi) || 0) + 1);
