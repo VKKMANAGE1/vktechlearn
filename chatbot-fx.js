@@ -479,28 +479,8 @@
   }
 
   /* ------------------------------- chat logic ------------------------------- */
-  function save() {
-    try {
-      sessionStorage.setItem(STORE_KEY, JSON.stringify({
-        messages: state.messages.map(function (m) { return { role: m.role, content: m.content, sources: m.sources || null, feedback: m.feedback || null }; }),
-        chips: state.chips
-      }));
-    } catch (e) {}
-  }
-
-  function load() {
-    try {
-      var raw = sessionStorage.getItem(STORE_KEY);
-      if (!raw) return false;
-      var data = JSON.parse(raw);
-      if (data && Array.isArray(data.messages) && data.messages.length) {
-        state.messages = data.messages.filter(function (m) { return (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string'; }).map(function (m) { return { role: m.role, content: m.content, sources: m.sources || null, feedback: m.feedback === 1 || m.feedback === -1 ? m.feedback : null }; });
-        state.chips = Array.isArray(data.chips) && data.chips.length ? data.chips : FOLLOW_CHIPS.slice();
-        return state.messages.length > 0;
-      }
-    } catch (e) {}
-    return false;
-  }
+  // Chat lives in memory only: a page refresh starts a fresh conversation.
+  function save() {}
 
   function resetChat() {
     state.messages = [{ role: 'assistant', content: WELCOME }];
@@ -728,6 +708,12 @@
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && state.open) closeChat();
     });
+    document.addEventListener('pointerdown', function (e) {
+      if (!state.open) return;
+      var t = e.target;
+      if (els.panel.contains(t) || els.launcher.contains(t)) return;
+      closeChat();
+    }, true);
   }
 
   function mountLottie(containerId, extra) {
@@ -789,8 +775,8 @@
   function init() {
     if (document.getElementById(PANEL_ID)) return;
     buildUi();
-    if (!load()) resetChat();
-    else { renderMessages(); renderChips(); }
+    try { sessionStorage.removeItem(STORE_KEY); } catch (e) {}
+    resetChat();
     startLottie();
   }
 
