@@ -1078,7 +1078,7 @@ const SITE_STOP = new Set([
   "about", "tell", "give", "show", "find", "any", "some", "there", "here", "please", "pls", "thanks", "thank", "want", "need", "know", "say", "said", "one", "two", "also", "but", "not", "all", "more", "most", "very", "just", "get", "got", "let", "help",
   "of", "to", "in", "on", "at", "by", "as", "or", "an", "a", "if", "so", "no", "yes", "up", "out", "off", "than", "then", "into", "over", "under",
   "ke", "ki", "ka", "ko", "se", "me", "mein", "mai", "main", "hai", "hain", "tha", "the", "thi", "ho", "hoon", "hu", "hun", "kya", "kyaa", "kaise", "kaisa", "kyu", "kyun", "kyon", "mujhe", "muje", "mera", "meri", "mere", "aap", "aapka", "aapke", "aapki", "tum", "tumhare", "apna", "apne",
-  "is", "us", "ye", "yeh", "wo", "woh", "bhi", "aur", "ya", "par", "tak", "liye", "kuch", "koi", "konsa", "kaunsa", "kaunse", "kaun", "kahan", "kab", "batao", "bataye", "bataen", "bataiye", "chahiye", "chaiye", "kar", "karo", "karna", "karte", "sakte", "sakta", "sakti", "raha", "rahi", "rahe", "na", "nahi", "nhi", "mat", "ab", "abhi", "phir", "fir", "aur", "ek", "do",
+  "is", "us", "ye", "yeh", "wo", "woh", "bhi", "aur", "ya", "par", "tak", "liye", "kuch", "koi", "konsa", "kaunsa", "kaunse", "kaun", "kahan", "kab",   "batao", "bataye", "bataen", "bataiye", "chahiye", "chaiye", "kar", "karo", "kare", "karein", "kijiye", "karna", "karte", "sakte", "hoga", "hogi", "honge", "online", "sakta", "sakti", "raha", "rahi", "rahe", "na", "nahi", "nhi", "mat", "ab", "abhi", "phir", "fir", "aur", "ek", "do",
   "की", "के", "का", "को", "से", "में", "मैं", "है", "हैं", "था", "थे", "थी", "हो", "हूं", "हूँ", "क्या", "कैसे", "क्यों", "मुझे", "मेरा", "मेरी", "मेरे", "आप", "आपका", "आपके", "आपकी", "तुम", "इस", "उस", "ये", "यह", "वो", "वह", "भी", "और", "या", "पर", "तक", "लिए", "कुछ", "कोई", "कौन", "कौनसा", "कहाँ", "कब", "बताओ", "बताएं", "बताइए", "चाहिए", "कर", "करो", "करना", "करते", "सकते", "सकता", "रहा", "रही", "रहे", "नहीं", "अब", "अभी", "फिर", "एक", "दो",
 ]);
 const SITE_SYNONYMS = {
@@ -1087,7 +1087,7 @@ const SITE_SYNONYMS = {
   tool: ["tool", "toolkit", "free"], tools: ["tool", "toolkit", "free"], utility: ["tool", "toolkit"],
   price: ["price", "keemat", "kimat", "rs", "inr"], cost: ["price", "cost"],
   ai: ["ai", "artificial", "intelligence", "chatbot", "machine"],
-  यंत्र: ["tool"], टूल: ["tool", "toolkit"], "औजार": ["tool", "toolkit"], "ट्यूटोरियल": ["tutorial", "guide"], "गाइड": ["guide", "tutorial"], "लेख": ["post", "article"], "आर्टिकल": ["article", "post"], "ब्लॉग": ["blog", "post"], "कीमत": ["price"], "दाम": ["price"], "फोन": ["phone", "smartphone"], "मोबाइल": ["mobile", "phone", "smartphone"], "लैपटॉप": ["laptop"], "नौकरी": ["job", "career"], "पढ़ाई": ["study", "course"], "कोर्स": ["course"], "सीखें": ["learn", "guide"], "सीखो": ["learn", "guide"], "कैसे": ["how"], "फायदे": ["benefits"], "नुकसान": ["disadvantages"], "बैटरी": ["battery"], "सिक्योरिटी": ["security"], "सुरक्षा": ["security"], "प्राइस": ["price"], "समाचार": ["news"], "खबर": ["news"], "खबरें": ["news"],
+  यंत्र: ["tool"], टूल: ["tool", "toolkit"], "औजार": ["tool", "toolkit"], "ट्यूटोरियल": ["tutorial", "guide"], "गाइड": ["guide", "tutorial"], "लेख": ["post", "article"], "आर्टिकल": ["article", "post"], "ब्लॉग": ["blog", "post"], "कीमत": ["price"], "दाम": ["price"], "फोन": ["phone", "smartphone"], "मोबाइल": ["mobile", "phone", "smartphone"], "लैपटॉप": ["laptop"], "नौकरी": ["job", "career"], "पढ़ाई": ["study", "course"], "कोर्स": ["course"], "सीखें": ["learn", "guide"], "सीखो": ["learn", "guide"], "कैसे": ["how"], "फायदे": ["benefits"], "नुकसान": ["disadvantages"], "बैटरी": ["battery"], "सिक्योरिटी": ["security"], "सुरक्षा": ["security"], "प्राइस": ["price"], "समाचार": ["news"],   "खबर": ["news"], "खबरें": ["news"], "वीडियो": ["video"], "फोटो": ["photo", "image"], "तस्वीर": ["photo", "image"], "इमेज": ["image"], "इंटरनेट": ["internet"], "ईमेल": ["email"], "पासवर्ड": ["password"], "कंप्यूटर": ["computer"], "डाउनलोड": ["download"], "समस्या": ["problem", "issue"], "समाधान": ["solution"], "तरीका": ["way", "how"], "तरीके": ["ways", "how"], "जानकारी": ["guide", "information"], "फ्री": ["free"], "सस्ता": ["budget", "cheap"], "बेस्ट": ["best"], "टॉप": ["top"], "आसान": ["easy", "simple"], "एडिट": ["edit"], "कंवर्ट": ["convert"], "कम्प्रेस": ["compress"], "रिसाइज": ["resize"], "डिलीट": ["delete"], "इन्स्टॉल": ["install"], "अपडेट": ["update"], "ट्रिक": ["trick", "tips"], "टिप्स": ["tips"], "शॉर्टकट": ["shortcut"], "सुरक्षित": ["safe", "security"], "सेटअप": ["setup"], "सेटिंग": ["setting"], "कीबोर्ड": ["keyboard"], "कैमरा": ["camera"], "चार्जिंग": ["charging"], "स्क्रीन": ["screen"], "स्टोरेज": ["storage"], "डेटा": ["data"], "फाइल": ["file"], "डॉक्यूमेंट": ["document"], "टेबल": ["table"], "एक्सेल": ["excel"], "विंडोज़": ["windows"], "विंडोज": ["windows"], "एंड्रॉइड": ["android"], "आईफोन": ["iphone"], "मोबाईल": ["mobile", "phone"], "स्मार्टफोन": ["smartphone"], "वेबसाइट": ["website"], "ब्लॉगिंग": ["blogging"], "कोडिंग": ["coding"], "प्रोग्रामिंग": ["programming"],
 };
 
 const HINGLISH_WORDS = new Set([
@@ -1159,7 +1159,8 @@ function indexKb(data) {
       for (const token of tokens) tf.set(token, (tf.get(token) || 0) + 1);
       for (const token of tf.keys()) df.set(token, (df.get(token) || 0) + 1);
       total += tokens.length;
-      chunks.push({ pi, ci, tf, dl: tokens.length, titleTokens });
+      const hay = (title + " " + desc + " " + body).toLowerCase();
+      chunks.push({ pi, ci, tf, dl: tokens.length, titleTokens, hay });
     });
   });
   return { at: Date.now(), pages, chunks, df, avgdl: chunks.length ? total / chunks.length : 1 };
@@ -1197,25 +1198,69 @@ async function loadKb(env) {
 }
 
 function searchKb(query, limitPages = 5) {
-  const tokens = siteQueryTokens(query).slice(0, 24);
-  if (!tokens.length || !SITE_KB.chunks.length) return { pages: [], entries: [] };
+  const core = siteTokens(query).slice(0, 16);
+  if (!core.length || !SITE_KB.chunks.length) return { pages: [], entries: [] };
+  const expanded = siteQueryTokens(query).slice(0, 28);
   const N = SITE_KB.chunks.length;
   const k1 = 1.2;
   const b = 0.75;
+  const idfOf = (token) => {
+    const df = SITE_KB.df.get(token) || 0;
+    return Math.log(1 + (N - df + 0.5) / (df + 0.5));
+  };
+  const coreSet = new Set(core);
+  const phrase = core.length >= 2 ? core.slice(0, 4).join(" ") : "";
+  const pairs = [];
+  for (let i = 0; i + 1 < core.length; i++) pairs.push(core[i] + " " + core[i + 1]);
   const scored = [];
   for (const chunk of SITE_KB.chunks) {
     let score = 0;
-    for (const token of tokens) {
+    for (const token of expanded) {
       const f = chunk.tf.get(token) || 0;
       if (!f) continue;
-      const df = SITE_KB.df.get(token) || 0;
-      const idf = Math.log(1 + (N - df + 0.5) / (df + 0.5));
-      score += idf * ((f * (k1 + 1)) / (f + k1 * (1 - b + (b * chunk.dl) / SITE_KB.avgdl)));
-      if (chunk.titleTokens.has(token)) score += idf * 1.6;
+      const idf = idfOf(token);
+      const weight = coreSet.has(token) ? 1 : 0.55;
+      score += weight * idf * ((f * (k1 + 1)) / (f + k1 * (1 - b + (b * chunk.dl) / SITE_KB.avgdl)));
+      if (chunk.titleTokens.has(token)) score += weight * idf * 1.8;
+    }
+    // Pages whose title has more of the question's words are usually the right ones.
+    let titleHits = 0;
+    for (const token of coreSet) {
+      if (chunk.titleTokens.has(token)) titleHits += 1;
+    }
+    if (titleHits >= 2) score += 6 + 2 * titleHits;
+    // Word order matters: words written together in the question (e.g. "post quantum") get a bonus.
+    if (pairs.length && chunk.hay) {
+      for (const pair of pairs) {
+        if (chunk.hay.includes(pair)) score += 2.2;
+      }
+      if (phrase && chunk.hay.includes(phrase)) score += 5;
     }
     if (score > 0) scored.push({ chunk, score });
   }
   scored.sort((x, y) => y.score - x.score);
+  // Pseudo-relevance feedback: take the strongest extra words from the top chunks and search again.
+  const extra = new Map();
+  for (const item of scored.slice(0, 4)) {
+    for (const [token, f] of item.chunk.tf) {
+      if (coreSet.has(token) || token.length < 4) continue;
+      if (idfOf(token) < 2.2) continue;
+      extra.set(token, (extra.get(token) || 0) + f * idfOf(token));
+    }
+  }
+  const feedback = [...extra.entries()].sort((x, y) => y[1] - x[1]).slice(0, 6).map((entry) => entry[0]);
+  if (feedback.length) {
+    for (const item of scored) {
+      let bonus = 0;
+      for (const token of feedback) {
+        const f = item.chunk.tf.get(token) || 0;
+        if (!f) continue;
+        bonus += idfOf(token) * ((f * (k1 + 1)) / (f + k1 * (1 - b + (b * item.chunk.dl) / SITE_KB.avgdl)));
+      }
+      item.score += 0.25 * bonus;
+    }
+    scored.sort((x, y) => y.score - x.score);
+  }
   const picked = [];
   const perPage = new Map();
   for (const item of scored) {
