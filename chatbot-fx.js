@@ -101,6 +101,8 @@
   .vkbot-act{border:1px solid rgba(0,229,255,.25);background:rgba(0,229,255,.06);color:#9fd8e8;border-radius:8px;font:600 .7rem/1 Inter,Mukta,system-ui,sans-serif;padding:.32rem .5rem;cursor:pointer;display:inline-flex;align-items:center;gap:.25rem;}
   .vkbot-act:hover{background:rgba(0,229,255,.16);color:#fff;}
   .vkbot-act:focus-visible{outline:2px solid #00e5ff;outline-offset:2px;}
+  .vkbot-fbnote{align-self:center;font-size:.72rem;font-weight:600;color:#7fe0b0;padding:.32rem .2rem;}
+  .vkbot-fbnote.is-err{color:#fca5a5;}
   .vkbot-err{color:#fecaca;background:rgba(220,38,38,.16);border:1px solid rgba(248,113,113,.4);border-radius:10px;padding:.5rem .6rem;margin-top:.35rem;font-size:.8rem;}
 
   .vkbot-chips{flex:0 0 auto;display:flex;gap:.35rem;flex-wrap:wrap;padding:.35rem .7rem .45rem;background:#0b1324;border-top:1px solid rgba(255,255,255,.06);}
@@ -134,6 +136,8 @@
   html[data-theme="day"] .vkbot-src-t{color:#55688a;}
   html[data-theme="day"] .vkbot-act{border-color:rgba(0,119,143,.3);background:rgba(0,119,143,.06);color:#0e5f73;}
   html[data-theme="day"] .vkbot-act:hover{background:rgba(0,119,143,.14);color:#053b47;}
+  html[data-theme="day"] .vkbot-fbnote{color:#0e7a4f;}
+  html[data-theme="day"] .vkbot-fbnote.is-err{color:#b91c1c;}
   html[data-theme="day"] .vkbot-chips{background:#ffffff;border-top-color:rgba(20,40,70,.1);}
   html[data-theme="day"] .vkbot-chip{border-color:rgba(0,119,143,.35);background:rgba(0,119,143,.07);color:#0e5f73;}
   html[data-theme="day"] .vkbot-chip:hover{background:rgba(0,119,143,.16);color:#053b47;}
@@ -338,6 +342,30 @@
         });
         acts.appendChild(copy);
       }
+      if (msg.role === 'assistant' && msg.content && !msg.error) {
+        if (msg.feedback === 1 || msg.feedback === -1) {
+          var note = document.createElement('span');
+          note.className = 'vkbot-fbnote';
+          note.textContent = msg.feedback === 1 ? '\u2713 Thanks! Feedback saved.' : '\u2713 Thanks! Isse search behtar karenge.';
+          acts.appendChild(note);
+        } else {
+          [['\uD83D\uDC4D Helpful', 1], ['\uD83D\uDC4E Not helpful', -1]].forEach(function (pair) {
+            var fb = document.createElement('button');
+            fb.type = 'button';
+            fb.className = 'vkbot-act vkbot-fb';
+            fb.textContent = pair[0];
+            fb.setAttribute('aria-label', pair[1] === 1 ? 'Mark this answer helpful' : 'Mark this answer not helpful');
+            fb.addEventListener('click', function () { sendFeedback(msg, pair[1]); });
+            acts.appendChild(fb);
+          });
+        }
+        if (msg.feedbackError) {
+          var ferr = document.createElement('span');
+          ferr.className = 'vkbot-fbnote is-err';
+          ferr.textContent = 'Feedback save nahi hua. Dobara try karein.';
+          acts.appendChild(ferr);
+        }
+      }
       var isLast = index === state.messages.length - 1;
       if (isLast && !state.busy) {
         var regen = document.createElement('button');
@@ -357,6 +385,41 @@
       }
       bubble.appendChild(acts);
     }
+  }
+
+  function sendFeedback(msg, rating) {
+    if (!msg || msg.feedback || msg._sending) return;
+    var idx = state.messages.indexOf(msg);
+    var question = '';
+    for (var i = idx - 1; i >= 0; i--) {
+      if (state.messages[i].role === 'user') { question = state.messages[i].content; break; }
+    }
+    if (!question) return;
+    msg._sending = true;
+    msg.feedbackError = false;
+    msg.feedback = rating;
+    renderMessages();
+    save();
+    fetch(API_BASE + '/api/site-chat-feedback', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        rating: rating,
+        question: question,
+        answer: String(msg.content || '').slice(0, 2000),
+        sources: (msg.sources || []).map(function (s) { return fullUrl(s.u); }),
+        page: location.href
+      })
+    }).then(function (res) {
+      msg._sending = false;
+      if (!res.ok) throw new Error('save failed');
+    }).catch(function () {
+      msg._sending = false;
+      msg.feedback = null;
+      msg.feedbackError = true;
+      renderMessages();
+      save();
+    });
   }
 
   var renderQueued = false;
@@ -409,7 +472,7 @@
   function save() {
     try {
       sessionStorage.setItem(STORE_KEY, JSON.stringify({
-        messages: state.messages.map(function (m) { return { role: m.role, content: m.content, sources: m.sources || null }; }),
+        messages: state.messages.map(function (m) { return { role: m.role, content: m.content, sources: m.sources || null, feedback: m.feedback || null }; }),
         chips: state.chips
       }));
     } catch (e) {}
@@ -421,7 +484,7 @@
       if (!raw) return false;
       var data = JSON.parse(raw);
       if (data && Array.isArray(data.messages) && data.messages.length) {
-        state.messages = data.messages.filter(function (m) { return (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string'; });
+        state.messages = data.messages.filter(function (m) { return (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string'; }).map(function (m) { return { role: m.role, content: m.content, sources: m.sources || null, feedback: m.feedback === 1 || m.feedback === -1 ? m.feedback : null }; });
         state.chips = Array.isArray(data.chips) && data.chips.length ? data.chips : FOLLOW_CHIPS.slice();
         return state.messages.length > 0;
       }

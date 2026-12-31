@@ -1297,6 +1297,92 @@ function siteContextText(entries) {
     .join("\n\n");
 }
 
+/* ---- AI Assistant answer feedback (D1 table site_chat_feedback) ---- */
+const FEEDBACK_LIMIT = 120;
+const feedbackHits = new Map();
+let feedbackReady = false;
+
+function feedbackAllowed(ip) {
+  const now = Date.now();
+  const bucket = (feedbackHits.get(ip) || []).filter((time) => now - time < 3600_000);
+  if (bucket.length >= FEEDBACK_LIMIT) return false;
+  bucket.push(now);
+  feedbackHits.set(ip, bucket);
+  if (feedbackHits.size > 5000) feedbackHits.clear();
+  return true;
+}
+
+async function feedbackDb(env) {
+  if (!env.DB) throw new Error("D1 binding 'DB' not configured");
+  if (!feedbackReady) {
+    await env.DB.prepare(
+      "CREATE TABLE IF NOT EXISTS site_chat_feedback (id INTEGER PRIMARY KEY AUTOINCREMENT, at TEXT, rating INTEGER, question TEXT, answer TEXT, sources TEXT, page TEXT)",
+    ).run();
+    feedbackReady = true;
+  }
+  return env.DB;
+}
+
+async function handleSiteFeedback(request, env, headers, url) {
+  if (request.method === "GET") {
+    const key = url.searchParams.get("key") || "";
+    if (!env.FEEDBACK_KEY) {
+      return Response.json({ error: "Feedback list is off. Set FEEDBACK_KEY in the worker secrets to read it here." }, { status: 403, headers });
+    }
+    if (key !== env.FEEDBACK_KEY) return Response.json({ error: "Wrong key" }, { status: 403, headers });
+    try {
+      const db = await feedbackDb(env);
+      const rows = await db.prepare("SELECT at, rating, question, answer, sources, page FROM site_chat_feedback ORDER BY id DESC LIMIT 100").all();
+      const list = (rows.results || []).map((row) => ({
+        at: row.at,
+        rating: row.rating === 1 ? "helpful" : "not helpful",
+        question: row.question,
+        answer: String(row.answer || "").slice(0, 300),
+        sources: String(row.sources || "").split("\n").filter(Boolean),
+        page: row.page,
+      }));
+      const all = await db.prepare("SELECT rating, COUNT(*) AS n FROM site_chat_feedback GROUP BY rating").all();
+      const summary = { helpful: 0, notHelpful: 0 };
+      for (const row of all.results || []) {
+        if (row.rating === 1) summary.helpful = Number(row.n) || 0;
+        else if (row.rating === -1) summary.notHelpful = Number(row.n) || 0;
+      }
+      return Response.json({ summary, recent: list }, { headers: { ...headers, "Cache-Control": "no-store" } });
+    } catch (error) {
+      return Response.json({ error: "Feedback list failed: " + String(error.message || error) }, { status: 503, headers });
+    }
+  }
+  if (request.method !== "POST") return Response.json({ error: "Use POST" }, { status: 405, headers });
+  if (!originOk(env, request.headers.get("Origin") || "")) {
+    return Response.json({ error: "Origin not allowed" }, { status: 403, headers });
+  }
+  const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+  if (!feedbackAllowed(ip)) return Response.json({ error: "Too many feedback requests, try later." }, { status: 429, headers });
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return Response.json({ error: "JSON body required" }, { status: 400, headers });
+  }
+  const rating = body.rating === 1 || body.rating === "1" ? 1 : body.rating === -1 || body.rating === "-1" ? -1 : 0;
+  if (!rating) return Response.json({ error: "rating must be 1 or -1" }, { status: 400, headers });
+  const question = String(body.question || "").trim().slice(0, 1000);
+  const answer = String(body.answer || "").trim().slice(0, 4000);
+  if (!question) return Response.json({ error: "question is required" }, { status: 400, headers });
+  const sources = (Array.isArray(body.sources) ? body.sources : []).map((s) => String(s).slice(0, 300)).slice(0, 8).join("\n");
+  const page = String(body.page || "").slice(0, 300);
+  try {
+    const db = await feedbackDb(env);
+    await db
+      .prepare("INSERT INTO site_chat_feedback (at, rating, question, answer, sources, page) VALUES (?1, ?2, ?3, ?4, ?5, ?6)")
+      .bind(new Date().toISOString(), rating, question, answer, sources, page)
+      .run();
+    return Response.json({ ok: true }, { headers });
+  } catch (error) {
+    return Response.json({ error: "Feedback save failed: " + String(error.message || error) }, { status: 503, headers });
+  }
+}
+
 async function handleSiteChat(request, env, headers) {
   if (request.method !== "POST") return Response.json({ error: "Use POST" }, { status: 405, headers });
   const ip = request.headers.get("CF-Connecting-IP") || "unknown";
@@ -2200,6 +2286,10 @@ export default {
       } catch (error) {
         return Response.json({ error: "इमेज सेवा से कनेक्ट नहीं हो सका।" }, { status: 502, headers });
       }
+    }
+
+    if (url.pathname === "/api/site-chat-feedback") {
+      return handleSiteFeedback(request, env, headers, url);
     }
 
     if (url.pathname === "/api/site-chat") {
