@@ -3778,6 +3778,16 @@
             .disclaimer-track { animation-duration: 160s; }
         }
 
+        /* Mobile: keep the marquee strip below the fixed avatar so the text is not cut. */
+        @media (max-width: 768px) {
+            .header {
+                padding-top: 3.4rem;
+            }
+            .header .disclaimer-marquee {
+                margin: 0 calc(-1 * clamp(0.9rem, 2vw, 1.75rem)) 0.85rem;
+            }
+        }
+
         /* ================= Create form close button ================= */
         .create-close-btn {
             position: absolute;
