@@ -5608,11 +5608,17 @@
             }
             // Open the main tool page directly after login (skip the create form).
             try {
+                restoreLocalEstimateFromCache();
                 updateEstimateDisplay();
                 renderItemsTable();
                 recalcTotals();
                 refreshAllSheetViews();
-                switchSheetTab('home');
+                let savedTab = 'home';
+                try {
+                    const t = localStorage.getItem('cpwd_active_sheet_tab');
+                    if (t && ['home', 'estimate', 'measurement', 'bbs', 'steel', 'abstract', 'boq', 'deviation', 'extra', 'ar'].includes(t)) savedTab = t;
+                } catch (e) {}
+                switchSheetTab(savedTab);
             } catch (err) {
                 console.error('Initial render error:', err);
             }
@@ -8021,6 +8027,39 @@
             }
         }
 
+        // Restore the estimate that was open before a refresh (kept in localStorage).
+        function restoreLocalEstimateFromCache() {
+            try {
+                const raw = localStorage.getItem('currentEstimate');
+                if (!raw) return false;
+                const est = JSON.parse(raw);
+                if (!est || (!est.id && !(est.items && est.items.length))) return false;
+                const items = Array.isArray(est.items) ? est.items : Object.values(est.items || {});
+                currentEstimate = {
+                    id: est.id || '',
+                    name: est.name || '',
+                    division: est.division || '',
+                    subDivision: est.subDivision || '',
+                    items: items,
+                    measurements: toSheetArray(est.measurements),
+                    bbs: toSheetArray(est.bbs),
+                    steel: toSheetArray(est.steel),
+                    deviation: est.deviation || null,
+                    extraItem: est.extraItem || null,
+                    mbRound: est.mbRound !== false,
+                    cloudKey: est.cloudKey || cloudKeyFor(est.id),
+                    lastSaved: est.lastSaved || '',
+                    cloudDetached: false
+                };
+                ensureSheetData();
+                applyEstimateSettings(est.settings || null);
+                return true;
+            } catch (err) {
+                console.warn('Local estimate restore failed:', err);
+                return false;
+            }
+        }
+
         function applyCloudEstimate(est, key) {
             if (!est) return;
             const items = Array.isArray(est.items) ? est.items : Object.values(est.items || {});
@@ -8933,6 +8972,7 @@
 
         function switchSheetTab(tab) {
             activeSheetTab = tab;
+            try { localStorage.setItem('cpwd_active_sheet_tab', tab); } catch (e) {}
             // On Home, hide the estimate-only blocks (tabs, info, search/DSR bar).
             const appEl = document.getElementById('mainApp');
             if (appEl) appEl.classList.toggle('home-view', tab === 'home');
@@ -9138,6 +9178,7 @@
         const AR_BASE = (location.origin && location.origin !== 'null' ? location.origin : '') + '/estimate/ar/';
         const AR_STORAGE_KEY = 'cpwd_ar_rate_overrides_v1';
         const AR_GST_KEY = 'cpwd_ar_gst_mode';
+        const AR_UI_KEY = 'cpwd_ar_ui_state';
         let arState = {
             index: null,
             loading: false,
@@ -9149,10 +9190,19 @@
             block: null,
             overrides: null,
             selected: new Set(),
-            gstMode: 'gst18'
+            gstMode: 'gst18',
+            pendingOpen: null,
+            restoredOnce: false
         };
         try {
             if (localStorage.getItem(AR_GST_KEY) === 'factor') arState.gstMode = 'factor';
+            const savedUi = JSON.parse(localStorage.getItem(AR_UI_KEY) || 'null');
+            if (savedUi && typeof savedUi === 'object') {
+                arState.q = savedUi.q || '';
+                arState.shFilter = savedUi.shFilter || '';
+                if (Array.isArray(savedUi.selected)) arState.selected = new Set(savedUi.selected);
+                if (savedUi.code && savedUi.sh) arState.pendingOpen = { code: String(savedUi.code), sh: String(savedUi.sh) };
+            }
         } catch (e) {}
 
         function arLoadOverrides() {
@@ -9165,6 +9215,17 @@
         }
         function arSaveOverridesLocal() {
             try { localStorage.setItem(AR_STORAGE_KEY, JSON.stringify(arState.overrides || {})); } catch (e) {}
+        }
+        function arPersistUi() {
+            try {
+                localStorage.setItem(AR_UI_KEY, JSON.stringify({
+                    q: arState.q || '',
+                    shFilter: arState.shFilter || '',
+                    code: arState.selectedCode || '',
+                    sh: arState.block ? String(arState.block.sh) : (arState.pendingOpen ? arState.pendingOpen.sh : ''),
+                    selected: Array.from(arState.selected)
+                }));
+            } catch (e) {}
         }
         function arFmt(n) {
             if (n === null || n === undefined || !isFinite(Number(n))) return '—';
@@ -9439,10 +9500,13 @@
             });
             const det = document.querySelector('[data-ar-detail-pick]');
             if (det && det.dataset.arDetailPick === key) det.checked = !!checked;
+            arPersistUi();
             arRenderSelBar();
         }
         function arClearSelection() {
             arState.selected.clear();
+            arState.pendingOpen = arState.pendingOpen;
+            arPersistUi();
             arRenderSelBar();
             arRenderList();
             if (arState.block) arRenderDetail();
@@ -9533,21 +9597,25 @@
 
         function arOnSearch(v) {
             arState.q = v || '';
+            arPersistUi();
             arRenderList();
         }
         function arOnShFilter(v) {
             arState.shFilter = v || '';
+            arPersistUi();
             arRenderList();
         }
 
         async function arOpen(code, sh) {
             arState.selectedCode = code;
+            arState.pendingOpen = { code: String(code), sh: String(sh) };
             arRenderList();
             const host = document.getElementById('arDetail');
             if (host) host.innerHTML = '<div class="ar-card"><div class="sheet-note">⏳ Loading AR…</div></div>';
             try {
                 const map = await arLoadSh(sh);
                 arState.block = map[code] || null;
+                arPersistUi();
                 arRenderDetail();
                 if (arState.block && host && host.scrollIntoView) host.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
             } catch (e) {
@@ -9971,7 +10039,14 @@
             arRenderShell(panel);
             arRenderList();
             arRenderSelBar();
-            arRenderDetail();
+            if (!arState.block && arState.pendingOpen && !arState.restoredOnce) {
+                const pending = arState.pendingOpen;
+                arState.restoredOnce = true;
+                arOpen(pending.code, pending.sh);
+            } else {
+                arState.restoredOnce = true;
+                arRenderDetail();
+            }
         }
 
         // Rebuild every sheet panel at once so no tab switch is needed after save/load.
