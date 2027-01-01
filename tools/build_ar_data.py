@@ -199,6 +199,105 @@ def compute(bl, overrides=None):
 shnames = [n for n in wb.sheetnames if re.match(r'^SH \d+\s*$', n)]
 blocks = {}
 sh_titles = {}
+
+
+def is_block_code_line(r):
+    a, b, c, d, e, f = [s(r[k]) for k in range(6)]
+    if a and b and not c and not d and not e and not f and CODE_RE.match(a):
+        return ('A', a, b)
+    if not a and b and c and not d and not e and not f and CODE_RE.match(b):
+        return ('B', b, c)
+    return None
+
+
+def is_header(r):
+    a = s(r[0]).lower().strip()
+    b = s(r[1]).lower().strip()
+    return b == 'description' and (a == '' or a.startswith('code'))
+
+
+def header_cols(r):
+    vals = [s(x).lower() for x in r[:6]]
+    uc = vals.index('unit') if 'unit' in vals else 2
+    if 'qty' in vals:
+        qc = vals.index('qty')
+    elif 'quantity' in vals:
+        qc = vals.index('quantity')
+    else:
+        qc = 3 if uc == 2 else 2
+    return uc, qc
+
+
+def parse_body(body_rows, uc=2, qc=3):
+    details = ''
+    secs = []
+    cur = None
+    steps = []
+    pending = None
+    note_row = None
+    for r in body_rows:
+        a, b = s(r[0]), s(r[1])
+        c = s(r[uc])
+        tag = s(r[6])
+        dv = num(r[qc])
+        ev = num(r[4])
+        fv = num(r[5])
+        low = b.lower().strip()
+        if not a and low.startswith(('details of cost', 'detail of cost', 'detail cost', 'detail of material')):
+            details = b
+            continue
+        if not a and dv is None and ev is None and fv is None and note_row is None and b and low not in ('total', 'say') and not low.startswith(('add ', 'less ', 'cost ', 'cost of', 'cost for', 'rate per', 'extra cost')):
+            note_row = (b, c)
+        if a and b and not c and dv is None and ev is None and fv is None and not low.startswith('cost') and b.strip().upper() not in ('TOTAL', 'SAY'):
+            pending = (a, b)
+            continue
+        if (not a) and b and c and dv is not None and ev is not None and fv is not None:
+            if cur is None:
+                cur = {'n': '', 'rows': []}
+                secs.append(cur)
+            code0 = pending[0] if pending else ''
+            desc0 = ((pending[1] + ' - ') if pending else '') + b
+            cur['rows'].append([code0, desc0, c, dv, ev, fv, tag])
+            pending = None
+            continue
+        if b and not c and dv is None and ev is None and (fv is None or fv == 0):
+            bu = b.upper().strip()
+            if bu in ('LABOUR', 'MATERIAL', 'MACHINERY', 'MATERIALS', 'LABOUR AND MATERIAL', 'LABOUR & MATERIAL') or bu.startswith(('LABOUR ', 'MATERIAL ', 'MACHINERY ')):
+                cur = {'n': b.strip(), 'rows': []}
+                secs.append(cur)
+                continue
+        if a and c and dv is not None and ev is not None and fv is not None:
+            if cur is None:
+                cur = {'n': '', 'rows': []}
+                secs.append(cur)
+            cur['rows'].append([a, b or (pending[1] if pending else ''), c, dv, ev, fv, tag])
+            pending = None
+            continue
+        if b and ev is None and not c and dv is None and fv is not None:
+            steps.append({'l': b, 'v': fv, 'tag': tag})
+            if low == 'say':
+                break
+            continue
+        if a and dv is not None and ev is not None and fv is not None:
+            if cur is None:
+                cur = {'n': '', 'rows': []}
+                secs.append(cur)
+            cur['rows'].append([a, b or '', c or '', dv, ev, fv, tag])
+            pending = None
+            continue
+    allitems = [it for sec in secs for it in sec['rows']]
+    if not allitems and steps and note_row:
+        # Rate-only extra items (for example "20% of the rate of the item").
+        # Show the note row as the single editable line so Say stays explainable.
+        says = [st['v'] for st in steps if st['l'].strip().lower() == 'say']
+        if says:
+            base = says[-1]
+            desc = note_row[0]
+            unit = note_row[1] or ''
+            secs = [{'n': '', 'rows': [['', desc, unit, 1, base, base, '']]}]
+    return details, secs, steps
+
+
 for name in shnames:
     shno = str(int(re.search(r'\d+', name).group()))
     ws = wb[name]
@@ -219,114 +318,118 @@ for name in shnames:
         stitle = 'Earth Work'
     if stitle:
         sh_titles[shno] = stitle.title() if stitle.isupper() else stitle
-    heads = [i for i, r in enumerate(rows) if s(r[0]) == 'Code' and 'Description' in s(r[1])]
+
+    heads = [i for i, r in enumerate(rows) if is_header(r)]
+    # find the code/title/sub-title rows that belong to each header
+    infos = []
     for hi, h in enumerate(heads):
         pre = []
         j = h - 1
-        while j >= 0 and len(pre) < 3:
+        scanned = 0
+        while j >= 0 and len(pre) < 3 and scanned < 8:
             r = rows[j]
+            scanned += 1
             if all(not s(x) for x in r[:6]):
                 j -= 1
                 continue
-            if (CODE_RE.match(s(r[0])) or CODE_RE.match(s(r[1]))) and not s(r[2]) and not s(r[3]) and not s(r[4]):
+            if is_block_code_line(r):
                 pre.append(j)
                 j -= 1
-            else:
-                break
+                continue
+            if not s(r[2]) and not s(r[3]) and not s(r[4]) and not s(r[5]) and s(r[1]):
+                j -= 1
+                continue
+            break
         pre = pre[::-1]
         code = ''
         title = ''
         sub = ''
         if pre:
             last = rows[pre[-1]]
-            if CODE_RE.match(s(last[0])):
-                code = s(last[0])
-                sub = s(last[1])
-            elif CODE_RE.match(s(last[1])):
-                code = s(last[1])
-                sub = s(last[2]) if len(last) > 2 else ''
+            cl = is_block_code_line(last)
+            if cl:
+                code = cl[1]
+                sub = cl[2]
             if len(pre) > 1:
-                first = rows[pre[0]]
-                if CODE_RE.match(s(first[0])) and s(first[0]) != code:
-                    title = s(first[1])
-                elif CODE_RE.match(s(first[1])) and s(first[1]) != code:
-                    title = s(first[2])
+                cl0 = is_block_code_line(rows[pre[0]])
+                if cl0 and cl0[1] != code:
+                    title = cl0[2]
+        infos.append({'h': h, 'pre': pre, 'code': code, 'title': title, 'sub': sub,
+                      'start': pre[-1] if pre else h, 'uc': header_cols(rows[h])[0], 'qc': header_cols(rows[h])[1]})
+    for hi, info in enumerate(infos):
+        h = info['h']
+        code = info['code']
         if not code:
             continue
-        end = heads[hi + 1] if hi + 1 < len(heads) else len(rows)
-        if hi + 1 < len(heads):
-            p = heads[hi + 1] - 1
-            cnt = 0
-            while p > h and cnt < 3:
-                r = rows[p]
-                if all(not s(x) for x in r[:6]):
-                    p -= 1
-                    continue
-                if (CODE_RE.match(s(r[0])) or CODE_RE.match(s(r[1]))) and not s(r[2]) and not s(r[3]) and not s(r[4]):
-                    end = p
-                    p -= 1
-                    cnt += 1
-                else:
-                    break
-        details = ''
-        secs = []
-        cur = None
-        steps = []
-        pending = None
-        for r in rows[h + 1:end]:
-            a, b, c, d, e, f, tag = [s(r[i]) for i in range(7)]
-            ev = num(r[4])
-            dv = num(r[3])
-            fv = num(r[5])
-            if not a and b.lower().startswith('details of cost'):
-                details = b
-                continue
-            if a and b and not c and dv is None and ev is None and fv is None and not re.match(r'^cost', b.lower()) and b.strip().upper() not in ('TOTAL', 'SAY'):
-                pending = (a, b)
-                continue
-            if (not a) and b and c and dv is not None and ev is not None and fv is not None:
-                if cur is None:
-                    cur = {'n': '', 'rows': []}
-                    secs.append(cur)
-                code0 = pending[0] if pending else ''
-                desc0 = ((pending[1] + ' - ') if pending else '') + b
-                cur['rows'].append([code0, desc0, c, dv, ev, fv, tag])
-                pending = None
-                continue
-            if not a and b and not c and not d and ev is None and not fv:
-                bu = b.upper().strip()
-                if bu in ('LABOUR', 'MATERIAL', 'MACHINERY', 'MATERIALS', 'LABOUR AND MATERIAL', 'LABOUR & MATERIAL'):
-                    cur = {'n': bu, 'rows': []}
-                    secs.append(cur)
-                    continue
-            if a and b and c and dv is not None and ev is not None and fv is not None:
-                if cur is None:
-                    cur = {'n': '', 'rows': []}
-                    secs.append(cur)
-                cur['rows'].append([a, b, c, dv, ev, fv, tag])
-                pending = None
-                continue
-            if b and ev is None and not c and not d and fv is not None:
-                steps.append({'l': b, 'v': fv, 'tag': tag})
-                if b.strip().lower() == 'say':
-                    break
-                continue
-            if a and b and dv is not None and ev is not None and fv is not None:
-                if cur is None:
-                    cur = {'n': '', 'rows': []}
-                    secs.append(cur)
-                cur['rows'].append([a, b, c or '', dv, ev, fv, tag])
-                continue
-        allitems = [it for sec in secs for it in sec['rows']]
-        if not allitems:
+        end = infos[hi + 1]['start'] if hi + 1 < len(infos) else len(rows)
+        details, secs, steps = parse_body(rows[h + 1:end], info['uc'], info['qc'])
+        if not any(sec['rows'] for sec in secs):
             continue
         if code in blocks:
+            continue
+        blocks[code] = {
+            'sh': shno, 't': info['title'], 'sub': info['sub'], 'u': dsr.get(code, {}).get('u', ''),
+            'det': details, 'secs': secs, 'steps': steps, 'dsr': dsr.get(code),
+            'orig_say': None,
+        }
+
+    # Fallback for blocks that have no table header row at all (for example 4.20.1.1).
+    for i, r in enumerate(rows):
+        cl = is_block_code_line(r)
+        if not cl:
+            continue
+        code = cl[1]
+        if code in blocks or code not in dsr:
+            continue
+        end = len(rows)
+        for j in range(i + 1, len(rows)):
+            if is_block_code_line(rows[j]):
+                end = j
+                break
+        body = rows[i + 1:end]
+        if not any(('detail' in s(x[1]).lower()) for x in body[:4]):
+            continue
+        title = ''
+        sub = cl[2]
+        anc = []
+        j = i - 1
+        while j >= 0 and len(anc) < 2:
+            if all(not s(x) for x in rows[j][:6]):
+                j -= 1
+                continue
+            cl2 = is_block_code_line(rows[j])
+            if cl2:
+                anc.append(cl2)
+                j -= 1
+                continue
+            break
+        if anc:
+            title = anc[-1][2]
+        hcol = next((k for k, x in enumerate(body[:4]) if is_header(x)), None)
+        if hcol is not None:
+            uc, qc = header_cols(body[hcol])
+            body = body[hcol + 1:]
+        else:
+            uc, qc = 2, 3
+        details, secs, steps = parse_body(body, uc, qc)
+        if not any(sec['rows'] for sec in secs):
             continue
         blocks[code] = {
             'sh': shno, 't': title, 'sub': sub, 'u': dsr.get(code, {}).get('u', ''),
             'det': details, 'secs': secs, 'steps': steps, 'dsr': dsr.get(code),
             'orig_say': None,
         }
+
+
+# Any DSR item whose analysis is absent from the workbook still gets an entry.
+for code, d in dsr.items():
+    if code in blocks:
+        continue
+    shno = code.split('.')[0] if '.' in code else '1'
+    blocks[code] = {
+        'sh': shno, 't': '', 'sub': d.get('d', ''), 'u': d.get('u', ''),
+        'det': '', 'secs': [], 'steps': [], 'dsr': d, 'orig_say': None,
+    }
 
 
 def unit_of(bl):

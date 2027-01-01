@@ -9256,6 +9256,7 @@
 
         function arSummaryHtml(block, res) {
             let rows = block.ok ? res.log : arStaticLog(block);
+            if (!rows.length) return '<div class="sheet-note">Is item ka analysis data workbook me nahi mila.</div>';
             let html = '<table class="ar-sum-table"><tbody>';
             rows.forEach(r => {
                 const cls = r.k === 't' ? 'ar-total' : (r.k === 's' ? 'ar-say' : '');
@@ -9388,13 +9389,17 @@
             }
             const overrides = arLoadOverrides();
             const res = arComputeBlock(b, overrides);
+            const shownSay = b.ok ? res.say : (b.say !== null && b.say !== undefined ? b.say : res.say);
             let html = '<div class="ar-card">';
             html += `<div class="ar-item-title">${escHtml(b.c)} — ${escHtml(b.s || b.t || '')}${b.ok ? '' : '<span class="ar-badge">Special AR</span>'}</div>`;
             html += `<div class="ar-meta"><b>SH ${escHtml(b.sh)}</b>${b.t ? ' · ' + escHtml(b.t) : ''}${b.d ? '<br>' + escHtml(b.d) : ''}<br>` +
-                `Unit: <b>${escHtml(b.u || '—')}</b> · DSR rate: <b>${b.r !== null && b.r !== undefined ? '₹' + arFmt(b.r) : '—'}</b> · Calculated Say: <b id="arSayTop">${res.say !== null && res.say !== undefined ? '₹' + arFmt(res.say) : '—'}</b></div>`;
-            if (!b.ok) html += '<div class="ar-warn">⚠️ Is item ka AR special extra steps (jaise P/R tags ya extra carriage/rate) se bana hai, isliye yahan rate edit available nahi hai. Neeche sheet ki original values dikh rahi hain.</div>';
+                `Unit: <b>${escHtml(b.u || '—')}</b> · DSR rate: <b>${b.r !== null && b.r !== undefined ? '₹' + arFmt(b.r) : '—'}</b> · Calculated Say: <b id="arSayTop">${shownSay !== null && shownSay !== undefined ? '₹' + arFmt(shownSay) : '—'}</b></div>`;
+            const hasItems = !!(b.g && b.g.length);
+            const hasSteps = !!(b.st && b.st.length);
+            if (!hasItems && !hasSteps) html += '<div class="ar-warn">⚠️ Is item ka detailed AR workbook me nahi mila. Sirf DSR rate dikh raha hai.</div>';
+            else if (!b.ok) html += '<div class="ar-warn">⚠️ Is item ka AR special extra steps (jaise P/R tags ya extra carriage/rate) se bana hai, isliye yahan rate edit available nahi hai. Neeche sheet ki original values dikh rahi hain.</div>';
 
-            html += '<table class="ar-table"><thead><tr><th>Code</th><th>Description</th><th>Unit</th><th class="num">Qty</th><th class="num">Rate (₹)</th><th class="num">Amount (₹)</th></tr></thead><tbody>';
+            if (hasItems) html += '<table class="ar-table"><thead><tr><th>Code</th><th>Description</th><th>Unit</th><th class="num">Qty</th><th class="num">Rate (₹)</th><th class="num">Amount (₹)</th></tr></thead><tbody>';
             let idx = 0;
             (b.g || []).forEach(sec => {
                 const secName = sec[0] || 'Details';
@@ -9420,7 +9425,7 @@
                     idx++;
                 });
             });
-            html += '</tbody></table>';
+            if (hasItems) html += '</tbody></table>';
             html += `<div id="arSummary">${arSummaryHtml(b, res)}</div>`;
             if (b.ok) {
                 html += '<div class="ar-actions">' +
