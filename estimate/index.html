@@ -2936,6 +2936,43 @@
         .dev-modal-foot { display: flex; align-items: center; justify-content: flex-end; gap: 0.6rem; margin-top: 0.8rem; }
         .dev-modal-foot .sheet-note { margin-right: auto; }
 
+        /* Analysis of Rates (AR) sheet */
+        .ar-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-bottom: 0.6rem; }
+        .ar-head h3 { margin: 0; font-size: 1rem; color: var(--text-primary); }
+        .ar-head .sheet-note { margin: 0; }
+        .ar-layout { display: flex; gap: 0.8rem; align-items: flex-start; }
+        .ar-left { flex: 0 0 330px; max-width: 100%; }
+        .ar-right { flex: 1 1 auto; min-width: 0; }
+        .ar-search-row { display: flex; gap: 0.4rem; margin-bottom: 0.45rem; }
+        .ar-search-row input, .ar-search-row select { flex: 1; min-width: 0; padding: 0.45rem 0.55rem; border: 1px solid var(--border-color); border-radius: 8px; background: var(--bg-primary); color: var(--text-primary); font-size: 0.8rem; }
+        .ar-list { max-height: 66vh; overflow-y: auto; border: 1px solid var(--border-color); border-radius: 8px; background: var(--bg-primary); }
+        .ar-list-row { display: block; width: 100%; text-align: left; border: 0; border-bottom: 1px solid var(--border-color); background: transparent; color: var(--text-primary); padding: 0.45rem 0.55rem; cursor: pointer; font-size: 0.76rem; line-height: 1.35; }
+        .ar-list-row:last-child { border-bottom: 0; }
+        .ar-list-row:hover { background: rgba(30, 61, 92, 0.08); }
+        .ar-list-row.active { background: rgba(217, 119, 6, 0.14); }
+        .ar-list-row b { color: var(--primary-color); }
+        .ar-list-row small { display: block; color: var(--text-secondary); margin-top: 0.1rem; }
+        .ar-card { border: 1px solid var(--border-color); border-radius: 10px; background: var(--bg-primary); padding: 0.75rem 0.85rem; }
+        .ar-item-title { font-size: 0.95rem; font-weight: 700; color: var(--text-primary); margin: 0 0 0.25rem; }
+        .ar-meta { font-size: 0.78rem; color: var(--text-secondary); margin-bottom: 0.55rem; line-height: 1.45; }
+        .ar-badge { display: inline-block; padding: 0.1rem 0.45rem; border-radius: 999px; background: rgba(217, 119, 6, 0.16); color: #b45309; font-size: 0.72rem; font-weight: 700; margin-left: 0.3rem; }
+        .ar-table { width: 100%; border-collapse: collapse; font-size: 0.76rem; margin-bottom: 0.6rem; }
+        .ar-table th, .ar-table td { border: 1px solid var(--border-color); padding: 0.3rem 0.4rem; text-align: left; vertical-align: top; }
+        .ar-table th { background: rgba(30, 61, 92, 0.1); font-weight: 700; white-space: nowrap; }
+        .ar-table td.num, .ar-table th.num { text-align: right; white-space: nowrap; }
+        .ar-sec-row td { background: rgba(30, 61, 92, 0.16); font-weight: 700; letter-spacing: 0.3px; }
+        .ar-rate-input { width: 86px; padding: 0.18rem 0.25rem; border: 1px solid var(--border-color); border-radius: 5px; background: var(--bg-primary); color: var(--text-primary); font-size: 0.76rem; text-align: right; }
+        .ar-rate-input.changed { border-color: #d97706; background: rgba(245, 158, 11, 0.12); font-weight: 700; }
+        .ar-sum-table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
+        .ar-sum-table td { border: 1px solid var(--border-color); padding: 0.3rem 0.45rem; }
+        .ar-sum-table td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+        .ar-sum-table tr.ar-total td { font-weight: 700; background: rgba(30, 61, 92, 0.08); }
+        .ar-sum-table tr.ar-say td { font-weight: 800; color: var(--primary-color); background: rgba(217, 119, 6, 0.12); }
+        .ar-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-top: 0.65rem; }
+        .ar-actions .sheet-note { margin: 0; flex: 1; min-width: 180px; }
+        .ar-warn { padding: 0.5rem 0.6rem; border-radius: 8px; background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(217, 119, 6, 0.35); font-size: 0.78rem; margin-bottom: 0.55rem; }
+        @media (max-width: 820px) { .ar-layout { flex-direction: column; } .ar-left { flex: 1 1 auto; width: 100%; } .ar-list { max-height: 240px; } }
+
         .dev-table {
             width: 100%;
             min-width: 1020px;
@@ -4375,6 +4412,7 @@
             <button type="button" class="sheet-tab" data-sheet="boq" onclick="switchSheetTab('boq')">📋 Auto BOQ</button>
             <button type="button" class="sheet-tab" data-sheet="deviation" onclick="switchSheetTab('deviation')">📐 Deviation</button>
             <button type="button" class="sheet-tab" data-sheet="extra" onclick="switchSheetTab('extra')">🧾 Extra Item</button>
+            <button type="button" class="sheet-tab" data-sheet="ar" onclick="switchSheetTab('ar')" title="Analysis of Rates (CPWD DSR)">📊 Analysis of Rates</button>
         </div>
 
         <div class="workspace-grid" id="workspaceGrid">
@@ -4503,6 +4541,7 @@
         <div class="sheet-panel" id="sheetPanel-boq"></div>
         <div class="sheet-panel" id="sheetPanel-deviation"></div>
         <div class="sheet-panel" id="sheetPanel-extra"></div>
+        <div class="sheet-panel" id="sheetPanel-ar"></div>
     </div>
 
     <!-- Animated Construction Strip -->
@@ -5015,6 +5054,7 @@
             } else if (typeof window.handleAuthChange === 'function') {
                 window.handleAuthChange(user);
             }
+            if (user && typeof window.arSyncFromCloud === 'function') window.arSyncFromCloud();
         });
 
         // ---- Cloud save (per user: users/<uid>/estimates/<key>) ----
@@ -5082,6 +5122,16 @@
         window.cloudSaveProfile = async (data) => {
             const user = requireUser();
             await set(ref(db, `users/${user.uid}/profile`), data);
+        };
+        // ---- AR rate overrides (users/<uid>/arRates) ----
+        window.cloudLoadArRates = async () => {
+            const user = requireUser();
+            const snap = await get(ref(db, `users/${user.uid}/arRates`));
+            return snap.exists() ? (snap.val() || {}) : {};
+        };
+        window.cloudSaveArRates = async (rates) => {
+            const user = requireUser();
+            await set(ref(db, `users/${user.uid}/arRates`), rates || {});
         };
         window.firebaseChangePassword = async (currentPassword, newPassword) => {
             const user = requireUser();
@@ -8872,7 +8922,7 @@
             // Measurement sheet has its own Browse DSR button beside Save/Export/Print; hide the top bar copy there.
             const dsrBarBtn = document.getElementById('btnBrowseDsrBar');
             if (dsrBarBtn) dsrBarBtn.style.display = (tab === 'measurement') ? 'none' : '';
-            ['home', 'measurement', 'bbs', 'steel', 'abstract', 'boq', 'deviation', 'extra'].forEach(name => {
+            ['home', 'measurement', 'bbs', 'steel', 'abstract', 'boq', 'deviation', 'extra', 'ar'].forEach(name => {
                 const panel = document.getElementById('sheetPanel-' + name);
                 if (panel) panel.classList.toggle('show', name === tab);
             });
@@ -8885,6 +8935,7 @@
             else if (tab === 'boq') renderBoqSheet();
             else if (tab === 'deviation') renderDeviationSheet();
             else if (tab === 'extra') renderExtraSheet();
+            else if (tab === 'ar') renderArSheet();
             updateSheetBadges();
         }
 
@@ -9060,6 +9111,414 @@
             else if (activeSheetTab === 'abstract') renderAbstractSheet();
             else if (activeSheetTab === 'boq') renderBoqSheet();
             else if (activeSheetTab === 'deviation') renderDeviationSheet();
+            else if (activeSheetTab === 'ar' && arState.block) arRenderDetail();
+        }
+
+        // ---- Analysis of Rates (AR) sheet ----
+        const AR_BASE = (location.origin && location.origin !== 'null' ? location.origin : '') + '/estimate/ar/';
+        const AR_STORAGE_KEY = 'cpwd_ar_rate_overrides_v1';
+        let arState = {
+            index: null,
+            loading: false,
+            loadError: '',
+            sh: {},
+            q: '',
+            shFilter: '',
+            selectedCode: '',
+            block: null,
+            overrides: null
+        };
+
+        function arLoadOverrides() {
+            if (arState.overrides) return arState.overrides;
+            try {
+                const raw = localStorage.getItem(AR_STORAGE_KEY);
+                arState.overrides = raw ? (JSON.parse(raw) || {}) : {};
+            } catch (e) { arState.overrides = {}; }
+            return arState.overrides;
+        }
+        function arSaveOverridesLocal() {
+            try { localStorage.setItem(AR_STORAGE_KEY, JSON.stringify(arState.overrides || {})); } catch (e) {}
+        }
+        function arFmt(n) {
+            if (n === null || n === undefined || !isFinite(Number(n))) return '—';
+            return Number(n).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+        function arQty(n) {
+            if (n === null || n === undefined || n === '' || !isFinite(Number(n))) return '';
+            const v = Number(n);
+            return String(Math.round(v * 10000) / 10000);
+        }
+        function arRound2(x) {
+            return Math.floor(Math.abs(x) * 100 + 0.5) / 100 * (x >= 0 ? 1 : -1);
+        }
+        function arMround(x, m) {
+            m = m || 0.05;
+            return Math.floor(Math.abs(x) / m + 0.5) * m * (x >= 0 ? 1 : -1);
+        }
+        function arItemKey(block, item, idx) {
+            return item[0] ? String(item[0]) : ('@' + block.c + '#' + idx);
+        }
+        function arShTitle(sh) {
+            if (!arState.index || !Array.isArray(arState.index.shs)) return '';
+            const hit = arState.index.shs.find(x => String(x[0]) === String(sh));
+            return hit ? (hit[1] || '') : '';
+        }
+
+        function arComputeBlock(block, overrides) {
+            overrides = overrides || {};
+            let running = 0;
+            const tagsum = {};
+            const tot = {};
+            const itemAmounts = [];
+            let itemIdx = 0;
+            (block.g || []).forEach(sec => {
+                (sec[1] || []).forEach(it => {
+                    const key = arItemKey(block, it, itemIdx);
+                    let rate = Number(it[4]) || 0;
+                    if (overrides[key] !== undefined && overrides[key] !== null && overrides[key] !== '' && isFinite(Number(overrides[key]))) rate = Number(overrides[key]);
+                    const amt = arRound2((Number(it[3]) || 0) * rate);
+                    itemAmounts.push({ rate: rate, amt: amt, idx: itemIdx });
+                    running += amt;
+                    if (it[6]) tagsum[it[6]] = (tagsum[it[6]] || 0) + amt;
+                    itemIdx++;
+                });
+            });
+            running = arRound2(running);
+            let cost = 0;
+            let per = null;
+            let said = null;
+            const log = [];
+            (block.st || []).forEach(st => {
+                const k = st[0];
+                if (k === 't') {
+                    tot[st[1]] = running;
+                    log.push({ k: 't', label: 'TOTAL ' + st[1], val: running });
+                    return;
+                }
+                if (k === 'p' || k === 'g') {
+                    const b = st[2];
+                    if (!b) return;
+                    const parts = String(b).split('-');
+                    let base = tot[parts[0]] || 0;
+                    for (let i = 1; i < parts.length; i++) base -= (tagsum[parts[i]] || 0);
+                    let ratio = null;
+                    if (k === 'p') ratio = (Number(st[3]) || 0) / 100;
+                    else if (st[3] !== null && st[3] !== undefined) ratio = Number(st[3]);
+                    if (ratio === null) ratio = 0;
+                    const amt = arRound2(base * ratio);
+                    running = arRound2(running + amt);
+                    log.push({ k: k, label: st[1], val: amt, base: base });
+                    return;
+                }
+                if (k === 'c') {
+                    cost = running;
+                    log.push({ k: 'c', label: st[1], val: running });
+                    return;
+                }
+                if (k === 'u') {
+                    const div = Number(st[2]) || 1;
+                    const baseCost = cost || running;
+                    per = div ? arRound2(baseCost / div) : null;
+                    log.push({ k: 'u', label: st[1], val: per });
+                    return;
+                }
+                if (k === 's') {
+                    if (per === null && running) per = arRound2(running);
+                    if (per !== null) said = arMround(per, 0.05);
+                    log.push({ k: 's', label: st[1], val: said });
+                    return;
+                }
+                if (k === 'o') {
+                    const o = Number(st[2]) || 0;
+                    running = arRound2(running + o);
+                    log.push({ k: 'o', label: st[1], val: o });
+                }
+            });
+            return {
+                itemAmounts: itemAmounts,
+                log: log,
+                per: per,
+                say: said === null ? null : arRound2(said),
+                tot: tot,
+                tagsum: tagsum
+            };
+        }
+
+        function arStaticLog(block) {
+            const ov = block.ov || [];
+            return (block.st || []).map((st, i) => {
+                const k = st[0];
+                const label = k === 't' ? ('TOTAL ' + st[1]) : st[1];
+                return { k: k, label: label, val: ov[i] };
+            });
+        }
+
+        function arSummaryHtml(block, res) {
+            let rows = block.ok ? res.log : arStaticLog(block);
+            let html = '<table class="ar-sum-table"><tbody>';
+            rows.forEach(r => {
+                const cls = r.k === 't' ? 'ar-total' : (r.k === 's' ? 'ar-say' : '');
+                let label = r.label || '';
+                if (r.k === 't') label = 'TOTAL ' + String(label).replace(/^TOTAL\s*/i, '');
+                html += `<tr class="${cls}"><td>${escHtml(label)}</td><td class="num">${r.val === null || r.val === undefined ? '—' : '₹' + arFmt(r.val)}</td></tr>`;
+            });
+            html += '</tbody></table>';
+            return html;
+        }
+
+        async function arFetchJson(name) {
+            const res = await fetch(AR_BASE + name, { cache: 'no-cache' });
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.json();
+        }
+        async function arLoadIndex() {
+            if (arState.index) return arState.index;
+            arState.loading = true;
+            arState.loadError = '';
+            try {
+                const data = await arFetchJson('index.json');
+                arState.index = data;
+                arLoadOverrides();
+                return data;
+            } finally {
+                arState.loading = false;
+            }
+        }
+        async function arLoadSh(sh) {
+            if (arState.sh[sh]) return arState.sh[sh];
+            const data = await arFetchJson('sh-' + sh + '.json');
+            arState.sh[sh] = data.b || {};
+            return arState.sh[sh];
+        }
+
+        function arFilteredItems() {
+            if (!arState.index || !Array.isArray(arState.index.items)) return [];
+            const q = String(arState.q || '').trim().toLowerCase();
+            const shf = String(arState.shFilter || '');
+            return arState.index.items.filter(it => {
+                if (shf && String(it[1]) !== shf) return false;
+                if (!q) return true;
+                const hay = (it[0] + ' ' + (it[4] || '') + ' ' + (it[5] || '') + ' ' + arShTitle(it[1])).toLowerCase();
+                return hay.indexOf(q) !== -1;
+            });
+        }
+
+        function arRenderList() {
+            const host = document.getElementById('arList');
+            const cnt = document.getElementById('arCount');
+            if (!host) return;
+            const all = arFilteredItems();
+            if (cnt) cnt.textContent = all.length + ' item' + (all.length === 1 ? '' : 's');
+            if (!all.length) {
+                host.innerHTML = '<div class="sheet-note" style="padding:0.7rem;">Koi AR item nahi mila. Code ya description se search karein.</div>';
+                return;
+            }
+            let html = '';
+            all.slice(0, 250).forEach(it => {
+                const code = String(it[0]), sh = String(it[1]), unit = it[2] || '', rate = it[3], sub = it[4] || '', title = it[5] || '';
+                const active = code === String(arState.selectedCode) && sh === String(arState.block && arState.block.sh);
+                const desc = (sub || title || '');
+                const safeCode = code.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+                html += `<button type="button" class="ar-list-row${active ? ' active' : ''}" onclick="arOpen('${escHtml(safeCode)}','${escHtml(sh)}')">` +
+                    `<b>${escHtml(code)}</b>${it[6] ? '' : ' <span class="ar-badge">Special</span>'} <span>${escHtml(unit)}</span> · <b>₹${arFmt(rate)}</b>` +
+                    `<small>${escHtml(desc.length > 130 ? desc.slice(0, 130) + '…' : desc)}</small></button>`;
+            });
+            if (all.length > 250) html += `<div class="sheet-note" style="padding:0.55rem;">Pehle 250 results dikh rahe hain — search se aur filter karein.</div>`;
+            host.innerHTML = html;
+        }
+
+        function arRenderShell(panel) {
+            const shs = (arState.index && arState.index.shs) || [];
+            let opts = '<option value="">All Sub Heads</option>';
+            shs.forEach(x => {
+                opts += `<option value="${escHtml(x[0])}"${String(arState.shFilter) === String(x[0]) ? ' selected' : ''}>SH ${escHtml(x[0])} — ${escHtml(x[1] || '')}</option>`;
+            });
+            panel.innerHTML = `
+                <div class="ar-head">
+                    <h3>📊 Analysis of Rates (CPWD DSR)</h3>
+                    <span class="sheet-note">DSR item ka rate kaise bana hai — material, labour, machinery, water, GST, CPOH, cess aur Say. Rate badlein, neeche calculation live update hogi.</span>
+                </div>
+                <div class="ar-layout">
+                    <div class="ar-left">
+                        <div class="ar-search-row">
+                            <input type="text" id="arSearch" placeholder="Code ya description search…" value="${escHtml(arState.q || '')}" oninput="arOnSearch(this.value)">
+                        </div>
+                        <div class="ar-search-row">
+                            <select id="arShFilter" onchange="arOnShFilter(this.value)">${opts}</select>
+                        </div>
+                        <div class="sheet-note" style="margin:0 0 0.3rem;" id="arCount"></div>
+                        <div class="ar-list" id="arList"></div>
+                    </div>
+                    <div class="ar-right" id="arDetail"></div>
+                </div>`;
+        }
+
+        function arOnSearch(v) {
+            arState.q = v || '';
+            arRenderList();
+        }
+        function arOnShFilter(v) {
+            arState.shFilter = v || '';
+            arRenderList();
+        }
+
+        async function arOpen(code, sh) {
+            arState.selectedCode = code;
+            arRenderList();
+            const host = document.getElementById('arDetail');
+            if (host) host.innerHTML = '<div class="ar-card"><div class="sheet-note">⏳ AR loading…</div></div>';
+            try {
+                const map = await arLoadSh(sh);
+                arState.block = map[code] || null;
+                arRenderDetail();
+                if (arState.block && host && host.scrollIntoView) host.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+            } catch (e) {
+                if (host) host.innerHTML = '<div class="ar-card"><div class="ar-warn">AR item load nahi hua: ' + escHtml(e.message || String(e)) + '</div></div>';
+            }
+        }
+
+        function arRenderDetail() {
+            const host = document.getElementById('arDetail');
+            if (!host) return;
+            const b = arState.block;
+            if (!b) {
+                host.innerHTML = '<div class="ar-card"><div class="sheet-note">👈 Left side se koi DSR item chunein. Uska pura rate analysis yahan dikhega.</div></div>';
+                return;
+            }
+            const overrides = arLoadOverrides();
+            const res = arComputeBlock(b, overrides);
+            let html = '<div class="ar-card">';
+            html += `<div class="ar-item-title">${escHtml(b.c)} — ${escHtml(b.s || b.t || '')}${b.ok ? '' : '<span class="ar-badge">Special AR</span>'}</div>`;
+            html += `<div class="ar-meta"><b>SH ${escHtml(b.sh)}</b>${b.t ? ' · ' + escHtml(b.t) : ''}${b.d ? '<br>' + escHtml(b.d) : ''}<br>` +
+                `Unit: <b>${escHtml(b.u || '—')}</b> · DSR rate: <b>${b.r !== null && b.r !== undefined ? '₹' + arFmt(b.r) : '—'}</b> · Calculated Say: <b id="arSayTop">${res.say !== null && res.say !== undefined ? '₹' + arFmt(res.say) : '—'}</b></div>`;
+            if (!b.ok) html += '<div class="ar-warn">⚠️ Is item ka AR special extra steps (jaise P/R tags ya extra carriage/rate) se bana hai, isliye yahan rate edit available nahi hai. Neeche sheet ki original values dikh rahi hain.</div>';
+
+            html += '<table class="ar-table"><thead><tr><th>Code</th><th>Description</th><th>Unit</th><th class="num">Qty</th><th class="num">Rate (₹)</th><th class="num">Amount (₹)</th></tr></thead><tbody>';
+            let idx = 0;
+            (b.g || []).forEach(sec => {
+                const secName = sec[0] || 'Details';
+                html += `<tr class="ar-sec-row"><td colspan="6">${escHtml(secName)}</td></tr>`;
+                (sec[1] || []).forEach(it => {
+                    const key = arItemKey(b, it, idx);
+                    const orig = Number(it[4]) || 0;
+                    const ov = overrides[key];
+                    const cur = (ov !== undefined && ov !== null && ov !== '' && isFinite(Number(ov))) ? Number(ov) : orig;
+                    const changed = Math.abs(cur - orig) > 0.0001;
+                    const amt = res.itemAmounts[idx] ? res.itemAmounts[idx].amt : arRound2((Number(it[3]) || 0) * cur);
+                    const rateCell = b.ok
+                        ? `<input type="number" step="0.01" class="ar-rate-input${changed ? ' changed' : ''}" data-key="${escHtml(key)}" data-orig="${orig}" value="${cur}" oninput="arOnRateInput(this)" title="Rate badlein — calculation live update hogi">`
+                        : `₹${arFmt(orig)}`;
+                    html += '<tr>' +
+                        `<td>${escHtml(it[0] || '')}</td>` +
+                        `<td>${escHtml(it[1] || '')}${it[6] ? ` <span class="ar-badge" title="Tagged row">${escHtml(it[6])}</span>` : ''}</td>` +
+                        `<td>${escHtml(it[2] || '')}</td>` +
+                        `<td class="num">${arQty(it[3])}</td>` +
+                        `<td class="num">${rateCell}</td>` +
+                        `<td class="num" data-ar-amt="${idx}">₹${arFmt(amt)}</td>` +
+                        '</tr>';
+                    idx++;
+                });
+            });
+            html += '</tbody></table>';
+            html += `<div id="arSummary">${arSummaryHtml(b, res)}</div>`;
+            if (b.ok) {
+                html += '<div class="ar-actions">' +
+                    '<button class="btn-sm btn-primary" onclick="arSaveRates()">☁️ Save Rates</button>' +
+                    '<button class="btn-sm" onclick="arResetBlock()">↺ Reset This Item</button>' +
+                    '<span class="sheet-note">Rate badalte hi amount, total aur Say neeche live update hote hain. Save karne par rate is device aur (login ho to) aapke cloud account me save hota hai.</span>' +
+                    '</div>';
+            } else {
+                html += '<div class="ar-actions"><span class="sheet-note">Sheet ki original values — is item me rate edit available nahi hai.</span></div>';
+            }
+            html += '</div>';
+            host.innerHTML = html;
+        }
+
+        function arOnRateInput(inp) {
+            const b = arState.block;
+            if (!b) return;
+            const key = inp.dataset.key;
+            const raw = inp.value;
+            const overrides = arLoadOverrides();
+            if (raw === '' || !isFinite(Number(raw))) delete overrides[key];
+            else overrides[key] = Number(raw);
+            arSaveOverridesLocal();
+            const res = arComputeBlock(b, overrides);
+            res.itemAmounts.forEach(x => {
+                const td = document.querySelector('#arDetail [data-ar-amt="' + x.idx + '"]');
+                if (td) td.textContent = '₹' + arFmt(x.amt);
+            });
+            const sum = document.getElementById('arSummary');
+            if (sum) sum.innerHTML = arSummaryHtml(b, res);
+            const top = document.getElementById('arSayTop');
+            if (top) top.textContent = res.say !== null && res.say !== undefined ? '₹' + arFmt(res.say) : '—';
+            const orig = Number(inp.dataset.orig) || 0;
+            const cur = raw === '' || !isFinite(Number(raw)) ? orig : Number(raw);
+            inp.classList.toggle('changed', Math.abs(cur - orig) > 0.0001);
+        }
+
+        function arResetBlock() {
+            const b = arState.block;
+            if (!b) return;
+            const overrides = arLoadOverrides();
+            let idx = 0;
+            (b.g || []).forEach(sec => (sec[1] || []).forEach(it => {
+                delete overrides[arItemKey(b, it, idx)];
+                idx++;
+            }));
+            arSaveOverridesLocal();
+            arRenderDetail();
+            showToast('Is item ke rate reset ho gaye.', 'success');
+        }
+
+        async function arSaveRates() {
+            arSaveOverridesLocal();
+            if (window.firebaseUser && typeof window.cloudSaveArRates === 'function') {
+                try {
+                    await window.cloudSaveArRates(arState.overrides || {});
+                    showToast('AR rates cloud me save ho gaye ☁️', 'success');
+                    return;
+                } catch (e) {
+                    showToast('Cloud save fail hua, rate is device me save hai.', 'error');
+                    return;
+                }
+            }
+            showToast('AR rates is device me save ho gaye. Cloud sync ke liye login karein.', 'success');
+        }
+
+        window.arSyncFromCloud = async function () {
+            if (!window.firebaseUser || typeof window.cloudLoadArRates !== 'function') return;
+            try {
+                const remote = await window.cloudLoadArRates();
+                if (remote && typeof remote === 'object') {
+                    arState.overrides = Object.assign({}, arLoadOverrides(), remote);
+                    arSaveOverridesLocal();
+                    if (activeSheetTab === 'ar' && arState.block) arRenderDetail();
+                    arRenderList();
+                }
+            } catch (e) { console.warn('AR cloud sync failed:', e); }
+        };
+
+        function renderArSheet() {
+            const panel = document.getElementById('sheetPanel-ar');
+            if (!panel) return;
+            if (!arState.index) {
+                if (!arState.loading && !arState.loadError) {
+                    panel.innerHTML = '<div class="sheet-note">⏳ Analysis of Rates load ho raha hai…</div>';
+                    arLoadIndex().then(() => { renderArSheet(); }).catch(err => {
+                        arState.loadError = err && err.message ? err.message : String(err);
+                        renderArSheet();
+                    });
+                } else if (arState.loadError) {
+                    panel.innerHTML = '<div class="ar-card"><div class="ar-warn">AR data load nahi hua: ' + escHtml(arState.loadError) + '<br><button class="btn-sm" onclick="arState.loadError=\'\'; renderArSheet();">↻ Retry</button></div></div>';
+                }
+                return;
+            }
+            arLoadOverrides();
+            arRenderShell(panel);
+            arRenderList();
+            arRenderDetail();
         }
 
         // Rebuild every sheet panel at once so no tab switch is needed after save/load.
