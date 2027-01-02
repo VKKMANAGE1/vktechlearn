@@ -166,9 +166,10 @@ button, .btn, input[type="submit"], input[type="button"], .add-btn, .del-btn, .d
   cursor: pointer;
 }
 button:hover, .btn:hover { border-color: var(--accent-strong) !important; }
-button.primary, .primary, .btn-primary, .btn.btn-primary, .btn-calc, .btn-success, .btn.btn-success,
+button.primary, .primary, .btn-primary, .btn.btn-primary, .btn-calc, .calc-btn, .tmt-calc-btn, .btn-success, .btn.btn-success,
 .btn-gold, .btn.btn-gold, .nsr-btn-calc, .nsr-btn-calc:hover, .nsr-btn-clear,
-button.btn-primary, .btn-primary:hover, .btn-calc:hover, .btn-success:hover, .btn.btn-success:hover {
+button.on, .pill-group button.on,
+button.btn-primary, .btn-primary:hover, .btn-calc:hover, .calc-btn:hover, .tmt-calc-btn:hover, .btn-success:hover, .btn.btn-success:hover {
   background: linear-gradient(135deg, #f59e0b, #d97706) !important;
   background-image: linear-gradient(135deg, #f59e0b, #d97706) !important;
   color: #1c1917 !important;
@@ -267,6 +268,21 @@ tr, tbody, thead, tfoot { background: transparent !important; }
 
 /* Decorative animations off to keep the clean plaster feel */
 .hero *, .header *, .nsrc-hero *, .tool-title-band * { animation: none !important; }
+
+/* Section header bars become plain labels like the plaster card headings */
+[class*="head"]:not(button):not(.btn):not(.result-bar):not(.btn-primary),
+[class*="title"]:not(button):not(.btn):not(.result-bar):not(.btn-primary),
+[class*="banner"]:not(button):not(.btn):not(.result-bar):not(.btn-primary) {
+  background: transparent !important;
+  background-image: none !important;
+  color: var(--text-primary) !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+[class*="head"]:not(button):not(.btn) *, [class*="title"]:not(button):not(.btn) * {
+  color: var(--text-primary) !important;
+  text-shadow: none !important;
+}
 
 /* Footers inside tools are not needed in the plaster-style card */
 footer, .nsrc-footer, .print-footer, .print-sign { display: none !important; }
