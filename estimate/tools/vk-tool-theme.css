@@ -307,3 +307,5 @@ footer, .nsrc-footer, .print-footer, .print-sign { display: none !important; }
 @media (max-width: 640px) {
   body { padding: 10px !important; }
 }
+
+/* end of shared tool skin */
