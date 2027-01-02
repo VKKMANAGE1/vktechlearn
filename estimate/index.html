@@ -9974,7 +9974,7 @@
                         const eUnit = arEffRow(b, it, idx, 'unit', it[2] || '');
                         const eQty = res.itemAmounts[idx] ? res.itemAmounts[idx].qty : (Number(it[3]) || 0);
                         html += `<tr><td>${escHtml(String(eCode))}</td><td>${escHtml(String(eDesc))}</td><td>${escHtml(String(eUnit))}</td>` +
-                            `<td class="r">${arFmtQty(eQty)}</td><td class="r">₹ ${arFmt(rate)}</td><td class="r">₹ ${arFmt(amt)}</td></tr>`;
+                            `<td class="r">${arFmtQty(eQty)}</td><td class="money"><div class="m"><span>₹</span><span>${arFmt(rate)}</span></div></td><td class="money"><div class="m"><span>₹</span><span>${arFmt(amt)}</span></div></td></tr>`;
                         idx++;
                     });
                 });
@@ -9983,8 +9983,8 @@
                     let label = r.label || '';
                     if (r.k === 't') label = 'TOTAL ' + String(label).replace(/^TOTAL\s*/i, '');
                     const bold = r.k === 't' || r.k === 'c' || r.k === 'u' || r.k === 's';
-                    const val = r.val === null || r.val === undefined ? '' : '₹ ' + arFmt(r.val);
-                    html += `<tr><td colspan="5" class="art-sumlabel${bold ? ' b' : ''}">${escHtml(label)}</td><td class="r${bold ? ' b' : ''}">${val}</td></tr>`;
+                    const val = r.val === null || r.val === undefined ? '' : `<div class="m"><span>₹</span><span>${arFmt(r.val)}</span></div>`;
+                    html += `<tr><td colspan="5" class="art-sumlabel${bold ? ' b' : ''}">${escHtml(label)}</td><td class="money${bold ? ' b' : ''}">${val}</td></tr>`;
                 });
                 html += '</table></section>';
                 return html;
@@ -9994,11 +9994,12 @@
                 '@page{size:A4;margin:10mm;}*{box-sizing:border-box;}body{font-family:Arial,Helvetica,sans-serif;color:#000;font-size:12pt;line-height:1.25;margin:0;}' +
                 '.ar-print-item{margin:0 0 12px;}table.art{width:100%;border-collapse:collapse;table-layout:fixed;margin:0 0 14px;}' +
                 'table.art td{border:1px solid #000;padding:2px 4px;vertical-align:top;font-family:Arial,Helvetica,sans-serif;font-size:12pt;line-height:1.25;word-wrap:break-word;}' +
-                'table.art tr.art-title td{text-align:center;font-weight:bold;padding:4px;}' +
+                'table.art td.art-title{text-align:center;font-weight:bold;padding:4px;}' +
                 '.art-code{font-weight:bold;white-space:nowrap;}' +
                 '.art-head td{font-weight:bold;white-space:nowrap;}' +
                 '.art-sec{font-weight:bold;}' +
                 'td.r{text-align:right;white-space:nowrap;}' +
+                'td.money{white-space:nowrap;}td.money .m{display:flex;justify-content:space-between;gap:4px;}td.money .m span:last-child{text-align:right;}' +
                 '.art-sumlabel{text-align:right;}' +
                 '.b{font-weight:bold;}' +
                 '@media print{.ar-print-item{page-break-inside:avoid;}}</style></head><body>' +
@@ -10028,7 +10029,7 @@
             const merges = [];
             const blocks = [];
             const pushRow = (cells) => { rows.push(cells); return rows.length - 1; };
-            const CURRENCY_FMT = '"₹ "#,##0.00';
+            const CURRENCY_FMT = '"₹"* #,##0.00';
             const merge = (r1, c1, r2, c2) => merges.push({ s: { r: r1, c: c1 }, e: { r: r2, c: c2 } });
 
             items.forEach((entry, bi) => {
