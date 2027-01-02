@@ -2651,6 +2651,47 @@
         .pl-working { border: 1px solid var(--border-color); border-radius: 8px; padding: 0.55rem 0.65rem; font-size: 0.78rem; line-height: 1.65; color: var(--text-primary); background: var(--bg-secondary); }
         .pl-working b { color: var(--primary-color); }
 
+        /* Cement Consumption Calculator modal */
+        .cc-sec { border: 1px solid var(--border-color); border-radius: 12px; padding: 0.75rem 0.85rem; background: var(--bg-primary); margin-bottom: 0.8rem; }
+        .cc-sec-title { font-size: 0.86rem; font-weight: 700; margin: 0 0 0.55rem; color: var(--text-primary); }
+        .cc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0.55rem 0.75rem; }
+        .cc-field { display: flex; flex-direction: column; gap: 0.2rem; font-size: 0.76rem; color: var(--text-primary); min-width: 0; }
+        .cc-field.full { grid-column: 1 / -1; }
+        .cc-field > span { font-weight: 600; }
+        .cc-field input { width: 100%; padding: 0.45rem 0.55rem; border: 1.5px solid var(--border-color); border-radius: 8px; background: var(--bg-primary); color: var(--text-primary); font-size: 0.84rem; }
+        .cc-field input:focus { outline: none; border-color: var(--accent-strong); }
+        .cc-addrow { display: grid; grid-template-columns: 100px 1fr 100px auto; gap: 0.55rem; align-items: end; }
+        .cc-addrow .btn-sm { padding: 0.5rem 0.9rem; }
+        @media (max-width: 640px) { .cc-addrow { grid-template-columns: 1fr 1fr; } .cc-addrow .cc-dsr { grid-column: 1 / -1; } }
+        .cc-ac { position: relative; }
+        .cc-dd { position: absolute; top: calc(100% + 4px); left: 0; right: 0; background: var(--bg-primary); border: 1.5px solid var(--border-color); border-radius: 10px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2); max-height: 280px; overflow-y: auto; z-index: 30; display: none; }
+        .cc-dd.open { display: block; }
+        .cc-dd-item { padding: 0.45rem 0.6rem; cursor: pointer; border-bottom: 1px solid var(--border-color); font-size: 0.78rem; line-height: 1.4; color: var(--text-primary); }
+        .cc-dd-item:last-child { border-bottom: none; }
+        .cc-dd-item:hover { background: var(--bg-secondary); }
+        .cc-dd-item .code { font-weight: 700; color: var(--primary-color); margin-right: 0.3rem; }
+        .cc-dd-item .meta { font-size: 0.7rem; color: var(--text-secondary); margin-top: 0.1rem; }
+        .cc-table-wrap { overflow-x: auto; border: 1px solid var(--border-color); border-radius: 10px; }
+        .cc-table { width: 100%; border-collapse: collapse; font-size: 0.78rem; min-width: 760px; }
+        .cc-table th, .cc-table td { padding: 0.4rem 0.45rem; border-bottom: 1px solid var(--border-color); text-align: left; vertical-align: top; }
+        .cc-table tbody tr:last-child td { border-bottom: none; }
+        .cc-table thead th { background: var(--bg-secondary); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.2px; color: var(--text-secondary); white-space: nowrap; }
+        .cc-table td.c, .cc-table th.c { text-align: center; }
+        .cc-table td.r { text-align: right; font-variant-numeric: tabular-nums; }
+        .cc-tag { display: inline-block; padding: 0.08rem 0.35rem; border-radius: 6px; background: rgba(245, 158, 11, 0.15); border: 1px solid rgba(217, 119, 6, 0.35); font-weight: 700; font-size: 0.73rem; white-space: nowrap; }
+        .cc-empty { text-align: center; padding: 1rem 0.5rem; color: var(--text-secondary); font-size: 0.82rem; }
+        .cc-del { background: rgba(220, 38, 38, 0.12); border: 1px solid rgba(220, 38, 38, 0.4); color: #dc2626; border-radius: 6px; padding: 0.1rem 0.45rem; cursor: pointer; font-weight: 700; }
+        .cc-totals { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0.55rem; margin-top: 0.7rem; }
+        .cc-total { border: 1px solid var(--border-color); border-radius: 10px; padding: 0.5rem 0.65rem; background: var(--bg-secondary); }
+        .cc-total .lbl { font-size: 0.72rem; color: var(--text-secondary); }
+        .cc-total .val { font-size: 1.1rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--text-primary); }
+        .cc-total .unit { font-size: 0.68rem; color: var(--text-secondary); }
+        .cc-total.plus { border-color: rgba(22, 163, 74, 0.45); background: rgba(22, 163, 74, 0.08); }
+        .cc-total.minus { border-color: rgba(220, 38, 38, 0.4); background: rgba(220, 38, 38, 0.07); }
+        .cc-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.7rem; }
+        .cc-actions .btn-sm { padding: 0.5rem 0.9rem; }
+        .cc-note { font-size: 0.74rem; color: var(--text-secondary); line-height: 1.5; }
+
         /* Analysis of Rates (AR) sheet */
         .ar-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-bottom: 0.6rem; }
         .ar-head h3 { margin: 0; font-size: 1rem; color: var(--text-primary); }
@@ -4152,6 +4193,7 @@
             <button class="btn-sm" onclick="newEstimate()" title="Create New Estimate">📋 New Estimate</button>
             <button class="btn-sm btn-primary" id="btnBrowseDsrBar" onclick="openDSRModal()" title="Browse DSR Items">📊 DSR Items</button>
             <button class="btn-sm" id="btnPlasterCalculator" onclick="openPlasterModal()" title="Open Cement Plaster Calculator">🧱 Plaster Calculator</button>
+            <button class="btn-sm" id="btnCementCalculator" onclick="openCementModal()" title="Open Cement Consumption Calculator">🏗️ Cement Consumption</button>
             <button class="btn-sm" onclick="window.reloadFirebaseData()" title="Reload Firebase Data">🔄 Reload Data</button>
             <button class="btn-sm" onclick="toggleTheme()" title="Toggle Dark/Light Mode">🌙 Theme</button>
         </div>
@@ -4309,6 +4351,17 @@
                 <button class="close-btn" onclick="closePlasterModal()" title="Close">&times;</button>
             </div>
             <div id="plasterModalBody"></div>
+        </div>
+    </div>
+
+    <!-- Cement Consumption Calculator Modal -->
+    <div class="modal" id="cementModal">
+        <div class="modal-content" style="max-width: 1060px;">
+            <div class="modal-header">
+                <h3 class="modal-title">🏗️ Cement Consumption Calculator</h3>
+                <button class="close-btn" onclick="closeCementModal()" title="Close">&times;</button>
+            </div>
+            <div id="cementModalBody"></div>
         </div>
     </div>
 
@@ -8587,6 +8640,7 @@
                         ${currentEstimate && currentEstimate.id ? `<button class="btn-sm" onclick="switchSheetTab('estimate')" title="Open the estimate that is on screen">📋 Open Current Estimate</button>` : ''}
                         <button class="btn-sm" onclick="openMyEstimates()" title="Open saved cloud estimates">☁️ My Estimates</button>
                         <button class="btn-sm" onclick="openPlasterModal()" title="Open Cement Plaster Calculator">🧱 Plaster Calculator</button>
+                        <button class="btn-sm" onclick="openCementModal()" title="Open Cement Consumption Calculator">🏗️ Cement Consumption</button>
                         <button class="btn-sm btn-primary" onclick="newEstimate()" title="Create New Estimate">📋 New Estimate</button>
                     </div>
                 </div>
@@ -10097,6 +10151,394 @@
             w.focus();
             setTimeout(() => { try { w.print(); } catch (e) {} }, 200);
         }
+
+        // ---- Cement Consumption Calculator (CPWD DSR 2023 coefficients) ----
+        var cementItems = [];
+        var cementSelected = null;
+        var cementPendingPick = '';
+        var _ccDataState = 0;
+        var _ccDataWaiters = [];
+
+        function ccLoadData(cb) {
+            if (window.CEMENT_DSR_DATA) { cb(); return; }
+            _ccDataWaiters.push(cb);
+            if (_ccDataState === 1) return;
+            _ccDataState = 1;
+            var sc = document.createElement('script');
+            sc.src = 'cement-dsr-data.js';
+            sc.onload = function () {
+                _ccDataState = 2;
+                var w = _ccDataWaiters;
+                _ccDataWaiters = [];
+                w.forEach(function (f) { try { f(); } catch (e) {} });
+            };
+            sc.onerror = function () {
+                _ccDataState = 0;
+                _ccDataWaiters = [];
+                showToast('Could not load the DSR cement list. Check your connection and try again.', 'error');
+            };
+            document.head.appendChild(sc);
+        }
+
+        function cementCalcHtml() {
+            return `
+                <div class="cc-sec">
+                    <div class="cc-sec-title">📋 Project / Work Details</div>
+                    <div class="cc-grid">
+                        <label class="cc-field full"><span>Name of Work</span><input type="text" id="ccNow" placeholder="e.g. Construction of Office Block at New Delhi" oninput="ccSaveState()"></label>
+                        <label class="cc-field"><span>Agreement No.</span><input type="text" id="ccAgno" placeholder="e.g. CPWD/2024/AG-001" oninput="ccSaveState()"></label>
+                        <label class="cc-field"><span>Name of Agency / Contractor</span><input type="text" id="ccAgency" placeholder="e.g. M/s XYZ Construction Co." oninput="ccSaveState()"></label>
+                        <label class="cc-field"><span>Serial No. of Bill</span><input type="text" id="ccBill" placeholder="e.g. 1st RA Bill" oninput="ccSaveState()"></label>
+                        <label class="cc-field"><span>Date</span><input type="date" id="ccDate" onchange="ccSaveState()"></label>
+                    </div>
+                </div>
+                <div class="cc-sec">
+                    <div class="cc-sec-title">➕ Add DSR Item</div>
+                    <div class="cc-addrow">
+                        <label class="cc-field"><span>AI / EI No.</span><input type="text" id="ccItemNo" placeholder="e.g. AI-01" oninput="ccSaveState()"></label>
+                        <label class="cc-field cc-dsr"><span>DSR Item No. / Description</span>
+                            <div class="cc-ac">
+                                <input type="text" id="ccDsr" placeholder="Type DSR code e.g. 4.1.2 or keyword..." autocomplete="off" oninput="ccSearchDSR();ccSaveState()" onkeydown="if(event.key==='Enter'){event.preventDefault();ccPickFirst();}">
+                                <div class="cc-dd" id="ccDsrDd"></div>
+                            </div>
+                        </label>
+                        <label class="cc-field"><span>Quantity</span><input type="number" id="ccQty" placeholder="e.g. 25.50" min="0" step="0.001" oninput="ccSaveState()" onkeydown="if(event.key==='Enter'){event.preventDefault();ccAddItem();}"></label>
+                        <button type="button" class="btn-sm btn-primary" id="ccAddBtn" onclick="ccAddItem()">Add ➕</button>
+                    </div>
+                    <div class="cc-note" style="margin-top:0.55rem;">Enter AI/EI No. (e.g. AI-01), then type a DSR code (e.g. 4.1.2) or keyword (e.g. brick 1:4). Pick an item from the list, enter the quantity, then click Add.</div>
+                </div>
+                <div class="cc-sec">
+                    <div class="cc-sec-title">📊 Cement Consumption Statement</div>
+                    <div class="cc-table-wrap">
+                        <table class="cc-table">
+                            <thead><tr>
+                                <th class="c" style="width:44px;">S.No</th>
+                                <th class="c" style="width:78px;">AI/EI No.</th>
+                                <th style="width:84px;">DSR Item</th>
+                                <th>Description</th>
+                                <th class="c" style="width:70px;">Unit</th>
+                                <th class="c" style="width:72px;">Qty</th>
+                                <th class="c" style="width:92px;">Coeff (Qtl/Unit)</th>
+                                <th class="c" style="width:104px;">Cement (Quintals)</th>
+                                <th class="c" style="width:46px;">Del</th>
+                            </tr></thead>
+                            <tbody id="ccItemsBody"></tbody>
+                        </table>
+                    </div>
+                    <div class="cc-totals" id="ccTotals" style="display:none;">
+                        <div class="cc-total"><div class="lbl">Total Cement Required</div><div class="val" id="ccGrandTotal">0.000</div><div class="unit">Quintals</div></div>
+                        <div class="cc-total"><div class="lbl">Total in Bags</div><div class="val" id="ccGrandBags">0</div><div class="unit">50 kg each</div></div>
+                        <div class="cc-total plus"><div class="lbl">+2% Variation (Plus Side)</div><div class="val" id="ccVarPlus">+0.000</div><div class="unit">Quintals</div></div>
+                        <div class="cc-total plus"><div class="lbl">Total with +2% Variation</div><div class="val" id="ccTotalPlus">0.000</div><div class="unit">Quintals</div></div>
+                        <div class="cc-total minus"><div class="lbl">−2% Variation (Minus Side)</div><div class="val" id="ccVarMinus">-0.000</div><div class="unit">Quintals</div></div>
+                        <div class="cc-total minus"><div class="lbl">Total with −2% Variation</div><div class="val" id="ccTotalMinus">0.000</div><div class="unit">Quintals</div></div>
+                    </div>
+                    <div class="cc-actions">
+                        <button type="button" class="btn-sm btn-danger" onclick="ccClearAll()">🗑️ Clear All</button>
+                        <button type="button" class="btn-sm btn-primary" onclick="ccDownloadExcel()">📥 Download Excel</button>
+                        <button type="button" class="btn-sm" onclick="ccPrintReport()">🖨️ Print / PDF</button>
+                    </div>
+                    <div class="cc-note" style="margin-top:0.5rem;">Quantities use CPWD DSR 2023 theoretical cement coefficients. Values are in quintals (1 quintal = 100 kg). Actual consumption can vary due to site conditions and wastage.</div>
+                </div>`;
+        }
+
+        function openCementModal() {
+            var modal = document.getElementById('cementModal');
+            var body = document.getElementById('cementModalBody');
+            if (!modal || !body) return;
+            if (body.dataset.ready !== '1') {
+                body.innerHTML = cementCalcHtml();
+                body.dataset.ready = '1';
+                ccRestore();
+            }
+            modal.classList.add('show');
+            document.body.style.overflow = 'hidden';
+            ccLoadData(function () {
+                if (cementPendingPick && !cementSelected) {
+                    for (var i = 0; i < window.CEMENT_DSR_DATA.length; i++) {
+                        if (window.CEMENT_DSR_DATA[i].id === cementPendingPick) { cementSelected = window.CEMENT_DSR_DATA[i]; break; }
+                    }
+                    cementPendingPick = '';
+                }
+                ccRenderTable();
+            });
+        }
+
+        function closeCementModal() {
+            var modal = document.getElementById('cementModal');
+            if (modal) modal.classList.remove('show');
+            document.body.style.overflow = '';
+            var dd = document.getElementById('ccDsrDd');
+            if (dd) dd.className = 'cc-dd';
+        }
+
+        function ccRestore() {
+            var st = {};
+            try { st = JSON.parse(localStorage.getItem('cpwd_cement_ui_v1') || '{}') || {}; } catch (e) {}
+            var p = st.project || {};
+            var d = st.draft || {};
+            var set = function (id, val) { var el = document.getElementById(id); if (el) el.value = val == null ? '' : val; };
+            set('ccNow', p.now);
+            set('ccAgno', p.agno);
+            set('ccAgency', p.agency);
+            set('ccBill', p.billNo);
+            set('ccDate', p.date || new Date().toISOString().slice(0, 10));
+            set('ccItemNo', d.itemNo);
+            set('ccDsr', d.dsr);
+            set('ccQty', d.qty);
+            cementItems = Array.isArray(st.items) ? st.items.filter(function (it) { return it && it.id && typeof it.cement === 'number'; }) : [];
+            cementSelected = null;
+            cementPendingPick = st.selectedId || '';
+            ccRenderTable();
+        }
+
+        function ccSaveState() {
+            var body = document.getElementById('cementModalBody');
+            if (!body || body.dataset.ready !== '1') return;
+            var val = function (id) { var el = document.getElementById(id); return el ? el.value : ''; };
+            try {
+                localStorage.setItem('cpwd_cement_ui_v1', JSON.stringify({
+                    project: { now: val('ccNow'), agno: val('ccAgno'), agency: val('ccAgency'), billNo: val('ccBill'), date: val('ccDate') },
+                    draft: { itemNo: val('ccItemNo'), dsr: val('ccDsr'), qty: val('ccQty') },
+                    selectedId: cementSelected ? cementSelected.id : cementPendingPick,
+                    items: cementItems
+                }));
+            } catch (e) {}
+        }
+
+        function ccSearchDSR() {
+            var inp = document.getElementById('ccDsr');
+            var dd = document.getElementById('ccDsrDd');
+            if (!inp || !dd) return;
+            var val = (inp.value || '').trim().toLowerCase();
+            cementSelected = null;
+            cementPendingPick = '';
+            if (val.length < 1 || !window.CEMENT_DSR_DATA) { dd.className = 'cc-dd'; dd.innerHTML = ''; return; }
+            var res = window.CEMENT_DSR_DATA.filter(function (d) {
+                return d.id.toLowerCase().indexOf(val) !== -1 || d.desc.toLowerCase().indexOf(val) !== -1;
+            }).sort(function (a, b) {
+                var ap = a.id.toLowerCase().indexOf(val) === 0 ? 0 : 1;
+                var bp = b.id.toLowerCase().indexOf(val) === 0 ? 0 : 1;
+                return ap - bp;
+            }).slice(0, 12);
+            if (!res.length) {
+                dd.innerHTML = '<div class="cc-empty">No matching DSR item found.</div>';
+                dd.className = 'cc-dd open';
+                return;
+            }
+            dd.innerHTML = res.map(function (d) {
+                return '<div class="cc-dd-item" data-cc-id="' + escHtml(d.id) + '" onclick="ccSelectDSR(this.dataset.ccId)">' +
+                    '<span class="code">' + escHtml(d.id) + '</span>' + escHtml(d.desc) +
+                    '<div class="meta">Unit: ' + escHtml(d.unit) + ' | Coeff: ' + escHtml(d.coeff) + ' Qtl/unit</div></div>';
+            }).join('');
+            dd.className = 'cc-dd open';
+        }
+
+        function ccPickFirst() {
+            var fi = document.querySelector('#ccDsrDd .cc-dd-item');
+            if (fi) fi.click();
+        }
+
+        function ccSelectDSR(id) {
+            if (!window.CEMENT_DSR_DATA) return;
+            var d = null;
+            for (var i = 0; i < window.CEMENT_DSR_DATA.length; i++) {
+                if (window.CEMENT_DSR_DATA[i].id === id) { d = window.CEMENT_DSR_DATA[i]; break; }
+            }
+            if (!d) return;
+            cementSelected = d;
+            cementPendingPick = d.id;
+            var inp = document.getElementById('ccDsr');
+            var dd = document.getElementById('ccDsrDd');
+            if (inp) inp.value = d.id + ' - ' + d.desc;
+            if (dd) { dd.className = 'cc-dd'; dd.innerHTML = ''; }
+            var q = document.getElementById('ccQty');
+            if (q) q.focus();
+            ccSaveState();
+        }
+
+        function ccAddItem() {
+            if (!cementSelected) { showToast('Please select a DSR item from the list first.', 'error'); return; }
+            var qtyEl = document.getElementById('ccQty');
+            var qty = parseFloat(qtyEl ? qtyEl.value : '');
+            if (!qty || qty <= 0) { showToast('Please enter a valid quantity.', 'error'); return; }
+            var itemNoEl = document.getElementById('ccItemNo');
+            var itemNo = (itemNoEl && itemNoEl.value || '').trim() || '-';
+            var divisor = /\b100\b/.test(cementSelected.unit) ? 100 : 1;
+            var cement = parseFloat((qty * cementSelected.coeff / divisor).toFixed(3));
+            cementItems.push({ id: cementSelected.id, desc: cementSelected.desc, unit: cementSelected.unit, coeff: cementSelected.coeff, qty: qty, cement: cement, itemNo: itemNo });
+            cementSelected = null;
+            cementPendingPick = '';
+            var d = document.getElementById('ccDsr');
+            if (d) { d.value = ''; d.focus(); }
+            if (qtyEl) qtyEl.value = '';
+            if (itemNoEl) itemNoEl.value = '';
+            ccRenderTable();
+            ccSaveState();
+        }
+
+        function ccDeleteItem(i) {
+            cementItems.splice(i, 1);
+            ccRenderTable();
+            ccSaveState();
+        }
+
+        function ccClearAll() {
+            if (!cementItems.length) return;
+            if (!confirm('Clear all items?')) return;
+            cementItems = [];
+            ccRenderTable();
+            ccSaveState();
+        }
+
+        function ccTotalsData() {
+            var total = 0;
+            cementItems.forEach(function (it) { total += Number(it.cement) || 0; });
+            var t = parseFloat(total.toFixed(3));
+            var v2 = parseFloat((t * 0.02).toFixed(3));
+            return { t: t, v2: v2, bags: Math.ceil(t * 2), plus: parseFloat((t + v2).toFixed(3)), minus: parseFloat(Math.max(0, t - v2).toFixed(3)) };
+        }
+
+        function ccRenderTable() {
+            var tbody = document.getElementById('ccItemsBody');
+            var totals = document.getElementById('ccTotals');
+            if (!tbody || !totals) return;
+            if (!cementItems.length) {
+                tbody.innerHTML = '<tr><td colspan="9"><div class="cc-empty">🏗️ No items added yet. Add DSR items above to begin.</div></td></tr>';
+                totals.style.display = 'none';
+                return;
+            }
+            var rows = cementItems.map(function (it, i) {
+                return '<tr>' +
+                    '<td class="c">' + (i + 1) + '</td>' +
+                    '<td class="c" style="font-weight:700;">' + escHtml(it.itemNo) + '</td>' +
+                    '<td><span class="cc-tag">' + escHtml(it.id) + '</span></td>' +
+                    '<td>' + escHtml(it.desc) + '</td>' +
+                    '<td class="c" style="font-weight:700;">' + escHtml(it.unit) + '</td>' +
+                    '<td class="r" style="font-weight:700;">' + escHtml(it.qty) + '</td>' +
+                    '<td class="c" style="color:var(--text-secondary);">' + escHtml(it.coeff) + '</td>' +
+                    '<td class="r" style="font-weight:700;">' + Number(it.cement).toFixed(3) + '</td>' +
+                    '<td class="c"><button type="button" class="cc-del" onclick="ccDeleteItem(' + i + ')" title="Remove item">×</button></td>' +
+                '</tr>';
+            }).join('');
+            tbody.innerHTML = rows;
+            var x = ccTotalsData();
+            var set = function (id, val) { var el = document.getElementById(id); if (el) el.textContent = val; };
+            set('ccGrandTotal', x.t.toFixed(3));
+            set('ccGrandBags', x.bags);
+            set('ccVarPlus', '+' + x.v2.toFixed(3));
+            set('ccTotalPlus', x.plus.toFixed(3));
+            set('ccVarMinus', '-' + x.v2.toFixed(3));
+            set('ccTotalMinus', x.minus.toFixed(3));
+            totals.style.display = '';
+        }
+
+        function ccProjectData() {
+            var val = function (id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; };
+            return { now: val('ccNow'), agno: val('ccAgno'), agency: val('ccAgency'), billNo: val('ccBill'), date: val('ccDate') };
+        }
+
+        function ccDownloadExcel() {
+            if (!cementItems.length) { showToast('No items to export.', 'error'); return; }
+            var p = ccProjectData();
+            var x = ccTotalsData();
+            var xls = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="UTF-8"><style>' +
+                '.brand{font-size:10pt;font-weight:800;color:#1e73be;background:#e8f4ff}.t{font-size:14pt;font-weight:bold;color:#1A2B3C}.s{font-size:10pt;color:#555}' +
+                '.lbl{font-size:10pt;font-weight:bold;color:#1560a0;background:#e8f4ff}.val{font-size:10pt;color:#1A2B3C}.th{font-size:10pt;font-weight:bold;color:#fff;background:#1A2B3C}' +
+                '.td{font-size:10pt;color:#1A2B3C;border:1px solid #d0e0f0}.tdr{font-size:10pt;color:#1A2B3C;border:1px solid #d0e0f0;text-align:right}' +
+                '.tl{font-size:11pt;font-weight:bold;color:#1560a0;background:#e8f4ff;text-align:right}.tv{font-size:12pt;font-weight:bold;color:#1e73be;background:#e8f4ff;text-align:right}' +
+                '.pl{font-size:11pt;font-weight:bold;color:#15803d;background:#f0fdf4;text-align:right}.pv{font-size:12pt;font-weight:bold;color:#15803d;background:#dcfce7;text-align:right}' +
+                '.ml{font-size:11pt;font-weight:bold;color:#dc2626;background:#fff1f2;text-align:right}.mv{font-size:12pt;font-weight:bold;color:#dc2626;background:#fee2e2;text-align:right}' +
+                '.bl{font-size:11pt;font-weight:bold;color:#D4500A;background:#fff8e1;text-align:right}.bv{font-size:12pt;font-weight:bold;color:#D4500A;background:#fff8e1;text-align:right}' +
+                '.sl{font-size:10pt;font-weight:bold;text-align:center;border-top:1px solid #333}.ft{font-size:9pt;color:#1e73be;font-weight:700;background:#e8f4ff}' +
+                '.e{background:#fafcff}.o{background:#fff}</style></head><body><table>';
+            xls += '<tr><td colspan="8" class="brand">VK Tech Learn | vkteachlearn.online | CPWD Engineering Tools</td></tr>';
+            xls += '<tr><td colspan="8" class="t">CEMENT THEORETICAL CONSUMPTION STATEMENT</td></tr>';
+            xls += '<tr><td colspan="8" class="s">Based on CPWD DSR 2023 Coefficients | Auto-generated using VK Tech Learn Calculator</td></tr>';
+            xls += '<tr><td colspan="8"></td></tr>';
+            xls += '<tr><td class="lbl">Name of Work</td><td colspan="7" class="val">' + escHtml(p.now) + '</td></tr>';
+            xls += '<tr><td class="lbl">Agreement No.</td><td colspan="2" class="val">' + escHtml(p.agno) + '</td><td class="lbl">Bill No.</td><td colspan="4" class="val">' + escHtml(p.billNo || '-') + '</td></tr>';
+            xls += '<tr><td class="lbl">Name of Agency</td><td colspan="3" class="val">' + escHtml(p.agency) + '</td><td class="lbl">Date</td><td colspan="3" class="val">' + escHtml(p.date) + '</td></tr>';
+            xls += '<tr><td colspan="8"></td></tr>';
+            xls += '<tr><td class="th">S.No</td><td class="th">AI/EI No.</td><td class="th">DSR Item</td><td class="th">Description</td><td class="th">Unit</td><td class="th">Quantity</td><td class="th">Coeff (Qtl/Unit)</td><td class="th">Cement (Quintals)</td></tr>';
+            cementItems.forEach(function (it, i) {
+                var rc = i % 2 === 0 ? 'e' : 'o';
+                xls += '<tr><td class="td ' + rc + '" style="text-align:center">' + (i + 1) + '</td><td class="td ' + rc + '" style="text-align:center;font-weight:700">' + escHtml(it.itemNo) + '</td><td class="td ' + rc + '">' + escHtml(it.id) + '</td><td class="td ' + rc + '">' + escHtml(it.desc) + '</td><td class="td ' + rc + '" style="text-align:center">' + escHtml(it.unit) + '</td><td class="td ' + rc + '" style="text-align:right">' + escHtml(it.qty) + '</td><td class="td ' + rc + '" style="text-align:center">' + escHtml(it.coeff) + '</td><td class="tdr ' + rc + '">' + Number(it.cement).toFixed(3) + '</td></tr>';
+            });
+            xls += '<tr><td colspan="8"></td></tr>';
+            xls += '<tr><td colspan="7" class="tl">TOTAL CEMENT REQUIRED (Quintals)</td><td class="tv">' + x.t.toFixed(3) + '</td></tr>';
+            xls += '<tr><td colspan="7" class="bl">TOTAL IN BAGS (50 kg each)</td><td class="bv">' + x.bags + '</td></tr>';
+            xls += '<tr><td colspan="7" class="pl">+2% Variation (Plus Side)</td><td class="pv">+' + x.v2.toFixed(3) + '</td></tr>';
+            xls += '<tr><td colspan="7" class="pl">TOTAL WITH +2% VARIATION</td><td class="pv">' + x.plus.toFixed(3) + '</td></tr>';
+            xls += '<tr><td colspan="7" class="ml">-2% Variation (Minus Side)</td><td class="mv">-' + x.v2.toFixed(3) + '</td></tr>';
+            xls += '<tr><td colspan="7" class="ml">TOTAL WITH -2% VARIATION</td><td class="mv">' + x.minus.toFixed(3) + '</td></tr>';
+            xls += '<tr><td colspan="8"></td></tr>';
+            xls += '<tr><td colspan="3" class="sl">Prepared by<br>&nbsp;</td><td class="td"></td><td colspan="2" class="sl">Checked by<br>&nbsp;</td><td class="td"></td><td class="sl">Approved by<br>&nbsp;</td></tr>';
+            xls += '<tr><td colspan="8"></td></tr>';
+            xls += '<tr><td colspan="8" class="ft">Generated from VK Tech Learn (vkteachlearn.online) | CPWD DSR 2023 Coefficients | For official use only</td></tr>';
+            xls += '</table></body></html>';
+            var fn = (p.date || 'Statement').replace(/[\/]/g, '-');
+            var blob = new Blob([xls], { type: 'application/vnd.ms-excel;charset=utf-8;' });
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement('a');
+            a.href = url;
+            a.download = 'Cement_Statement_' + fn + '.xls';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function ccPrintReport() {
+            if (!cementItems.length) { showToast('No items to print. Add at least one DSR item.', 'error'); return; }
+            var p = ccProjectData();
+            var x = ccTotalsData();
+            var rows = cementItems.map(function (it, i) {
+                return '<tr><td style="text-align:center">' + (i + 1) + '</td><td style="text-align:center">' + escHtml(it.itemNo) + '</td><td>' + escHtml(it.id) + '</td><td>' + escHtml(it.desc) + '</td><td style="text-align:center">' + escHtml(it.unit) + '</td><td class="num">' + escHtml(it.qty) + '</td><td class="num">' + escHtml(it.coeff) + '</td><td class="num">' + Number(it.cement).toFixed(3) + '</td></tr>';
+            }).join('');
+            var html = '<!doctype html><html><head><meta charset="utf-8"><title>Cement Consumption Statement</title>' +
+                '<style>body{font-family:Arial,sans-serif;font-size:12pt;padding:14mm;color:#000}h1{text-align:center;font-size:14pt;margin:0 0 4mm}' +
+                'table{width:100%;border-collapse:collapse;margin-top:3mm}th,td{border:1px solid #000;padding:4px 6px;text-align:left;vertical-align:top}' +
+                'td.num,th.num{text-align:right}.tot td{font-weight:bold}p{margin:2mm 0}.proj td{border:none;padding:2px 6px 2px 0}</style></head><body>' +
+                '<h1>CEMENT THEORETICAL CONSUMPTION STATEMENT</h1>' +
+                '<p style="text-align:center;font-size:10pt">Based on CPWD DSR 2023 Coefficients</p>' +
+                '<table class="proj"><tbody>' +
+                '<tr><td><b>Name of Work:</b></td><td colspan="3">' + escHtml(p.now) + '</td></tr>' +
+                '<tr><td><b>Agreement No.:</b></td><td>' + escHtml(p.agno) + '</td><td><b>Bill No.:</b></td><td>' + escHtml(p.billNo) + '</td></tr>' +
+                '<tr><td><b>Name of Agency:</b></td><td>' + escHtml(p.agency) + '</td><td><b>Date:</b></td><td>' + escHtml(p.date) + '</td></tr>' +
+                '</tbody></table>' +
+                '<table><thead><tr><th>S.No</th><th>AI/EI No.</th><th>DSR Item</th><th>Description</th><th>Unit</th><th class="num">Qty</th><th class="num">Coeff (Qtl/Unit)</th><th class="num">Cement (Quintals)</th></tr></thead><tbody>' +
+                rows +
+                '<tr class="tot"><td colspan="7" style="text-align:right">TOTAL CEMENT REQUIRED (Quintals)</td><td class="num">' + x.t.toFixed(3) + '</td></tr>' +
+                '<tr class="tot"><td colspan="7" style="text-align:right">TOTAL IN BAGS (50 kg each)</td><td class="num">' + x.bags + '</td></tr>' +
+                '<tr><td colspan="7" style="text-align:right">+2% Variation (Plus Side)</td><td class="num">+' + x.v2.toFixed(3) + '</td></tr>' +
+                '<tr class="tot"><td colspan="7" style="text-align:right">TOTAL WITH +2% VARIATION</td><td class="num">' + x.plus.toFixed(3) + '</td></tr>' +
+                '<tr><td colspan="7" style="text-align:right">-2% Variation (Minus Side)</td><td class="num">-' + x.v2.toFixed(3) + '</td></tr>' +
+                '<tr class="tot"><td colspan="7" style="text-align:right">TOTAL WITH -2% VARIATION</td><td class="num">' + x.minus.toFixed(3) + '</td></tr>' +
+                '</tbody></table>' +
+                '<table style="margin-top:12mm;border:none"><tr>' +
+                '<td style="border:none;border-top:1px solid #000;text-align:center;width:33%">Prepared by</td>' +
+                '<td style="border:none;border-top:1px solid #000;text-align:center;width:33%">Checked by</td>' +
+                '<td style="border:none;border-top:1px solid #000;text-align:center;width:33%">Approved by</td>' +
+                '</tr></table>' +
+                '<p style="margin-top:6mm;font-size:9pt;color:#333">Quantities use CPWD DSR 2023 theoretical cement coefficients. 1 quintal = 100 kg. Actual consumption may vary due to site conditions and wastage.</p>' +
+                '</body></html>';
+            var w = window.open('', '_blank');
+            if (!w) { showToast('Please allow pop-ups to print the report.', 'error'); return; }
+            w.document.open();
+            w.document.write(html);
+            w.document.close();
+            w.focus();
+            setTimeout(function () { try { w.print(); } catch (e) {} }, 200);
+        }
+
+        document.addEventListener('click', function (e) {
+            var wrap = e.target.closest ? e.target.closest('.cc-ac') : null;
+            if (!wrap) {
+                var dd = document.getElementById('ccDsrDd');
+                if (dd) dd.className = 'cc-dd';
+            }
+        });
 
         // Rebuild every sheet panel at once so no tab switch is needed after save/load.
         function refreshAllSheetViews() {
