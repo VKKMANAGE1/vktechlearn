@@ -3060,7 +3060,7 @@
         .vk-footer a:hover { text-decoration: underline; }
 
         /* Login disclaimer prompt */
-        .disclaimer-box { max-width: 780px; width: 95%; padding: 0; display: flex; flex-direction: column; max-height: 88vh; overflow: hidden; }
+        .disclaimer-box { max-width: 880px; width: 95%; padding: 0; display: flex; flex-direction: column; max-height: 88vh; overflow: hidden; }
         .disclaimer-head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 1rem 1.25rem; border-bottom: 1px solid var(--border-color); }
         .disclaimer-title { font-size: 1.15rem; font-weight: 700; color: var(--primary-color); margin: 0; }
         .disclaimer-tools { display: flex; align-items: center; gap: 0.4rem; }
@@ -3069,6 +3069,12 @@
         .disclaimer-body { padding: 1rem 1.25rem; overflow-y: auto; font-size: 0.86rem; line-height: 1.7; color: var(--text-primary); }
         .disclaimer-body p { margin: 0 0 0.75rem; text-align: justify; }
         .disclaimer-body p:last-child { margin-bottom: 0; }
+        .disclaimer-body h2 { font-size: 1rem; font-weight: 700; color: var(--primary-color); margin: 1rem 0 0.4rem; }
+        .disclaimer-body h3 { font-size: 0.92rem; font-weight: 700; color: var(--text-primary); margin: 0.85rem 0 0.35rem; }
+        .disclaimer-body ul { margin: 0.3rem 0 0.75rem 1.15rem; padding: 0; }
+        .disclaimer-body li { margin-bottom: 0.3rem; text-align: justify; }
+        .disclaimer-body hr { border: 0; border-top: 1px solid var(--border-color); margin: 1rem 0; }
+        .disclaimer-body strong { color: var(--text-primary); }
         .disclaimer-foot { padding: 0.8rem 1.25rem 1rem; border-top: 1px solid var(--border-color); display: flex; justify-content: center; }
         .disclaimer-ok { padding: 0.55rem 2.4rem; border-radius: 10px; border: none; background: linear-gradient(135deg, #f59e0b, #d97706); color: #1c1917; font-weight: 700; font-size: 0.9rem; cursor: pointer; }
         .disclaimer-ok:hover { filter: brightness(1.05); }
@@ -4428,7 +4434,7 @@
     <div class="modal" id="disclaimerModal">
         <div class="modal-content disclaimer-box">
             <div class="disclaimer-head">
-                <h3 class="disclaimer-title" id="disclaimerTitle">Disclaimer</h3>
+                <h3 class="disclaimer-title" id="disclaimerTitle">Disclaimer &amp; Terms of Use</h3>
                 <div class="disclaimer-tools">
                     <button type="button" class="disclaimer-lang" id="disclaimerLangBtn" onclick="toggleDisclaimerLang()">हिंदी में पढ़ें</button>
                     <button type="button" class="close-btn" onclick="closeLoginDisclaimer()" title="Close">&times;</button>
@@ -4436,20 +4442,226 @@
             </div>
             <div class="disclaimer-body">
                 <div id="disclaimerEn">
-                    <p>The information provided on this website is intended solely to assist engineers, contractors and other professionals in their estimation, billing and related technical activities by making relevant information available at a single platform and reducing manual effort.</p>
-                    <p>The Analysis of Rates (AR), rates, specifications and other reference materials available on this website are provided for informational and reference purposes only. Their use is not mandatory, and users are advised to verify all rates, specifications and calculations against the latest applicable CPWD DSR, DAR and other relevant official publications before using them in any official estimate, tender, bill or technical document.</p>
-                    <p>This website does not promote, advertise or endorse any particular brand, company, product or organization for commercial benefit. It does not intend to challenge, replace or undermine the authority, rules, publications or procedures of CPWD or any other Government or non-Government organization.</p>
-                    <p>Although every effort is made to maintain accuracy and reliability, inadvertent errors or omissions may occur. Users are requested to bring any errors, discrepancies or suggestions to our attention at <b>vkkmanage@gmail.com</b> so that necessary corrections can be considered.</p>
-                    <p>Engineers and users who have prepared Analysis of Rates (AR) for Non-DSR items are welcome to share their contributions at <b>vkkmanage@gmail.com</b> for review and possible publication on this website.</p>
-                    <p><b>VK Tech Learn</b> is committed to providing useful technical reference resources to the engineering community while encouraging accuracy, transparency and responsible use of information.</p>
+                    <p>Please read this disclaimer carefully before using any information, rates, Analysis of Rates, Cost Indices, design mixes, technical documents or online tools available on VK Tech Learn (www.vktechlearn.online).</p>
+                    <p>All content on this website is published in good faith for general information, educational assistance and technical reference only. VK Tech Learn does not give any complete guarantee of completeness, reliability, accuracy or current relevance of the available information.</p>
+                    <p>Any action taken on the basis of information on this website is the responsibility of the user. VK Tech Learn is not liable for any direct or indirect loss from the use of content, data, tools or external links on this website.</p>
+                    <hr>
+                    <h2>1. Non-Schedule Rate Items</h2>
+                    <h3>Analysis of Rates – Non-DSR Items</h3>
+                    <p><strong>Analysis of Rates for Non-DSR items is provided for reference and information only.</strong></p>
+                    <p>Analysis of Rates (AR) for non-DSR items on this website may be received from approved estimates, office records and other available technical sources of different engineers, technical experts, manufacturers and departments.</p>
+                    <p>These AR may be prepared in different periods and conditions. Therefore the rates shown in them may not match current market rates or current conditions of a particular place.</p>
+                    <p><strong>Important: Verification is necessary before official use.</strong></p>
+                    <p>Before including any non-DSR Analysis of Rates in an official Estimate, Billing or Tender Document, verify the following points independently:</p>
+                    <ul>
+                        <li>Determine and update the latest market rates of materials as per the project site.</li>
+                        <li>Update labour rates as per current minimum wage rates and locally prevailing Labour Rates.</li>
+                        <li>Check Overheads, Contractor's Profit (CPOH), Labour Cess and other applicable deductions and provisions as per the rules of the concerned department.</li>
+                        <li>Get the Analysis of Rates approved from the competent authority as per department standards and prescribed procedure.</li>
+                    </ul>
+                    <h3>Different Work Execution Methods for the Same Item</h3>
+                    <p>The same Civil Engineering Item can be executed in different ways. It depends on site conditions, available materials, machinery, labour, technical specifications and the adopted work execution method.</p>
+                    <p>AR available on this website may be based on a particular work execution method or technical approach. Engineers should test it and make necessary changes as per actual site conditions.</p>
+                    <p>VK Tech Learn does not claim that any rate or work execution method published here is the only correct or mandatory method. The purpose is to provide a useful technical reference to engineers.</p>
+                    <hr>
+                    <h2>2. Concrete Design Mix</h2>
+                    <h3>Guidance for Using Available Approved Design Mixes</h3>
+                    <p><strong>Design mixes are technical references only. Do not use them directly in work without verification.</strong></p>
+                    <p>Information about Concrete Design Mix available on this website, where source and approval details are available, may be based on documents of various IITs, NITs, government institutions, laboratories or other technical sources.</p>
+                    <p>It is necessary to understand that each Design Mix is prepared for a particular type of material, its source, physical properties and prescribed laboratory conditions.</p>
+                    <h3>Avoid Adopting Design Mixes Without Testing</h3>
+                    <p>Concrete design mix depends on the following materials and conditions:</p>
+                    <ul>
+                        <li>Source and quality of Coarse Aggregate and Fine Aggregate.</li>
+                        <li>Type, grade and brand of Cement.</li>
+                        <li>Quality of water used.</li>
+                        <li>Type, brand and quantity of Chemical Admixture.</li>
+                        <li>Laboratory test conditions and technical standards.</li>
+                    </ul>
+                    <p>If any of these components changes, the same proportion may not give the same result.</p>
+                    <h3>Necessary Precautions for All Projects</h3>
+                    <p>Before starting concrete work, it is proper to prepare and get approved a new Design Mix from a recognised or department-approved laboratory, based on the actual materials to be used in the project.</p>
+                    <p>As per the concerned CPWD Specifications, Contract Conditions, applicable IS Codes and departmental instructions, necessary Trial Mix and tests must be carried out.</p>
+                    <h3>Precautions for Using Reference Design Mixes</h3>
+                    <p>If a design mix available on this website is being seen only as a reference for a small or low-risk work, keep the following points in mind:</p>
+                    <ul>
+                        <li>Match the source and quality of materials mentioned in the available design mix with the actual project materials.</li>
+                        <li>Check the quality of Cement Grade, Aggregate, Admixture and Water.</li>
+                        <li>Prepare a Trial Mix with the actual project materials.</li>
+                        <li>Carry out tests for the prescribed period, such as 7-day and 28-day Cube Test, to confirm that the required Compressive Strength is achieved.</li>
+                        <li>Start the concerned work only after satisfactory test results and the required approval are received.</li>
+                    </ul>
+                    <h3>Purpose of Design Mix Information</h3>
+                    <p>The purpose of Concrete Design Mix available on this website is to provide engineers technical information, comparative study and initial reference for preparing new Design Mixes.</p>
+                    <p>It is not a substitute for the Site-Specific Approved Design Mix required for any project.</p>
+                    <hr>
+                    <h2>3. Cost Indices</h2>
+                    <h3>Building Cost Index and Other Departmental Indices</h3>
+                    <p>Information on Building Cost Index (BCI), Service Cost Index, Repair &amp; Maintenance Cost Index, 10CC, 10CA and other related cost indices available on this website may be compiled from available official CPWD Circulars and other relevant departmental publications.</p>
+                    <p>Where possible, a link to the original official Circular or Reference Document is also provided with the information, so that users can verify it.</p>
+                    <h3>Verification Before Official Use</h3>
+                    <p>Although every possible effort is made to keep the information on this website correct and updated, before using it in any official Estimate, Escalation Statement, Billing or other departmental document it is the user's responsibility to confirm the index from the latest applicable CPWD Circular and concerned departmental instructions.</p>
+                    <p>If any difference is found between information on this website and the concerned official Circular, the official Circular and departmental instructions shall prevail.</p>
+                    <hr>
+                    <h2>4. General Website Disclaimer</h2>
+                    <h3>External Links &amp; Third-Party Content</h3>
+                    <p>Links to other websites, government portals, technical institutions and external resources may be provided on this website for user convenience.</p>
+                    <p>VK Tech Learn has no control over the content, policies, availability or working of these external websites. Availability of a link to any website shall not be treated as recommendation or endorsement of all its content or services.</p>
+                    <p>Users are advised to read the Privacy Policy and Terms of Use of any external website before sharing their personal information there.</p>
+                    <h3>No Government Affiliation</h3>
+                    <p><strong>VK Tech Learn is an independent technical and educational information platform.</strong></p>
+                    <p>This website is not operated, authorised, sponsored or endorsed by the Central Public Works Department (CPWD), any other government department, Public Sector Undertaking (PSU), regulatory body or government organisation.</p>
+                    <p>The purpose of this website is not to challenge, replace or interfere with the rules, standards, publications and procedures of CPWD or any other government or non-government organisation.</p>
+                    <p>This website is not a substitute for the official portal or publication of any government institution.</p>
+                    <h3>Clarification Regarding Brands and Companies</h3>
+                    <p>VK Tech Learn does not try to promote the business of any particular brand, manufacturer, company, product or commercial organisation by advertising or endorsing it.</p>
+                    <p>Any mention of a brand, company, material or product may be made only for technical information, identification or reference. Such mention does not indicate any business relationship, partnership or endorsement with that brand or company.</p>
+                    <h3>Accuracy &amp; Errors</h3>
+                    <p>Every effort is made to keep the information, rates, calculations, technical documents, indices and other material on this website as correct and useful as possible.</p>
+                    <p>Still, the possibility of any inadvertent error, discrepancy, outdated information or omission cannot be ruled out.</p>
+                    <p>If any user finds an error or missing information, please inform it at:</p>
+                    <p><strong>vkkmanage@gmail.com</strong></p>
+                    <p>Suggestions and errors received will be reviewed and corrected as needed.</p>
+                    <h3>Invitation to Share Technical Contributions and Information</h3>
+                    <p>If you have any useful technical material such as:</p>
+                    <ul>
+                        <li>Analysis of Rates (AR) for Non-DSR Items.</li>
+                        <li>Approved Concrete Design Mix.</li>
+                        <li>Useful technical references related to CPWD and other departments.</li>
+                        <li>Useful documents or resources related to Engineering Estimation and Billing.</li>
+                    </ul>
+                    <p>you can send it to our email for review:</p>
+                    <p><strong>vkkmanage@gmail.com</strong></p>
+                    <p>If found suitable, the material may be published on the website for the benefit of other engineers, with proper reference and details of the available source.</p>
+                    <hr>
+                    <h2>5. Consent &amp; Terms of Use</h2>
+                    <p>By using this website, the user is deemed to agree to this disclaimer and the terms of use given here.</p>
+                    <p>The user accepts that all information, rates, cost indices, design mixes, technical documents and results of online tools available on the website are provided mainly for reference and information.</p>
+                    <p>Before using them in any official Estimate, Tender, Billing, Technical Sanction or other departmental work, independent verification as per the concerned official documents and applicable rules is necessary.</p>
+                    <p>It is the user's responsibility to check the calculation and technical accuracy of results obtained from calculators, formulas or other tools available on the website before using them.</p>
+                    <hr>
+                    <h2>6. Questions, Suggestions and Error Reporting</h2>
+                    <p>Contact us for this disclaimer, technical material available on the website, Analysis of Rates, errors or any type of suggestions and contributions:</p>
+                    <p><strong>Email:</strong> vkkmanage@gmail.com</p>
+                    <p><strong>Website:</strong> https://vktechlearn.online/</p>
+                    <p><strong>Estimate &amp; Technical Resources:</strong><br>https://vktechlearn.online/estimate/</p>
+                    <p>We welcome useful suggestions and contributions from engineers and the technical community.</p>
+                    <hr>
+                    <h2>7. Updates to this Disclaimer</h2>
+                    <p>VK Tech Learn reserves the right to modify, improve or update this disclaimer and terms of use as needed.</p>
+                    <p>Any modification will be published on this same page. Users are advised to keep checking this page from time to time so that they get information about the latest terms and guidelines related to use of the website.</p>
+                    <p><strong>VK Tech Learn</strong><br><em>Technical Knowledge. Practical Engineering. Better Estimation.</em></p>
                 </div>
                 <div id="disclaimerHi" style="display:none">
-                    <p>इस वेबसाइट पर उपलब्ध समस्त जानकारी का उद्देश्य इंजीनियरों, ठेकेदारों एवं अन्य तकनीकी पेशेवरों को उनके अनुमान (Estimation), बिलिंग (Billing) तथा अन्य संबंधित तकनीकी कार्यों में सहायता प्रदान करना है। हमारा प्रयास है कि आवश्यक तकनीकी जानकारी एक ही स्थान पर उपलब्ध कराई जाए, जिससे जानकारी खोजने में लगने वाला समय एवं मानवीय श्रम कम हो सके।</p>
-                    <p>इस वेबसाइट पर उपलब्ध दर विश्लेषण (Analysis of Rates - AR), दरें, विनिर्देश (Specifications) एवं अन्य संदर्भ सामग्री केवल सामान्य जानकारी एवं संदर्भ के उद्देश्य से उपलब्ध कराई गई हैं। इनका उपयोग करना अनिवार्य नहीं है। किसी भी आधिकारिक अनुमान, निविदा, बिल अथवा तकनीकी दस्तावेज में उपयोग करने से पहले संबंधित जानकारी का नवीनतम लागू CPWD DSR, DAR एवं अन्य आधिकारिक प्रकाशनों से सत्यापन अवश्य करें।</p>
-                    <p>यह वेबसाइट किसी भी ब्रांड, कंपनी, उत्पाद अथवा संस्था का व्यावसायिक लाभ के लिए प्रचार, विज्ञापन या समर्थन नहीं करती है। हमारा उद्देश्य CPWD अथवा किसी अन्य सरकारी या गैर-सरकारी संगठन के नियमों, प्रकाशनों, प्रक्रियाओं या अधिकारों को चुनौती देना, प्रतिस्थापित करना अथवा उनकी अवहेलना करना नहीं है।</p>
-                    <p>यद्यपि वेबसाइट पर उपलब्ध जानकारी की शुद्धता एवं विश्वसनीयता बनाए रखने का हर संभव प्रयास किया जाता है, फिर भी अनजाने में कुछ त्रुटियाँ या कमियाँ रह जाने की संभावना से इनकार नहीं किया जा सकता। यदि किसी उपयोगकर्ता को कोई त्रुटि, विसंगति अथवा जानकारी में कमी दिखाई देती है, तो कृपया इसकी सूचना vkkmanage@gmail.com पर दें, ताकि आवश्यक सुधार पर विचार किया जा सके।</p>
-                    <p>जिन इंजीनियरों एवं उपयोगकर्ताओं के पास गैर-DSR (Non-DSR) मदों का दर विश्लेषण (Analysis of Rates) उपलब्ध है, वे इसे vkkmanage@gmail.com पर भेज सकते हैं। समीक्षा के उपरांत उपयुक्त पाए जाने पर ऐसी सामग्री को वेबसाइट पर अन्य उपयोगकर्ताओं के लाभ हेतु प्रकाशित किया जा सकता है।</p>
-                    <p>VK Tech Learn का उद्देश्य इंजीनियरिंग समुदाय को उपयोगी तकनीकी जानकारी एवं संदर्भ सामग्री उपलब्ध कराना तथा जानकारी के सही, पारदर्शी एवं जिम्मेदार उपयोग को प्रोत्साहित करना है।</p>
+                    <p>VK Tech Learn (www.vktechlearn.online) पर उपलब्ध किसी भी जानकारी, दर, दर विश्लेषण (Analysis of Rates), लागत सूचकांक (Cost Indices), डिजाइन मिक्स, तकनीकी दस्तावेज या ऑनलाइन टूल का उपयोग करने से पहले कृपया इस अस्वीकरण को ध्यानपूर्वक पढ़ें।</p>
+                    <p>इस वेबसाइट पर उपलब्ध समस्त सामग्री सद्भावना के साथ केवल सामान्य जानकारी, शैक्षणिक सहायता एवं तकनीकी संदर्भ के उद्देश्य से प्रकाशित की जाती है। VK Tech Learn उपलब्ध जानकारी की पूर्णता, विश्वसनीयता, शुद्धता अथवा वर्तमान प्रासंगिकता की कोई पूर्ण गारंटी नहीं देता है।</p>
+                    <p>इस वेबसाइट पर उपलब्ध जानकारी के आधार पर की गई किसी भी कार्रवाई की जिम्मेदारी संबंधित उपयोगकर्ता की स्वयं होगी। वेबसाइट पर उपलब्ध सामग्री, डेटा, टूल्स या बाहरी लिंक के उपयोग से होने वाली किसी भी प्रत्यक्ष या अप्रत्यक्ष हानि के लिए VK Tech Learn उत्तरदायी नहीं होगा।</p>
+                    <hr>
+                    <h2>1. गैर-अनुसूचित मदें (Non-Schedule Rate Items)</h2>
+                    <h3>दर विश्लेषण (Analysis of Rates – Non-DSR Items)</h3>
+                    <p><strong>Non-DSR मदों का दर विश्लेषण केवल संदर्भ एवं जानकारी के उद्देश्य से उपलब्ध कराया जाता है।</strong></p>
+                    <p>इस वेबसाइट पर उपलब्ध Non-DSR मदों के Analysis of Rates (AR) विभिन्न इंजीनियरों, तकनीकी विशेषज्ञों, निर्माताओं तथा विभिन्न विभागों के स्वीकृत अनुमानों, कार्यालयीन अभिलेखों एवं अन्य उपलब्ध तकनीकी स्रोतों से प्राप्त हो सकते हैं।</p>
+                    <p>ये दर विश्लेषण अलग-अलग समयावधियों एवं परिस्थितियों में तैयार किए गए हो सकते हैं। इसलिए इनमें दर्शाई गई दरें वर्तमान बाजार दरों अथवा किसी विशेष स्थान की वर्तमान परिस्थितियों के अनुरूप हों, यह आवश्यक नहीं है।</p>
+                    <p><strong>महत्वपूर्ण: आधिकारिक उपयोग से पहले सत्यापन आवश्यक है।</strong></p>
+                    <p>किसी भी Non-DSR दर विश्लेषण को आधिकारिक Estimate, Billing या Tender Document में सम्मिलित करने से पहले निम्नलिखित बिंदुओं का स्वतंत्र रूप से सत्यापन करें:</p>
+                    <ul>
+                        <li>परियोजना स्थल के अनुसार सामग्री की नवीनतम बाजार दरों का निर्धारण एवं अद्यतन करें।</li>
+                        <li>वर्तमान न्यूनतम मजदूरी दरों तथा स्थानीय प्रचलित Labour Rates के अनुसार श्रम दरों को अद्यतन करें।</li>
+                        <li>संबंधित विभाग के लागू नियमों के अनुसार Overheads, Contractor's Profit (CPOH), Labour Cess तथा अन्य लागू कटौतियों एवं प्रावधानों की जाँच करें।</li>
+                        <li>संबंधित विभाग के मानकों एवं निर्धारित प्रक्रिया के अनुसार सक्षम प्राधिकारी से दर विश्लेषण की स्वीकृति प्राप्त करें।</li>
+                    </ul>
+                    <h3>एक ही मद के लिए अलग-अलग कार्य निष्पादन विधियाँ</h3>
+                    <p>एक ही Civil Engineering Item का निष्पादन विभिन्न तरीकों से किया जा सकता है। यह कार्यस्थल की परिस्थितियों, उपलब्ध सामग्री, मशीनरी, श्रम, तकनीकी विनिर्देशों एवं अपनाई गई कार्य निष्पादन विधि पर निर्भर करता है।</p>
+                    <p>इस वेबसाइट पर उपलब्ध AR किसी विशेष कार्य निष्पादन विधि या तकनीकी दृष्टिकोण पर आधारित हो सकता है। इंजीनियरों को अपने वास्तविक कार्यस्थल की परिस्थितियों के अनुसार इसका परीक्षण एवं आवश्यक संशोधन करना चाहिए।</p>
+                    <p>VK Tech Learn यह दावा नहीं करता कि यहाँ प्रकाशित कोई दर या कार्य निष्पादन विधि ही एकमात्र सही अथवा अनिवार्य तरीका है। इसका उद्देश्य इंजीनियरों को एक उपयोगी तकनीकी संदर्भ उपलब्ध कराना है।</p>
+                    <hr>
+                    <h2>2. कंक्रीट डिजाइन मिक्स (Concrete Design Mix)</h2>
+                    <h3>उपलब्ध स्वीकृत डिजाइन मिक्स के उपयोग संबंधी दिशा-निर्देश</h3>
+                    <p><strong>डिजाइन मिक्स केवल तकनीकी संदर्भ हैं, इन्हें बिना सत्यापन सीधे कार्य में उपयोग न करें।</strong></p>
+                    <p>इस वेबसाइट पर उपलब्ध Concrete Design Mix से संबंधित जानकारी, जहाँ स्रोत एवं अनुमोदन का विवरण उपलब्ध हो, विभिन्न IITs, NITs, सरकारी संस्थानों, प्रयोगशालाओं अथवा अन्य तकनीकी स्रोतों के दस्तावेजों पर आधारित हो सकती है।</p>
+                    <p>यह समझना आवश्यक है कि प्रत्येक Design Mix विशेष प्रकार की सामग्री, उसके स्रोत, भौतिक गुणों एवं प्रयोगशाला की निर्धारित परिस्थितियों के आधार पर तैयार किया जाता है।</p>
+                    <h3>बिना परीक्षण के डिजाइन मिक्स अपनाने से बचें</h3>
+                    <p>कंक्रीट डिजाइन मिक्स निम्नलिखित सामग्रियों एवं परिस्थितियों पर निर्भर करता है:</p>
+                    <ul>
+                        <li>Coarse Aggregate एवं Fine Aggregate का स्रोत और गुणवत्ता।</li>
+                        <li>Cement का प्रकार, ग्रेड एवं ब्रांड।</li>
+                        <li>उपयोग किए जाने वाले पानी की गुणवत्ता।</li>
+                        <li>Chemical Admixture का प्रकार, ब्रांड एवं मात्रा।</li>
+                        <li>प्रयोगशाला परीक्षण की परिस्थितियाँ एवं तकनीकी मानक।</li>
+                    </ul>
+                    <p>यदि इनमें से किसी भी घटक में बदलाव होता है, तो समान अनुपात से समान परिणाम प्राप्त होना आवश्यक नहीं है।</p>
+                    <h3>सभी परियोजनाओं के लिए आवश्यक सावधानियाँ</h3>
+                    <p>कंक्रीट का कार्य प्रारंभ करने से पहले परियोजना में उपयोग की जाने वाली वास्तविक सामग्री के आधार पर किसी मान्यता प्राप्त अथवा विभाग द्वारा अनुमोदित प्रयोगशाला से नया Design Mix तैयार एवं स्वीकृत करवाना उचित है।</p>
+                    <p>संबंधित CPWD Specifications, Contract Conditions, लागू IS Codes तथा विभागीय निर्देशों के अनुसार आवश्यक Trial Mix एवं परीक्षण अवश्य कराए जाने चाहिए।</p>
+                    <h3>संदर्भ डिजाइन मिक्स के उपयोग के लिए सावधानियाँ</h3>
+                    <p>यदि किसी छोटे अथवा कम जोखिम वाले कार्य में इस वेबसाइट पर उपलब्ध डिजाइन मिक्स को केवल संदर्भ के रूप में देखा जा रहा है, तो निम्नलिखित बातों का ध्यान रखें:</p>
+                    <ul>
+                        <li>उपलब्ध डिजाइन मिक्स में उल्लिखित सामग्री के स्रोत एवं गुणवत्ता का वास्तविक परियोजना सामग्री से मिलान करें।</li>
+                        <li>Cement Grade, Aggregate, Admixture एवं Water की गुणवत्ता की जाँच करें।</li>
+                        <li>वास्तविक परियोजना सामग्री के साथ Trial Mix तैयार करें।</li>
+                        <li>आवश्यक Compressive Strength प्राप्त होने की पुष्टि के लिए निर्धारित अवधि, जैसे 7-दिवसीय एवं 28-दिवसीय Cube Test, कराएँ।</li>
+                        <li>परीक्षण के संतोषजनक परिणाम एवं आवश्यक स्वीकृति प्राप्त होने के बाद ही संबंधित कार्य प्रारंभ करें।</li>
+                    </ul>
+                    <h3>डिजाइन मिक्स जानकारी का उद्देश्य</h3>
+                    <p>इस वेबसाइट पर उपलब्ध Concrete Design Mix का उद्देश्य इंजीनियरों को तकनीकी जानकारी, तुलनात्मक अध्ययन एवं नई Design Mix तैयार करने के लिए प्रारंभिक संदर्भ उपलब्ध कराना है।</p>
+                    <p>यह किसी परियोजना के लिए आवश्यक Site-Specific Approved Design Mix का विकल्प नहीं है।</p>
+                    <hr>
+                    <h2>3. लागत सूचकांक (Cost Indices)</h2>
+                    <h3>Building Cost Index एवं अन्य विभागीय सूचकांक</h3>
+                    <p>इस वेबसाइट पर उपलब्ध Building Cost Index (BCI), Service Cost Index, Repair &amp; Maintenance Cost Index, 10CC, 10CA तथा अन्य संबंधित लागत सूचकांक की जानकारी उपलब्ध आधिकारिक CPWD Circulars एवं अन्य प्रासंगिक विभागीय प्रकाशनों के आधार पर संकलित की जा सकती है।</p>
+                    <p>जहाँ संभव हो, संबंधित जानकारी के साथ मूल आधिकारिक Circular अथवा Reference Document का लिंक भी उपलब्ध कराया जाता है, ताकि उपयोगकर्ता उसका सत्यापन कर सकें।</p>
+                    <h3>आधिकारिक उपयोग से पहले सत्यापन</h3>
+                    <p>हालाँकि वेबसाइट पर उपलब्ध सूचनाओं को सही एवं अद्यतन रखने का हर संभव प्रयास किया जाता है, फिर भी किसी आधिकारिक Estimate, Escalation Statement, Billing अथवा अन्य विभागीय दस्तावेज में उपयोग करने से पहले नवीनतम लागू CPWD Circular एवं संबंधित विभागीय निर्देशों से सूचकांक की पुष्टि करना उपयोगकर्ता की जिम्मेदारी है।</p>
+                    <p>यदि इस वेबसाइट पर उपलब्ध किसी जानकारी और संबंधित आधिकारिक Circular के बीच कोई अंतर पाया जाता है, तो आधिकारिक Circular एवं विभागीय निर्देश ही मान्य होंगे।</p>
+                    <hr>
+                    <h2>4. सामान्य वेबसाइट अस्वीकरण (General Website Disclaimer)</h2>
+                    <h3>बाहरी लिंक एवं तृतीय-पक्ष सामग्री (External Links &amp; Third-Party Content)</h3>
+                    <p>इस वेबसाइट पर उपयोगकर्ताओं की सुविधा के लिए अन्य वेबसाइटों, सरकारी पोर्टलों, तकनीकी संस्थानों तथा बाहरी संसाधनों के लिंक उपलब्ध कराए जा सकते हैं।</p>
+                    <p>VK Tech Learn का इन बाहरी वेबसाइटों की सामग्री, नीतियों, उपलब्धता अथवा कार्यप्रणाली पर कोई नियंत्रण नहीं है। किसी वेबसाइट का लिंक उपलब्ध होना उसकी सभी सामग्री या सेवाओं की अनुशंसा अथवा समर्थन नहीं माना जाना चाहिए।</p>
+                    <p>उपयोगकर्ताओं को सलाह दी जाती है कि किसी बाहरी वेबसाइट पर अपनी व्यक्तिगत जानकारी साझा करने से पहले उसकी Privacy Policy एवं Terms of Use अवश्य पढ़ें।</p>
+                    <h3>किसी सरकारी विभाग से संबद्धता नहीं (No Government Affiliation)</h3>
+                    <p><strong>VK Tech Learn एक स्वतंत्र तकनीकी एवं शैक्षणिक सूचना मंच है।</strong></p>
+                    <p>यह वेबसाइट Central Public Works Department (CPWD), किसी अन्य सरकारी विभाग, सार्वजनिक उपक्रम (PSU), नियामक संस्था अथवा सरकारी संगठन द्वारा संचालित, अधिकृत, प्रायोजित या समर्थित नहीं है।</p>
+                    <p>इस वेबसाइट का उद्देश्य CPWD DSR, DAR अथवा किसी अन्य सरकारी या गैर-सरकारी संगठन के नियमों, मानकों, प्रकाशनों एवं प्रक्रियाओं को चुनौती देना, प्रतिस्थापित करना अथवा उनमें हस्तक्षेप करना नहीं है।</p>
+                    <p>यह वेबसाइट किसी भी सरकारी संस्था के आधिकारिक पोर्टल या प्रकाशन का विकल्प नहीं है।</p>
+                    <h3>ब्रांड एवं कंपनियों के संबंध में स्पष्टीकरण</h3>
+                    <p>VK Tech Learn किसी विशेष ब्रांड, निर्माता, कंपनी, उत्पाद अथवा व्यावसायिक संस्था का प्रचार या समर्थन करके उनके व्यवसाय को बढ़ावा देने का प्रयास नहीं करता है।</p>
+                    <p>किसी ब्रांड, कंपनी, सामग्री अथवा उत्पाद का उल्लेख केवल तकनीकी जानकारी, पहचान अथवा संदर्भ के उद्देश्य से किया जा सकता है। ऐसा कोई उल्लेख उस ब्रांड या कंपनी के साथ किसी व्यावसायिक संबंध, साझेदारी अथवा समर्थन का संकेत नहीं है।</p>
+                    <h3>जानकारी की शुद्धता एवं त्रुटियाँ (Accuracy &amp; Errors)</h3>
+                    <p>वेबसाइट पर उपलब्ध जानकारी, दरों, गणनाओं, तकनीकी दस्तावेजों, सूचकांकों एवं अन्य सामग्री को यथासंभव सही एवं उपयोगी बनाए रखने का प्रयास किया जाता है।</p>
+                    <p>फिर भी अनजाने में किसी प्रकार की त्रुटि, विसंगति, पुरानी जानकारी अथवा चूक रह जाने की संभावना हो सकती है।</p>
+                    <p>यदि किसी उपयोगकर्ता को कोई त्रुटि अथवा जानकारी में कमी दिखाई देती है, तो कृपया इसकी सूचना निम्नलिखित ईमेल पर दें:</p>
+                    <p><strong>vkkmanage@gmail.com</strong></p>
+                    <p>प्राप्त सुझावों एवं त्रुटियों की समीक्षा करने के बाद आवश्यकतानुसार सुधार किया जाएगा।</p>
+                    <h3>तकनीकी योगदान एवं जानकारी साझा करने का आमंत्रण</h3>
+                    <p>यदि आपके पास निम्नलिखित में से कोई उपयोगी तकनीकी सामग्री उपलब्ध है:</p>
+                    <ul>
+                        <li>Non-DSR Items का Analysis of Rates (AR)।</li>
+                        <li>स्वीकृत Concrete Design Mix।</li>
+                        <li>CPWD एवं अन्य विभागों से संबंधित उपयोगी तकनीकी संदर्भ।</li>
+                        <li>Engineering Estimation एवं Billing से संबंधित उपयोगी दस्तावेज या संसाधन।</li>
+                    </ul>
+                    <p>तो आप इसे समीक्षा हेतु हमारे ईमेल पर भेज सकते हैं:</p>
+                    <p><strong>vkkmanage@gmail.com</strong></p>
+                    <p>उपयुक्त पाए जाने पर सामग्री को उचित संदर्भ एवं उपलब्ध स्रोत की जानकारी के साथ वेबसाइट पर अन्य इंजीनियरों के लाभ के लिए प्रकाशित किया जा सकता है।</p>
+                    <hr>
+                    <h2>5. सहमति एवं उपयोग की शर्तें (Consent &amp; Terms of Use)</h2>
+                    <p>इस वेबसाइट का उपयोग करके उपयोगकर्ता इस अस्वीकरण एवं यहाँ दी गई उपयोग की शर्तों से सहमत माना जाएगा।</p>
+                    <p>उपयोगकर्ता यह स्वीकार करता है कि वेबसाइट पर उपलब्ध सभी जानकारी, दरें, लागत सूचकांक, डिजाइन मिक्स, तकनीकी दस्तावेज एवं ऑनलाइन टूल के परिणाम मुख्यतः संदर्भ एवं जानकारी के उद्देश्य से उपलब्ध कराए गए हैं।</p>
+                    <p>किसी भी आधिकारिक Estimate, Tender, Billing, Technical Sanction अथवा अन्य विभागीय कार्य में इनका उपयोग करने से पहले संबंधित आधिकारिक दस्तावेजों एवं लागू नियमों के अनुसार स्वतंत्र सत्यापन करना आवश्यक है।</p>
+                    <p>वेबसाइट पर उपलब्ध कैलकुलेटर, फॉर्मूले या अन्य टूल से प्राप्त परिणामों का उपयोग करने से पहले उनकी गणना एवं तकनीकी शुद्धता की जाँच करना उपयोगकर्ता की जिम्मेदारी है।</p>
+                    <hr>
+                    <h2>6. प्रश्न, सुझाव एवं त्रुटियों की सूचना</h2>
+                    <p>इस अस्वीकरण, वेबसाइट पर उपलब्ध तकनीकी सामग्री, दर विश्लेषण, त्रुटियों अथवा किसी भी प्रकार के सुझाव एवं योगदान के लिए हमसे संपर्क करें:</p>
+                    <p><strong>ईमेल:</strong> vkkmanage@gmail.com</p>
+                    <p><strong>वेबसाइट:</strong> https://vktechlearn.online/</p>
+                    <p><strong>Estimate एवं Technical Resources:</strong><br>https://vktechlearn.online/estimate/</p>
+                    <p>हम इंजीनियरों एवं तकनीकी समुदाय के उपयोगी सुझावों और योगदान का स्वागत करते हैं।</p>
+                    <hr>
+                    <h2>7. अस्वीकरण में संशोधन (Updates to this Disclaimer)</h2>
+                    <p>VK Tech Learn को आवश्यकता के अनुसार इस अस्वीकरण एवं उपयोग की शर्तों में संशोधन, सुधार अथवा अद्यतन करने का अधिकार सुरक्षित है।</p>
+                    <p>किसी भी प्रकार के संशोधन को इसी पेज पर प्रकाशित किया जाएगा। उपयोगकर्ताओं को सलाह दी जाती है कि वे समय-समय पर इस पेज को देखते रहें, ताकि वेबसाइट के उपयोग से संबंधित नवीनतम शर्तों एवं दिशा-निर्देशों की जानकारी प्राप्त कर सकें।</p>
+                    <p><strong>VK Tech Learn</strong><br><em>Technical Knowledge. Practical Engineering. Better Estimation.</em></p>
                 </div>
             </div>
             <div class="disclaimer-foot">
@@ -10265,7 +10477,7 @@
             var btn = document.getElementById('disclaimerLangBtn');
             if (en) en.style.display = disclaimerLang === 'en' ? '' : 'none';
             if (hi) hi.style.display = disclaimerLang === 'hi' ? '' : 'none';
-            if (title) title.textContent = disclaimerLang === 'en' ? 'Disclaimer' : 'अस्वीकरण (Disclaimer)';
+            if (title) title.textContent = disclaimerLang === 'en' ? 'Disclaimer & Terms of Use' : 'अस्वीकरण एवं उपयोग की शर्तें (Disclaimer & Terms of Use)';
             if (btn) btn.textContent = disclaimerLang === 'en' ? 'हिंदी में पढ़ें' : 'Read in English';
         }
 
