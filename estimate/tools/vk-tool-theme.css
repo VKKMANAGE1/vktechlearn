@@ -295,6 +295,38 @@ th[class], td[class] {
   text-shadow: none !important;
 }
 
+/* Tile-style result / method / formula blocks to match plaster result cards */
+.rcard {
+  background: var(--bg-primary) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+}
+.rcard.hi, .rcard.hl, .rcard.gold {
+  background: rgba(245, 158, 11, 0.1) !important;
+  border-color: #d97706 !important;
+}
+.rcard .rl, .rcard .ru { color: var(--text-secondary) !important; }
+.rcard .rv { color: var(--text-primary) !important; }
+.method-card {
+  background: var(--bg-primary) !important;
+  border-color: var(--border-color) !important;
+  color: var(--text-primary) !important;
+}
+.method-card.on {
+  background: rgba(245, 158, 11, 0.1) !important;
+  border-color: #d97706 !important;
+}
+.method-card.on *, .method-card * { color: var(--text-primary) !important; }
+.formula {
+  background: var(--bg-secondary) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: 8px !important;
+  color: var(--text-primary) !important;
+}
+.divider { background: var(--border-color) !important; }
+.ad-label, [class*="advert"], .adsbygoogle { display: none !important; }
+
 /* Footers inside tools are not needed in the plaster-style card */
 footer, .nsrc-footer, .print-footer, .print-sign { display: none !important; }
 
