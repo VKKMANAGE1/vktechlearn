@@ -9948,70 +9948,60 @@
                 return;
             }
             const overrides = arLoadOverrides();
-            const modeLabel = arGstModeLabel();
             const sections = items.map((entry, si) => {
                 const b = entry.block;
                 const corr = arGetCorrection(b);
                 const res = arComputeBlock(b, overrides, arState.gstMode, corr);
                 const calcOk = !!b.ok || !!res.synthesized;
-                const say = calcOk ? res.say : (b.say !== null && b.say !== undefined ? b.say : res.say);
                 const pSub = corr.s !== undefined ? corr.s : (b.s || b.t || '');
-                const pT = corr.t !== undefined ? corr.t : (b.t || '');
                 const pD = corr.d !== undefined ? corr.d : (b.d || '');
-                const pU = corr.u !== undefined ? corr.u : (b.u || '');
                 let html = '<section class="ar-print-item"' + (si < items.length - 1 ? ' style="page-break-after:always;"' : '') + '>';
-                html += `<h2>Item ${escHtml(b.c)} — ${escHtml(pSub)}</h2>`;
-                html += `<div class="ar-print-meta"><b>Sub Head:</b> SH ${escHtml(b.sh)}${pT ? ' — ' + escHtml(pT) : ''}<br>` +
-                    `<b>Unit:</b> ${escHtml(pU || '—')} &nbsp;|&nbsp; <b>DSR Rate:</b> ${b.r !== null && b.r !== undefined ? '₹' + arFmt(b.r) : '—'} &nbsp;|&nbsp; <b>Say:</b> ${say !== null && say !== undefined ? '₹' + arFmt(say) : '—'}</div>`;
-                if (pD) html += `<div class="ar-print-meta">${escHtml(pD)}</div>`;
-                if (!calcOk) html += '<div class="ar-print-note">Special workbook item — workbook values are shown.</div>';
-                if (b.g && b.g.length) {
-                    html += '<table><thead><tr><th>Code</th><th>Description</th><th>Unit</th><th class="num">Qty</th><th class="num">Rate (₹)</th><th class="num">Amount (₹)</th></tr></thead><tbody>';
-                    let idx = 0;
-                    b.g.forEach(sec => {
-                        html += `<tr class="sec"><td colspan="6">${escHtml(sec[0] || 'Details')}</td></tr>`;
-                        (sec[1] || []).forEach(it => {
-                            const amt = res.itemAmounts[idx] ? res.itemAmounts[idx].amt : 0;
-                            const ikey = arItemKey(b, it, idx);
-                            const ov = overrides[ikey];
-                            const rate = (ov !== undefined && ov !== null && ov !== '' && isFinite(Number(ov))) ? Number(ov) : (Number(it[4]) || 0);
-                            const eCode = arEffRow(b, it, idx, 'code', it[0] || '');
-                            const eDesc = arEffRow(b, it, idx, 'desc', it[1] || '');
-                            const eUnit = arEffRow(b, it, idx, 'unit', it[2] || '');
-                            const eQty = res.itemAmounts[idx] ? res.itemAmounts[idx].qty : (Number(it[3]) || 0);
-                            html += `<tr><td>${escHtml(String(eCode))}</td><td>${escHtml(String(eDesc))}</td><td>${escHtml(String(eUnit))}</td>` +
-                                `<td class="num">${arFmtQty(eQty)}</td><td class="num">${arFmt(rate)}</td><td class="num">${arFmt(amt)}</td></tr>`;
-                            idx++;
-                        });
+                html += '<table class="art"><colgroup><col style="width:7%;"><col style="width:43%;"><col style="width:6.5%;"><col style="width:7.5%;"><col style="width:22%;"><col style="width:14%;"></colgroup>';
+                html += '<tr><td colspan="6" class="art-title">ANALYSIS OF RATES</td></tr>';
+                html += `<tr><td class="art-code">${escHtml(b.c)}</td><td colspan="5">Description: ${escHtml(pSub)}</td></tr>`;
+                html += `<tr><td></td><td colspan="5">Details: ${escHtml(pD)}</td></tr>`;
+                html += '<tr class="art-head"><td>Code</td><td>Description</td><td>Unit</td><td>Qty</td><td>Rate (₹)</td><td>Amount (₹)</td></tr>';
+                let idx = 0;
+                (b.g || []).forEach(sec => {
+                    if (sec[0]) html += `<tr><td></td><td colspan="5" class="art-sec">${escHtml(sec[0])}</td></tr>`;
+                    (sec[1] || []).forEach(it => {
+                        const amt = res.itemAmounts[idx] ? res.itemAmounts[idx].amt : 0;
+                        const ikey = arItemKey(b, it, idx);
+                        const ov = overrides[ikey];
+                        const rate = (ov !== undefined && ov !== null && ov !== '' && isFinite(Number(ov))) ? Number(ov) : (Number(it[4]) || 0);
+                        const eCode = arEffRow(b, it, idx, 'code', it[0] || '');
+                        const eDesc = arEffRow(b, it, idx, 'desc', it[1] || '');
+                        const eUnit = arEffRow(b, it, idx, 'unit', it[2] || '');
+                        const eQty = res.itemAmounts[idx] ? res.itemAmounts[idx].qty : (Number(it[3]) || 0);
+                        html += `<tr><td>${escHtml(String(eCode))}</td><td>${escHtml(String(eDesc))}</td><td>${escHtml(String(eUnit))}</td>` +
+                            `<td class="r">${arFmtQty(eQty)}</td><td class="r">₹ ${arFmt(rate)}</td><td class="r">₹ ${arFmt(amt)}</td></tr>`;
+                        idx++;
                     });
-                    html += '</tbody></table>';
-                }
+                });
                 const rows = calcOk ? res.log : arStaticLog(b);
-                if (rows.length) {
-                    html += '<table class="sum"><tbody>';
-                    rows.forEach(r => {
-                        let label = r.label || '';
-                        if (r.k === 't') label = 'TOTAL ' + String(label).replace(/^TOTAL\s*/i, '');
-                        const cls = r.k === 't' ? 'class="tot"' : (r.k === 's' ? 'class="say"' : '');
-                        html += `<tr ${cls}><td>${escHtml(label)}</td><td class="num">${r.val === null || r.val === undefined ? '—' : '₹' + arFmt(r.val)}</td></tr>`;
-                    });
-                    html += '</tbody></table>';
-                } else {
-                    html += '<div class="ar-print-note">Analysis data is not in the workbook.</div>';
-                }
-                html += '</section>';
+                rows.forEach(r => {
+                    let label = r.label || '';
+                    if (r.k === 't') label = 'TOTAL ' + String(label).replace(/^TOTAL\s*/i, '');
+                    const bold = r.k === 't' || r.k === 'c' || r.k === 'u' || r.k === 's';
+                    const val = r.val === null || r.val === undefined ? '' : '₹ ' + arFmt(r.val);
+                    html += `<tr><td colspan="5" class="art-sumlabel${bold ? ' b' : ''}">${escHtml(label)}</td><td class="r${bold ? ' b' : ''}">${val}</td></tr>`;
+                });
+                html += '</table></section>';
                 return html;
             }).join('');
             win.document.open();
             win.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Analysis of Rates</title><style>' +
-                '@page{size:A4;margin:12mm;}*{box-sizing:border-box;}body{font-family:Arial,Helvetica,sans-serif;color:#111;font-size:11px;line-height:1.35;margin:0;}' +
-                'h1{font-size:16px;margin:0 0 4px;}h2{font-size:13px;margin:0 0 4px;} .head{margin-bottom:12px;border-bottom:1.5px solid #111;padding-bottom:6px;}' +
-                '.ar-print-item{margin-bottom:14px;}.ar-print-meta{margin:0 0 5px;}.ar-print-note{margin:4px 0;font-weight:bold;}' +
-                'table{width:100%;border-collapse:collapse;margin:5px 0 8px;}th,td{border:1px solid #333;padding:2px 4px;text-align:left;vertical-align:top;font-size:10px;}' +
-                'th{background:#e8e8e8;font-weight:bold;}td.num,th.num{text-align:right;white-space:nowrap;}tr.sec td{background:#f0f0f0;font-weight:bold;}' +
-                'table.sum{width:55%;margin-left:auto;}table.sum tr.tot td{font-weight:bold;background:#f3f3f3;}table.sum tr.say td{font-weight:bold;background:#fff3cd;}' +
+                '@page{size:A4;margin:10mm;}*{box-sizing:border-box;}body{font-family:Arial,Helvetica,sans-serif;color:#000;font-size:12pt;line-height:1.25;margin:0;}' +
+                '.ar-print-item{margin:0 0 12px;}table.art{width:100%;border-collapse:collapse;table-layout:fixed;margin:0 0 14px;}' +
+                'table.art td{border:1px solid #000;padding:2px 4px;vertical-align:top;font-family:Arial,Helvetica,sans-serif;font-size:12pt;line-height:1.25;word-wrap:break-word;}' +
+                'table.art tr.art-title td{text-align:center;font-weight:bold;padding:4px;}' +
+                '.art-code{font-weight:bold;white-space:nowrap;}' +
+                '.art-head td{font-weight:bold;white-space:nowrap;}' +
+                '.art-sec{font-weight:bold;}' +
+                'td.r{text-align:right;white-space:nowrap;}' +
+                '.art-sumlabel{text-align:right;}' +
+                '.b{font-weight:bold;}' +
                 '@media print{.ar-print-item{page-break-inside:avoid;}}</style></head><body>' +
-                '<div class="head"><h1>ANALYSIS OF RATES</h1><div>GST Rule: ' + escHtml(modeLabel) + ' &nbsp;|&nbsp; Items: ' + items.length + ' &nbsp;|&nbsp; Date: ' + new Date().toLocaleDateString('en-GB') + '</div></div>' +
                 sections + '</body></html>');
             win.document.close();
             win.focus();
@@ -10036,52 +10026,39 @@
             const rows = [];
             const formulas = [];
             const merges = [];
-            const titleRows = [];
-            const headerRows = [];
-            const secRows = [];
-            const totalRows = [];
-            const sayRows = [];
+            const blocks = [];
             const pushRow = (cells) => { rows.push(cells); return rows.length - 1; };
-            let r0 = pushRow(['ANALYSIS OF RATES']);
-            titleRows.push(r0);
-            merges.push({ s: { r: r0, c: 0 }, e: { r: r0, c: 5 } });
-            pushRow(['GST Rule: ' + arGstModeLabel()]);
-            pushRow([]);
+            const CURRENCY_FMT = '"₹ "#,##0.00';
+            const merge = (r1, c1, r2, c2) => merges.push({ s: { r: r1, c: c1 }, e: { r: r2, c: c2 } });
 
-            items.forEach((entry) => {
+            items.forEach((entry, bi) => {
+                if (bi > 0) pushRow([]);
                 const b = entry.block;
                 const corr = arGetCorrection(b);
                 const res = arComputeBlock(b, overrides, arState.gstMode, corr);
                 const calcOk = !!b.ok || !!res.synthesized;
-                const say = calcOk ? res.say : (b.say !== null && b.say !== undefined ? b.say : res.say);
                 const xSub = corr.s !== undefined ? corr.s : (b.s || b.t || '');
-                const xT = corr.t !== undefined ? corr.t : (b.t || '');
                 const xD = corr.d !== undefined ? corr.d : (b.d || '');
-                const xU = corr.u !== undefined ? corr.u : (b.u || '');
-                const tr = pushRow(['Analysis of Rates — Item ' + b.c]);
-                titleRows.push(tr);
-                merges.push({ s: { r: tr, c: 0 }, e: { r: tr, c: 5 } });
-                const dr = pushRow(['Description: ' + xSub]);
-                merges.push({ s: { r: dr, c: 0 }, e: { r: dr, c: 5 } });
-                const mr = pushRow(['Sub Head: SH ' + b.sh + (xT ? ' — ' + xT : '') + '   |   Unit: ' + (xU || '—') +
-                    '   |   DSR Rate: ' + (b.r !== null && b.r !== undefined ? b.r : '—') + '   |   Say: ' + (say !== null && say !== undefined ? say : '—')]);
-                merges.push({ s: { r: mr, c: 0 }, e: { r: mr, c: 5 } });
-                if (xD) {
-                    const detR = pushRow(['Details: ' + xD]);
-                    merges.push({ s: { r: detR, c: 0 }, e: { r: detR, c: 5 } });
-                }
-                if (!calcOk) pushRow(['Note: Special workbook item — workbook values are shown.']);
-                const hr = pushRow(['Code', 'Description', 'Unit', 'Qty', 'Rate (₹)', 'Amount (₹)']);
-                headerRows.push(hr);
+                const descText = 'Description: ' + xSub;
+                const detText = 'Details: ' + xD;
+                const meta = { start: rows.length, secRows: [], itemRows: [], sumRows: [], descText: descText, detText: detText };
+
+                meta.titleR = pushRow(['ANALYSIS OF RATES']);
+                merge(meta.titleR, 0, meta.titleR, 5);
+                meta.descR = pushRow([String(b.c), descText]);
+                merge(meta.descR, 1, meta.descR, 5);
+                meta.detR = pushRow(['', detText]);
+                merge(meta.detR, 1, meta.detR, 5);
+                meta.headR = pushRow(['Code', 'Description', 'Unit', 'Qty', 'Rate (₹)', 'Amount (₹)']);
 
                 let idx = 0;
                 let firstItemRow = null, lastItemRow = null;
                 const tagRows = {};
                 (b.g || []).forEach(sec => {
                     if (sec[0]) {
-                        const sr = pushRow([sec[0]]);
-                        secRows.push(sr);
-                        merges.push({ s: { r: sr, c: 0 }, e: { r: sr, c: 5 } });
+                        const sr = pushRow(['', sec[0]]);
+                        merge(sr, 1, sr, 5);
+                        meta.secRows.push(sr);
                     }
                     (sec[1] || []).forEach(it => {
                         const ikey = arItemKey(b, it, idx);
@@ -10096,6 +10073,7 @@
                         if (firstItemRow === null) firstItemRow = ir;
                         lastItemRow = ir;
                         formulas.push({ r: ir, c: 5, f: `=ROUND(D${ir + 1}*E${ir + 1},2)`, v: amt });
+                        meta.itemRows.push(ir);
                         if (it[6]) (tagRows[it[6]] = tagRows[it[6]] || []).push(ir);
                         idx++;
                     });
@@ -10111,80 +10089,113 @@
                 };
                 const log = calcOk ? res.log : arStaticLog(b);
                 let lastTotalRow = null, pendingAddRow = null, costRow = null, perRow = null;
+                const addSummaryRow = (label, value, bold, formula) => {
+                    const rr = pushRow([label, '', '', '', '', value === null || value === undefined ? '' : value]);
+                    merge(rr, 0, rr, 4);
+                    if (formula) formulas.push({ r: rr, c: 5, f: formula, v: value });
+                    meta.sumRows.push({ r: rr, bold: bold });
+                    return rr;
+                };
                 log.forEach(st => {
                     let label = st.label || '';
                     if (st.k === 't') label = 'TOTAL ' + (st.tag || String(label).replace(/^TOTAL\s*/i, ''));
-                    if (calcOk) {
-                        if (st.k === 't') {
-                            let f = null;
-                            if (lastTotalRow === null && firstItemRow !== null) f = `=SUM(F${firstItemRow + 1}:F${lastItemRow + 1})`;
-                            else if (lastTotalRow !== null && pendingAddRow !== null) f = `=F${lastTotalRow + 1}+F${pendingAddRow + 1}`;
-                            else if (lastTotalRow !== null) f = `=F${lastTotalRow + 1}`;
-                            const rr = pushRow([label, '', '', '', '', st.val]);
-                            if (f) formulas.push({ r: rr, c: 5, f: f, v: st.val });
-                            lastTotalRow = rr;
-                            pendingAddRow = null;
-                            totalRows.push(rr);
-                        } else if (st.k === 'p' || st.k === 'g') {
-                            const suffix = arTagSuffix(st.baseExpr || st.base);
-                            const baseRef = lastTotalRow !== null ? 'F' + (lastTotalRow + 1) : '0';
-                            const ratio = isFinite(Number(st.ratio)) ? Number(st.ratio) : 0;
-                            const ratioStr = String(Math.round(ratio * 1e6) / 1e6);
-                            const f = `=ROUND((${baseRef}${tagSumExpr(suffix)})*${ratioStr},2)`;
-                            const rr = pushRow([label, '', '', '', '', st.val]);
-                            formulas.push({ r: rr, c: 5, f: f, v: st.val });
-                            pendingAddRow = rr;
-                        } else if (st.k === 'o') {
-                            const rr = pushRow([label, '', '', '', '', st.val]);
-                            pendingAddRow = rr;
-                        } else if (st.k === 'c') {
-                            const rr = pushRow([label, '', '', '', '', st.val]);
-                            if (lastTotalRow !== null) {
-                                const f = pendingAddRow !== null ? `=F${lastTotalRow + 1}+F${pendingAddRow + 1}` : `=F${lastTotalRow + 1}`;
-                                formulas.push({ r: rr, c: 5, f: f, v: st.val });
-                            }
-                            costRow = rr;
-                            pendingAddRow = null;
-                        } else if (st.k === 'u') {
-                            const div = Number(st.div) || 1;
-                            const base = costRow !== null ? costRow : lastTotalRow;
-                            const rr = pushRow([label, '', '', '', '', st.val]);
-                            if (base !== null) formulas.push({ r: rr, c: 5, f: `=ROUND(F${base + 1}/${div},2)`, v: st.val });
-                            perRow = rr;
-                        } else if (st.k === 's') {
-                            const rr = pushRow([label, '', '', '', '', st.val]);
-                            if (perRow !== null) formulas.push({ r: rr, c: 5, f: `=MROUND(F${perRow + 1},0.05)`, v: st.val });
-                            sayRows.push(rr);
-                        } else {
-                            pushRow([label, '', '', '', '', st.val]);
-                        }
+                    const bold = st.k === 't' || st.k === 'c' || st.k === 'u' || st.k === 's';
+                    if (!calcOk) {
+                        addSummaryRow(label, st.val, bold, null);
+                        return;
+                    }
+                    if (st.k === 't') {
+                        let f = null;
+                        if (lastTotalRow === null && firstItemRow !== null) f = `=SUM(F${firstItemRow + 1}:F${lastItemRow + 1})`;
+                        else if (lastTotalRow !== null && pendingAddRow !== null) f = `=F${lastTotalRow + 1}+F${pendingAddRow + 1}`;
+                        else if (lastTotalRow !== null) f = `=F${lastTotalRow + 1}`;
+                        const rr = addSummaryRow(label, st.val, true, f);
+                        lastTotalRow = rr;
+                        pendingAddRow = null;
+                    } else if (st.k === 'p' || st.k === 'g') {
+                        const suffix = arTagSuffix(st.baseExpr || st.base);
+                        const baseRef = lastTotalRow !== null ? 'F' + (lastTotalRow + 1) : '0';
+                        const ratio = isFinite(Number(st.ratio)) ? Number(st.ratio) : 0;
+                        const ratioStr = String(Math.round(ratio * 1e6) / 1e6);
+                        const f = `=ROUND((${baseRef}${tagSumExpr(suffix)})*${ratioStr},2)`;
+                        pendingAddRow = addSummaryRow(label, st.val, false, f);
+                    } else if (st.k === 'o') {
+                        pendingAddRow = addSummaryRow(label, st.val, false, null);
+                    } else if (st.k === 'c') {
+                        let f = null;
+                        if (lastTotalRow !== null) f = pendingAddRow !== null ? `=F${lastTotalRow + 1}+F${pendingAddRow + 1}` : `=F${lastTotalRow + 1}`;
+                        costRow = addSummaryRow(label, st.val, true, f);
+                        pendingAddRow = null;
+                    } else if (st.k === 'u') {
+                        const div = Number(st.div) || 1;
+                        const base = costRow !== null ? costRow : lastTotalRow;
+                        const f = base !== null ? `=ROUND(F${base + 1}/${div},2)` : null;
+                        perRow = addSummaryRow(label, st.val, true, f);
+                    } else if (st.k === 's') {
+                        const f = perRow !== null ? `=MROUND(F${perRow + 1},0.05)` : null;
+                        addSummaryRow(label, st.val, true, f);
                     } else {
-                        const rr = pushRow([label, '', '', '', '', st.val]);
-                        if (st.k === 't') totalRows.push(rr);
-                        if (st.k === 's') sayRows.push(rr);
+                        addSummaryRow(label, st.val, bold, null);
                     }
                 });
-                pushRow([]);
-                pushRow([]);
+                meta.end = rows.length - 1;
+                blocks.push(meta);
             });
 
             const ws = XLSX.utils.aoa_to_sheet(rows);
             formulas.forEach(item => {
-                ws[XLSX.utils.encode_cell({ r: item.r, c: item.c })] = { t: 'n', f: item.f, v: Number(item.v) || 0 };
+                const addr = XLSX.utils.encode_cell({ r: item.r, c: item.c });
+                ws[addr] = { t: 'n', f: item.f, v: Number(item.v) || 0, z: CURRENCY_FMT };
             });
-            ws['!cols'] = [{ wch: 12 }, { wch: 62 }, { wch: 10 }, { wch: 9 }, { wch: 12 }, { wch: 14 }];
+            ws['!cols'] = [{ wch: 7 }, { wch: 54 }, { wch: 8 }, { wch: 8 }, { wch: 27 }, { wch: 14 }];
             ws['!merges'] = merges;
-            const styleRow = (r, style) => {
-                for (let c = 0; c < 6; c++) {
-                    const cell = ws[XLSX.utils.encode_cell({ r: r, c: c })];
-                    if (cell) cell.s = style;
-                }
+            if (!ws['!rows']) ws['!rows'] = [];
+            const THIN = { style: 'thin', color: { rgb: '000000' } };
+            const BORDER = { top: THIN, bottom: THIN, left: THIN, right: THIN };
+            const getCell = (r, c) => {
+                const addr = XLSX.utils.encode_cell({ r: r, c: c });
+                if (!ws[addr]) ws[addr] = { t: 's', v: '' };
+                return ws[addr];
             };
-            titleRows.forEach(r => styleRow(r, { font: { bold: true, sz: 12 }, fill: { fgColor: { rgb: 'DCE6F1' } }, alignment: { horizontal: 'left' } }));
-            headerRows.forEach(r => styleRow(r, { font: { bold: true, sz: 10 }, fill: { fgColor: { rgb: 'E2E8F0' } }, alignment: { horizontal: 'center', wrapText: true } }));
-            secRows.forEach(r => styleRow(r, { font: { bold: true, sz: 10 }, fill: { fgColor: { rgb: 'F0F0F0' } } }));
-            totalRows.forEach(r => styleRow(r, { font: { bold: true, sz: 10 }, fill: { fgColor: { rgb: 'F8F9FA' } } }));
-            sayRows.forEach(r => styleRow(r, { font: { bold: true, sz: 10 }, fill: { fgColor: { rgb: 'FFF3CD' } } }));
+            const styleCell = (r, c, o) => {
+                o = o || {};
+                const cell = getCell(r, c);
+                cell.s = {
+                    font: Object.assign({ name: 'Arial', sz: 12 }, o.bold ? { bold: true } : {}),
+                    border: BORDER,
+                    alignment: Object.assign({ vertical: 'top' }, o.align || {})
+                };
+                if (o.numFmt) cell.z = o.numFmt;
+            };
+            blocks.forEach(meta => {
+                for (let r = meta.start; r <= meta.end; r++) {
+                    for (let c = 0; c < 6; c++) styleCell(r, c, {});
+                }
+                for (let c = 0; c < 6; c++) styleCell(meta.titleR, c, { bold: true, align: { horizontal: 'center', vertical: 'center' } });
+                ws['!rows'][meta.titleR] = { hpt: 22 };
+                styleCell(meta.descR, 0, { bold: true, align: { horizontal: 'left' } });
+                for (let c = 1; c < 6; c++) styleCell(meta.descR, c, { align: { horizontal: 'left', wrapText: true } });
+                ws['!rows'][meta.descR] = { hpt: Math.max(18, Math.ceil(meta.descText.length / 85) * 15.5 + 4) };
+                for (let c = 1; c < 6; c++) styleCell(meta.detR, c, { align: { horizontal: 'left', wrapText: true } });
+                ws['!rows'][meta.detR] = { hpt: Math.max(18, Math.ceil(meta.detText.length / 85) * 15.5 + 4) };
+                for (let c = 0; c < 6; c++) styleCell(meta.headR, c, { bold: true, align: { horizontal: 'left', vertical: 'center' } });
+                ws['!rows'][meta.headR] = { hpt: 18 };
+                meta.secRows.forEach(r => {
+                    for (let c = 1; c < 6; c++) styleCell(r, c, { bold: true, align: { horizontal: 'left', vertical: 'center' } });
+                });
+                meta.itemRows.forEach(r => {
+                    styleCell(r, 0, { align: { horizontal: 'left' } });
+                    styleCell(r, 1, { align: { horizontal: 'left', wrapText: true } });
+                    styleCell(r, 2, { align: { horizontal: 'left' } });
+                    styleCell(r, 3, { align: { horizontal: 'right' } });
+                    styleCell(r, 4, { align: { horizontal: 'right' }, numFmt: CURRENCY_FMT });
+                    styleCell(r, 5, { align: { horizontal: 'right' }, numFmt: CURRENCY_FMT });
+                });
+                meta.sumRows.forEach(s => {
+                    for (let c = 0; c < 5; c++) styleCell(s.r, c, { bold: s.bold, align: { horizontal: 'right', vertical: 'center' } });
+                    styleCell(s.r, 5, { bold: s.bold, align: { horizontal: 'right', vertical: 'center' }, numFmt: CURRENCY_FMT });
+                });
+            });
 
             const wb = XLSX.utils.book_new();
             XLSX.utils.book_append_sheet(wb, ws, 'Analysis of Rates');
