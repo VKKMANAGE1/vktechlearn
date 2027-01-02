@@ -222,6 +222,13 @@ td {
   padding: 0.4rem 0.45rem !important;
 }
 tr, tbody, thead, tfoot { background: transparent !important; }
+th[class], td[class] {
+  background: var(--bg-secondary) !important;
+  background-image: none !important;
+  color: var(--text-secondary) !important;
+  border: 1px solid var(--border-color) !important;
+  box-shadow: none !important;
+}
 
 /* Result blocks — neutral cards with orange accent like the plaster result cards */
 .result-bar, .result-box, .result-header, .result-body, .result, #result, .result-panel,
