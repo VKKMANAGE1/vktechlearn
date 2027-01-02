@@ -3055,6 +3055,24 @@
             }
         }
 
+        .vk-footer { text-align: center; padding: 1.1rem 1rem 1.4rem; font-size: 0.78rem; color: var(--text-secondary); line-height: 1.6; border-top: 1px solid var(--border-color); margin-top: 1.5rem; }
+        .vk-footer a { color: var(--primary-color); text-decoration: none; }
+        .vk-footer a:hover { text-decoration: underline; }
+
+        /* Login disclaimer prompt */
+        .disclaimer-box { max-width: 780px; width: 95%; padding: 0; display: flex; flex-direction: column; max-height: 88vh; overflow: hidden; }
+        .disclaimer-head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 1rem 1.25rem; border-bottom: 1px solid var(--border-color); }
+        .disclaimer-title { font-size: 1.15rem; font-weight: 700; color: var(--primary-color); margin: 0; }
+        .disclaimer-tools { display: flex; align-items: center; gap: 0.4rem; }
+        .disclaimer-lang { border: 1.5px solid var(--border-color); background: var(--bg-secondary); color: var(--text-primary); border-radius: 8px; padding: 0.32rem 0.65rem; font-size: 0.78rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
+        .disclaimer-lang:hover { border-color: var(--accent-strong); }
+        .disclaimer-body { padding: 1rem 1.25rem; overflow-y: auto; font-size: 0.86rem; line-height: 1.7; color: var(--text-primary); }
+        .disclaimer-body p { margin: 0 0 0.75rem; text-align: justify; }
+        .disclaimer-body p:last-child { margin-bottom: 0; }
+        .disclaimer-foot { padding: 0.8rem 1.25rem 1rem; border-top: 1px solid var(--border-color); display: flex; justify-content: center; }
+        .disclaimer-ok { padding: 0.55rem 2.4rem; border-radius: 10px; border: none; background: linear-gradient(135deg, #f59e0b, #d97706); color: #1c1917; font-weight: 700; font-size: 0.9rem; cursor: pointer; }
+        .disclaimer-ok:hover { filter: brightness(1.05); }
+
         @media print {
             .vk-footer {
                 display: none !important;
@@ -4356,8 +4374,7 @@
 
     <!-- Footer -->
     <footer class="vk-footer" id="vkFooter">
-        <div>&copy; 2026 VK Tech Learn &mdash; All rights reserved &middot; Design and code may not be reused without permission.</div>
-        <div>DMCA Protected &middot; Crafted by <a href="https://vktechlearn.online/" target="_blank" rel="noopener">Vïnâý Kúshwâhå</a></div>
+        <div>&copy; 2026 VK Tech Learn &mdash; All rights reserved &middot; Design and code may not be reused without permission. &middot; DMCA Protected &middot; Crafted by <a href="https://vktechlearn.online/" target="_blank" rel="noopener">Vïnâý Kúshwâhå</a></div>
     </footer>
     <!-- Cement Plaster Calculator Modal -->
     <div class="modal" id="plasterModal">
@@ -4404,6 +4421,40 @@
                 </div>
             </div>
             <div class="calc-tool-frame-wrap"><iframe id="calcToolFrame" title="Calculator" src="about:blank"></iframe></div>
+        </div>
+    </div>
+
+    <!-- Login Disclaimer Prompt -->
+    <div class="modal" id="disclaimerModal">
+        <div class="modal-content disclaimer-box">
+            <div class="disclaimer-head">
+                <h3 class="disclaimer-title" id="disclaimerTitle">Disclaimer</h3>
+                <div class="disclaimer-tools">
+                    <button type="button" class="disclaimer-lang" id="disclaimerLangBtn" onclick="toggleDisclaimerLang()">हिंदी में पढ़ें</button>
+                    <button type="button" class="close-btn" onclick="closeLoginDisclaimer()" title="Close">&times;</button>
+                </div>
+            </div>
+            <div class="disclaimer-body">
+                <div id="disclaimerEn">
+                    <p>The information provided on this website is intended solely to assist engineers, contractors and other professionals in their estimation, billing and related technical activities by making relevant information available at a single platform and reducing manual effort.</p>
+                    <p>The Analysis of Rates (AR), rates, specifications and other reference materials available on this website are provided for informational and reference purposes only. Their use is not mandatory, and users are advised to verify all rates, specifications and calculations against the latest applicable CPWD DSR, DAR and other relevant official publications before using them in any official estimate, tender, bill or technical document.</p>
+                    <p>This website does not promote, advertise or endorse any particular brand, company, product or organization for commercial benefit. It does not intend to challenge, replace or undermine the authority, rules, publications or procedures of CPWD or any other Government or non-Government organization.</p>
+                    <p>Although every effort is made to maintain accuracy and reliability, inadvertent errors or omissions may occur. Users are requested to bring any errors, discrepancies or suggestions to our attention at <b>vkkmanage@gmail.com</b> so that necessary corrections can be considered.</p>
+                    <p>Engineers and users who have prepared Analysis of Rates (AR) for Non-DSR items are welcome to share their contributions at <b>vkkmanage@gmail.com</b> for review and possible publication on this website.</p>
+                    <p><b>VK Tech Learn</b> is committed to providing useful technical reference resources to the engineering community while encouraging accuracy, transparency and responsible use of information.</p>
+                </div>
+                <div id="disclaimerHi" style="display:none">
+                    <p>इस वेबसाइट पर उपलब्ध समस्त जानकारी का उद्देश्य इंजीनियरों, ठेकेदारों एवं अन्य तकनीकी पेशेवरों को उनके अनुमान (Estimation), बिलिंग (Billing) तथा अन्य संबंधित तकनीकी कार्यों में सहायता प्रदान करना है। हमारा प्रयास है कि आवश्यक तकनीकी जानकारी एक ही स्थान पर उपलब्ध कराई जाए, जिससे जानकारी खोजने में लगने वाला समय एवं मानवीय श्रम कम हो सके।</p>
+                    <p>इस वेबसाइट पर उपलब्ध दर विश्लेषण (Analysis of Rates - AR), दरें, विनिर्देश (Specifications) एवं अन्य संदर्भ सामग्री केवल सामान्य जानकारी एवं संदर्भ के उद्देश्य से उपलब्ध कराई गई हैं। इनका उपयोग करना अनिवार्य नहीं है। किसी भी आधिकारिक अनुमान, निविदा, बिल अथवा तकनीकी दस्तावेज में उपयोग करने से पहले संबंधित जानकारी का नवीनतम लागू CPWD DSR, DAR एवं अन्य आधिकारिक प्रकाशनों से सत्यापन अवश्य करें।</p>
+                    <p>यह वेबसाइट किसी भी ब्रांड, कंपनी, उत्पाद अथवा संस्था का व्यावसायिक लाभ के लिए प्रचार, विज्ञापन या समर्थन नहीं करती है। हमारा उद्देश्य CPWD अथवा किसी अन्य सरकारी या गैर-सरकारी संगठन के नियमों, प्रकाशनों, प्रक्रियाओं या अधिकारों को चुनौती देना, प्रतिस्थापित करना अथवा उनकी अवहेलना करना नहीं है।</p>
+                    <p>यद्यपि वेबसाइट पर उपलब्ध जानकारी की शुद्धता एवं विश्वसनीयता बनाए रखने का हर संभव प्रयास किया जाता है, फिर भी अनजाने में कुछ त्रुटियाँ या कमियाँ रह जाने की संभावना से इनकार नहीं किया जा सकता। यदि किसी उपयोगकर्ता को कोई त्रुटि, विसंगति अथवा जानकारी में कमी दिखाई देती है, तो कृपया इसकी सूचना vkkmanage@gmail.com पर दें, ताकि आवश्यक सुधार पर विचार किया जा सके।</p>
+                    <p>जिन इंजीनियरों एवं उपयोगकर्ताओं के पास गैर-DSR (Non-DSR) मदों का दर विश्लेषण (Analysis of Rates) उपलब्ध है, वे इसे vkkmanage@gmail.com पर भेज सकते हैं। समीक्षा के उपरांत उपयुक्त पाए जाने पर ऐसी सामग्री को वेबसाइट पर अन्य उपयोगकर्ताओं के लाभ हेतु प्रकाशित किया जा सकता है।</p>
+                    <p>VK Tech Learn का उद्देश्य इंजीनियरिंग समुदाय को उपयोगी तकनीकी जानकारी एवं संदर्भ सामग्री उपलब्ध कराना तथा जानकारी के सही, पारदर्शी एवं जिम्मेदार उपयोग को प्रोत्साहित करना है।</p>
+                </div>
+            </div>
+            <div class="disclaimer-foot">
+                <button type="button" class="disclaimer-ok" onclick="closeLoginDisclaimer()">OK</button>
+            </div>
         </div>
     </div>
 
@@ -5246,6 +5297,7 @@
             }
             showMainApp();
             updateHeaderGreeting();
+            maybeShowLoginDisclaimer();
             // Load saved profile (name, division, photo) after login.
             if (typeof loadUserProfile === 'function') loadUserProfile();
         }
@@ -5537,6 +5589,7 @@
 
         function doLogout() {
             window.loggingOut = true;
+            try { sessionStorage.removeItem('vk_login_disclaimer_seen'); } catch (e) {}
             const finish = () => {
                 if (typeof window.firebaseSignOut === 'function') {
                     window.firebaseSignOut().catch(() => {}).finally(() => window.location.replace('login.html'));
@@ -10199,6 +10252,48 @@
             w.document.close();
             w.focus();
             setTimeout(() => { try { w.print(); } catch (e) {} }, 200);
+        }
+
+        // ---- Login disclaimer prompt ----
+        var disclaimerLang = 'en';
+
+        function setDisclaimerLang(lang) {
+            disclaimerLang = lang === 'hi' ? 'hi' : 'en';
+            var en = document.getElementById('disclaimerEn');
+            var hi = document.getElementById('disclaimerHi');
+            var title = document.getElementById('disclaimerTitle');
+            var btn = document.getElementById('disclaimerLangBtn');
+            if (en) en.style.display = disclaimerLang === 'en' ? '' : 'none';
+            if (hi) hi.style.display = disclaimerLang === 'hi' ? '' : 'none';
+            if (title) title.textContent = disclaimerLang === 'en' ? 'Disclaimer' : 'अस्वीकरण (Disclaimer)';
+            if (btn) btn.textContent = disclaimerLang === 'en' ? 'हिंदी में पढ़ें' : 'Read in English';
+        }
+
+        function toggleDisclaimerLang() {
+            setDisclaimerLang(disclaimerLang === 'en' ? 'hi' : 'en');
+        }
+
+        function openLoginDisclaimer() {
+            var modal = document.getElementById('disclaimerModal');
+            if (!modal) return;
+            setDisclaimerLang('en');
+            modal.classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLoginDisclaimer() {
+            var modal = document.getElementById('disclaimerModal');
+            if (modal) modal.classList.remove('show');
+            var anyOpen = document.querySelectorAll('.modal.show');
+            if (!anyOpen.length) document.body.style.overflow = '';
+        }
+
+        function maybeShowLoginDisclaimer() {
+            var seen = false;
+            try { seen = sessionStorage.getItem('vk_login_disclaimer_seen') === '1'; } catch (e) {}
+            if (seen) return;
+            try { sessionStorage.setItem('vk_login_disclaimer_seen', '1'); } catch (e) {}
+            setTimeout(openLoginDisclaimer, 350);
         }
 
         // ---- Calculators category (all tools) ----
