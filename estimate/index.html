@@ -2653,7 +2653,7 @@
 
         /* Cement Consumption Calculator modal */
         .cc-sec { border: 1px solid var(--border-color); border-radius: 12px; padding: 0.75rem 0.85rem; background: var(--bg-primary); margin-bottom: 0.8rem; }
-        .cc-sec-title { font-size: 0.86rem; font-weight: 700; margin: 0 0 0.55rem; color: var(--text-primary); }
+        .cc-sec-title { font-size: 0.8rem; font-weight: 700; margin: 0.1rem 0 0.5rem; color: var(--text-secondary); }
         .cc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0.55rem 0.75rem; }
         .cc-field { display: flex; flex-direction: column; gap: 0.2rem; font-size: 0.76rem; color: var(--text-primary); min-width: 0; }
         .cc-field.full { grid-column: 1 / -1; }
@@ -2682,12 +2682,12 @@
         .cc-empty { text-align: center; padding: 1rem 0.5rem; color: var(--text-secondary); font-size: 0.82rem; }
         .cc-del { background: rgba(220, 38, 38, 0.12); border: 1px solid rgba(220, 38, 38, 0.4); color: #dc2626; border-radius: 6px; padding: 0.1rem 0.45rem; cursor: pointer; font-weight: 700; }
         .cc-totals { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0.55rem; margin-top: 0.7rem; }
-        .cc-total { border: 1px solid var(--border-color); border-radius: 10px; padding: 0.5rem 0.65rem; background: var(--bg-secondary); }
+        .cc-total { border: 1px solid var(--border-color); border-radius: 10px; padding: 0.5rem 0.65rem; background: var(--bg-primary); }
         .cc-total .lbl { font-size: 0.72rem; color: var(--text-secondary); }
         .cc-total .val { font-size: 1.1rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--text-primary); }
         .cc-total .unit { font-size: 0.68rem; color: var(--text-secondary); }
-        .cc-total.plus { border-color: rgba(22, 163, 74, 0.45); background: rgba(22, 163, 74, 0.08); }
-        .cc-total.minus { border-color: rgba(220, 38, 38, 0.4); background: rgba(220, 38, 38, 0.07); }
+        .cc-total.plus { border-color: var(--accent-strong); background: rgba(245, 158, 11, 0.1); }
+        .cc-total.minus { border-color: var(--border-color); background: var(--bg-primary); }
         .cc-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.7rem; }
         .cc-actions .btn-sm { padding: 0.5rem 0.9rem; }
         .cc-note { font-size: 0.74rem; color: var(--text-secondary); line-height: 1.5; }
