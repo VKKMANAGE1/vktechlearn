@@ -2936,6 +2936,40 @@
         .dev-modal-foot { display: flex; align-items: center; justify-content: flex-end; gap: 0.6rem; margin-top: 0.8rem; }
         .dev-modal-foot .sheet-note { margin-right: auto; }
 
+        /* Cement Plaster Calculator sheet */
+        .pl-card { max-width: 1040px; }
+        .pl-tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.2rem 0 0.8rem; }
+        .pl-tab { border: 1.5px solid var(--border-color); background: var(--bg-secondary); color: var(--text-primary); font-weight: 600; font-size: 0.82rem; padding: 0.45rem 0.75rem; border-radius: 8px; cursor: pointer; }
+        .pl-tab.active { background: linear-gradient(135deg, #f59e0b, #d97706); border-color: #d97706; color: #1c1917; }
+        .pl-pane { display: none; }
+        .pl-pane.show { display: block; }
+        .pl-step { font-size: 0.8rem; font-weight: 700; color: var(--text-secondary); margin: 0.65rem 0 0.4rem; }
+        .pl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.65rem 0.8rem; }
+        .pl-field { display: flex; flex-direction: column; gap: 0.22rem; font-size: 0.78rem; color: var(--text-primary); min-width: 0; }
+        .pl-field > span { font-weight: 600; }
+        .pl-field select, .pl-field input { width: 100%; padding: 0.45rem 0.55rem; border: 1.5px solid var(--border-color); border-radius: 8px; background: var(--bg-primary); color: var(--text-primary); font-size: 0.84rem; }
+        .pl-field select:focus, .pl-field input:focus { outline: none; border-color: var(--accent-strong); }
+        .pl-field input:disabled { opacity: 0.5; }
+        .pl-field small { font-size: 0.7rem; color: var(--text-secondary); }
+        .pl-or { text-align: center; font-size: 0.74rem; color: var(--text-secondary); margin: 0.45rem 0; }
+        .pl-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.85rem; }
+        .pl-actions .btn-sm { padding: 0.5rem 0.9rem; }
+        .pl-desc { margin: 0.5rem 0 0; padding: 0.5rem 0.65rem; border: 1px dashed var(--border-color); border-radius: 8px; font-size: 0.8rem; color: var(--text-primary); background: var(--bg-secondary); display: none; line-height: 1.45; }
+        .pl-desc.warn { border-color: rgba(217, 119, 6, 0.5); background: rgba(245, 158, 11, 0.12); }
+        .pl-err { padding: 0.5rem 0.6rem; border-radius: 8px; background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(217, 119, 6, 0.35); font-size: 0.8rem; margin-top: 0.7rem; display: none; }
+        .pl-result { display: none; margin-top: 0.9rem; border-top: 1px solid var(--border-color); padding-top: 0.8rem; }
+        .pl-reshead { font-size: 0.92rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.25rem; }
+        .pl-resmeta { font-size: 0.78rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 0.65rem; }
+        .pl-resmeta b { color: var(--text-primary); }
+        .pl-resgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.6rem; margin-bottom: 0.7rem; }
+        .pl-resitem { border: 1px solid var(--border-color); border-radius: 10px; background: var(--bg-primary); padding: 0.6rem 0.7rem; }
+        .pl-resitem.hl { border-color: var(--accent-strong); background: rgba(245, 158, 11, 0.1); }
+        .pl-resitem .lbl { font-size: 0.72rem; color: var(--text-secondary); }
+        .pl-resitem .val { font-size: 1.25rem; font-weight: 700; color: var(--text-primary); font-variant-numeric: tabular-nums; }
+        .pl-resitem .unit { font-size: 0.7rem; color: var(--text-secondary); }
+        .pl-working { border: 1px solid var(--border-color); border-radius: 8px; padding: 0.55rem 0.65rem; font-size: 0.78rem; line-height: 1.65; color: var(--text-primary); background: var(--bg-secondary); }
+        .pl-working b { color: var(--primary-color); }
+
         /* Analysis of Rates (AR) sheet */
         .ar-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-bottom: 0.6rem; }
         .ar-head h3 { margin: 0; font-size: 1rem; color: var(--text-primary); }
@@ -4450,6 +4484,7 @@
             <button type="button" class="sheet-tab" data-sheet="deviation" onclick="switchSheetTab('deviation')">📐 Deviation</button>
             <button type="button" class="sheet-tab" data-sheet="extra" onclick="switchSheetTab('extra')">🧾 Extra Item</button>
             <button type="button" class="sheet-tab" data-sheet="ar" onclick="switchSheetTab('ar')" title="Analysis of Rates (CPWD DSR)">📊 Analysis of Rates</button>
+            <button type="button" class="sheet-tab" data-sheet="plaster" onclick="switchSheetTab('plaster')" title="Cement Plaster Calculator (CPWD DSR)">🧱 Plaster Calculator</button>
         </div>
 
         <div class="workspace-grid" id="workspaceGrid">
@@ -4579,6 +4614,7 @@
         <div class="sheet-panel" id="sheetPanel-deviation"></div>
         <div class="sheet-panel" id="sheetPanel-extra"></div>
         <div class="sheet-panel" id="sheetPanel-ar"></div>
+        <div class="sheet-panel" id="sheetPanel-plaster"></div>
     </div>
 
     <!-- Animated Construction Strip -->
@@ -9008,7 +9044,7 @@
             // Measurement sheet has its own Browse DSR button beside Save/Export/Print; hide the top bar copy there.
             const dsrBarBtn = document.getElementById('btnBrowseDsrBar');
             if (dsrBarBtn) dsrBarBtn.style.display = (tab === 'measurement') ? 'none' : '';
-            ['home', 'measurement', 'bbs', 'steel', 'abstract', 'boq', 'deviation', 'extra', 'ar'].forEach(name => {
+            ['home', 'measurement', 'bbs', 'steel', 'abstract', 'boq', 'deviation', 'extra', 'ar', 'plaster'].forEach(name => {
                 const panel = document.getElementById('sheetPanel-' + name);
                 if (panel) panel.classList.toggle('show', name === tab);
             });
@@ -9022,6 +9058,7 @@
             else if (tab === 'deviation') renderDeviationSheet();
             else if (tab === 'extra') renderExtraSheet();
             else if (tab === 'ar') renderArSheet();
+            else if (tab === 'plaster') renderPlasterSheet();
             updateSheetBadges();
         }
 
@@ -9646,6 +9683,7 @@
             panel.innerHTML = `
                 <div class="ar-head">
                     <h3>📊 Analysis of Rates (CPWD DSR)</h3>
+                    <button type="button" class="btn-sm btn-primary" onclick="switchSheetTab('plaster')" title="Open Cement Plaster Calculator">🧱 Plaster Calculator</button>
                     <span class="sheet-note">See how each DSR rate is built — material, labour, machinery, water charges, GST, CPOH, cess and Say. Edit a rate and the calculation updates live.</span>
                 </div>
                 <div class="ar-gst-row">
@@ -10232,6 +10270,355 @@
                 arState.restoredOnce = true;
                 arRenderDetail();
             }
+        }
+
+        // ---- Cement Plaster Calculator (CPWD DSR Ch.13) ----
+        const PLAS_DSR = {
+            '13.1.1': {kg:5.472, bags:0.109, fine:0.0154, coarse:0, sandLabel:'Fine Sand', th:'12mm', ratio:'1:4', nf:false, desc:'12 mm cement plaster of mix 1:4 (1 Cement : 4 Fine Sand)'},
+            '13.1.2': {kg:3.600, bags:0.072, fine:0.0154, coarse:0, sandLabel:'Fine Sand', th:'12mm', ratio:'1:6', nf:false, desc:'12 mm cement plaster of mix 1:6 (1 Cement : 6 Fine Sand)'},
+            '13.2.1': {kg:6.536, bags:0.131, fine:0.0184, coarse:0, sandLabel:'Fine Sand', th:'15mm', ratio:'1:4', nf:false, desc:'15 mm cement plaster on the rough side of single or half brick wall of mix 1:4 (1 Cement : 4 Fine Sand)'},
+            '13.2.2': {kg:4.300, bags:0.086, fine:0.0184, coarse:0, sandLabel:'Fine Sand', th:'15mm', ratio:'1:6', nf:false, desc:'15 mm cement plaster on the rough side of single or half brick wall of mix 1:6 (1 Cement : 6 Fine Sand)'},
+            '13.3.1': {kg:8.512, bags:0.170, fine:0.024, coarse:0, sandLabel:'Fine Sand', th:'20mm', ratio:'1:4', nf:false, desc:'20 mm cement plaster of mix 1:4 (1 Cement : 4 Fine Sand)'},
+            '13.3.2': {kg:5.600, bags:0.112, fine:0.024, coarse:0, sandLabel:'Fine Sand', th:'20mm', ratio:'1:6', nf:false, desc:'20 mm cement plaster of mix 1:6 (1 Cement : 6 Fine Sand)'},
+            '13.4.1': {kg:5.472, bags:0.109, fine:0, coarse:0.0154, sandLabel:'Coarse Sand', th:'12mm', ratio:'1:4', nf:false, desc:'12 mm cement plaster of mix 1:4 (1 Cement : 4 Coarse Sand)'},
+            '13.4.2': {kg:3.600, bags:0.072, fine:0, coarse:0.0154, sandLabel:'Coarse Sand', th:'12mm', ratio:'1:6', nf:false, desc:'12 mm cement plaster of mix 1:6 (1 Cement : 6 Coarse Sand)'},
+            '13.5.1': {kg:6.536, bags:0.131, fine:0, coarse:0.0184, sandLabel:'Coarse Sand', th:'15mm', ratio:'1:4', nf:false, desc:'15 mm cement plaster on rough side of single or half brick wall of mix 1:4 (1 Cement : 4 Coarse Sand)'},
+            '13.5.2': {kg:4.300, bags:0.086, fine:0, coarse:0.0184, sandLabel:'Coarse Sand', th:'15mm', ratio:'1:6', nf:false, desc:'15 mm cement plaster on rough side of single or half brick wall of mix 1:6 (1 Cement : 6 Coarse Sand)'},
+            '13.6.1': {kg:8.512, bags:0.170, fine:0, coarse:0.0240, sandLabel:'Coarse Sand', th:'20mm', ratio:'1:4', nf:false, desc:'20 mm cement plaster of mix 1:4 (1 Cement : 4 Coarse Sand)'},
+            '13.6.2': {kg:5.600, bags:0.112, fine:0, coarse:0.0240, sandLabel:'Coarse Sand', th:'20mm', ratio:'1:6', nf:false, desc:'20 mm cement plaster of mix 1:6 (1 Cement : 6 Coarse Sand)'},
+            '13.7.1': {kg:7.344, bags:0.147, fine:0.0154, coarse:0, sandLabel:'Fine Sand', th:'12mm', ratio:'1:3', nf:true, desc:'12 mm cement plaster finished with a floating coat of neat cement of mix 1:3 (1 Cement : 3 Fine Sand)'},
+            '13.7.2': {kg:5.472, bags:0.109, fine:0.0154, coarse:0, sandLabel:'Fine Sand', th:'12mm', ratio:'1:4', nf:true, desc:'12 mm cement plaster finished with a floating coat of neat cement of mix 1:4 (1 Cement : 4 Fine Sand)'},
+            '13.8.1': {kg:8.772, bags:0.175, fine:0.0184, coarse:0, sandLabel:'Fine Sand', th:'15mm', ratio:'1:3', nf:true, desc:'15 mm cement plaster on rough side of single or half brick wall finished with a floating coat of neat cement of mix 1:3 (1 Cement : 3 Fine Sand)'},
+            '13.8.2': {kg:6.536, bags:0.131, fine:0.0184, coarse:0, sandLabel:'Fine Sand', th:'15mm', ratio:'1:4', nf:true, desc:'15 mm cement plaster on rough side of single or half brick wall finished with a floating coat of neat cement of mix 1:4 (1 Cement : 4 Fine Sand)'},
+            '13.9.1': {kg:7.344, bags:0.147, fine:0, coarse:0.0154, sandLabel:'Coarse Sand', th:'12mm', ratio:'1:3', nf:true, desc:'12 mm cement plaster 1:3 (1 Cement : 3 Coarse Sand) finished with a floating coat of neat cement'},
+            '13.9.2': {kg:11.424, bags:0.228, fine:0, coarse:0.0240, sandLabel:'Coarse Sand', th:'20mm', ratio:'1:3', nf:true, desc:'20 mm cement plaster 1:3 (1 Cement : 3 Coarse Sand) finished with a floating coat of neat cement'},
+            '13.10': {kg:8.772, bags:0.175, fine:0, coarse:0.0184, sandLabel:'Coarse Sand', th:'15mm', ratio:'1:3', nf:true, desc:'15 mm cement plaster 1:3 (1 Cement : 3 Coarse Sand) finished with a floating coat of neat cement on the rough side of single or half brick wall'}
+        };
+        const PLAS_KEY = 'cpwd_plaster_ui_v1';
+        let plasState = { mode: 'dsr', code: '', th: '', sand: '', ratio: '', dl: '', dw: '', ds: '', cl: '', cw: '', cs: '', result: null };
+        try {
+            const savedPl = JSON.parse(localStorage.getItem(PLAS_KEY) || 'null');
+            if (savedPl && typeof savedPl === 'object') Object.assign(plasState, savedPl);
+        } catch (e) {}
+        function plasSave() { try { localStorage.setItem(PLAS_KEY, JSON.stringify(plasState)); } catch (e) {} }
+
+        function plasDsrOptions() {
+            const groups = [
+                ['12 mm Plaster — Fine Sand', ['13.1.1', '13.1.2']],
+                ['15 mm Plaster — Fine Sand (Rough Side)', ['13.2.1', '13.2.2']],
+                ['20 mm Plaster — Fine Sand', ['13.3.1', '13.3.2']],
+                ['12 mm Plaster — Coarse Sand', ['13.4.1', '13.4.2']],
+                ['15 mm Plaster — Coarse Sand (Rough Side)', ['13.5.1', '13.5.2']],
+                ['20 mm Plaster — Coarse Sand', ['13.6.1', '13.6.2']],
+                ['12 mm Plaster + Neat Cement Float — Fine Sand', ['13.7.1', '13.7.2']],
+                ['15 mm Plaster + Neat Cement Float — Fine Sand (Rough Side)', ['13.8.1', '13.8.2']],
+                ['Plaster 1:3 + Neat Cement Float — Coarse Sand', ['13.9.1', '13.9.2', '13.10']]
+            ];
+            let html = '<option value="">— Select DSR Item —</option>';
+            groups.forEach(([label, codes]) => {
+                html += `<optgroup label="${escHtml(label)}">`;
+                codes.forEach(code => {
+                    const d = PLAS_DSR[code];
+                    const text = code + ' — ' + d.th + ' | ' + d.ratio + ' | ' + d.sandLabel + (d.nf ? ' + Neat Cement Float' : '');
+                    html += `<option value="${escHtml(code)}">${escHtml(text)}</option>`;
+                });
+                html += '</optgroup>';
+            });
+            return html;
+        }
+
+        function renderPlasterSheet() {
+            const panel = document.getElementById('sheetPanel-plaster');
+            if (!panel) return;
+            if (panel.dataset.ready === '1') { plasSync(); return; }
+            panel.innerHTML = `
+                <div class="sheet-card pl-card">
+                    <div class="ar-head">
+                        <h3>🧱 Cement Plaster Calculator</h3>
+                        <span class="sheet-note">Cement and sand quantity for plaster work from CPWD DSR Chapter 13. Select a DSR item, or choose thickness and mix ratio. Enter length × width, or enter the area directly.</span>
+                    </div>
+                    <div class="pl-tabs">
+                        <button type="button" class="pl-tab" data-pl-tab="dsr" onclick="plasSetMode('dsr')">By DSR Code (CPWD)</button>
+                        <button type="button" class="pl-tab" data-pl-tab="custom" onclick="plasSetMode('custom')">By Thickness &amp; Ratio</button>
+                    </div>
+                    <div id="plasPaneDsr" class="pl-pane">
+                        <div class="pl-step">Step 1 — Select DSR item</div>
+                        <div class="pl-grid">
+                            <label class="pl-field"><span>DSR Code &amp; Description</span>
+                                <select id="plasCode" onchange="plasOnInput()">${plasDsrOptions()}</select>
+                            </label>
+                        </div>
+                        <div class="pl-desc" id="plasDescBox"></div>
+                        <div class="pl-step">Step 2 — Enter plaster area</div>
+                        <div class="pl-grid">
+                            <label class="pl-field"><span>Length (m)</span><input type="number" id="plasDl" min="0" step="0.01" placeholder="e.g. 5.5" oninput="plasOnInput()"><small>Enter in metres</small></label>
+                            <label class="pl-field"><span>Width / Height (m)</span><input type="number" id="plasDw" min="0" step="0.01" placeholder="e.g. 3.0" oninput="plasOnInput()"><small>Enter in metres</small></label>
+                        </div>
+                        <div class="pl-or">— OR —</div>
+                        <div class="pl-grid">
+                            <label class="pl-field"><span>Direct Area (sqm)</span><input type="number" id="plasDs" min="0" step="0.01" placeholder="e.g. 45.5" oninput="plasOnInput()"><small>Enter total plaster area directly</small></label>
+                        </div>
+                        <div class="pl-actions">
+                            <button type="button" class="btn-sm btn-primary" onclick="plasCalc('dsr')">Calculate</button>
+                            <button type="button" class="btn-sm" onclick="plasReset('dsr')">Reset</button>
+                        </div>
+                    </div>
+                    <div id="plasPaneCustom" class="pl-pane">
+                        <div class="pl-step">Step 1 — Select plaster thickness and sand</div>
+                        <div class="pl-grid">
+                            <label class="pl-field"><span>Plaster Thickness</span>
+                                <select id="plasTh" onchange="plasOnInput()">
+                                    <option value="">— Select Thickness —</option>
+                                    <option value="12">12 mm</option>
+                                    <option value="15">15 mm (Rough Side of Brick Wall)</option>
+                                    <option value="20">20 mm</option>
+                                </select>
+                            </label>
+                            <label class="pl-field"><span>Sand Type</span>
+                                <select id="plasSand" onchange="plasOnInput()">
+                                    <option value="">— Select Sand Type —</option>
+                                    <option value="fine">Fine Sand</option>
+                                    <option value="coarse">Coarse Sand</option>
+                                </select>
+                            </label>
+                        </div>
+                        <div class="pl-step">Step 2 — Select mortar ratio</div>
+                        <div class="pl-grid">
+                            <label class="pl-field"><span>Cement Mortar Ratio</span>
+                                <select id="plasRatio" onchange="plasOnInput()">
+                                    <option value="">— Select Ratio —</option>
+                                    <option value="1:3">1:3 (1 Cement : 3 Sand) — with Neat Cement Float</option>
+                                    <option value="1:4">1:4 (1 Cement : 4 Sand)</option>
+                                    <option value="1:4fc">1:4 (1 Cement : 4 Sand) — with Neat Cement Float</option>
+                                    <option value="1:6">1:6 (1 Cement : 6 Sand)</option>
+                                </select>
+                            </label>
+                        </div>
+                        <div class="pl-desc" id="plasRatioNote"></div>
+                        <div class="pl-step">Step 3 — Enter plaster area</div>
+                        <div class="pl-grid">
+                            <label class="pl-field"><span>Length (m)</span><input type="number" id="plasCl" min="0" step="0.01" placeholder="e.g. 5.5" oninput="plasOnInput()"><small>Enter in metres</small></label>
+                            <label class="pl-field"><span>Width / Height (m)</span><input type="number" id="plasCw" min="0" step="0.01" placeholder="e.g. 3.0" oninput="plasOnInput()"><small>Enter in metres</small></label>
+                        </div>
+                        <div class="pl-or">— OR —</div>
+                        <div class="pl-grid">
+                            <label class="pl-field"><span>Direct Area (sqm)</span><input type="number" id="plasCs" min="0" step="0.01" placeholder="e.g. 45.5" oninput="plasOnInput()"><small>Enter total plaster area directly</small></label>
+                        </div>
+                        <div class="pl-actions">
+                            <button type="button" class="btn-sm btn-primary" onclick="plasCalc('custom')">Calculate</button>
+                            <button type="button" class="btn-sm" onclick="plasReset('custom')">Reset</button>
+                        </div>
+                    </div>
+                    <div class="pl-err" id="plasErr"></div>
+                    <div class="pl-result" id="plasResult"></div>
+                </div>`;
+            panel.dataset.ready = '1';
+            plasSync();
+        }
+
+        function plasReadControls() {
+            const val = id => { const el = document.getElementById(id); return el ? el.value : ''; };
+            plasState.code = val('plasCode');
+            plasState.th = val('plasTh');
+            plasState.sand = val('plasSand');
+            plasState.ratio = val('plasRatio');
+            plasState.dl = val('plasDl');
+            plasState.dw = val('plasDw');
+            plasState.ds = val('plasDs');
+            plasState.cl = val('plasCl');
+            plasState.cw = val('plasCw');
+            plasState.cs = val('plasCs');
+        }
+        function plasLock() {
+            const dS = document.getElementById('plasDs'), dL = document.getElementById('plasDl'), dW = document.getElementById('plasDw');
+            const cS = document.getElementById('plasCs'), cL = document.getElementById('plasCl'), cW = document.getElementById('plasCw');
+            if (!dS || !cS) return;
+            dL.disabled = !!plasState.ds; dW.disabled = !!plasState.ds; dS.disabled = !!(plasState.dl || plasState.dw);
+            cL.disabled = !!plasState.cs; cW.disabled = !!plasState.cs; cS.disabled = !!(plasState.cl || plasState.cw);
+        }
+        function plasApplyMode() {
+            document.querySelectorAll('#sheetPanel-plaster [data-pl-tab]').forEach(btn => btn.classList.toggle('active', btn.dataset.plTab === plasState.mode));
+            const dsr = document.getElementById('plasPaneDsr'), cust = document.getElementById('plasPaneCustom');
+            if (dsr) dsr.classList.toggle('show', plasState.mode !== 'custom');
+            if (cust) cust.classList.toggle('show', plasState.mode === 'custom');
+        }
+        function plasUpdateNote() {
+            const box = document.getElementById('plasDescBox');
+            if (box) {
+                const d = PLAS_DSR[plasState.code];
+                if (d) {
+                    box.textContent = 'DSR ' + plasState.code + ' — ' + d.desc + (d.nf ? ' (with Floating Coat of Neat Cement)' : '');
+                    box.style.display = 'block';
+                } else { box.style.display = 'none'; box.textContent = ''; }
+            }
+            const note = document.getElementById('plasRatioNote');
+            if (note) {
+                let text = '';
+                if (plasState.ratio === '1:3') text = '1:3 ratio is available only with Floating Coat of Neat Cement as per CPWD DSR.';
+                else if (plasState.ratio === '1:4fc') text = 'This is 1:4 ratio with Floating Coat of Neat Cement (DSR 13.7.2 / 13.8.2).';
+                note.textContent = text;
+                note.classList.toggle('warn', !!text);
+                note.style.display = text ? 'block' : 'none';
+            }
+        }
+        function plasSync() {
+            const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ''; };
+            setVal('plasCode', plasState.code);
+            setVal('plasTh', plasState.th);
+            setVal('plasSand', plasState.sand);
+            setVal('plasRatio', plasState.ratio);
+            setVal('plasDl', plasState.dl);
+            setVal('plasDw', plasState.dw);
+            setVal('plasDs', plasState.ds);
+            setVal('plasCl', plasState.cl);
+            setVal('plasCw', plasState.cw);
+            setVal('plasCs', plasState.cs);
+            plasApplyMode();
+            plasLock();
+            plasUpdateNote();
+            plasShowResult();
+        }
+        function plasSetMode(mode) {
+            plasState.mode = mode === 'custom' ? 'custom' : 'dsr';
+            plasSave();
+            plasApplyMode();
+            plasHideErr();
+        }
+        function plasOnInput() {
+            plasReadControls();
+            plasSave();
+            plasLock();
+            plasUpdateNote();
+        }
+        function plasHideErr() {
+            const e = document.getElementById('plasErr');
+            if (e) { e.style.display = 'none'; e.textContent = ''; }
+        }
+        function plasShowErr(msg) {
+            const e = document.getElementById('plasErr');
+            if (e) { e.textContent = msg; e.style.display = 'block'; }
+        }
+        function plasArea(prefix) {
+            const s = Number(plasState[prefix + 's']) || 0;
+            const l = Number(plasState[prefix + 'l']) || 0;
+            const w = Number(plasState[prefix + 'w']) || 0;
+            if (s > 0) return s;
+            if (l > 0 && w > 0) return l * w;
+            return null;
+        }
+        function plasMakeResult(d, area, codeLabel, descLabel) {
+            const sandCoef = d.fine > 0 ? d.fine : d.coarse;
+            return {
+                codeLabel, descLabel, area,
+                kg: area * d.kg, bags: area * d.bags, sand: area * sandCoef,
+                sandType: d.fine > 0 ? 'Fine Sand' : 'Coarse Sand',
+                perKg: d.kg, perBags: d.bags, perSand: sandCoef
+            };
+        }
+        function plasCalc(mode) {
+            plasReadControls();
+            plasSave();
+            plasHideErr();
+            let d = null, codeLabel = '', descLabel = '';
+            if (mode === 'custom') {
+                if (!plasState.th) { plasShowErr('Please select plaster thickness.'); return; }
+                if (!plasState.sand) { plasShowErr('Please select sand type.'); return; }
+                if (!plasState.ratio) { plasShowErr('Please select mortar ratio.'); return; }
+                let matchCode = '';
+                for (const code of Object.keys(PLAS_DSR)) {
+                    const item = PLAS_DSR[code];
+                    const thMatch = item.th === plasState.th + 'mm';
+                    const sandMatch = plasState.sand === 'fine' ? item.fine > 0 : item.coarse > 0;
+                    let ratioMatch = false;
+                    if (plasState.ratio === '1:3') ratioMatch = item.ratio === '1:3' && item.nf === true;
+                    else if (plasState.ratio === '1:4fc') ratioMatch = item.ratio === '1:4' && item.nf === true;
+                    else if (plasState.ratio === '1:4') ratioMatch = item.ratio === '1:4' && item.nf === false;
+                    else if (plasState.ratio === '1:6') ratioMatch = item.ratio === '1:6' && item.nf === false;
+                    if (thMatch && sandMatch && ratioMatch) { d = item; matchCode = code; break; }
+                }
+                if (!d) { plasShowErr('This combination is not available in CPWD DSR data. Please try a different thickness, sand type or ratio.'); return; }
+                const area = plasArea('c');
+                if (area === null) { plasShowErr('Please enter length and width, or enter the area in sqm.'); return; }
+                const sandLabel = plasState.sand === 'fine' ? 'Fine Sand' : 'Coarse Sand';
+                const ratioLabel = plasState.ratio === '1:4fc' ? '1:4 + Neat Cement Float' : (plasState.ratio === '1:3' ? '1:3 + Neat Cement Float' : plasState.ratio);
+                codeLabel = 'DSR ' + matchCode;
+                descLabel = plasState.th + 'mm Cement Plaster | ' + ratioLabel + ' | ' + sandLabel;
+                plasState.result = plasMakeResult(d, area, codeLabel, descLabel);
+            } else {
+                if (!plasState.code || !PLAS_DSR[plasState.code]) { plasShowErr('Please select a DSR item first.'); return; }
+                d = PLAS_DSR[plasState.code];
+                const area = plasArea('d');
+                if (area === null) { plasShowErr('Please enter length and width, or enter the area in sqm.'); return; }
+                codeLabel = 'DSR ' + plasState.code;
+                descLabel = d.desc + (d.nf ? ' + Floating Coat of Neat Cement' : '');
+                plasState.result = plasMakeResult(d, area, codeLabel, descLabel);
+            }
+            plasSave();
+            plasShowResult();
+            const box = document.getElementById('plasResult');
+            if (box && box.scrollIntoView) box.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        }
+        function plasReset(mode) {
+            if (mode === 'custom') {
+                plasState.th = ''; plasState.sand = ''; plasState.ratio = '';
+                plasState.cl = ''; plasState.cw = ''; plasState.cs = '';
+            } else {
+                plasState.code = '';
+                plasState.dl = ''; plasState.dw = ''; plasState.ds = '';
+            }
+            plasState.result = null;
+            plasSave();
+            plasHideErr();
+            plasSync();
+        }
+        function plasShowResult() {
+            const box = document.getElementById('plasResult');
+            if (!box) return;
+            const r = plasState.result;
+            if (!r) { box.style.display = 'none'; box.innerHTML = ''; return; }
+            box.innerHTML = `
+                <div class="pl-reshead">📋 Cement Plaster — Material Estimation</div>
+                <div class="pl-resmeta"><b>Item:</b> ${escHtml(r.codeLabel)}<br><b>Description:</b> ${escHtml(r.descLabel)}<br><b>Plaster Area:</b> ${Number(r.area).toFixed(3)} sqm</div>
+                <div class="pl-resgrid">
+                    <div class="pl-resitem hl"><div class="lbl">Plaster Area</div><div class="val">${Number(r.area).toFixed(3)}</div><div class="unit">sqm</div></div>
+                    <div class="pl-resitem hl"><div class="lbl">Cement Required</div><div class="val">${Number(r.bags).toFixed(2)}</div><div class="unit">bags (50 kg each)</div></div>
+                    <div class="pl-resitem"><div class="lbl">Cement in kg</div><div class="val">${Number(r.kg).toFixed(2)}</div><div class="unit">kg</div></div>
+                    <div class="pl-resitem"><div class="lbl">${escHtml(r.sandType)}</div><div class="val">${Number(r.sand).toFixed(3)}</div><div class="unit">cum</div></div>
+                </div>
+                <div class="pl-working">
+                    <b>Working:</b><br>
+                    Area = ${Number(r.area).toFixed(3)} sqm<br>
+                    Cement = ${Number(r.area).toFixed(3)} × ${Number(r.perKg).toFixed(3)} kg = <b>${Number(r.kg).toFixed(2)} kg</b> (${Number(r.bags).toFixed(2)} bags)<br>
+                    ${escHtml(r.sandType)} = ${Number(r.area).toFixed(3)} × ${Number(r.perSand).toFixed(4)} cum = <b>${Number(r.sand).toFixed(3)} cum</b>
+                </div>
+                <div class="pl-actions">
+                    <button type="button" class="btn-sm btn-primary" onclick="plasPrintReport()">🖨 Print Report</button>
+                </div>`;
+            box.style.display = 'block';
+        }
+        function plasPrintReport() {
+            const r = plasState.result;
+            if (!r) return;
+            const w = window.open('', '_blank');
+            if (!w) { showToast('Please allow pop-ups to print the report.', 'error'); return; }
+            const html = `<!doctype html><html><head><meta charset="utf-8"><title>Cement Plaster Report</title>
+<style>body{font-family:Arial,sans-serif;font-size:12pt;padding:18mm;color:#000}h1{text-align:center;font-size:14pt;margin:0 0 4mm}table{width:100%;border-collapse:collapse;margin-top:4mm}th,td{border:1px solid #000;padding:4px 6px;text-align:left}td.num,th.num{text-align:right}p{margin:2mm 0}</style></head><body>
+<h1>CEMENT PLASTER — MATERIAL ESTIMATION</h1>
+<p><b>Item:</b> ${escHtml(r.codeLabel)}</p>
+<p><b>Description:</b> ${escHtml(r.descLabel)}</p>
+<table><thead><tr><th>Description</th><th class="num">Quantity</th><th>Unit</th></tr></thead><tbody>
+<tr><td>Plaster Area</td><td class="num">${Number(r.area).toFixed(3)}</td><td>sqm</td></tr>
+<tr><td>Cement</td><td class="num">${Number(r.kg).toFixed(2)}</td><td>kg</td></tr>
+<tr><td>Cement</td><td class="num">${Number(r.bags).toFixed(2)}</td><td>bags (50 kg each)</td></tr>
+<tr><td>${escHtml(r.sandType)}</td><td class="num">${Number(r.sand).toFixed(3)}</td><td>cum</td></tr>
+</tbody></table>
+<p style="margin-top:6mm;font-size:10pt;color:#333">Quantities are based on CPWD theoretical consumption data (DSR Chapter 13). Actual quantities may vary due to site conditions and wastage.</p>
+</body></html>`;
+            w.document.open();
+            w.document.write(html);
+            w.document.close();
+            w.focus();
+            setTimeout(() => { try { w.print(); } catch (e) {} }, 200);
         }
 
         // Rebuild every sheet panel at once so no tab switch is needed after save/load.
