@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body style="margin:0;padding:14px;background:#f4f8fc;">
+
+         <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800&amp;family=Poppins:wght@700;800;900&amp;display=swap" rel="stylesheet">
+         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+         <style>
+    #nsrc-wrap { font-family: 'DM Sans', sans-serif; font-size: 14px; line-height: 1.6; color: #1a2332; max-width: 850px; margin: 0 auto; padding: 10px 0 40px; }
+    #nsrc-wrap *, #nsrc-wrap *::before, #nsrc-wrap *::after { box-sizing: border-box; }
+
+    /* HERO SECTION */
+    .nsrc-hero { background: linear-gradient(135deg,#1e73be 0%,#1562a8 46%,#0d4082 100%); border-radius: 16px; padding: 26px 28px; margin-bottom: 18px; position: relative; overflow: hidden; color: #fff; }
+    .nsrc-hero::before { content:''; position:absolute; top:0; left:0; right:0; bottom:0; background-image: linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px), linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px); background-size:38px 38px; pointer-events:none; }
+    .nsrc-hi { position:relative; z-index:1; }
+    .nsrc-badge { display:inline-flex; align-items:center; gap:6px; background:rgba(255,255,255,.13); border:1px solid rgba(255,255,255,.22); color:rgba(255,255,255,.9); font-size:10px; font-weight:700; padding:3px 12px; border-radius:50px; margin-bottom:11px; text-transform:uppercase; letter-spacing: 0.5px; }
+    .nsrc-h1 { font-family:'Poppins',sans-serif; font-size:clamp(1.15rem, 3.2vw, 1.75rem); font-weight:900; margin:0 0 5px 0; line-height:1.2; }
+    .nsrc-h1 em { color:#f59e0b; font-style:normal; }
+    .nsrc-hsub { font-size: 13px; opacity: 0.9; color: #e8f2fb; }
+
+    /* CARDS */
+    .nsrc-card { background:#fff; border:1px solid #dde5ef; border-radius:13px; padding:20px 22px; margin-bottom:14px; box-shadow:0 2px 16px rgba(30,115,190,.09); }
+    .nsrc-card-title { display:flex; align-items:center; gap:9px; font-family:'Poppins',sans-serif; font-size:13.5px; font-weight:800; color:#155a99; margin:0 0 16px 0; padding-bottom:12px; border-bottom:2px solid #e8f2fb; }
+    .nsrc-cico { width:30px; height:30px; border-radius:8px; background:#1e73be; color:#fff; display:flex; align-items:center; justify-content:center; font-size:13px; }
+
+    /* FORM INPUTS */
+    .nsrc-row2 { display:grid; grid-template-columns: 1fr 1fr; gap:15px; margin-bottom: 15px; }
+    .nsrc-row3 { display:grid; grid-template-columns: 1fr 1fr 1fr; gap:15px; margin-bottom: 15px; }
+    .nsrc-lbl { font-size:11px; font-weight:700; color:#155a99; text-transform:uppercase; display:block; margin-bottom:5px; letter-spacing: 0.3px; }
+    .nsrc-inp { width:100%; padding:10px 13px; border:2px solid #dde5ef; border-radius:9px; font-family:'DM Sans',sans-serif; font-size:13px; outline:none; transition: 0.2s; background: #fff; }
+    .nsrc-inp:focus { border-color:#1e73be; box-shadow: 0 0 0 3px rgba(30,115,190,0.1); }
+
+    /* TABLE */
+    .nsrc-tbl-wrap { overflow-x:auto; }
+    .nsrc-stbl { width:100%; border-collapse:collapse; min-width:600px; }
+    .nsrc-stbl thead th { background:#e8f2fb; color:#155a99; padding:12px 10px; font-size:11px; font-weight:800; text-align:center; text-transform:uppercase; border: 1px solid #bee3f8; }
+    .nsrc-stbl tbody td { padding:8px; border: 1px solid #edf3fa; text-align: center; font-size: 13px; }
+
+    /* STATUS COLORS */
+    .result-green { color: #16a34a; font-weight: 800; }
+    .result-red { color: #dc2626; font-weight: 800; }
+
+    /* BUTTONS */
+    .btn-group { display: flex; gap: 10px; margin-top: 15px; }
+    .btn-calc { flex: 2; padding:14px; background:linear-gradient(90deg,#1e73be,#155a99); color:#fff; border:none; border-radius:10px; font-family:'Poppins',sans-serif; font-size:14px; font-weight:800; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px; }
+    .btn-print { flex: 1; padding:14px; background: #16a34a; color:#fff; border:none; border-radius:10px; font-family:'Poppins',sans-serif; font-size:14px; font-weight:800; cursor:pointer; display:none; align-items:center; justify-content:center; gap:8px; }
+
+    /* FOOTER */
+    .nsrc-footer { margin-top: 25px; padding: 15px; border-top: 1px dashed #dde5ef; text-align: center; }
+    .nsrc-footer p { font-size: 11px; color: #64748b; margin: 0; }
+    .nsrc-footer strong { color: #1e73be; }
+
+    /* PRINT */
+    @media print {
+        body * { visibility: hidden; }
+        #nsrc-wrap, #nsrc-wrap * { visibility: visible; }
+        #nsrc-wrap { position: absolute; left: 0; top: 0; width: 100%; }
+        .btn-group, .nsrc-badge { display: none !important; }
+        .nsrc-hero { background: #fff !important; color: #000 !important; border-bottom: 3px solid #1e73be; border-radius: 0; }
+        .nsrc-h1 { color: #1e73be !important; }
+        .nsrc-card { box-shadow: none; border: 1px solid #eee; }
+        .nsrc-inp { border: none; padding: 0; font-weight: 600; }
+    }
+</style>
+         <div id="nsrc-wrap">
+          <div class="nsrc-hero">
+           <div class="nsrc-hi">
+            <div class="nsrc-badge">
+             <i class="fas fa-microscope"></i> Mortar &amp; Plaster Test
+            </div>
+            <h2 class="nsrc-h1">Sand <em>Grading</em> Analysis</h2>
+            <p class="nsrc-hsub">As per CPWD Specification Table 3.2</p>
+           </div>
+          </div>
+          <div class="nsrc-card">
+           <div class="nsrc-card-title">
+            <span class="nsrc-cico"><i class="fas fa-tasks"></i></span> Field Information
+           </div>
+           <div class="nsrc-row2">
+            <div>
+             <label class="nsrc-lbl">Name of Work</label> <input type="text" id="work_name" class="nsrc-inp" placeholder="Project name">
+            </div>
+            <div>
+             <label class="nsrc-lbl">Source of Sand</label> <input type="text" id="source_mat" class="nsrc-inp" placeholder="Supplier or River bed">
+            </div>
+           </div>
+           <div class="nsrc-row3">
+            <div>
+             <label class="nsrc-lbl">Date of Test</label> <input type="date" id="test_date" class="nsrc-inp">
+            </div>
+            <div>
+             <label class="nsrc-lbl">Grading Used For</label> <select id="grading-sand" class="nsrc-inp"> <option value="">Select Purpose</option> <option value="masonry">Masonry Mortar</option> <option value="plaster">Plastering Work</option> </select>
+            </div>
+            <div>
+             <label class="nsrc-lbl">Sample Weight (gm)</label> <input type="number" id="sample-weight" class="nsrc-inp" placeholder="e.g. 500">
+            </div>
+           </div>
+          </div>
+          <div class="nsrc-card">
+           <div class="nsrc-card-title">
+            <span class="nsrc-cico"><i class="fas fa-layer-group"></i></span> Sieve Distribution Data
+           </div>
+           <div class="nsrc-tbl-wrap">
+            <table class="nsrc-stbl">
+             <thead>
+              <tr>
+               <th>IS Sieve</th>
+               <th>Wt. Retained (gm)</th>
+               <th>Wt. Passed (gm)</th>
+               <th>% Passing</th>
+               <th>Acceptability</th>
+              </tr>
+             </thead>
+             <tbody id="sieve-body"></tbody>
+            </table>
+           </div>
+           <div class="btn-group">
+            <button class="btn-calc" id="calculate-btn"><i class="fas fa-calculator"></i> Calculate Results</button> <button class="btn-print" id="printBtn" onclick="window.print()"><i class="fas fa-print"></i> Print Report</button>
+           </div>
+          </div>
+          <div class="nsrc-footer">
+           <p>Results Generated by <strong>VK Tech Learn Digital Calculators</strong></p>
+           <p style="font-size: 10px; margin-top: 5px;">Official Website: <a href="https://vkteachlearn.online/particle-size-distribution-for-sand-2/" style="color:#1e73be; text-decoration:none;">www.vkteachlearn.online</a></p>
+          </div>
+         </div>
+         <script>
+    const sieves = ["10 mm", "4.75 mm", "2.36 mm", "1.18 mm", "600 microns", "300 microns", "150 microns"];
+    const acceptabilityData = {
+        masonry: ["100", "100", "90-100", "70-100", "40-100", "5-70", "0-15"],
+        plaster: ["100", "95-100", "95-100", "90-100", "80-100", "20-65", "0-15"]
+    };
+
+    function initTable() {
+        const tbody = document.getElementById('sieve-body');
+        tbody.innerHTML = sieves.map((s, i) => `
+            <tr>
+                <td style="font-weight:700; color:#155a99;">${s}</td>
+                <td><input type="number" class="nsrc-inp weight-retained" style="text-align:center; padding:5px;" placeholder="0"></td>
+                <td class="weight-passed" style="color:#64748b;">-</td>
+                <td class="percent-passing" style="font-weight:800;">-</td>
+                <td class="acceptability-cell" style="background:#f8fbfe; font-size:11px; color:#155a99; font-weight:600;">-</td>
+            </tr>
+        `).join('');
+    }
+
+    document.getElementById('grading-sand').addEventListener('change', function () {
+        const mode = this.value;
+        const cells = document.querySelectorAll('.acceptability-cell');
+        if (mode) {
+            cells.forEach((cell, i) => cell.textContent = acceptabilityData[mode][i] + "%");
+        } else {
+            cells.forEach(cell => cell.textContent = "-");
+        }
+        document.getElementById('printBtn').style.display = 'none';
+    });
+
+    document.getElementById('calculate-btn').addEventListener('click', function () {
+        const sampleWeight = parseFloat(document.getElementById('sample-weight').value);
+        if (!sampleWeight || sampleWeight <= 0) {
+            alert("Please enter a valid sample weight.");
+            return;
+        }
+
+        const retainedInputs = document.querySelectorAll('.weight-retained');
+        const passedCells = document.querySelectorAll('.weight-passed');
+        const percentCells = document.querySelectorAll('.percent-passing');
+        const acceptabilityCells = document.querySelectorAll('.acceptability-cell');
+
+        let cumulativeWeight = 0;
+        retainedInputs.forEach((input, i) => {
+            const retained = parseFloat(input.value) || 0;
+            cumulativeWeight += retained;
+            const passed = sampleWeight - cumulativeWeight;
+            const percent = (passed / sampleWeight) * 100;
+
+            passedCells[i].textContent = passed.toFixed(2);
+            percentCells[i].textContent = percent.toFixed(2) + "%";
+
+            const limitText = acceptabilityCells[i].textContent.replace('%', '');
+            let isOk = false;
+
+            if (limitText.includes('-')) {
+                const [min, max] = limitText.split('-').map(Number);
+                if (percent >= min && percent <= max) isOk = true;
+            } else if (limitText !== "-") {
+                if (Math.abs(percent - parseFloat(limitText)) < 0.01) isOk = true;
+            }
+
+            percentCells[i].className = isOk ? "percent-passing result-green" : "percent-passing result-red";
+        });
+
+        document.getElementById('printBtn').style.display = 'flex';
+    });
+
+    initTable();
+</script>
+        
+</body>
+</html>

@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brick Compressive Strength Test — CPWD Specification</title>
+<meta name="description" content="Complete Brick Compressive Strength Test guide as per CPWD Appendix B. Animated step-by-step procedure, interactive calculator, crushing test method, brick classification.">
+<meta name="keywords" content="brick compressive strength test, CPWD Appendix B, brick crushing test, compressive strength calculator, CTM testing, 14 N/mm2 loading rate">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap');
+:root{--p:#1e73be;--pd:#991b1b;--pl:#fee2e2;--a:#f59e0b;--s:#10b981;--d:#ef4444;--dk:#0f172a;--t:#1e293b;--tm:#64748b;--b:#e2e8f0;--bg:#fef2f2;--brick:#b91c1c}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:linear-gradient(180deg,#fef2f2 0%,#fee2e2 100%);color:var(--t);line-height:1.6}
+
+.hero{background:linear-gradient(135deg,#7c2d12 0%,#1e73be 50%,#ef4444 100%);color:#fff;padding:2.5rem 1.5rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-70px;right:-70px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.07)}
+.hero-inner{position:relative;z-index:1;max-width:1200px;margin:0 auto;text-align:center}
+.hero h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(1.8rem,4vw,2.8rem);font-weight:700;margin-bottom:.6rem;line-height:1.2}
+.hero h1 em{color:#fbbf24;font-style:normal}
+.hero p{color:rgba(255,255,255,.87);font-size:1rem;max-width:720px;margin:0 auto 1rem}
+.hero-tags{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:1.2rem}
+.htag{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);border-radius:7px;padding:6px 15px;font-size:.8rem;font-weight:500;backdrop-filter:blur(8px)}
+
+.intro{background:#fff;padding:2.5rem 1.5rem;border-bottom:3px solid var(--pl)}
+.intro-inner{max-width:1000px;margin:0 auto}
+.intro h2{font-family:'Space Grotesk',sans-serif;font-size:1.9rem;font-weight:700;color:var(--dk);margin-bottom:1rem;text-align:center}
+.intro-text{font-size:1rem;color:var(--tm);line-height:1.75;max-width:840px;margin:0 auto 1.5rem;text-align:center}
+
+.formula-box{background:linear-gradient(135deg,#7c2d12,#1e73be);border-radius:16px;padding:2.5rem;margin:2rem auto;max-width:700px;text-align:center;color:#fff;position:relative;overflow:hidden;box-shadow:0 8px 32px rgba(220,38,38,.3)}
+.formula-label{font-size:.8rem;color:rgba(255,255,255,.7);text-transform:uppercase;letter-spacing:.12em;margin-bottom:1rem;font-weight:600}
+.formula-main{font-family:'Space Grotesk',sans-serif;font-size:1.8rem;font-weight:700;margin-bottom:1.5rem}
+
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.3rem;margin-top:2rem}
+.info-card{background:linear-gradient(135deg,#fff,#fef2f2);border:2px solid var(--pl);border-radius:13px;padding:1.4rem;text-align:center;transition:transform .25s}
+.info-card:hover{transform:translateY(-5px);box-shadow:0 10px 28px rgba(220,38,38,.18)}
+.info-icon{width:52px;height:52px;background:linear-gradient(135deg,var(--p),var(--pd));border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin:0 auto 1rem}
+.info-card h3{font-size:1.05rem;font-weight:700;color:var(--dk);margin-bottom:.5rem}
+.info-card p{font-size:.87rem;color:var(--tm);line-height:1.65}
+
+/* WALKTHROUGH */
+.walkthrough{background:#fff;padding:3rem 1.5rem}
+.walk-inner{max-width:1200px;margin:0 auto}
+.section-title{text-align:center;margin-bottom:3rem}
+.section-label{display:inline-flex;align-items:center;gap:8px;background:var(--pl);color:var(--p);border-radius:50px;padding:6px 18px;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:1rem;border:1px solid #fca5a5}
+.section-title h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(1.6rem,3vw,2.2rem);font-weight:700;color:var(--dk);margin-bottom:.6rem}
+.section-title p{color:var(--tm);font-size:.95rem;max-width:640px;margin:0 auto}
+
+.timeline{position:relative;padding:1rem 0}
+.timeline::before{content:'';position:absolute;left:50%;transform:translateX(-50%);top:0;bottom:0;width:4px;background:linear-gradient(to bottom,var(--pl) 0%,var(--p) 40%,var(--brick) 70%,var(--pl) 100%);border-radius:4px}
+.step{display:grid;grid-template-columns:1fr 80px 1fr;margin-bottom:3rem;align-items:start;opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+.step.vis{opacity:1;transform:translateY(0)}
+.step:nth-child(odd) .step-left{grid-column:1;grid-row:1;text-align:right}
+.step:nth-child(odd) .step-right{grid-column:3;grid-row:1}
+.step:nth-child(even) .step-left{grid-column:3;grid-row:1;text-align:left}
+.step:nth-child(even) .step-right{grid-column:1;grid-row:1;display:flex;justify-content:flex-end}
+.step-node{grid-column:2;grid-row:1;display:flex;justify-content:center;padding-top:1rem}
+.step-badge{width:62px;height:62px;border-radius:50%;background:linear-gradient(135deg,var(--p),var(--pd));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.35rem;font-family:'Space Grotesk',sans-serif;box-shadow:0 0 0 6px #fff,0 0 0 10px var(--pl),0 6px 20px rgba(220,38,38,.32);position:relative;z-index:1}
+.step-content{background:#fff;border-radius:16px;padding:1.8rem 2rem;box-shadow:0 4px 24px rgba(0,0,0,.09);border:2px solid var(--pl);margin:0 1rem;max-width:460px;transition:transform .3s}
+.step-content:hover{transform:translateY(-4px);box-shadow:0 12px 36px rgba(220,38,38,.16)}
+.step:nth-child(odd) .step-content{margin-right:1rem;margin-left:0}
+.step:nth-child(even) .step-content{margin-left:1rem;margin-right:0}
+.step-content h3{font-size:1.15rem;font-weight:700;color:var(--dk);margin-bottom:.8rem;display:flex;align-items:center;gap:10px}
+.step-num{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;background:var(--p);color:#fff;border-radius:50%;font-size:.8rem;font-weight:700}
+.step-content p{font-size:.92rem;color:var(--tm);line-height:1.75;margin-bottom:1rem}
+.step-highlight{background:#fef2f2;border-left:3px solid var(--p);padding:.8rem 1rem;border-radius:8px;margin-top:.8rem}
+.step-highlight strong{color:var(--p);font-size:.9rem}
+.step-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:.8rem}
+.tag{display:inline-block;background:var(--pl);color:var(--p);border-radius:6px;padding:4px 11px;font-size:.74rem;font-weight:600}
+.tag-temp{background:#fef3c7;color:#d97706}
+.tag-time{background:#fce7f3;color:#be185d}
+.tag-imp{background:#fee2e2;color:#1e73be}
+
+.step-visual{display:flex;align-items:center;justify-content:center;min-height:150px;margin:0 1rem}
+.step-svg{width:210px;height:auto;filter:drop-shadow(0 6px 16px rgba(0,0,0,.12))}
+
+@keyframes compress{0%{transform:scaleY(1)}50%{transform:scaleY(.75)}100%{transform:scaleY(1)}}
+@keyframes crack{0%{opacity:0}100%{opacity:1}}
+@keyframes pressure{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+
+/* CALCULATOR */
+.calc-section{background:linear-gradient(135deg,#fffbeb,#fef3c7);padding:3rem 1.5rem;border-top:3px solid #fbbf24}
+.calc-inner{max-width:900px;margin:0 auto}
+.calc-box{background:#fff;border-radius:16px;padding:2rem 2.5rem;box-shadow:0 6px 28px rgba(0,0,0,.1);border:2px solid #fbbf24}
+.calc-title{font-family:'Space Grotesk',sans-serif;font-size:1.6rem;font-weight:700;color:var(--dk);margin-bottom:1.5rem;text-align:center}
+.calc-form{display:grid;gap:1.2rem;margin:1.5rem 0}
+.form-group{display:flex;flex-direction:column;gap:6px}
+.form-group label{font-size:.88rem;font-weight:600;color:var(--t)}
+.form-input{position:relative}
+.form-input input{padding:.75rem 1rem;padding-right:3.5rem;border:2px solid var(--b);border-radius:10px;font-size:.95rem;font-family:'Inter',sans-serif;color:var(--t);background:#fafbff;transition:all .2s;outline:none;width:100%}
+.form-input input:focus{border-color:var(--p);box-shadow:0 0 0 3px rgba(220,38,38,.15)}
+.form-input .unit{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:.82rem;font-weight:600;color:var(--tm);pointer-events:none}
+.btn-calc{padding:.85rem 2rem;border:none;border-radius:10px;font-size:.95rem;font-weight:700;cursor:pointer;background:linear-gradient(135deg,var(--p),var(--pd));color:#fff;box-shadow:0 4px 14px rgba(220,38,38,.3);transition:all .2s;width:100%;margin-top:1rem}
+.btn-calc:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(220,38,38,.4)}
+.calc-result{display:none;background:linear-gradient(135deg,var(--p),var(--pd));color:#fff;border-radius:14px;padding:2rem;margin-top:2rem;text-align:center}
+.calc-result.show{display:block;animation:fadeIn .5s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+.result-label{font-size:.82rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:.6rem;opacity:.85}
+.result-value{font-family:'Space Grotesk',sans-serif;font-size:3rem;font-weight:700;margin:.3rem 0}
+.result-class{background:rgba(255,255,255,.2);border-radius:50px;padding:6px 20px;display:inline-block;margin-top:.8rem;font-size:.92rem;font-weight:600}
+.result-note{font-size:.88rem;margin-top:.8rem;opacity:.9;line-height:1.6}
+
+.class-table-wrap{margin-top:2rem;overflow-x:auto}
+.class-table{width:100%;border-collapse:separate;border-spacing:0;font-size:.88rem;background:#fff;border-radius:12px;overflow:hidden}
+.class-table thead tr{background:linear-gradient(to right,var(--pl),#fef2f2)}
+.class-table th{padding:.85rem 1.1rem;text-align:left;font-weight:700;color:var(--dk);font-size:.82rem;border-bottom:3px solid var(--p)}
+.class-table td{padding:.85rem 1.1rem;border-bottom:1px solid var(--b);font-weight:500}
+.class-table tr:hover td{background:#fef2f2}
+.class-table .class-name{font-weight:700;color:var(--p)}
+
+.footer-note{background:#fff;padding:2rem 1.5rem;border-top:3px solid var(--pl);text-align:center}
+.footer-note p{font-size:.9rem;color:var(--tm);max-width:840px;margin:0 auto}
+
+@media(max-width:900px){
+  .timeline::before{left:30px;transform:none}
+  .step{grid-template-columns:62px 1fr;grid-template-rows:auto auto}
+  .step-node{grid-column:1;grid-row:1;padding-top:0}
+  .step:nth-child(odd) .step-left,.step:nth-child(even) .step-left{grid-column:2;grid-row:1;text-align:left;margin:0 0 0 .5rem}
+  .step:nth-child(odd) .step-right,.step:nth-child(even) .step-right{grid-column:2;grid-row:2;justify-content:flex-start;margin:1rem 0 0 0}
+  .step-content{margin:0!important;max-width:none}
+  .step-badge{width:52px;height:52px;font-size:1.15rem}
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-inner">
+    <h1>Brick <em>Compressive Strength</em> Test</h1>
+    <p>Complete guide to testing crushing strength of bricks as per CPWD Specification — Appendix B, Clause 6.1.3.4</p>
+    <div class="hero-tags">
+      <span class="htag">🧱 CPWD Appendix B</span>
+      <span class="htag">🔨 Crushing Test</span>
+      <span class="htag">📊 Interactive Calculator</span>
+    </div>
+  </div>
+</div>
+
+<div class="intro">
+  <div class="intro-inner">
+    <h2>Understanding Compressive Strength</h2>
+    <p class="intro-text">Compressive strength is the most critical property of bricks, indicating their ability to withstand loads without crushing. This test determines the maximum load a brick can bear per unit area, measured in N/mm² (MPa).</p>
+
+    <div class="formula-box">
+      <div class="formula-label">CPWD Standard Formula</div>
+      <div class="formula-main">Compressive Strength = Max Load (N) ÷ Area (mm²)</div>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="info-icon">🧱</div>
+        <h3>5 Whole Bricks</h3>
+        <p>Five specimens tested. Average reported for classification.</p>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">💧</div>
+        <h3>24-Hour Soaking</h3>
+        <p>Immersed in water at 25–29°C before testing.</p>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">🏗️</div>
+        <h3>Mortar Filling</h3>
+        <p>Frog filled with 1:3 mortar, cured 24hrs + 3 days.</p>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">⚙️</div>
+        <h3>CTM Testing</h3>
+        <p>Compression Testing Machine with ball seating.</p>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">📈</div>
+        <h3>Loading Rate</h3>
+        <p>14 N/mm² per minute until failure occurs.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ANIMATED WALKTHROUGH -->
+<div class="walkthrough">
+  <div class="walk-inner">
+    <div class="section-title">
+      <div class="section-label">🎬 Animated Test Procedure</div>
+      <h2>Step-by-Step Crushing Test</h2>
+      <p>Follow this detailed procedure to conduct compressive strength test as per CPWD standards</p>
+    </div>
+
+    <div class="timeline" id="timeline">
+
+      <div class="step">
+        <div class="step-left step-visual">
+          <svg class="step-svg" viewBox="0 0 220 160">
+            <rect x="15" y="120" width="190" height="12" rx="4" fill="#94a3b8"/>
+            <rect x="25" y="70" width="35" height="50" rx="2" fill="#b91c1c" stroke="#7f1d1d" stroke-width="2"/>
+            <rect x="68" y="70" width="35" height="50" rx="2" fill="#b91c1c" stroke="#7f1d1d" stroke-width="2"/>
+            <rect x="111" y="70" width="35" height="50" rx="2" fill="#b91c1c" stroke="#7f1d1d" stroke-width="2"/>
+            <rect x="154" y="70" width="35" height="50" rx="2" fill="#b91c1c" stroke="#7f1d1d" stroke-width="2"/>
+            <circle cx="42" cy="58" r="9" fill="#1e73be"/>
+            <text x="42" y="63" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">1</text>
+            <circle cx="86" cy="58" r="9" fill="#1e73be"/>
+            <text x="86" y="63" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">2</text>
+            <circle cx="129" cy="58" r="9" fill="#1e73be"/>
+            <text x="129" y="63" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">3</text>
+            <circle cx="172" cy="58" r="9" fill="#1e73be"/>
+            <text x="172" y="63" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">4</text>
+            <line x1="35" y1="35" x2="50" y2="35" stroke="#64748b" stroke-width="2"/>
+            <text x="110" y="25" text-anchor="middle" font-size="11" fill="#64748b">Measure L × W (±1mm)</text>
+            <text x="110" y="150" text-anchor="middle" font-size="13" fill="#0f172a" font-weight="700">SELECT &#038; MEASURE</text>
+          </svg>
+        </div>
+        <div class="step-node"><div class="step-badge">1</div></div>
+        <div class="step-right step-content">
+          <h3><span class="step-num">1</span>Select &#038; Measure Bricks</h3>
+          <p>Take <strong>five (5) whole bricks</strong> from sample. Measure <strong>length and width</strong> accurate to <strong>±1 mm</strong>. Record dimensions for area calculation.</p>
+          <div class="step-tags">
+            <span class="tag">5 Whole Bricks</span>
+            <span class="tag-imp">±1 mm Accuracy</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-left step-content">
+          <h3><span class="step-num">2</span>24-Hour Water Immersion</h3>
+          <p>Immerse specimens completely in <strong>clean water at 25–29°C for 24 hours</strong>. After removal, drain surplus moisture at room temperature.</p>
+          <div class="step-highlight">
+            <strong>Temperature:</strong> Maintain 25–29°C throughout 24-hour period
+          </div>
+          <div class="step-tags">
+            <span class="tag-temp">25–29°C</span>
+            <span class="tag-time">24 Hours</span>
+          </div>
+        </div>
+        <div class="step-node"><div class="step-badge">2</div></div>
+        <div class="step-right step-visual">
+          <svg class="step-svg" viewBox="0 0 220 180">
+            <rect x="30" y="110" width="160" height="50" rx="8" fill="#94a3b8"/>
+            <ellipse cx="110" cy="115" rx="75" ry="13" fill="#0ea5e9" opacity=".7"/>
+            <rect x="55" y="95" width="30" height="40" rx="2" fill="#b91c1c" opacity=".8"/>
+            <rect x="95" y="95" width="30" height="40" rx="2" fill="#b91c1c" opacity=".8"/>
+            <rect x="135" y="95" width="30" height="40" rx="2" fill="#b91c1c" opacity=".8"/>
+            <text x="110" y="30" text-anchor="middle" font-size="13" fill="#0f172a" font-weight="700">24-HOUR IMMERSION</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-left step-visual">
+          <svg class="step-svg" viewBox="0 0 220 180">
+            <rect x="60" y="80" width="100" height="60" rx="3" fill="#b91c1c" stroke="#7f1d1d" stroke-width="2"/>
+            <ellipse cx="110" cy="70" rx="45" ry="12" fill="#d97706" opacity=".6"/>
+            <text x="110" y="30" text-anchor="middle" font-size="13" fill="#0f172a" font-weight="700">FILL FROG WITH MORTAR</text>
+            <text x="110" y="165" text-anchor="middle" font-size="10" fill="#7c2d12" font-weight="600">1:3 Cement:Sand</text>
+          </svg>
+        </div>
+        <div class="step-node"><div class="step-badge">3</div></div>
+        <div class="step-right step-content">
+          <h3><span class="step-num">3</span>Fill Frog with Mortar</h3>
+          <p>Fill frog <strong>flush with 1:3 cement mortar</strong>. Keep under <strong>damp jute bags for 24 hours</strong>.</p>
+          <div class="step-highlight">
+            <strong>Mix:</strong> 1 part cement : 3 parts clean coarse sand (3mm grade)
+          </div>
+          <div class="step-tags">
+            <span class="tag">1:3 Ratio</span>
+            <span class="tag-time">24 Hours</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-left step-content">
+          <h3><span class="step-num">4</span>3-Day Water Curing</h3>
+          <p>After 24 hours, immerse in <strong>clean water for 3 days</strong>. Wipe off moisture after removal.</p>
+          <div class="step-tags">
+            <span class="tag-time">3 Days</span>
+            <span class="tag">Complete Immersion</span>
+          </div>
+        </div>
+        <div class="step-node"><div class="step-badge">4</div></div>
+        <div class="step-right step-visual">
+          <svg class="step-svg" viewBox="0 0 220 180">
+            <rect x="30" y="110" width="160" height="50" rx="8" fill="#94a3b8"/>
+            <ellipse cx="110" cy="115" rx="75" ry="13" fill="#0ea5e9" opacity=".7"/>
+            <circle cx="50" cy="50" r="20" fill="#fee2e2" stroke="#1e73be" stroke-width="2"/>
+            <text x="50" y="58" text-anchor="middle" font-size="16" fill="#1e73be" font-weight="700">3</text>
+            <text x="110" y="165" text-anchor="middle" font-size="13" fill="#0f172a" font-weight="700">WATER CURING</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-left step-visual">
+          <svg class="step-svg" viewBox="0 0 220 180">
+            <rect x="50" y="140" width="120" height="20" rx="4" fill="#475569"/>
+            <rect x="70" y="100" width="80" height="40" rx="2" fill="#b91c1c" stroke="#7f1d1d" stroke-width="2"/>
+            <rect x="75" y="95" width="70" height="5" fill="#fbbf24" opacity=".6"/>
+            <rect x="75" y="145" width="70" height="5" fill="#fbbf24" opacity=".6"/>
+            <text x="110" y="75" text-anchor="middle" font-size="11" fill="#d97706" font-weight="700">Mortar Face Up ↓</text>
+            <text x="110" y="175" text-anchor="middle" font-size="13" fill="#0f172a" font-weight="700">PLACE IN CTM</text>
+          </svg>
+        </div>
+        <div class="step-node"><div class="step-badge">5</div></div>
+        <div class="step-right step-content">
+          <h3><span class="step-num">5</span>Position in Testing Machine</h3>
+          <p>Place brick with <strong>flat faces horizontal, mortar face upward</strong> between <strong>three 3-ply plywood sheets (3mm each)</strong>. Center carefully.</p>
+          <div class="step-tags">
+            <span class="tag-imp">Mortar Face Up</span>
+            <span class="tag">3-Ply Plywood</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-left step-content">
+          <h3><span class="step-num">6</span>Apply Load Until Failure</h3>
+          <p>Apply load <strong>axially at uniform rate of 14 N/mm²/min</strong> until failure. Record maximum load.</p>
+          <div class="step-highlight">
+            <strong>Rate:</strong> 14 N/mm² per minute — uniform and axial
+          </div>
+          <div class="step-tags">
+            <span class="tag-imp">14 N/mm²/min</span>
+            <span class="tag">Record Max Load</span>
+          </div>
+        </div>
+        <div class="step-node"><div class="step-badge">6</div></div>
+        <div class="step-right step-visual">
+          <svg class="step-svg" viewBox="0 0 220 180">
+            <rect x="70" y="30" width="80" height="15" rx="4" fill="#374151"/>
+            <rect x="70" y="145" width="80" height="15" rx="4" fill="#374151"/>
+            <rect x="80" y="75" width="60" height="60" rx="2" fill="#b91c1c" stroke="#7f1d1d" stroke-width="2" style="animation:compress 2s ease-in-out infinite"/>
+            <path d="M110 50 L110 70" stroke="#1e73be" stroke-width="3" stroke-dasharray="4,2" style="animation:pressure 2s ease-in-out infinite"/>
+            <text x="110" y="170" text-anchor="middle" font-size="13" fill="#0f172a" font-weight="700">APPLY LOAD</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-left step-visual">
+          <svg class="step-svg" viewBox="0 0 220 170">
+            <rect x="50" y="20" width="120" height="140" rx="8" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+            <text x="110" y="50" text-anchor="middle" font-size="12" fill="##1e73be" font-weight="700">CALCULATE</text>
+            <text x="110" y="75" text-anchor="middle" font-size="10" fill="#64748b">Strength = Load ÷ Area</text>
+            <rect x="65" y="90" width="90" height="40" rx="3" fill="#fef2f2"/>
+            <circle cx="110" cy="145" r="12" fill="#10b981"/>
+            <text x="110" y="150" text-anchor="middle" font-size="14" fill="#fff" font-weight="700">✓</text>
+          </svg>
+        </div>
+        <div class="step-node"><div class="step-badge">7</div></div>
+        <div class="step-right step-content">
+          <h3><span class="step-num">7</span>Calculate &#038; Report</h3>
+          <p>Calculate compressive strength for each specimen. <strong>Average all five results</strong> and report with brick class.</p>
+          <div class="step-tags">
+            <span class="tag">Average of 5</span>
+            <span class="tag">Report Class</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- CALCULATOR -->
+<div class="calc-section">
+  <div class="calc-inner">
+    <div class="calc-box">
+      <h3 class="calc-title">🧮 5-Brick Sample Compressive Strength Calculator</h3>
+      <p style="text-align:center;color:var(--tm);margin-bottom:1rem;font-size:.9rem">Enter test data for all 5 brick specimens as per CPWD Clause 6.1.3.4</p>
+      
+      <div class="calc-form">
+        <div class="form-group">
+          <label>Select Brick Category</label>
+          <select id="category" style="padding:.75rem 1rem;border:2px solid var(--b);border-radius:10px;font-size:.95rem;font-family:'Inter',sans-serif;color:var(--t);background:#fafbff;width:100%;outline:none">
+            <option value="3.5">Class 3.5 N/mm²</option>
+            <option value="5">Class 5 N/mm²</option>
+            <option value="7.5">Class 7.5 N/mm²</option>
+            <option value="10">Class 10 N/mm²</option>
+            <option value="12.5" selected>Class 12.5 N/mm²</option>
+          </select>
+        </div>
+
+        <div style="background:#f0f9ff;border:2px solid #bae6fd;border-radius:10px;padding:1rem;margin:1rem 0">
+          <h4 style="font-size:.9rem;font-weight:700;color:var(--dk);margin-bottom:.8rem">Enter Compressive Strength of Each Brick</h4>
+          
+          <div style="display:grid;gap:.8rem">
+            <div style="display:grid;grid-template-columns:auto 1fr;gap:.8rem;align-items:center">
+              <label style="font-size:.85rem;font-weight:600;min-width:80px">Brick 1:</label>
+              <div class="form-input">
+                <input type="number" id="brick1" placeholder="e.g. 12.8" step="0.1" value="12.8">
+                <span class="unit">N/mm²</span>
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:auto 1fr;gap:.8rem;align-items:center">
+              <label style="font-size:.85rem;font-weight:600;min-width:80px">Brick 2:</label>
+              <div class="form-input">
+                <input type="number" id="brick2" placeholder="e.g. 13.5" step="0.1" value="13.5">
+                <span class="unit">N/mm²</span>
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:auto 1fr;gap:.8rem;align-items:center">
+              <label style="font-size:.85rem;font-weight:600;min-width:80px">Brick 3:</label>
+              <div class="form-input">
+                <input type="number" id="brick3" placeholder="e.g. 14.2" step="0.1" value="14.2">
+                <span class="unit">N/mm²</span>
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:auto 1fr;gap:.8rem;align-items:center">
+              <label style="font-size:.85rem;font-weight:600;min-width:80px">Brick 4:</label>
+              <div class="form-input">
+                <input type="number" id="brick4" placeholder="e.g. 15.6" step="0.1" value="15.6">
+                <span class="unit">N/mm²</span>
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:auto 1fr;gap:.8rem;align-items:center">
+              <label style="font-size:.85rem;font-weight:600;min-width:80px">Brick 5:</label>
+              <div class="form-input">
+                <input type="number" id="brick5" placeholder="e.g. 13.9" step="0.1" value="13.9">
+                <span class="unit">N/mm²</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn-calc" onclick="calculateBatch()">⚡ Calculate Average &#038; Check Conformity</button>
+      </div>
+
+      <div class="calc-result" id="result">
+        <div class="result-label">Average Compressive Strength</div>
+        <div class="result-value" id="avgStrength">— N/mm²</div>
+        <div class="result-class" id="status">—</div>
+        <div class="result-note" id="statusNote">—</div>
+      </div>
+
+      <div id="detailsTable" style="display:none;margin-top:2rem">
+        <h4 style="font-size:1.1rem;font-weight:700;color:var(--dk);margin-bottom:1rem;text-align:center">Detailed Test Results</h4>
+        <div style="overflow-x:auto">
+          <table class="class-table">
+            <thead>
+              <tr>
+                <th>Brick #</th>
+                <th>Tested Strength</th>
+                <th>Adjusted Strength</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="resultsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div style="background:#fffbeb;border:2px solid #fbbf24;border-radius:12px;padding:1.5rem;margin-top:2rem">
+        <h4 style="font-size:.95rem;font-weight:700;color:#92400e;margin-bottom:.8rem;display:flex;align-items:center;gap:8px">
+          📋 CPWD Specification Rules (Clause 6.1.3.4)
+        </h4>
+        <div style="font-size:.82rem;color:#78350f;line-height:1.7">
+          <p style="margin-bottom:.8rem"><strong>Rule 1 &#8211; Minimum Strength Check:</strong> Individual brick strength must not fall below (Minimum Average − 20%). If any brick fails this, the entire lot is REJECTED.</p>
+          <p style="margin-bottom:.8rem"><strong>Rule 2 &#8211; Upper Limit Capping:</strong> If any individual brick strength exceeds the upper limit for its class, it shall be <strong>limited to that upper limit</strong> for calculating the average.</p>
+          <p style="margin-bottom:.8rem"><strong>Rule 3 &#8211; Average Conformity:</strong> The calculated average (after applying Rule 2) must meet or exceed the minimum average strength for the selected class.</p>
+          <p style="margin-bottom:0"><em>According to CPWD Specifications (Volume 1, Chapter 6) and IS 1077: This upper limit rule ensures that exceptionally strong individual bricks do not artificially inflate the average of a batch that might otherwise be of lower quality.</em></p>
+        </div>
+      </div>
+
+      <div class="class-table-wrap">
+        <h4 style="font-size:1.2rem;font-weight:700;color:var(--dk);margin-bottom:1rem;text-align:center">Brick Classification Table (CPWD)</h4>
+        <table class="class-table">
+          <thead>
+            <tr>
+              <th>Brick Class</th>
+              <th>Min Avg Strength<br>(N/mm²)</th>
+              <th>Upper Limit<br>(N/mm²)</th>
+              <th>Min Allowed (−20%)<br>(N/mm²)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="class-name">3.5</td>
+              <td>≥ 3.5</td>
+              <td>< 5.0</td>
+              <td>≥ 2.8</td>
+            </tr>
+            <tr>
+              <td class="class-name">5</td>
+              <td>≥ 5.0</td>
+              <td>< 7.5</td>
+              <td>≥ 4.0</td>
+            </tr>
+            <tr>
+              <td class="class-name">7.5</td>
+              <td>≥ 7.5</td>
+              <td>< 10</td>
+              <td>≥ 6.0</td>
+            </tr>
+            <tr>
+              <td class="class-name">10</td>
+              <td>≥ 10</td>
+              <td>< 12.5</td>
+              <td>≥ 8.0</td>
+            </tr>
+            <tr>
+              <td class="class-name">12.5</td>
+              <td>≥ 12.5</td>
+              <td>< 15</td>
+              <td>≥ 10.0</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="footer-note">
+  <p><strong>Reference:</strong> CPWD Specification 2019 — Appendix B: Test for Compressive Strength (Clause 6.1.3.4) | <strong>vkteachlearn.online</strong></p>
+</div>
+
+<script>
+// Timeline animation
+(function(){
+  const steps=document.querySelectorAll('.step');
+  const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('vis')})},{threshold:.15});
+  steps.forEach((s,i)=>{obs.observe(s);if(s.getBoundingClientRect().top<window.innerHeight)setTimeout(()=>s.classList.add('vis'),i*120)});
+})();
+
+function calculateBatch(){
+  const category = parseFloat(document.getElementById('category').value);
+  const bricks = [
+    parseFloat(document.getElementById('brick1').value),
+    parseFloat(document.getElementById('brick2').value),
+    parseFloat(document.getElementById('brick3').value),
+    parseFloat(document.getElementById('brick4').value),
+    parseFloat(document.getElementById('brick5').value)
+  ];
+  
+  // Validate inputs
+  if(bricks.some(b => isNaN(b) || b <= 0)){
+    alert('Please enter valid positive values for all 5 bricks');
+    return;
+  }
+  
+  // Define class parameters
+  const classParams = {
+    3.5: {min: 3.5, upper: 5.0, minAllowed: 2.8},
+    5: {min: 5.0, upper: 7.5, minAllowed: 4.0},
+    7.5: {min: 7.5, upper: 10, minAllowed: 6.0},
+    10: {min: 10, upper: 12.5, minAllowed: 8.0},
+    12.5: {min: 12.5, upper: 15, minAllowed: 10.0}
+  };
+  
+  const params = classParams[category];
+  let failedBricks = [];
+  let adjustedStrengths = [];
+  let detailsHTML = '';
+  
+  // Check each brick
+  bricks.forEach((strength, index) => {
+    let adjusted = strength;
+    let status = '';
+    
+    // Rule 1: Check minimum (min - 20%)
+    if(strength < params.minAllowed){
+      status = '❌ FAIL (Below min −20%)';
+      failedBricks.push(index + 1);
+    }
+    // Rule 2: Cap at upper limit if exceeded
+    else if(strength >= params.upper){
+      adjusted = params.upper;
+      status = `⚠️ Capped to ${params.upper}`;
+    }
+    else if(strength >= params.min){
+      status = '✅ PASS';
+    }
+    else{
+      status = '⚠️ Below target (but acceptable)';
+    }
+    
+    adjustedStrengths.push(adjusted);
+    
+    detailsHTML += `<tr>
+      <td style="font-weight:600">Brick ${index + 1}</td>
+      <td>${strength.toFixed(2)} N/mm²</td>
+      <td style="font-weight:600;color:${adjusted !== strength ? '#d97706' : '#059669'}">${adjusted.toFixed(2)} N/mm²</td>
+      <td style="font-size:.85rem">${status}</td>
+    </tr>`;
+  });
+  
+  // Calculate average of adjusted strengths
+  const average = adjustedStrengths.reduce((a, b) => a + b, 0) / adjustedStrengths.length;
+  
+  // Determine final result
+  let finalStatus = '';
+  let finalNote = '';
+  let statusClass = '';
+  
+  if(failedBricks.length > 0){
+    finalStatus = '❌ LOT REJECTED';
+    finalNote = `Brick(s) ${failedBricks.join(', ')} failed minimum strength requirement (${params.minAllowed} N/mm²). Individual strength must not fall below (Min Avg − 20%).`;
+    statusClass = 'rejected';
+  }
+  else if(average >= params.min){
+    finalStatus = '✅ LOT ACCEPTED';
+    finalNote = `Average compressive strength (${average.toFixed(2)} N/mm²) meets the minimum requirement of ${params.min} N/mm² for Class ${category}.`;
+    statusClass = 'accepted';
+  }
+  else{
+    finalStatus = '❌ LOT REJECTED';
+    finalNote = `Average compressive strength (${average.toFixed(2)} N/mm²) is below the minimum requirement of ${params.min} N/mm² for Class ${category}.`;
+    statusClass = 'rejected';
+  }
+  
+  // Display results
+  document.getElementById('avgStrength').textContent = average.toFixed(2) + ' N/mm²';
+  document.getElementById('status').textContent = finalStatus;
+  document.getElementById('status').style.background = statusClass === 'accepted' ? 'rgba(16,185,129,.25)' : 'rgba(239,68,68,.25)';
+  document.getElementById('status').style.color = statusClass === 'accepted' ? '#059669' : '#1e73be';
+  document.getElementById('status').style.border = statusClass === 'accepted' ? '1px solid #10b981' : '1px solid #ef4444';
+  document.getElementById('statusNote').textContent = finalNote;
+  document.getElementById('resultsBody').innerHTML = detailsHTML;
+  document.getElementById('result').classList.add('show');
+  document.getElementById('detailsTable').style.display = 'block';
+  
+  // Add summary row
+  const summaryRow = `<tr style="background:#fef3c7;font-weight:700">
+    <td>AVERAGE</td>
+    <td>—</td>
+    <td style="color:#d97706">${average.toFixed(2)} N/mm²</td>
+    <td>${statusClass === 'accepted' ? '✅ PASS' : '❌ FAIL'}</td>
+  </tr>`;
+  document.getElementById('resultsBody').innerHTML += summaryRow;
+  
+  document.getElementById('result').scrollIntoView({behavior:'smooth',block:'center'});
+}
+</script>
+</body>
+</html>

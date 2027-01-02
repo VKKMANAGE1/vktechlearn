@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Brick Masonry Calculator — Cement &#038; Sand for 1 Cum Brickwork | VK Tech Learn</title>
+  <meta name="description" content="Calculate number of bricks, cement bags and sand required for brick masonry as per CPWD. Supports Non-Modular and Modular bricks with 1:4 and 1:6 cement mortar ratio. Free online calculator by VK Tech Learn."/>
+  <meta name="keywords" content="brick masonry calculator, cement sand for brickwork, bricks per cubic meter, non modular bricks, modular bricks, cement mortar 1:4, cement mortar 1:6, brickwork material calculator, NSR civil, how much cement for brickwork"/>
+  <meta name="author" content="VK Tech Learn — Engineering Tools"/>
+  <meta name="robots" content="index, follow"/>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&#038;family=Source+Sans+3:wght@400;600;700&#038;display=swap" rel="stylesheet"/>
+  <style>
+    :root{
+      --primary:   #1a5276;
+      --accent:    #2e86c1;
+      --light-bg:  #eaf4fb;
+      --pass:      #1e8449;
+      --pass-bg:   #d5f5e3;
+      --warn:      #d35400;
+      --warn-bg:   #fdf2e9;
+      --border:    #aed6f1;
+      --text:      #1c2833;
+      --muted:     #5d6d7e;
+      --white:     #ffffff;
+      --section-bg:#f4f9fd;
+    }
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{font-family:'Source Sans 3',sans-serif;background:#f0f4f8;color:var(--text);font-size:15px;line-height:1.7;}
+    .container{max-width:900px;margin:28px auto;padding:0 16px 60px;}
+
+    /* PAGE TITLE */
+    .page-title{font-family:'Merriweather',serif;font-size:26px;font-weight:700;color:var(--primary);border-left:5px solid var(--accent);padding-left:14px;margin-bottom:6px;}
+    .page-subtitle{font-size:13px;color:var(--muted);margin-bottom:28px;padding-left:19px;}
+
+    /* CARDS */
+    .card{background:var(--white);border:1px solid var(--border);border-radius:6px;margin-bottom:24px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,0.06);}
+    .card-header{background:var(--primary);color:#fff;padding:11px 18px;font-family:'Merriweather',serif;font-size:15px;font-weight:700;}
+    .card-header.accent-header{background:var(--accent);}
+    .card-header.green-header{background:#1e6c35;}
+    .card-body{padding:18px 20px;}
+
+    /* THEORY */
+    .theory-para{margin-bottom:12px;}
+    .highlight-box{background:var(--light-bg);border-left:4px solid var(--accent);border-radius:4px;padding:12px 16px;margin:14px 0;font-size:14px;}
+    .highlight-box strong{color:var(--primary);}
+
+    /* MATERIAL REFERENCE TABLE */
+    .info-table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px;}
+    .info-table th,.info-table td{border:1px solid var(--border);padding:9px 13px;text-align:center;}
+    .info-table th{background:var(--primary);color:#fff;font-weight:600;}
+    .info-table td:first-child{text-align:left;}
+    .info-table tr:nth-child(even) td{background:var(--section-bg);}
+    .info-table .sub-head td{background:#d6eaf8;font-weight:700;color:var(--primary);font-size:13.5px;}
+    .ref-tag{display:inline-block;background:var(--light-bg);border:1px solid var(--border);border-radius:3px;padding:2px 9px;font-size:12px;color:var(--primary);font-weight:600;margin-right:6px;}
+
+    /* BRICK TYPE CARDS */
+    .brick-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0;}
+    @media(max-width:560px){.brick-cards{grid-template-columns:1fr;}}
+    .brick-card{background:var(--section-bg);border:1.5px solid var(--border);border-radius:6px;padding:14px 16px;}
+    .brick-card-title{font-family:'Merriweather',serif;font-size:14px;font-weight:700;color:var(--primary);margin-bottom:6px;}
+    .brick-card-dim{display:inline-block;background:var(--primary);color:#fff;border-radius:3px;padding:3px 10px;font-size:12px;font-family:'Courier New',monospace;margin-bottom:8px;}
+    .brick-card p{font-size:13.5px;color:var(--muted);}
+
+    /* FORM */
+    .form-section-title{font-family:'Merriweather',serif;font-size:14px;font-weight:700;color:var(--primary);margin:16px 0 8px;padding-left:10px;border-left:3px solid var(--accent);}
+    label{display:block;font-weight:600;font-size:13.5px;color:var(--primary);margin-bottom:5px;}
+    input[type="number"],select{width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:4px;font-size:14px;color:var(--text);background:#fff;outline:none;transition:border-color 0.2s;}
+    input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 2px rgba(46,134,193,0.15);}
+    input:disabled,select:disabled{background:#f0f4f8;color:#aaa;cursor:not-allowed;}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
+    .form-row-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:14px;}
+    @media(max-width:600px){.form-row,.form-row-3{grid-template-columns:1fr;}}
+    .form-note{font-size:12px;color:var(--muted);margin-top:4px;}
+    .or-divider{text-align:center;font-size:13px;font-weight:700;color:var(--muted);margin:6px 0 14px;letter-spacing:1px;position:relative;}
+    .or-divider::before,.or-divider::after{content:'';position:absolute;top:50%;width:42%;height:1px;background:var(--border);}
+    .or-divider::before{left:0;} .or-divider::after{right:0;}
+
+    .btn-calculate{background:var(--primary);color:#fff;border:none;border-radius:5px;padding:11px 34px;font-size:15px;font-weight:700;cursor:pointer;margin-top:6px;transition:background 0.2s;}
+    .btn-calculate:hover{background:var(--accent);}
+    .btn-reset{background:#e5e8ea;color:var(--muted);border:none;border-radius:5px;padding:11px 22px;font-size:14px;font-weight:600;cursor:pointer;margin-top:6px;margin-left:8px;}
+    .btn-reset:hover{background:#cdd3d8;}
+
+    /* RESULTS */
+    .result-box{border-radius:6px;padding:20px;margin-top:22px;display:none;animation:fadeIn 0.35s ease;border:1.5px solid var(--accent);background:var(--light-bg);}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+    .result-title{font-family:'Merriweather',serif;font-size:17px;font-weight:700;color:var(--primary);margin-bottom:16px;padding-bottom:8px;border-bottom:2px solid var(--border);}
+    .result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px;}
+    @media(max-width:580px){.result-grid{grid-template-columns:1fr 1fr;}}
+    .result-item{background:var(--white);border:1px solid var(--border);border-radius:5px;padding:12px 14px;text-align:center;}
+    .result-item.highlight{border-color:var(--accent);background:#dbeef9;}
+    .r-icon{font-size:22px;margin-bottom:4px;}
+    .r-label{font-size:11px;text-transform:uppercase;letter-spacing:0.6px;color:var(--muted);margin-bottom:4px;}
+    .r-value{font-size:20px;font-weight:700;color:var(--primary);}
+    .r-unit{font-size:11px;color:var(--muted);}
+    .result-config{font-size:13px;color:var(--muted);margin-top:4px;padding:8px 12px;background:var(--white);border-radius:4px;border:1px solid var(--border);}
+    .result-config strong{color:var(--primary);}
+
+    /* PRINT */
+    .print-header{display:none;font-family:'Merriweather',serif;font-size:16px;color:#1a5276;font-weight:700;border-bottom:2px solid #aed6f1;padding-bottom:8px;margin-bottom:14px;}
+    .print-subheader{display:none;font-size:12px;color:#5d6d7e;margin-bottom:10px;}
+    .btn-print{background:#566573;color:#fff;border:none;border-radius:4px;padding:9px 20px;font-size:13.5px;font-weight:600;cursor:pointer;margin-top:12px;}
+    .btn-print:hover{background:#2c3e50;}
+
+    .footer-note{background:#1a2a3a;color:#8ea8bb;font-size:12px;text-align:center;padding:14px 20px;margin-top:40px;border-radius:6px;}
+    .footer-note a{color:#aed6f1;}
+
+    @media print{
+      .card.no-print{display:none!important;}
+      .page-title,.page-subtitle,.btn-calculate,.btn-reset,.btn-print,.footer-note,
+      .form-section-title,.or-divider{display:none!important;}
+      body{background:#fff;}
+      .container{margin:0;padding:10px;max-width:100%;}
+      .card{box-shadow:none;border:1px solid #ccc;margin-bottom:12px;}
+      .card-header{background:#1a5276!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+      .result-box{display:block!important;border:1px solid #ccc;}
+      .print-header,.print-subheader{display:block!important;}
+      .result-item{border:1px solid #ccc;}
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="page-title">Brick Masonry Calculator</div>
+  <div class="page-subtitle">Cement, Sand &amp; Bricks Required for Brick Masonry Work</div>
+
+  <!-- ══ THEORY CARD ══ -->
+  <div class="card no-print">
+    <div class="card-header">📘 How Much Cement &amp; Sand Are Required for 1 Cum of Brickwork?</div>
+    <div class="card-body">
+
+      <p class="theory-para">When planning a construction project involving brick masonry, it is essential to accurately estimate the quantity of materials like cement and sand. These materials are used to prepare the mortar, which binds the bricks together. The amount of cement and sand required depends on the <strong>type of bricks</strong> and the <strong>cement mortar ratio</strong> used.</p>
+
+      <div class="highlight-box">
+        <strong>This calculator helps you estimate:</strong> Number of bricks, quantity of cement (bags &amp; kg), and quantity of coarse sand (cum) — for any quantity of brick masonry work.
+      </div>
+
+      <!-- BRICK TYPES -->
+      <div class="form-section-title">1. Types of Bricks</div>
+      <div class="brick-cards">
+        <div class="brick-card">
+          <div class="brick-card-title">🧱 Non-Modular Bricks</div>
+          <div class="brick-card-dim">230 × 110 × 70 mm</div>
+          <p>Traditional bricks widely used in conventional construction. Larger in size with more mortar joints per unit volume.</p>
+        </div>
+        <div class="brick-card">
+          <div class="brick-card-title">🧱 Modular Bricks</div>
+          <div class="brick-card-dim">190 × 90 × 90 mm</div>
+          <p>Uniform dimension bricks used in modern construction. More consistent in size with slightly less mortar per unit volume.</p>
+        </div>
+      </div>
+
+      <!-- MORTAR RATIOS -->
+      <div class="form-section-title">2. Cement Mortar Ratio</div>
+      <p class="theory-para">The cement mortar ratio determines the proportion of cement to sand in the mixture. Two standard ratios are used:</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0 16px;">
+        <div style="background:var(--section-bg);border:1px solid var(--border);border-radius:5px;padding:12px 14px;">
+          <strong style="color:var(--primary);">Cement Mortar 1:4</strong><br/>
+          <span style="font-size:13.5px;color:var(--muted);">1 part Cement : 4 parts Coarse Sand<br/>Stronger mortar — used for load-bearing walls</span>
+        </div>
+        <div style="background:var(--section-bg);border:1px solid var(--border);border-radius:5px;padding:12px 14px;">
+          <strong style="color:var(--primary);">Cement Mortar 1:6</strong><br/>
+          <span style="font-size:13.5px;color:var(--muted);">1 part Cement : 6 parts Coarse Sand<br/>Standard mortar — used for partition/non-load-bearing walls</span>
+        </div>
+      </div>
+
+      <!-- MATERIAL REFERENCE TABLE -->
+      <div class="form-section-title">3. Material Requirements for 1 Cum of Brickwork</div>
+      <div style="overflow-x:auto;">
+        <table class="info-table">
+          <thead>
+            <tr>
+              <th>Description</th>
+              <th>No. of Bricks</th>
+              <th>Cement (Bags)</th>
+              <th>Cement (Kg)</th>
+              <th>Coarse Sand (Cum)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="sub-head"><td colspan="5">A. Non-Modular Bricks (230 × 110 × 70 mm)</td></tr>
+            <tr>
+              <td>Cement Mortar 1:4</td>
+              <td>494</td>
+              <td>1.90</td>
+              <td>95.0</td>
+              <td>0.268</td>
+            </tr>
+            <tr>
+              <td>Cement Mortar 1:6</td>
+              <td>494</td>
+              <td>1.25</td>
+              <td>62.5</td>
+              <td>0.268</td>
+            </tr>
+            <tr class="sub-head"><td colspan="5">B. Modular Bricks (190 × 90 × 90 mm)</td></tr>
+            <tr>
+              <td>Cement Mortar 1:4</td>
+              <td>497</td>
+              <td>1.672</td>
+              <td>83.6</td>
+              <td>0.235</td>
+            </tr>
+            <tr>
+              <td>Cement Mortar 1:6</td>
+              <td>497</td>
+              <td>1.10</td>
+              <td>55.0</td>
+              <td>0.235</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:6px;"><span class="ref-tag">CPWD</span><span class="ref-tag">IS 1905</span><span class="ref-tag">IS 2212</span></p>
+    </div>
+  </div>
+
+  <!-- ══ CALCULATOR CARD ══ -->
+  <div class="card">
+    <div class="card-header accent-header">🧮 Brick Masonry Calculator</div>
+    <div class="card-body">
+
+      <!-- Print only header -->
+      <div class="print-header">Brick Masonry — Material Estimation Report</div>
+      <div class="print-subheader">Cement, Sand &amp; Bricks Required &nbsp;|&nbsp; vkteachlearn.online</div>
+
+      <!-- BRICK TYPE & MORTAR -->
+      <div class="form-section-title">Step 1 — Select Brick Type &amp; Mortar Ratio</div>
+      <div class="form-row">
+        <div>
+          <label for="brickType">Type of Brick</label>
+          <select id="brickType">
+            <option value="nonModular">Non-Modular Bricks (230×110×70 mm)</option>
+            <option value="modular">Modular Bricks (190×90×90 mm)</option>
+          </select>
+        </div>
+        <div>
+          <label for="cementMortar">Cement Mortar Ratio</label>
+          <select id="cementMortar">
+            <option value="1:4">Cement Mortar 1:4 (1 Cement : 4 Coarse Sand)</option>
+            <option value="1:6">Cement Mortar 1:6 (1 Cement : 6 Coarse Sand)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- WALL DIMENSIONS -->
+      <div class="form-section-title">Step 2 — Enter Wall Dimensions <span style="font-weight:400;font-size:12px;color:var(--muted);">(or use direct volume below)</span></div>
+      <div class="form-row-3">
+        <div>
+          <label for="length">Length / Width (mm)</label>
+          <input type="number" id="length" placeholder="e.g. 3000" min="0" oninput="disableDirectVolume()"/>
+          <div class="form-note">Enter in millimetres</div>
+        </div>
+        <div>
+          <label for="height">Height (mm)</label>
+          <input type="number" id="height" placeholder="e.g. 3000" min="0" oninput="disableDirectVolume()"/>
+          <div class="form-note">Enter in millimetres</div>
+        </div>
+        <div>
+          <label for="thickness">Thickness (mm)</label>
+          <input type="number" id="thickness" placeholder="e.g. 230" min="0" oninput="disableDirectVolume()"/>
+          <div class="form-note">Enter in millimetres</div>
+        </div>
+      </div>
+
+      <div class="or-divider">OR</div>
+
+      <!-- DIRECT VOLUME -->
+      <div class="form-section-title">Step 3 — Direct Volume Entry</div>
+      <div style="max-width:320px;">
+        <label for="directVolume">Quantity of Brick Masonry (cum)</label>
+        <input type="number" id="directVolume" placeholder="Enter volume in cum e.g. 10.5" min="0" step="0.001" oninput="disableWallDimensions()"/>
+        <div class="form-note">Enter total volume directly if dimensions are not available</div>
+      </div>
+
+      <div style="margin-top:18px;">
+        <button class="btn-calculate" onclick="calculate()">Calculate</button>
+        <button class="btn-reset" onclick="resetAll()">Reset</button>
+      </div>
+
+      <!-- RESULT -->
+      <div id="resultBox" class="result-box">
+        <div class="result-title">📋 Material Estimation Result</div>
+        <div class="result-config" id="resultConfig"></div>
+
+        <div class="result-grid" style="margin-top:14px;">
+          <div class="result-item highlight">
+            <div class="r-icon">🧱</div>
+            <div class="r-label">Brick Masonry Volume</div>
+            <div class="r-value" id="r-vol">—</div>
+            <div class="r-unit">cum</div>
+          </div>
+          <div class="result-item highlight">
+            <div class="r-icon">🔢</div>
+            <div class="r-label">Number of Bricks</div>
+            <div class="r-value" id="r-bricks">—</div>
+            <div class="r-unit">nos.</div>
+          </div>
+          <div class="result-item">
+            <div class="r-icon">🪣</div>
+            <div class="r-label">Cement Required</div>
+            <div class="r-value" id="r-cement-bags">—</div>
+            <div class="r-unit">bags (50 kg each)</div>
+          </div>
+          <div class="result-item">
+            <div class="r-icon">⚖️</div>
+            <div class="r-label">Cement in kg</div>
+            <div class="r-value" id="r-cement-kg">—</div>
+            <div class="r-unit">kg</div>
+          </div>
+          <div class="result-item">
+            <div class="r-icon">🏖️</div>
+            <div class="r-label">Coarse Sand</div>
+            <div class="r-value" id="r-sand">—</div>
+            <div class="r-unit">cum</div>
+          </div>
+        </div>
+
+        <!-- WORKING -->
+        <div style="background:var(--white);border:1px solid var(--border);border-radius:5px;padding:13px 15px;margin-top:4px;">
+          <div style="font-size:12px;font-weight:700;color:var(--primary);text-transform:uppercase;letter-spacing:0.6px;margin-bottom:8px;">Working / Calculation</div>
+          <div id="r-working" style="font-family:'Courier New',monospace;font-size:13px;color:#1a2a3a;line-height:2;"></div>
+        </div>
+
+        <button class="btn-print" onclick="window.print()">🖨 Print Report</button>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="footer-note">
+    <strong>Disclaimer:</strong> This calculator is for reference and estimation purposes only. Actual quantities may vary depending on site conditions, wastage, and workmanship. &mdash; <a href="https://vkteachlearn.online">vkteachlearn.online</a>
+  </div>
+
+</div>
+
+<script>
+  /* ── DISABLE HELPERS ── */
+  function disableDirectVolume(){
+    const l=document.getElementById('length').value;
+    const h=document.getElementById('height').value;
+    const t=document.getElementById('thickness').value;
+    document.getElementById('directVolume').disabled=!!(l||h||t);
+    if(!l&&!h&&!t) document.getElementById('directVolume').disabled=false;
+  }
+  function disableWallDimensions(){
+    const dv=document.getElementById('directVolume').value;
+    const dis=!!dv;
+    document.getElementById('length').disabled=dis;
+    document.getElementById('height').disabled=dis;
+    document.getElementById('thickness').disabled=dis;
+  }
+
+  /* ── RESET ── */
+  function resetAll(){
+    ['length','height','thickness','directVolume'].forEach(id=>{
+      const el=document.getElementById(id);
+      el.value=''; el.disabled=false;
+    });
+    document.getElementById('resultBox').style.display='none';
+  }
+
+  /* ── CALCULATE ── */
+  function calculate(){
+    const brickType    = document.getElementById('brickType').value;
+    const cementMortar = document.getElementById('cementMortar').value;
+    const length       = parseFloat(document.getElementById('length').value)||0;
+    const height       = parseFloat(document.getElementById('height').value)||0;
+    const thickness    = parseFloat(document.getElementById('thickness').value)||0;
+    const directVol    = parseFloat(document.getElementById('directVolume').value)||0;
+
+    /* Volume */
+    let A;
+    let volSource='';
+    if(directVol>0){
+      A=directVol;
+      volSource=`Direct entry: ${A.toFixed(3)} cum`;
+    } else if(length>0&&height>0&&thickness>0){
+      A=(length/1000)*(height/1000)*(thickness/1000);
+      volSource=`From dimensions: (${length} × ${height} × ${thickness}) mm = ${A.toFixed(3)} cum`;
+    } else {
+      alert('Please enter wall dimensions (Length, Height, Thickness) OR a direct volume in cum.');
+      return;
+    }
+
+    /* Material coefficients */
+    let bricksPer, cementBagsPer, cementKgPer, sandPer;
+    const brickLabel  = brickType==='nonModular'?'Non-Modular Bricks (230×110×70 mm)':'Modular Bricks (190×90×90 mm)';
+    const mortarLabel = cementMortar==='1:4'?'Cement Mortar 1:4':'Cement Mortar 1:6';
+
+    if(brickType==='nonModular'){
+      bricksPer=494;
+      if(cementMortar==='1:4'){cementBagsPer=1.9;   cementKgPer=95;   sandPer=0.268;}
+      else                    {cementBagsPer=1.25;  cementKgPer=62.5; sandPer=0.268;}
+    } else {
+      bricksPer=497;
+      if(cementMortar==='1:4'){cementBagsPer=1.672; cementKgPer=83.6; sandPer=0.235;}
+      else                    {cementBagsPer=1.10;  cementKgPer=55;   sandPer=0.235;}
+    }
+
+    const numBricks   = Math.round(A*bricksPer);
+    const cementBags  = (A*cementBagsPer).toFixed(2);
+    const cementKg    = (A*cementKgPer).toFixed(2);
+    const sand        = (A*sandPer).toFixed(3);
+
+    /* Display */
+    document.getElementById('r-vol').textContent        = A.toFixed(3);
+    document.getElementById('r-bricks').textContent     = numBricks.toLocaleString();
+    document.getElementById('r-cement-bags').textContent= cementBags;
+    document.getElementById('r-cement-kg').textContent  = cementKg;
+    document.getElementById('r-sand').textContent       = sand;
+
+    document.getElementById('resultConfig').innerHTML=
+      `<strong>Brick Type:</strong> ${brickLabel} &nbsp;|&nbsp; <strong>Mortar:</strong> ${mortarLabel}`;
+
+    document.getElementById('r-working').innerHTML=
+      `Volume of Brickwork (A)  = ${A.toFixed(3)} cum<br>`+
+      `[${volSource}]<br><br>`+
+      `No. of Bricks   = A × ${bricksPer}  = ${A.toFixed(3)} × ${bricksPer} = <strong>${numBricks}</strong> nos.<br>`+
+      `Cement (bags)   = A × ${cementBagsPer} = ${A.toFixed(3)} × ${cementBagsPer} = <strong>${cementBags} bags</strong><br>`+
+      `Cement (kg)     = A × ${cementKgPer}  = ${A.toFixed(3)} × ${cementKgPer}  = <strong>${cementKg} kg</strong><br>`+
+      `Coarse Sand     = A × ${sandPer}  = ${A.toFixed(3)} × ${sandPer}  = <strong>${sand} cum</strong>`;
+
+    const box=document.getElementById('resultBox');
+    box.style.display='block';
+    box.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CPWD Footing Excavation Calculator — CPWD Spec Clause 2.3</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',Arial,sans-serif;margin:0;padding:16px;background:#f4f8fc;color:#1a2b3c;font-size:14px;line-height:1.5}
+.wrap{max-width:880px;margin:0 auto}
+h1{font-size:20px;margin:0 0 2px}
+.sub{color:#5b6b7f;font-size:12.5px;margin-bottom:14px}
+.card{background:#fff;border:1px solid #d7e2ee;border-radius:12px;padding:14px 16px;margin-bottom:14px}
+.card h2{font-size:14px;margin:0 0 10px;color:#0f4c81}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px 12px}
+label{display:flex;flex-direction:column;gap:3px;font-size:12px;font-weight:600;color:#33475b}
+input,select{padding:7px 9px;border:1.5px solid #cfdae6;border-radius:7px;font-size:13px;background:#fbfdff;color:#1a2b3c;width:100%}
+input:focus,select:focus{outline:none;border-color:#1e73be;background:#fff}
+.btn{border:0;border-radius:8px;padding:9px 16px;font-size:13px;font-weight:700;cursor:pointer;margin:12px 6px 0 0}
+.primary{background:linear-gradient(135deg,#1e73be,#1560a0);color:#fff}
+.ghost{background:#eef4fa;color:#1a2b3c;border:1px solid #cfdae6}
+.res{margin-top:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.res div{border:1px solid #d7e2ee;border-radius:9px;padding:8px 10px;background:#f8fbff}
+.res b{display:block;font-size:17px;color:#0f4c81}
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px}
+th,td{border:1px solid #d7e2ee;padding:5px 7px;text-align:left}
+th{background:#eaf3fc;color:#0f4c81}
+.note{font-size:11.5px;color:#5b6b7f;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>⛏️ CPWD Footing Excavation Calculator</h1>
+<div class="sub">Payable excavation quantity for footings as per CPWD Specification Vol. 1, Clause 2.3 (Earth Work)</div>
+
+<div class="card">
+  <h2>Work Details</h2>
+  <div class="grid">
+    <label>Name of Work<input id="now" type="text" placeholder="e.g. Office Block, New Delhi"></label>
+    <label>Date<input id="dt" type="date"></label>
+    <label>Soil / Earthwork Type
+      <select id="soil">
+        <option>Ordinary Soil</option>
+        <option>Hard Soil</option>
+        <option>Soft Rock / Weathered Rock</option>
+        <option>Hard Rock</option>
+      </select>
+    </label>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Footing &amp; Excavation Dimensions</h2>
+  <div class="grid">
+    <label>Number of Footings (Nos.)<input id="n" type="number" min="1" step="1" value="1" oninput="calculate()"></label>
+    <label>Footing Length, L (m)<input id="fl" type="number" min="0" step="0.001" placeholder="e.g. 1.50" oninput="calculate()"></label>
+    <label>Footing Width, B (m)<input id="fb" type="number" min="0" step="0.001" placeholder="e.g. 1.50" oninput="calculate()"></label>
+    <label>Depth of Excavation, D (m)<input id="fd" type="number" min="0" step="0.001" placeholder="e.g. 1.80" oninput="calculate()"></label>
+    <label>Working Space each side (m)
+      <select id="ws" onchange="calculate()">
+        <option value="0">0.00 — No working space</option>
+        <option value="0.30" selected>0.30 — 30 cm each side (CPWD)</option>
+        <option value="0.45">0.45 — 45 cm each side</option>
+        <option value="0.50">0.50 — 50 cm each side</option>
+      </select>
+    </label>
+    <label>No. of Layers (if stepped excavation)
+      <select id="step" onchange="calculate()">
+        <option value="1" selected>Single depth (straight excavation)</option>
+      </select>
+    </label>
+  </div>
+  <button class="btn primary" onclick="calculate()">Calculate Excavation</button>
+  <button class="btn ghost" onclick="resetAll()">Reset</button>
+  <button class="btn ghost" onclick="printReport()">Print Report</button>
+  <div id="res" class="res" style="display:none"></div>
+  <div id="err" class="note" style="color:#dc2626"></div>
+</div>
+
+<div class="card">
+  <h2>Calculation Basis</h2>
+  <table>
+    <thead><tr><th>Item</th><th>Formula / Provision</th></tr></thead>
+    <tbody>
+      <tr><td>Excavation length</td><td>L + 2 × working space</td></tr>
+      <tr><td>Excavation width</td><td>B + 2 × working space</td></tr>
+      <tr><td>Excavation per footing</td><td>Excavation Length × Width × Depth</td></tr>
+      <tr><td>Total excavation</td><td>Per footing volume × number of footings</td></tr>
+      <tr><td>Working space</td><td>Normally 30 cm on each side as per CPWD practice for masonry/concrete foundations</td></tr>
+    </tbody>
+  </table>
+  <div class="note">Excavation beyond 1.5 m depth and shoring/strutting are measured separately as per CPWD Specification Clause 2.3. Confirm payable dimensions from the sanctioned drawing and site levels.</div>
+</div>
+</div>
+
+<script>
+function calculate(){
+  var n = parseFloat(document.getElementById('n').value) || 0;
+  var fl = parseFloat(document.getElementById('fl').value);
+  var fb = parseFloat(document.getElementById('fb').value);
+  var fd = parseFloat(document.getElementById('fd').value);
+  var ws = parseFloat(document.getElementById('ws').value) || 0;
+  var res = document.getElementById('res');
+  var err = document.getElementById('err');
+  err.textContent = '';
+  if (!(n > 0) || !(fl > 0) || !(fb > 0) || !(fd > 0)) {
+    res.style.display = 'none';
+    return;
+  }
+  var el = fl + 2 * ws, ew = fb + 2 * ws;
+  var per = el * ew * fd;
+  var total = per * n;
+  res.style.display = '';
+  res.innerHTML =
+    '<div>Excavation Length<b>' + el.toFixed(3) + ' m</b></div>' +
+    '<div>Excavation Width<b>' + ew.toFixed(3) + ' m</b></div>' +
+    '<div>Depth<b>' + fd.toFixed(3) + ' m</b></div>' +
+    '<div>Excavation per Footing<b>' + per.toFixed(3) + ' cum</b></div>' +
+    '<div>Total Footings<b>' + n + '</b></div>' +
+    '<div>Total Payable Excavation<b>' + total.toFixed(3) + ' cum</b></div>';
+}
+function resetAll(){
+  ['fl','fb','fd'].forEach(function(id){document.getElementById(id).value='';});
+  document.getElementById('n').value = '1';
+  document.getElementById('res').style.display = 'none';
+  document.getElementById('err').textContent = '';
+}
+function printReport(){
+  var n = parseFloat(document.getElementById('n').value) || 0;
+  var fl = parseFloat(document.getElementById('fl').value);
+  var fb = parseFloat(document.getElementById('fb').value);
+  var fd = parseFloat(document.getElementById('fd').value);
+  if (!(n > 0) || !(fl > 0) || !(fb > 0) || !(fd > 0)) { alert('Enter footing dimensions first.'); return; }
+  var ws = parseFloat(document.getElementById('ws').value) || 0;
+  var el = fl + 2 * ws, ew = fb + 2 * ws;
+  var per = el * ew * fd, total = per * n;
+  var esc = function(v){return String(v||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');};
+  var w = window.open('', '_blank');
+  if (!w) { alert('Allow pop-ups to print the report.'); return; }
+  w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Footing Excavation Report</title><style>body{font-family:Arial,sans-serif;font-size:12pt;padding:14mm;color:#000}h1{text-align:center;font-size:14pt}table{width:100%;border-collapse:collapse;margin-top:4mm}th,td{border:1px solid #000;padding:4px 6px}</style></head><body>'+
+    '<h1>FOOTING EXCAVATION STATEMENT</h1>'+
+    '<p><b>Name of Work:</b> '+esc(document.getElementById('now').value)+'</p>'+
+    '<p><b>Date:</b> '+esc(document.getElementById('dt').value)+' | <b>Soil Type:</b> '+esc(document.getElementById('soil').value)+' | <b>Working Space:</b> '+(ws*100).toFixed(0)+' cm each side</p>'+
+    '<table><tbody>'+
+    '<tr><td>Number of Footings</td><td>'+n+'</td></tr>'+
+    '<tr><td>Footing Size (L × B)</td><td>'+fl.toFixed(3)+' m × '+fb.toFixed(3)+' m</td></tr>'+
+    '<tr><td>Excavation Size with Working Space</td><td>'+el.toFixed(3)+' m × '+ew.toFixed(3)+' m</td></tr>'+
+    '<tr><td>Depth of Excavation</td><td>'+fd.toFixed(3)+' m</td></tr>'+
+    '<tr><td>Excavation per Footing</td><td>'+per.toFixed(3)+' cum</td></tr>'+
+    '<tr><td><b>Total Excavation</b></td><td><b>'+total.toFixed(3)+' cum</b></td></tr>'+
+    '</tbody></table>'+
+    '<p style="font-size:10pt;margin-top:6mm">Computed as per CPWD Specification Vol. 1, Clause 2.3 (Earth Work). Confirm dimensions from sanctioned drawings and site levels.</p></body></html>');
+  w.document.close(); w.focus(); setTimeout(function(){try{w.print();}catch(e){}},200);
+}
+document.getElementById('dt').valueAsDate = new Date();
+</script>
+</body>
+</html>

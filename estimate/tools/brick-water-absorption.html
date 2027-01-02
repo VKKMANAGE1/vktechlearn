@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body style="margin:0;padding:14px;background:#f4f8fc;">
+  
+         <meta charset="UTF-8">
+         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+         <title>Brick Water Absorption Test — CPWD Specification</title>
+         <!-- SEO Meta Tags -->
+         <meta name="title" content="Brick Water Absorption Test | CPWD Appendix C | nsrcivil">
+         <meta name="description" content="Complete Brick Water Absorption Test guide as per CPWD Appendix C (Clause 6.1.3.5). Animated procedure, formula calculator, 24-hour immersion method, ≤20% pass criteria.">
+         <meta name="keywords" content="brick water absorption test, CPWD Appendix C, brick porosity test, water absorption calculation, brick quality test, CPWD masonry standards, construction testing, building materials testing, brick immersion test, 20 percent water absorption">
+         <meta name="author" content="VK Tech Learn">
+         <meta name="robots" content="index, follow">
+         <!-- Open Graph -->
+         <meta property="og:type" content="website">
+         <meta property="og:title" content="Brick Water Absorption Test | CPWD Specification">
+         <meta property="og:description" content="Step-by-step guide to testing brick water absorption as per CPWD standards. Includes animated procedure, formula breakdown &amp; conformity criteria.">
+         <meta property="og:site_name" content="VK Tech Learn">
+         <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap');
+:root{--p:#0369a1;--pd:#075985;--pl:#bae6fd;--a:#f59e0b;--s:#10b981;--d:#ef4444;--dk:#0f172a;--t:#1e293b;--tm:#64748b;--b:#e2e8f0;--bg:#f0f9ff;--brick:#b91c1c;--water:#0ea5e9}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:linear-gradient(180deg,#f0f9ff 0%,#e0f2fe 100%);color:var(--t);line-height:1.6}
+
+/* ══ HERO ══ */
+.hero{background:linear-gradient(135deg,#0c4a6e 0%,#0369a1 50%,#0284c7 100%);color:#fff;padding:2.5rem 1.5rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-70px;right:-70px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.07)}
+.hero::after{content:'';position:absolute;bottom:-50px;left:-50px;width:160px;height:160px;border-radius:50%;background:rgba(14,165,233,.12)}
+.hero-inner{position:relative;z-index:1;max-width:1200px;margin:0 auto;text-align:center}
+.hero h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(1.8rem,4vw,2.8rem);font-weight:700;margin-bottom:.6rem;line-height:1.2}
+.hero h1 em{color:#7dd3fc;font-style:normal}
+.hero p{color:rgba(255,255,255,.87);font-size:1rem;max-width:700px;margin:0 auto 1rem}
+.hero-tags{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:1.2rem}
+.htag{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);border-radius:7px;padding:6px 15px;font-size:.8rem;font-weight:500;backdrop-filter:blur(8px)}
+
+/* ══ INTRO SECTION ══ */
+.intro{background:#fff;padding:2.5rem 1.5rem;border-bottom:3px solid var(--pl)}
+.intro-inner{max-width:1000px;margin:0 auto}
+.intro-header{text-align:center;margin-bottom:2rem}
+.intro h2{font-family:'Space Grotesk',sans-serif;font-size:1.9rem;font-weight:700;color:var(--dk);margin-bottom:1rem}
+.intro-text{font-size:1rem;color:var(--tm);line-height:1.75;max-width:820px;margin:0 auto 1.5rem}
+
+/* Formula Box */
+.formula-box{background:linear-gradient(135deg,#0c4a6e,#0369a1);border-radius:16px;padding:2.5rem;margin:2rem auto;max-width:700px;text-align:center;color:#fff;position:relative;overflow:hidden;box-shadow:0 8px 32px rgba(3,105,161,.3)}
+.formula-box::before{content:'';position:absolute;top:-40px;right:-40px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.06)}
+.formula-label{font-size:.8rem;color:rgba(255,255,255,.7);text-transform:uppercase;letter-spacing:.12em;margin-bottom:1rem;font-weight:600}
+.formula-main{font-family:'Space Grotesk',sans-serif;font-size:2rem;font-weight:700;margin-bottom:1.5rem;position:relative;z-index:1}
+.formula-fraction{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 8px}
+.formula-num{border-bottom:3px solid rgba(255,255,255,.8);padding-bottom:6px;font-size:1.5rem}
+.formula-den{padding-top:6px;font-size:1.5rem;color:rgba(255,255,255,.85)}
+.formula-legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin-top:1.5rem;text-align:left}
+.legend-item{background:rgba(255,255,255,.12);border-radius:10px;padding:1rem;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.2)}
+.legend-var{font-size:1.3rem;font-weight:700;color:#7dd3fc;margin-bottom:.3rem}
+.legend-desc{font-size:.85rem;color:rgba(255,255,255,.85);line-height:1.5}
+
+/* Info Grid */
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.3rem;margin-top:2rem}
+.info-card{background:linear-gradient(135deg,#fff,#f0f9ff);border:2px solid var(--pl);border-radius:13px;padding:1.4rem;text-align:center;transition:transform .25s,box-shadow .25s}
+.info-card:hover{transform:translateY(-5px);box-shadow:0 10px 28px rgba(3,105,161,.18)}
+.info-icon{width:52px;height:52px;background:linear-gradient(135deg,var(--p),var(--pd));border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin:0 auto 1rem;box-shadow:0 4px 12px rgba(3,105,161,.25)}
+.info-card h3{font-size:1.05rem;font-weight:700;color:var(--dk);margin-bottom:.5rem}
+.info-card p{font-size:.87rem;color:var(--tm);line-height:1.65}
+
+/* ══ WALKTHROUGH ══ */
+.walkthrough{background:#fff;padding:3rem 1.5rem}
+.walk-inner{max-width:1200px;margin:0 auto}
+.section-title{text-align:center;margin-bottom:3rem}
+.section-label{display:inline-flex;align-items:center;gap:8px;background:var(--pl);color:var(--p);border-radius:50px;padding:6px 18px;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:1rem;border:1px solid #7dd3fc}
+.section-title h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(1.6rem,3vw,2.2rem);font-weight:700;color:var(--dk);margin-bottom:.6rem}
+.section-title p{color:var(--tm);font-size:.95rem;max-width:620px;margin:0 auto}
+
+/* ══ TIMELINE ══ */
+.timeline{position:relative;padding:1rem 0}
+.timeline::before{content:'';position:absolute;left:50%;transform:translateX(-50%);top:0;bottom:0;width:4px;background:linear-gradient(to bottom,var(--pl) 0%,var(--p) 40%,var(--water) 70%,var(--pl) 100%);border-radius:4px}
+.step{display:grid;grid-template-columns:1fr 80px 1fr;margin-bottom:3rem;align-items:start;opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+.step.vis{opacity:1;transform:translateY(0)}
+.step:nth-child(odd) .step-left{grid-column:1;grid-row:1;text-align:right}
+.step:nth-child(odd) .step-right{grid-column:3;grid-row:1}
+.step:nth-child(even) .step-left{grid-column:3;grid-row:1;text-align:left}
+.step:nth-child(even) .step-right{grid-column:1;grid-row:1;display:flex;justify-content:flex-end}
+.step-node{grid-column:2;grid-row:1;display:flex;justify-content:center;padding-top:1rem}
+.step-badge{width:62px;height:62px;border-radius:50%;background:linear-gradient(135deg,var(--p),var(--pd));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.35rem;font-family:'Space Grotesk',sans-serif;box-shadow:0 0 0 6px #fff,0 0 0 10px var(--pl),0 6px 20px rgba(3,105,161,.32);position:relative;z-index:1}
+.step-content{background:#fff;border-radius:16px;padding:1.8rem 2rem;box-shadow:0 4px 24px rgba(0,0,0,.09);border:2px solid var(--pl);margin:0 1rem;max-width:460px;transition:transform .3s,box-shadow .3s}
+.step-content:hover{transform:translateY(-4px);box-shadow:0 12px 36px rgba(3,105,161,.16)}
+.step:nth-child(odd) .step-content{margin-right:1rem;margin-left:0}
+.step:nth-child(even) .step-content{margin-left:1rem;margin-right:0}
+.step-content h3{font-size:1.15rem;font-weight:700;color:var(--dk);margin-bottom:.8rem;display:flex;align-items:center;gap:10px}
+.step-num{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;background:var(--p);color:#fff;border-radius:50%;font-size:.8rem;font-weight:700}
+.step-content p{font-size:.92rem;color:var(--tm);line-height:1.75;margin-bottom:1rem}
+.step-highlight{background:var(--bg);border-left:3px solid var(--p);padding:.8rem 1rem;border-radius:8px;margin-top:.8rem}
+.step-highlight strong{color:var(--p);font-size:.9rem}
+.step-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:.8rem}
+.tag{display:inline-block;background:var(--pl);color:var(--p);border-radius:6px;padding:4px 11px;font-size:.74rem;font-weight:600}
+.tag-temp{background:#fef3c7;color:#d97706}
+.tag-time{background:#fce7f3;color:#be185d}
+.tag-imp{background:#fee2e2;color:#dc2626}
+.tag-note{background:#d1fae5;color:#059669}
+
+/* ══ VISUAL ══ */
+.step-visual{display:flex;align-items:center;justify-content:center;min-height:150px;margin:0 1rem}
+.step-svg{width:210px;height:auto;filter:drop-shadow(0 6px 16px rgba(0,0,0,.12))}
+
+/* SVG Animations */
+@keyframes heat-wave{0%,100%{transform:translateY(0) scaleY(1)}50%{transform:translateY(-3px) scaleY(.98)}}
+@keyframes water-bubble{0%{transform:translateY(10px);opacity:0}50%{opacity:.8}100%{transform:translateY(-10px);opacity:0}}
+@keyframes drop-fall{0%{transform:translateY(-20px);opacity:0}100%{transform:translateY(0);opacity:1}}
+@keyframes weigh{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+@keyframes absorb{0%{opacity:.3;transform:scale(.9)}100%{opacity:.8;transform:scale(1)}}
+
+/* ══ CALCULATION EXAMPLE ══ */
+.calc-example{background:linear-gradient(135deg,#fffbeb,#fef3c7);padding:3rem 1.5rem;border-top:3px solid #fbbf24;border-bottom:3px solid #fbbf24}
+.calc-inner{max-width:900px;margin:0 auto}
+.calc-box{background:#fff;border-radius:16px;padding:2rem 2.5rem;box-shadow:0 6px 28px rgba(0,0,0,.1);border:2px solid #fbbf24}
+.calc-title{font-family:'Space Grotesk',sans-serif;font-size:1.5rem;font-weight:700;color:var(--dk);margin-bottom:1.5rem;text-align:center}
+.calc-table{width:100%;border-collapse:separate;border-spacing:0;margin:1.5rem 0}
+.calc-table th{background:linear-gradient(to right,var(--pl),#bae6fd);padding:.9rem 1.2rem;text-align:left;font-weight:600;color:var(--dk);font-size:.85rem;border-bottom:2px solid var(--p)}
+.calc-table td{padding:.9rem 1.2rem;border-bottom:1px solid var(--b);font-size:.88rem}
+.calc-table tr:hover td{background:#f0f9ff}
+.calc-table tr:last-child td{border-bottom:none}
+.calc-result{background:linear-gradient(135deg,var(--p),var(--pd));color:#fff;border-radius:12px;padding:1.5rem;margin-top:1.5rem;text-align:center}
+.calc-result-label{font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:.5rem;opacity:.85}
+.calc-result-value{font-family:'Space Grotesk',sans-serif;font-size:2.5rem;font-weight:700;margin:.3rem 0}
+.calc-result-note{font-size:.85rem;margin-top:.5rem;opacity:.9}
+
+/* ══ CONFORMITY ══ */
+.conformity{background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff;padding:3rem 1.5rem;position:relative;overflow:hidden}
+.conformity::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 30% 50%,rgba(3,105,161,.18),transparent 70%)}
+.conformity-inner{max-width:900px;margin:0 auto;text-align:center;position:relative;z-index:1}
+.conformity h2{font-family:'Space Grotesk',sans-serif;font-size:2rem;font-weight:700;margin-bottom:1.2rem}
+.conformity-box{background:rgba(255,255,255,.09);border:2px solid rgba(255,255,255,.22);border-radius:16px;padding:2.2rem 2.5rem;margin-top:2rem;backdrop-filter:blur(12px)}
+.conformity-formula{font-family:'Space Grotesk',sans-serif;font-size:1.5rem;font-weight:600;margin-bottom:1.5rem;color:#7dd3fc}
+.conformity-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.2rem;margin-top:1.5rem}
+.conf-card{background:rgba(255,255,255,.08);border-radius:12px;padding:1.3rem;border:1px solid rgba(255,255,255,.15);text-align:left;transition:transform .2s}
+.conf-card:hover{transform:translateY(-3px);background:rgba(255,255,255,.12)}
+.conf-icon{width:36px;height:36px;background:#10b981;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;margin-bottom:.8rem}
+.conf-card h3{font-size:1rem;font-weight:700;margin-bottom:.5rem;color:#7dd3fc}
+.conf-card p{font-size:.85rem;color:rgba(255,255,255,.85);line-height:1.6}
+
+/* ══ FOOTER ══ */
+.footer-note{background:#fff;padding:2rem 1.5rem;border-top:3px solid var(--pl);text-align:center}
+.footer-note p{font-size:.9rem;color:var(--tm);max-width:820px;margin:0 auto}
+.footer-note strong{color:var(--p)}
+
+/* ══ RESPONSIVE ══ */
+@media(max-width:900px){
+  .timeline::before{left:30px;transform:none}
+  .step{grid-template-columns:62px 1fr;grid-template-rows:auto auto}
+  .step-node{grid-column:1;grid-row:1;padding-top:0}
+  .step:nth-child(odd) .step-left,.step:nth-child(even) .step-left{grid-column:2;grid-row:1;text-align:left;margin:0 0 0 .5rem}
+  .step:nth-child(odd) .step-right,.step:nth-child(even) .step-right{grid-column:2;grid-row:2;justify-content:flex-start;margin:1rem 0 0 0}
+  .step-content{margin:0!important;max-width:none}
+  .step-badge{width:52px;height:52px;font-size:1.15rem}
+  .calc-table{font-size:.8rem}
+  .calc-table th,.calc-table td{padding:.7rem .9rem}
+}
+</style> 
+         <!-- HERO -->
+         <div class="hero">
+          <div class="hero-inner">
+           <h1>Brick <em>Water Absorption</em> Test</h1>
+           <p>Complete guide to testing water absorption capacity in bricks as per CPWD Specification — Appendix C, Clause 6.1.3.5</p>
+           <div class="hero-tags">
+            <span class="htag">🧱 CPWD Appendix C</span> <span class="htag">💧 24-Hour Immersion</span> <span class="htag">📊 ≤ 20% Pass Criteria</span>
+           </div>
+          </div>
+         </div>
+         <!-- INTRO -->
+         <div class="intro">
+          <div class="intro-inner">
+           <div class="intro-header">
+            <h2>Understanding Water Absorption in Bricks</h2>
+            <p class="intro-text">Water absorption is a critical indicator of brick quality and durability. This test measures the percentage of water a brick can absorb relative to its dry weight, indicating porosity and resistance to weathering. Lower absorption rates generally indicate denser, more durable bricks suitable for construction.</p>
+           </div>
+           <!-- FORMULA BOX -->
+           <div class="formula-box">
+            <div class="formula-label">CPWD Standard Formula (Appendix C)</div>
+            <div class="formula-main">
+             Water Absorption = <span class="formula-fraction"> <span class="formula-num">W₂ − W₁</span> <span class="formula-den">W₁</span> </span> × 100
+            </div>
+            <div class="formula-legend">
+             <div class="legend-item">
+              <div class="legend-var">W₁</div>
+              <div class="legend-desc">Weight of brick after oven drying at 110–115°C (dry weight)</div>
+             </div>
+             <div class="legend-item">
+              <div class="legend-var">W₂</div>
+              <div class="legend-desc">Weight of brick after 24-hour immersion in clean water (wet weight)</div>
+             </div>
+             <div class="legend-item">
+              <div class="legend-var">Result</div>
+              <div class="legend-desc">Water absorption expressed as percentage by weight</div>
+             </div>
+            </div>
+           </div>
+           <!-- INFO GRID -->
+           <div class="info-grid">
+            <div class="info-card">
+             <div class="info-icon">🧱</div>
+             <h3>5 Specimen Bricks</h3>
+             <p>Five whole bricks from samples to be tested. Average of all five results is reported.</p>
+            </div>
+            <div class="info-card">
+             <div class="info-icon">⚖️</div>
+             <h3>Precision Balance</h3>
+             <p>Balance sensitive to 0.1% of specimen weight required for accurate measurements.</p>
+            </div>
+            <div class="info-card">
+             <div class="info-icon">🌡️</div>
+             <h3>110–115°C Drying</h3>
+             <p>Ventilated oven drying until constant weight achieved (typically 48+ hours).</p>
+            </div>
+            <div class="info-card">
+             <div class="info-icon">💧</div>
+             <h3>24-Hour Immersion</h3>
+             <p>Complete immersion in clean water at 27°C ± 2°C for exactly 24 hours.</p>
+            </div>
+            <div class="info-card">
+             <div class="info-icon">✅</div>
+             <h3>≤ 20% Pass</h3>
+             <p>Average water absorption must not exceed 20% by weight for conformity.</p>
+            </div>
+           </div>
+          </div>
+         </div>
+         <!-- WALKTHROUGH -->
+         <div class="walkthrough">
+          <div class="walk-inner">
+           <div class="section-title">
+            <div class="section-label">🎬 Animated Test Procedure</div>
+            <h2>Step-by-Step Test Procedure</h2>
+            <p>Follow this detailed walkthrough to conduct brick water absorption test as per CPWD standards</p>
+           </div>
+           <div class="timeline" id="timeline">
+            <!-- STEP 1 -->
+            <div class="step">
+             <div class="step-left step-visual">
+              <svg class="step-svg" viewBox="0 0 220 160">
+               <!-- Table -->
+               <rect x="15" y="120" width="190" height="12" rx="4" fill="#94a3b8" /> <!-- 5 Bricks -->
+               <rect x="25" y="80" width="32" height="40" rx="2" fill="#b91c1c" stroke="#7f1d1d" stroke-width="2" /> <rect x="62" y="80" width="32" height="40" rx="2" fill="#b91c1c" stroke="#7f1d1d" stroke-width="2" /> <rect x="99" y="80" width="32" height="40" rx="2" fill="#b91c1c" stroke="#7f1d1d" stroke-width="2" /> <rect x="136" y="80" width="32" height="40" rx="2" fill="#b91c1c" stroke="#7f1d1d" stroke-width="2" /> <rect x="173" y="80" width="32" height="40" rx="2" fill="#b91c1c" stroke="#7f1d1d" stroke-width="2" /> <!-- Texture -->
+               <line x1="25" y1="100" x2="57" y2="100" stroke="#991b1b" stroke-width="1" opacity=".4" /> <line x1="62" y1="100" x2="94" y2="100" stroke="#991b1b" stroke-width="1" opacity=".4" /> <line x1="99" y1="100" x2="131" y2="100" stroke="#991b1b" stroke-width="1" opacity=".4" /> <line x1="136" y1="100" x2="168" y2="100" stroke="#991b1b" stroke-width="1" opacity=".4" /> <line x1="173" y1="100" x2="205" y2="100" stroke="#991b1b" stroke-width="1" opacity=".4" /> <!-- Numbers -->
+               <circle cx="41" cy="68" r="9" fill="#0ea5e9" /> <text x="41" y="73" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">1</text> <circle cx="78" cy="68" r="9" fill="#0ea5e9" /> <text x="78" y="73" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">2</text> <circle cx="115" cy="68" r="9" fill="#0ea5e9" /> <text x="115" y="73" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">3</text> <circle cx="152" cy="68" r="9" fill="#0ea5e9" /> <text x="152" y="73" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">4</text> <circle cx="189" cy="68" r="9" fill="#0ea5e9" /> <text x="189" y="73" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">5</text> <text x="110" y="150" text-anchor="middle" font-size="13" fill="#0f172a" font-weight="700">SELECT 5 WHOLE BRICKS</text>
+              </svg>
+             </div>
+             <div class="step-node">
+              <div class="step-badge">1</div>
+             </div>
+             <div class="step-right step-content">
+              <h3><span class="step-num">1</span>Select Specimen Bricks</h3>
+              <p>Take <strong>five (5) whole bricks</strong> from the sample lot as test specimens. Ensure bricks are representative of the batch and free from visible damage or defects.</p>
+              <div class="step-tags">
+               <span class="tag">5 Whole Bricks</span> <span class="tag">Representative Sample</span> <span class="tag-note">From Same Lot</span>
+              </div>
+             </div>
+            </div>
+            <!-- STEP 2 -->
+            <div class="step">
+             <div class="step-left step-content">
+              <h3><span class="step-num">2</span>Oven Drying — Pre-conditioning</h3>
+              <p>Place specimens in a <strong>ventilated oven at 110°C to 115°C</strong> until they attain a <strong>substantially constant weight</strong>. Relatively dry bricks may achieve this in 48 hours; wet bricks may require additional time.</p>
+              <div class="step-highlight">
+               <strong>⏱ Duration:</strong> Minimum 48 hours (dry bricks) — Additional hours for wet specimens until weight stabilizes
+              </div>
+              <div class="step-tags">
+               <span class="tag-temp">110–115°C</span> <span class="tag-time">≥ 48 Hours</span> <span class="tag-imp">Until Constant Weight</span>
+              </div>
+             </div>
+             <div class="step-node">
+              <div class="step-badge">2</div>
+             </div>
+             <div class="step-right step-visual">
+              <svg class="step-svg" viewBox="0 0 220 180">
+               <!-- Oven -->
+               <rect x="30" y="40" width="160" height="100" rx="10" fill="#374151" /> <rect x="40" y="50" width="140" height="80" rx="6" fill="#1f2937" /> <!-- Heat waves -->
+               <path d="M70 80 Q80 70 90 80 Q100 90 110 80" fill="none" stroke="#f59e0b" stroke-width="2" opacity=".7" style="animation:heat-wave 2s ease-in-out infinite" /> <path d="M80 95 Q90 85 100 95 Q110 105 120 95" fill="none" stroke="#ef4444" stroke-width="2" opacity=".6" style="animation:heat-wave 2s ease-in-out infinite .5s" /> <!-- Bricks inside -->
+               <rect x="70" y="100" width="25" height="20" rx="2" fill="#b91c1c" opacity=".8" /> <rect x="105" y="100" width="25" height="20" rx="2" fill="#b91c1c" opacity=".8" /> <!-- Temperature display -->
+               <rect x="150" y="55" width="30" height="20" rx="3" fill="#dc2626" /> <text x="165" y="69" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">115°</text> <!-- Control panel -->
+               <circle cx="155" cy="115" r="6" fill="#10b981" /> <circle cx="175" cy="115" r="6" fill="#ef4444" /> <text x="110" y="165" text-anchor="middle" font-size="13" fill="#0f172a" font-weight="700">OVEN DRYING</text>
+              </svg>
+             </div>
+            </div>
+            <!-- STEP 3 -->
+            <div class="step">
+             <div class="step-left step-visual">
+              <svg class="step-svg" viewBox="0 0 220 180">
+               <!-- Room -->
+               <rect x="20" y="50" width="180" height="90" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2" /> <!-- Window (ventilation) -->
+               <rect x="160" y="60" width="30" height="25" rx="3" fill="#dbeafe" stroke="#0ea5e9" stroke-width="1.5" /> <line x1="175" y1="60" x2="175" y2="85" stroke="#0ea5e9" stroke-width="1" /> <line x1="160" y1="72" x2="190" y2="72" stroke="#0ea5e9" stroke-width="1" /> <!-- Air flow arrows -->
+               <path d="M150 70 L160 70" stroke="#0ea5e9" stroke-width="2" stroke-linecap="round" opacity=".6" /> <path d="M155 67 L160 70 L155 73" fill="none" stroke="#0ea5e9" stroke-width="2" stroke-linecap="round" /> <!-- Bricks on rack -->
+               <rect x="40" y="110" width="28" height="20" rx="2" fill="#b91c1c" /> <rect x="75" y="110" width="28" height="20" rx="2" fill="#b91c1c" /> <rect x="110" y="110" width="28" height="20" rx="2" fill="#b91c1c" /> <!-- Thermometer -->
+               <rect x="30" y="65" width="8" height="40" rx="2" fill="#fff" stroke="#64748b" stroke-width="1" /> <circle cx="34" cy="108" r="6" fill="#ef4444" /> <text x="45" y="90" font-size="9" fill="#64748b">Room</text> <text x="45" y="100" font-size="9" fill="#64748b">Temp</text> <text x="110" y="165" text-anchor="middle" font-size="13" fill="#0f172a" font-weight="700">COOLING PERIOD</text>
+              </svg>
+             </div>
+             <div class="step-node">
+              <div class="step-badge">3</div>
+             </div>
+             <div class="step-right step-content">
+              <h3><span class="step-num">3</span>Cool to Room Temperature</h3>
+              <p>After drying, allow bricks to <strong>cool at room temperature</strong> in a <strong>well-ventilated room</strong>. Properly separated bricks require <strong>4 hours for cooling</strong>. With continuous air circulation (electric fan), <strong>2 hours may suffice</strong>.</p>
+              <div class="step-highlight">
+               <strong>⚠️ Important:</strong> Do NOT weigh warm specimens — ensure complete cooling before weighing
+              </div>
+              <div class="step-tags">
+               <span class="tag">Well Ventilated</span> <span class="tag-time">4 Hours (Natural)</span> <span class="tag-time">2 Hours (Fan)</span> <span class="tag-imp">Must Be Cool</span>
+              </div>
+             </div>
+            </div>
+            <!-- STEP 4 -->
+            <div class="step">
+             <div class="step-left step-content">
+              <h3><span class="step-num">4</span>Weigh Dry Specimen (W₁)</h3>
+              <p>Once completely cooled, weigh each brick using a <strong>precision balance sensitive to 0.1% of specimen weight</strong>. Record this as <strong>W₁ (dry weight)</strong>. This is your baseline weight for calculation.</p>
+              <div class="step-highlight">
+               <strong>📊 Record W₁:</strong> Dry weight in grams — accurate to 0.1% of specimen weight
+              </div>
+              <div class="step-tags">
+               <span class="tag">Precision Balance</span> <span class="tag-note">±0.1% Accuracy</span> <span class="tag-imp">Record W₁</span>
+              </div>
+             </div>
+             <div class="step-node">
+              <div class="step-badge">4</div>
+             </div>
+             <div class="step-right step-visual">
+              <svg class="step-svg" viewBox="0 0 220 180">
+               <!-- Balance -->
+               <rect x="60" y="120" width="100" height="8" rx="3" fill="#475569" /> <rect x="105" y="100" width="10" height="20" fill="#64748b" /> <!-- Platform -->
+               <rect x="70" y="90" width="80" height="10" rx="3" fill="#cbd5e1" stroke="#64748b" stroke-width="2" style="animation:weigh 2s ease-in-out infinite" /> <!-- Brick on scale -->
+               <rect x="90" y="65" width="40" height="25" rx="2" fill="#b91c1c" stroke="#7f1d1d" stroke-width="2" style="animation:weigh 2s ease-in-out infinite" /> <!-- Digital display -->
+               <rect x="70" y="140" width="80" height="25" rx="5" fill="#0f172a" /> <text x="110" y="157" text-anchor="middle" font-size="14" fill="#10b981" font-weight="700">2850.5g</text> <!-- Label -->
+               <text x="110" y="30" text-anchor="middle" font-size="12" fill="#0ea5e9" font-weight="700">W₁ = Dry Weight</text> <text x="110" y="45" text-anchor="middle" font-size="10" fill="#64748b">After oven drying</text>
+              </svg>
+             </div>
+            </div>
+            <!-- STEP 5 -->
+            <div class="step">
+             <div class="step-left step-visual">
+              <svg class="step-svg" viewBox="0 0 220 200">
+               <!-- Water container -->
+               <rect x="30" y="120" width="160" height="50" rx="8" fill="#94a3b8" /> <ellipse cx="110" cy="120" rx="80" ry="15" fill="#cbd5e1" /> <!-- Water -->
+               <ellipse cx="110" cy="125" rx="75" ry="13" fill="#0ea5e9" opacity=".7" /> <!-- Bricks submerged -->
+               <rect x="50" y="100" width="28" height="35" rx="2" fill="#b91c1c" stroke="#7f1d1d" stroke-width="1.5" style="animation:absorb 3s ease-in-out infinite" /> <rect x="85" y="100" width="28" height="35" rx="2" fill="#b91c1c" stroke="#7f1d1d" stroke-width="1.5" style="animation:absorb 3s ease-in-out infinite .5s" /> <rect x="120" y="100" width="28" height="35" rx="2" fill="#b91c1c" stroke="#7f1d1d" stroke-width="1.5" style="animation:absorb 3s ease-in-out infinite 1s" /> <!-- Water drops/bubbles -->
+               <circle cx="64" cy="105" r="3" fill="#bae6fd" opacity=".6" style="animation:water-bubble 2s ease-in-out infinite" /> <circle cx="99" cy="108" r="2.5" fill="#bae6fd" opacity=".6" style="animation:water-bubble 2s ease-in-out infinite .7s" /> <circle cx="134" cy="107" r="3" fill="#bae6fd" opacity=".6" style="animation:water-bubble 2s ease-in-out infinite 1.4s" /> <!-- Thermometer -->
+               <rect x="170" y="130" width="6" height="30" rx="2" fill="#fff" stroke="#64748b" stroke-width="1" /> <circle cx="173" cy="162" r="5" fill="#0ea5e9" /> <text x="178" y="148" font-size="9" fill="#0f172a">27°C</text> <!-- Clock -->
+               <circle cx="50" cy="50" r="20" fill="#fff" stroke="#64748b" stroke-width="2" /> <line x1="50" y1="50" x2="50" y2="38" stroke="#64748b" stroke-width="2" /> <line x1="50" y1="50" x2="58" y2="50" stroke="#64748b" stroke-width="2" /> <text x="110" y="30" text-anchor="middle" font-size="13" fill="#0f172a" font-weight="700">24-HOUR IMMERSION</text>
+              </svg>
+             </div>
+             <div class="step-node">
+              <div class="step-badge">5</div>
+             </div>
+             <div class="step-right step-content">
+              <h3><span class="step-num">5</span>Immerse in Water — 24 Hours</h3>
+              <p>Ensure specimen is <strong>completely dry before immersion</strong>. Submerge brick <strong>completely in clean water</strong> maintained at <strong>27°C ± 2°C</strong> for exactly <strong>24 hours</strong>. Water must cover entire brick.</p>
+              <div class="step-highlight">
+               <strong>⏱ Critical:</strong> Maintain 27°C ± 2°C temperature throughout 24-hour immersion period
+              </div>
+              <div class="step-tags">
+               <span class="tag">Clean Water</span> <span class="tag-temp">27°C ± 2°C</span> <span class="tag-time">Exactly 24 Hours</span> <span class="tag-imp">Complete Immersion</span>
+              </div>
+             </div>
+            </div>
+            <!-- STEP 6 -->
+            <div class="step">
+             <div class="step-left step-content">
+              <h3><span class="step-num">6</span>Remove &amp; Wipe Specimen</h3>
+              <p>After exactly 24 hours, remove brick from water. <strong>Wipe off traces of water with a damp cloth</strong>. Remove only surface water — do NOT press or squeeze the brick as this may force out absorbed water.</p>
+              <div class="step-highlight">
+               <strong>⚠️ Technique:</strong> Gentle surface wiping only — preserve absorbed water inside brick
+              </div>
+              <div class="step-tags">
+               <span class="tag">After 24 Hours</span> <span class="tag-note">Damp Cloth</span> <span class="tag-imp">Surface Water Only</span>
+              </div>
+             </div>
+             <div class="step-node">
+              <div class="step-badge">6</div>
+             </div>
+             <div class="step-right step-visual">
+              <svg class="step-svg" viewBox="0 0 220 180">
+               <!-- Hand with cloth -->
+               <ellipse cx="80" cy="100" rx="35" ry="25" fill="#fbbf24" opacity=".3" /> <!-- Brick -->
+               <rect x="100" y="80" width="50" height="35" rx="2" fill="#b91c1c" stroke="#7f1d1d" stroke-width="2" /> <line x1="100" y1="97" x2="150" y2="97" stroke="#991b1b" stroke-width="1" opacity=".4" /> <!-- Water drops -->
+               <circle cx="105" cy="75" r="3" fill="#0ea5e9" style="animation:drop-fall 1s ease-in-out infinite" /> <circle cx="125" cy="73" r="2.5" fill="#0ea5e9" style="animation:drop-fall 1s ease-in-out infinite .3s" /> <circle cx="145" cy="74" r="3" fill="#0ea5e9" style="animation:drop-fall 1s ease-in-out infinite .6s" /> <!-- Cloth -->
+               <path d="M70 95 Q75 90 85 95 Q95 100 85 105 Q75 110 70 105 Z" fill="#7dd3fc" opacity=".6" /> <text x="110" y="150" text-anchor="middle" font-size="13" fill="#0f172a" font-weight="700">WIPE WITH DAMP CLOTH</text>
+              </svg>
+             </div>
+            </div>
+            <!-- STEP 7 -->
+            <div class="step">
+             <div class="step-left step-visual">
+              <svg class="step-svg" viewBox="0 0 220 180">
+               <!-- Balance -->
+               <rect x="60" y="120" width="100" height="8" rx="3" fill="#475569" /> <rect x="105" y="100" width="10" height="20" fill="#64748b" /> <rect x="70" y="90" width="80" height="10" rx="3" fill="#cbd5e1" stroke="#64748b" stroke-width="2" style="animation:weigh 2s ease-in-out infinite" /> <!-- Wet brick -->
+               <rect x="90" y="65" width="40" height="25" rx="2" fill="#b91c1c" stroke="#7f1d1d" stroke-width="2" style="animation:weigh 2s ease-in-out infinite" /> <!-- Water indication -->
+               <ellipse cx="110" cy="90" rx="22" ry="4" fill="#0ea5e9" opacity=".3" /> <!-- Display -->
+               <rect x="70" y="140" width="80" height="25" rx="5" fill="#0f172a" /> <text x="110" y="157" text-anchor="middle" font-size="14" fill="#0ea5e9" font-weight="700">3125.8g</text> <!-- Clock -->
+               <circle cx="180" cy="60" r="15" fill="#fee2e2" stroke="#ef4444" stroke-width="2" /> <text x="180" y="65" text-anchor="middle" font-size="10" fill="#dc2626" font-weight="700">3min</text> <text x="110" y="30" text-anchor="middle" font-size="12" fill="#0ea5e9" font-weight="700">W₂ = Wet Weight</text> <text x="110" y="45" text-anchor="middle" font-size="10" fill="#64748b">After 24hr immersion</text>
+              </svg>
+             </div>
+             <div class="step-node">
+              <div class="step-badge">7</div>
+             </div>
+             <div class="step-right step-content">
+              <h3><span class="step-num">7</span>Weigh Wet Specimen (W₂)</h3>
+              <p>Immediately after wiping, weigh the specimen <strong>within three (3) minutes</strong> of removing from water. Record this as <strong>W₂ (wet weight)</strong>. Speed is critical to minimize water loss through evaporation.</p>
+              <div class="step-highlight">
+               <strong>📊 Record W₂:</strong> Wet weight in grams — must be measured within 3 minutes
+              </div>
+              <div class="step-tags">
+               <span class="tag-imp">Within 3 Minutes</span> <span class="tag-note">Record W₂</span> <span class="tag">Minimize Evaporation</span>
+              </div>
+             </div>
+            </div>
+            <!-- STEP 8 -->
+            <div class="step">
+             <div class="step-left step-content">
+              <h3><span class="step-num">8</span>Calculate &amp; Report Results</h3>
+              <p>Calculate water absorption for each specimen using the formula. Compute the <strong>average of all five test results</strong> and report as the water absorption percentage for the lot.</p>
+              <div class="step-highlight">
+               <strong>Formula:</strong> Water Absorption (%) = [(W₂ − W₁) / W₁] × 100
+              </div>
+              <div class="step-tags">
+               <span class="tag-note">Calculate Each</span> <span class="tag">Average of 5</span> <span class="tag-imp">Report as %</span>
+              </div>
+             </div>
+             <div class="step-node">
+              <div class="step-badge">8</div>
+             </div>
+             <div class="step-right step-visual">
+              <svg class="step-svg" viewBox="0 0 220 170">
+               <!-- Document -->
+               <rect x="50" y="20" width="120" height="140" rx="8" fill="#fff" stroke="#cbd5e1" stroke-width="2" /> <rect x="90" y="15" width="40" height="12" rx="4" fill="#94a3b8" /> <!-- Title -->
+               <rect x="65" y="40" width="90" height="8" rx="3" fill="#0ea5e9" opacity=".3" /> <!-- Lines -->
+               <rect x="65" y="60" width="70" height="5" rx="2" fill="#e2e8f0" /> <rect x="65" y="72" width="80" height="5" rx="2" fill="#e2e8f0" /> <rect x="65" y="84" width="65" height="5" rx="2" fill="#e2e8f0" /> <!-- Table -->
+               <rect x="65" y="100" width="90" height="40" rx="3" fill="#f0f9ff" stroke="#bae6fd" stroke-width="1" /> <line x1="65" y1="115" x2="155" y2="115" stroke="#bae6fd" stroke-width="1" /> <!-- Result -->
+               <circle cx="110" cy="150" r="18" fill="#10b981" /> <text x="110" y="156" text-anchor="middle" font-size="16" fill="#fff" font-weight="700">%</text> <text x="110" y="165" text-anchor="middle" font-size="11" fill="#0f172a" font-weight="700">REPORT RESULTS</text>
+              </svg>
+             </div>
+            </div>
+           </div>
+          </div>
+         </div>
+         <!-- CALCULATION EXAMPLE -->
+         <div class="calc-example">
+          <div class="calc-inner">
+           <div class="calc-box">
+            <h3 class="calc-title">📊 Worked Calculation Example</h3>
+            <p style="text-align:center;color:var(--tm);margin-bottom:1.5rem;font-size:.9rem">Sample calculation showing how to determine water absorption percentage for one brick specimen</p>
+            <table class="calc-table">
+             <thead>
+              <tr>
+               <th>Parameter</th>
+               <th>Symbol</th>
+               <th>Value</th>
+               <th>Unit</th>
+              </tr>
+             </thead>
+             <tbody>
+              <tr>
+               <td>Dry weight (after oven drying)</td>
+               <td style="font-weight:700;color:var(--p)">W₁</td>
+               <td style="font-weight:600">2850.5</td>
+               <td>grams</td>
+              </tr>
+              <tr>
+               <td>Wet weight (after 24hr immersion)</td>
+               <td style="font-weight:700;color:var(--water)">W₂</td>
+               <td style="font-weight:600">3125.8</td>
+               <td>grams</td>
+              </tr>
+              <tr style="background:#fef3c7">
+               <td>Water absorbed (W₂ − W₁)</td>
+               <td style="font-weight:700">Δ</td>
+               <td style="font-weight:700;color:#d97706">275.3</td>
+               <td>grams</td>
+              </tr>
+             </tbody>
+            </table>
+            <div style="text-align:center;margin:1.5rem 0;font-size:1.1rem;color:var(--tm)">
+             <strong>Water Absorption</strong> = <span style="color:var(--p)">[(W₂ − W₁) / W₁]</span> × 100
+             <br>
+             = <span style="color:var(--p)">[(3125.8 − 2850.5) / 2850.5]</span> × 100
+             <br>
+             = <span style="color:var(--p)">[275.3 / 2850.5]</span> × 100
+            </div>
+            <div class="calc-result">
+             <div class="calc-result-label">Water Absorption</div>
+             <div class="calc-result-value">9.66%</div>
+             <div class="calc-result-note">✅ PASS — Below 20% limit (Good quality brick)</div>
+            </div>
+           </div>
+          </div>
+         </div>
+         <!-- CONFORMITY -->
+         <div class="conformity">
+          <div class="conformity-inner">
+           <h2>✓ Conformity Criteria</h2>
+           <p style="color:rgba(255,255,255,.88);font-size:1.05rem;margin-bottom:1.5rem">A lot shall be considered as having satisfied the water absorption requirements when:</p>
+           <div class="conformity-box">
+            <div class="conformity-formula">Average Water Absorption ≤ 20% by Weight</div>
+            <div class="conformity-grid">
+             <div class="conf-card">
+              <div class="conf-icon">🧱</div>
+              <h3>Test 5 Specimens</h3>
+              <p>All five brick specimens from the sample must be tested following the complete procedure</p>
+             </div>
+             <div class="conf-card">
+              <div class="conf-icon">📊</div>
+              <h3>Calculate Individual</h3>
+              <p>Water absorption percentage calculated separately for each of the five bricks</p>
+             </div>
+             <div class="conf-card">
+              <div class="conf-icon">📈</div>
+              <h3>Average Results</h3>
+              <p>Compute the average (mean) of all five individual test results</p>
+             </div>
+             <div class="conf-card">
+              <div class="conf-icon">✅</div>
+              <h3>Pass Criteria</h3>
+              <p>Average must be ≤ 20% by weight. If &gt; 20%, the lot fails quality requirements</p>
+             </div>
+            </div>
+           </div>
+          </div>
+         </div>
+         <!-- FOOTER -->
+         <div class="footer-note">
+          <p><strong>Reference:</strong> CPWD Specification 2019 — Appendix C: Test for Water Absorption (Clause 6.1.3.5) |</p>
+         </div>
+         <script>
+// Timeline scroll animation
+(function(){
+  const steps = document.querySelectorAll('.step');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting) entry.target.classList.add('vis');
+    });
+  }, { threshold: 0.15 });
+  
+  steps.forEach((step, index) => {
+    observer.observe(step);
+    if(step.getBoundingClientRect().top < window.innerHeight) {
+      setTimeout(() => step.classList.add('vis'), index * 120);
+    }
+  });
+})();
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if(target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+</script>
+         <p class="wp-block-paragraph"></p>
+        
+</body>
+</html>

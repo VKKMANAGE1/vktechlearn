@@ -2692,6 +2692,23 @@
         .cc-actions .btn-sm { padding: 0.5rem 0.9rem; }
         .cc-note { font-size: 0.74rem; color: var(--text-secondary); line-height: 1.5; }
 
+        /* Calculators category + tool modal */
+        .calc-tools-grid { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+        .calc-tool-btn { display: inline-flex; align-items: center; gap: 0.35rem; border: 1px solid var(--border-color); background: var(--bg-secondary); color: var(--text-primary); border-radius: 999px; padding: 0.45rem 0.8rem; font-size: 0.8rem; font-weight: 600; cursor: pointer; transition: all 0.15s ease; }
+        .calc-tool-btn:hover { border-color: var(--accent-strong); background: var(--bg-primary); transform: translateY(-1px); }
+        .calc-cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: 0.6rem; }
+        .calc-cat-btn { display: flex; align-items: flex-start; gap: 0.55rem; text-align: left; border: 1.5px solid var(--border-color); background: var(--bg-primary); color: var(--text-primary); border-radius: 12px; padding: 0.65rem 0.75rem; cursor: pointer; transition: all 0.15s ease; }
+        .calc-cat-btn:hover { border-color: var(--accent-strong); background: var(--bg-secondary); transform: translateY(-1px); }
+        .calc-cat-btn .ico { font-size: 1.15rem; line-height: 1.2; }
+        .calc-cat-btn .nm { font-size: 0.83rem; font-weight: 700; line-height: 1.3; }
+        .calc-cat-btn .ds { font-size: 0.71rem; color: var(--text-secondary); line-height: 1.35; margin-top: 0.12rem; }
+        .calc-cat-note { font-size: 0.78rem; color: var(--text-secondary); margin: 0 0 0.7rem; }
+        .calc-tool-frame-wrap { height: min(76vh, 820px); border: 1px solid var(--border-color); border-radius: 12px; overflow: hidden; background: #f4f8fc; }
+        .calc-tool-frame-wrap iframe { width: 100%; height: 100%; border: 0; display: block; }
+        .calc-tool-header-links { display: flex; align-items: center; gap: 0.5rem; }
+        .calc-tool-newtab { font-size: 0.76rem; font-weight: 600; color: var(--primary-color); text-decoration: none; white-space: nowrap; }
+        .calc-tool-newtab:hover { text-decoration: underline; }
+
         /* Analysis of Rates (AR) sheet */
         .ar-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-bottom: 0.6rem; }
         .ar-head h3 { margin: 0; font-size: 1rem; color: var(--text-primary); }
@@ -4192,8 +4209,7 @@
             <button class="btn-sm" onclick="openMyEstimates()" title="Open saved cloud estimates">☁️ My Estimates</button>
             <button class="btn-sm" onclick="newEstimate()" title="Create New Estimate">📋 New Estimate</button>
             <button class="btn-sm btn-primary" id="btnBrowseDsrBar" onclick="openDSRModal()" title="Browse DSR Items">📊 DSR Items</button>
-            <button class="btn-sm" id="btnPlasterCalculator" onclick="openPlasterModal()" title="Open Cement Plaster Calculator">🧱 Plaster Calculator</button>
-            <button class="btn-sm" id="btnCementCalculator" onclick="openCementModal()" title="Open Cement Consumption Calculator">🏗️ Cement Consumption</button>
+            <button class="btn-sm" id="btnCalculators" onclick="openCalcCategory()" title="Open all calculators">🧰 Calculators</button>
             <button class="btn-sm" onclick="window.reloadFirebaseData()" title="Reload Firebase Data">🔄 Reload Data</button>
             <button class="btn-sm" onclick="toggleTheme()" title="Toggle Dark/Light Mode">🌙 Theme</button>
         </div>
@@ -4362,6 +4378,32 @@
                 <button class="close-btn" onclick="closeCementModal()" title="Close">&times;</button>
             </div>
             <div id="cementModalBody"></div>
+        </div>
+    </div>
+
+    <!-- Calculators Category Modal -->
+    <div class="modal" id="calcCategoryModal">
+        <div class="modal-content" style="max-width: 1000px;">
+            <div class="modal-header">
+                <h3 class="modal-title">🧰 Calculators</h3>
+                <button class="close-btn" onclick="closeCalcCategory()" title="Close">&times;</button>
+            </div>
+            <p class="calc-cat-note">All CPWD, DSR and material testing calculators in one place. Select a calculator to open it.</p>
+            <div class="calc-cat-grid" id="calcCategoryGrid"></div>
+        </div>
+    </div>
+
+    <!-- Calculator Tool Modal -->
+    <div class="modal" id="calcToolModal">
+        <div class="modal-content" style="max-width: 1120px; padding: 1.1rem 1.2rem;">
+            <div class="modal-header" style="margin-bottom: 0.8rem; padding-bottom: 0.6rem;">
+                <h3 class="modal-title" id="calcToolTitle">Calculator</h3>
+                <div class="calc-tool-header-links">
+                    <a class="calc-tool-newtab" id="calcToolNewTab" href="#" target="_blank" rel="noopener">Open in new tab ↗</a>
+                    <button class="close-btn" onclick="closeCalcTool()" title="Close">&times;</button>
+                </div>
+            </div>
+            <div class="calc-tool-frame-wrap"><iframe id="calcToolFrame" title="Calculator" src="about:blank"></iframe></div>
         </div>
     </div>
 
@@ -8639,8 +8681,7 @@
                     <div class="home-hero-actions">
                         ${currentEstimate && currentEstimate.id ? `<button class="btn-sm" onclick="switchSheetTab('estimate')" title="Open the estimate that is on screen">📋 Open Current Estimate</button>` : ''}
                         <button class="btn-sm" onclick="openMyEstimates()" title="Open saved cloud estimates">☁️ My Estimates</button>
-                        <button class="btn-sm" onclick="openPlasterModal()" title="Open Cement Plaster Calculator">🧱 Plaster Calculator</button>
-                        <button class="btn-sm" onclick="openCementModal()" title="Open Cement Consumption Calculator">🏗️ Cement Consumption</button>
+                        <button class="btn-sm" onclick="openCalcCategory()" title="Open all calculators">🧰 Calculators</button>
                         <button class="btn-sm btn-primary" onclick="newEstimate()" title="Create New Estimate">📋 New Estimate</button>
                     </div>
                 </div>
@@ -8666,6 +8707,14 @@
                     <div class="home-stat-value">${trashEntries.length}</div>
                     <div class="home-stat-sub">Deleted estimates</div>
                 </div>
+            </div>`;
+
+            html += `<div class="home-card" id="homeCalcCategory">
+                <div class="home-section-head">
+                    <h3>🧰 Calculators</h3>
+                    <span class="home-stat-sub">${CALC_TOOLS.length} tools — select one to open</span>
+                </div>
+                <div class="calc-tools-grid">${CALC_TOOLS.map(t => `<button type="button" class="calc-tool-btn" onclick="openCalcTool('${t.key}')" title="${escHtml(t.desc)}"><span>${t.icon}</span>${escHtml(t.name)}</button>`).join('')}</div>
             </div>`;
 
             html += `<div class="home-card">
@@ -10150,6 +10199,83 @@
             w.document.close();
             w.focus();
             setTimeout(() => { try { w.print(); } catch (e) {} }, 200);
+        }
+
+        // ---- Calculators category (all tools) ----
+        var CALC_TOOLS = [
+            { key: 'cement-plaster', icon: '🧱', name: 'Cement Plaster', desc: 'Cement and sand for plaster — DSR Ch. 13 or thickness and ratio', action: 'plaster' },
+            { key: 'cement-consumption', icon: '🏗️', name: 'Cement Consumption', desc: 'DSR 2023 item-wise cement in quintals and bags with ±2% variation', action: 'cement' },
+            { key: 'bci', icon: '🏗️', name: 'Building Cost Index', desc: 'CPWD Building Cost Index by PAR edition from market rates', file: 'bci.html' },
+            { key: 'cost-index-dsr', icon: '📈', name: 'Cost Index over DSR', desc: 'CI% for DSR 2018, 2021 and 2023 for any city and DPAR base', file: 'cost-index-dsr.html' },
+            { key: 'brick-masonry', icon: '📋', name: 'Brick Masonry', desc: 'Bricks, cement bags and sand for brickwork — CPWD DSR', file: 'brick-masonry.html' },
+            { key: 'brick-efflorescence', icon: '💧', name: 'Efflorescence Test', desc: 'Salt deposit rating of bricks — IS 3495 Part 3 / CPWD Appendix D', file: 'brick-efflorescence.html' },
+            { key: 'brick-water-absorption', icon: '🌊', name: 'Water Absorption Test', desc: '24-hour water absorption of bricks — IS 3495 Part 2', file: 'brick-water-absorption.html' },
+            { key: 'brick-dimension', icon: '📏', name: 'Brick Dimension Test', desc: 'Length, width and height tolerance of 20 bricks — IS 1077', file: 'brick-dimension.html' },
+            { key: 'brick-compressive', icon: '💪', name: 'Brick Compressive Strength', desc: 'Compressive strength of bricks — IS 3495 Part 1', file: 'brick-compressive.html' },
+            { key: 'sand-zone', icon: '🔍', name: 'Sand Sieve Analysis (Zone)', desc: 'Grading zone and fineness modulus of sand — IS 383', file: 'sand-zone.html' },
+            { key: 'sand-plaster', icon: '🏚️', name: 'Plaster & Mortar Sand Sieve', desc: 'Sand gradation for plaster and mortar — CPWD specification', file: 'sand-plaster.html' },
+            { key: 'silt-content', icon: '🧪', name: 'Silt Content Test', desc: 'Silt content in sand by volume — IS 2386 Part 2', file: 'silt-content.html' },
+            { key: 'psd-gravels', icon: '📊', name: 'Coarse Aggregate PSD', desc: 'Particle size distribution of coarse aggregates — IS 2386 Part 1', file: 'psd-gravels.html' },
+            { key: 'aggregate-impact', icon: '💥', name: 'Impact Value Test', desc: 'Aggregate Impact Value (AIV) — IS 2386 Part 4', file: 'aggregate-impact.html' },
+            { key: 'aggregate-abrasion', icon: '⚙️', name: 'Abrasion Value Test', desc: 'Los Angeles Abrasion Value of aggregate — IS 2386 Part 4', file: 'aggregate-abrasion.html' },
+            { key: 'concrete-cube', icon: '🧊', name: 'Concrete Cube Strength', desc: 'Cube compressive strength at 3, 7 and 28 days — IS 516', file: 'concrete-cube.html' },
+            { key: 'slump', icon: '📐', name: 'Slump Test', desc: 'Workability of fresh concrete — IS 1199 / CPWD Clause 4.2.2', file: 'slump.html' },
+            { key: 'footing-excavation', icon: '⛏️', name: 'Footing Excavation', desc: 'Payable footing excavation quantity — CPWD Clause 2.3', file: 'footing-excavation.html' },
+            { key: 'tmt-weight', icon: '⚖️', name: 'TMT Bar Unit Weight', desc: 'Sample unit weight of TMT bars with IS 1786 tolerance check', file: 'tmt-weight.html' },
+            { key: 'material-unit-weight', icon: '⚖️', name: 'Material Unit Weight', desc: 'Unit weight per metre of aluminium, steel, pipes and other materials', file: 'material-unit-weight.html' },
+            { key: 'tile', icon: '🪟', name: 'Tile Calculator', desc: 'Tiles, cement, sand and adhesive for flooring and skirting', file: 'tile.html' },
+            { key: 'material-compressive', icon: '🏛️', name: 'Material Compressive Strength', desc: 'Compressive strength of stones, tiles, blocks and other materials', file: 'material-compressive.html' }
+        ];
+
+        function openCalcCategory() {
+            var modal = document.getElementById('calcCategoryModal');
+            var grid = document.getElementById('calcCategoryGrid');
+            if (!modal || !grid) return;
+            grid.innerHTML = CALC_TOOLS.map(function (t) {
+                return '<button type="button" class="calc-cat-btn" onclick="openCalcTool(\'' + t.key + '\')">' +
+                    '<span class="ico">' + t.icon + '</span><span><span class="nm">' + escHtml(t.name) + '</span>' +
+                    '<span class="ds" style="display:block">' + escHtml(t.desc) + '</span></span></button>';
+            }).join('');
+            modal.classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCalcCategory() {
+            var modal = document.getElementById('calcCategoryModal');
+            if (modal) modal.classList.remove('show');
+            var tool = document.getElementById('calcToolModal');
+            if (!tool || !tool.classList.contains('show')) document.body.style.overflow = '';
+        }
+
+        function openCalcTool(key) {
+            var tool = null;
+            for (var i = 0; i < CALC_TOOLS.length; i++) {
+                if (CALC_TOOLS[i].key === key) { tool = CALC_TOOLS[i]; break; }
+            }
+            if (!tool) return;
+            if (tool.action === 'plaster') { closeCalcCategory(); openPlasterModal(); return; }
+            if (tool.action === 'cement') { closeCalcCategory(); openCementModal(); return; }
+            var cat = document.getElementById('calcCategoryModal');
+            if (cat) cat.classList.remove('show');
+            var modal = document.getElementById('calcToolModal');
+            var title = document.getElementById('calcToolTitle');
+            var frame = document.getElementById('calcToolFrame');
+            var newTab = document.getElementById('calcToolNewTab');
+            if (!modal || !frame) return;
+            var url = 'tools/' + tool.file;
+            if (title) title.textContent = tool.icon + ' ' + tool.name;
+            if (newTab) newTab.href = url;
+            frame.src = url;
+            modal.classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCalcTool() {
+            var modal = document.getElementById('calcToolModal');
+            if (modal) modal.classList.remove('show');
+            document.body.style.overflow = '';
+            var frame = document.getElementById('calcToolFrame');
+            if (frame) frame.src = 'about:blank';
         }
 
         // ---- Cement Consumption Calculator (CPWD DSR 2023 coefficients) ----

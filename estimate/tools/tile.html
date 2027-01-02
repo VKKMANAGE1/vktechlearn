@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Tile Calculator – Flooring &#038; Skirting | Cement, Sand &#038; Adhesive Quantity Estimator</title>
+<meta name="description" content="Free online tile calculator for flooring and skirting. Calculate number of tiles, cement bags, coarse sand (cum), and tile adhesive quantity for any room. Based on IS code standards for mortar 1:4 and 1:3 mix.">
+<meta name="keywords" content="tile calculator, tile quantity calculator, cement sand mortar tile, tile adhesive calculator, flooring tile calculator, skirting tile calculator, how many tiles do I need, tile mortar quantity, civil engineering calculator, construction material estimator">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Tile Calculator – Flooring &#038; Skirting Quantity Estimator">
+<meta property="og:description" content="Calculate tiles, cement, sand and adhesive for flooring and skirting projects. Free civil engineering tool.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&#038;family=Space+Grotesk:wght@600;700&#038;display=swap" rel="stylesheet">
+
+<!-- Google AdSense -->
+
+
+<!-- STRUCTURED DATA FOR SEO -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Tile Calculator",
+  "description": "Calculate number of tiles, cement, coarse sand and tile adhesive quantity for flooring and skirting works as per IS code standards.",
+  "applicationCategory": "UtilityApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+  "featureList": ["Flooring tile calculation", "Skirting tile calculation", "Cement mortar quantity", "Tile adhesive quantity", "Material cost estimate"]
+}
+</script>
+
+<style>
+:root {
+  /* Exact colors from vkteachlearn.online */
+  --p: #0369a1;
+  --pd: #075985;
+  --pl: #bae6fd;
+  --a: #f59e0b;
+  --dk: #0f172a;
+  --t: #1e293b;
+  --tm: #64748b;
+  --b: #e2e8f0;
+  --bg: #f0f9ff;
+
+  /* Aliases for tile calculator */
+  --navy: #0c4a6e;
+  --navy2: #075985;
+  --blue: #0369a1;
+  --orange: #f59e0b;
+  --orange-lt: #fbbf24;
+  --gold: #d97706;
+  --card: #ffffff;
+  --text: #1e293b;
+  --text2: #64748b;
+  --text3: #94a3b8;
+  --border: #bae6fd;
+  --border2: #7dd3fc;
+  --r: 8px;
+  --r2: 12px;
+  --shadow: 0 4px 24px rgba(3,105,161,0.12);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%);
+  background-attachment: fixed;
+  color: var(--text);
+  min-height: 100vh;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* ── AD UNIT HORIZONTAL ── */
+.ad-unit {
+  max-width: 900px;
+  margin: 0 auto 12px;
+  padding: 0 1rem;
+  text-align: center;
+}
+.ad-unit-top {
+  margin-bottom: 0;
+  padding: 8px 1rem 0;
+}
+.ad-label {
+  font-size: 9px;
+  color: var(--text3);
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 2px;
+}
+
+/* ── MAIN LAYOUT ── */
+.main-wrap {
+  max-width: 900px; margin: 0 auto;
+  padding: 1rem 1rem 2rem;
+  display: grid;
+  grid-template-columns: 1fr 290px;
+  gap: 1.25rem;
+  align-items: start;
+}
+@media(max-width:700px) {
+  .main-wrap { grid-template-columns: 1fr; padding: 0.75rem 0.75rem 2rem; }
+}
+
+/* ── CARDS ── */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r2);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.card-head {
+  background: linear-gradient(135deg, #0c4a6e 0%, #0369a1 50%, #0284c7 100%);
+  padding: 10px 16px;
+  display: flex; align-items: center; gap: 10px;
+}
+.card-head-icon {
+  width: 28px; height: 28px;
+  background: var(--orange);
+  border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; flex-shrink: 0;
+}
+.card-head h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 17px; font-weight: 700;
+  color: #fff; letter-spacing: 0.2px;
+}
+.card-head h2 span { color: #7dd3fc; font-size: 12px; font-weight: 500; margin-left: 6px; }
+.card-body { padding: 14px; }
+
+/* ── SECTION LABEL ── */
+.sec-label {
+  font-size: 10px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.12em;
+  color: var(--p); margin-bottom: 8px;
+  display: flex; align-items: center; gap: 6px;
+}
+.sec-label::after {
+  content: ''; flex: 1; height: 1px;
+  background: linear-gradient(90deg, var(--pl), transparent);
+}
+
+/* ── FORM FIELDS ── */
+.field { margin-bottom: 10px; }
+.field label {
+  display: block; font-size: 11px; font-weight: 500;
+  color: var(--text2); margin-bottom: 3px;
+}
+.field input, .field select {
+  width: 100%; height: 36px;
+  border: 1px solid var(--border2);
+  border-radius: var(--r); padding: 0 10px;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px; color: var(--text);
+  background: #f7fafd;
+  transition: border 0.15s, box-shadow 0.15s;
+  outline: none;
+  -webkit-appearance: none;
+}
+.field input:focus, .field select:focus {
+  border-color: var(--p);
+  box-shadow: 0 0 0 3px rgba(3,105,161,0.12);
+  background: #fff;
+}
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+@media(max-width:480px) {
+  .grid2 { grid-template-columns: 1fr 1fr; }
+  .grid3 { grid-template-columns: 1fr 1fr; }
+}
+@media(max-width:360px) {
+  .grid2, .grid3 { grid-template-columns: 1fr; }
+}
+
+/* ── TOGGLE PILLS ── */
+.pill-group {
+  display: flex; border: 1px solid var(--border2);
+  border-radius: var(--r); overflow: hidden; margin-bottom: 10px;
+}
+.pill-group button {
+  flex: 1; padding: 8px 4px; font-size: 13px; font-weight: 500;
+  background: #f7fafd; border: none; cursor: pointer;
+  color: var(--text2); transition: all 0.15s; font-family: 'Inter', sans-serif;
+  min-height: 38px;
+}
+.pill-group button.on { background: var(--p); color: #fff; }
+
+/* ── TAB TYPE ── */
+.tab-row {
+  display: flex; margin-bottom: 14px;
+  border: 1px solid var(--border2); border-radius: var(--r);
+  overflow: hidden;
+}
+.tab-btn {
+  flex: 1; padding: 10px 8px; font-size: 13px; font-weight: 500;
+  background: #f7fafd; border: none; cursor: pointer;
+  color: var(--text2); transition: all 0.15s;
+  font-family: 'Inter', sans-serif;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 42px;
+}
+.tab-btn.on { background: linear-gradient(135deg, #0c4a6e, #0369a1); color: #fff; }
+
+/* ── METHOD CARDS ── */
+.method-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+.method-card {
+  border: 1.5px solid var(--border);
+  border-radius: var(--r); padding: 10px 12px;
+  cursor: pointer; transition: all 0.15s; background: #f7fafd;
+  display: flex; flex-direction: column; gap: 3px;
+}
+.method-card.on { border-color: var(--p); background: #f0f9ff; }
+.method-card .m-icon { font-size: 20px; }
+.method-card .m-title { font-size: 13px; font-weight: 600; color: var(--dk); }
+.method-card .m-sub { font-size: 11px; color: var(--tm); }
+.method-card.on .m-title { color: var(--p); }
+
+/* ── CALC BTN ── */
+.calc-btn {
+  width: 100%; padding: 12px;
+  background: linear-gradient(135deg, #0c4a6e 0%, #0369a1 100%);
+  color: #fff; border: none; border-radius: var(--r);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 17px; font-weight: 700; letter-spacing: 0.5px;
+  cursor: pointer; transition: opacity 0.15s;
+  margin-top: 4px; min-height: 46px;
+  -webkit-tap-highlight-color: transparent;
+}
+.calc-btn:hover { opacity: 0.92; }
+.calc-btn:active { opacity: 0.85; transform: scale(0.99); }
+
+/* ── RESULTS ── */
+.result-section { display: none; margin-top: 14px; }
+.result-section.show { display: block; animation: fadeUp 0.3s ease; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+.result-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin-bottom: 10px; }
+.rcard {
+  border: 1px solid var(--border);
+  border-radius: var(--r); padding: 12px 10px; text-align: center;
+  background: #f7fafd;
+}
+.rcard.hi { background: #f0f9ff; border-color: var(--pl); }
+.rcard.gold { background: #fef3c7; border-color: #fbbf24; }
+.rcard .rl { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--tm); margin-bottom: 4px; }
+.rcard .rv { font-size: 20px; font-weight: 600; color: var(--pd); line-height: 1.1; }
+.rcard .ru { font-size: 11px; color: var(--tm); margin-top: 2px; }
+
+.mat-table { width: 100%; border-collapse: collapse; font-size: 12px; table-layout: fixed; }
+.mat-table thead tr { background: linear-gradient(to right, var(--pl), #bae6fd); }
+.mat-table thead th { color: var(--dk); padding: 7px 8px; text-align: left; font-weight: 600; font-size: 11px; letter-spacing: 0.04em; border-bottom: 2px solid var(--p); }
+.mat-table thead th:nth-child(1) { width: 32%; }
+.mat-table thead th:nth-child(2) { width: 30%; }
+.mat-table thead th:nth-child(3) { width: 25%; }
+.mat-table thead th:nth-child(4) { width: 13%; }
+.mat-table tbody tr:nth-child(even) { background: #f0f9ff; }
+.mat-table tbody tr:hover td { background: #f0f9ff; }
+.mat-table tbody td { padding: 8px 8px; border-bottom: 1px solid var(--b); color: var(--t); word-break: break-word; }
+.mat-table tbody tr:last-child td { border-bottom: none; }
+.tag {
+  display: inline-block; padding: 2px 7px; border-radius: 10px;
+  font-size: 10px; font-weight: 600;
+}
+.tag-cement { background: var(--pl); color: var(--pd); }
+.tag-sand { background: #fff3e0; color: #8a5000; }
+.tag-adh { background: #d1fae5; color: #059669; }
+
+.note-box {
+  background: #fffbea; border: 1px solid #fbbf24;
+  border-left: 4px solid var(--a);
+  border-radius: var(--r); padding: 10px 12px;
+  font-size: 12px; color: #78350f; margin-top: 10px;
+  line-height: 1.6;
+}
+.note-box strong { color: #78350f; display: block; margin-bottom: 2px; }
+.divider { height: 1px; background: var(--pl); margin: 14px 0; }
+
+/* ── SIDEBAR ── */
+.sidebar { display: flex; flex-direction: column; gap: 1rem; }
+.info-card {
+  background: linear-gradient(135deg, #fff, #f0f9ff);
+  border: 2px solid var(--pl);
+  border-radius: var(--r2);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.info-card:hover { transform: translateY(-4px); box-shadow: 0 10px 28px rgba(3,105,161,0.18); }
+.info-card-head {
+  background: linear-gradient(135deg, #0c4a6e 0%, #0369a1 50%, #0284c7 100%);
+  padding: 8px 14px;
+}
+.info-card-head h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 14px; font-weight: 700; color: #fff;
+}
+.info-card-body { padding: 14px; font-size: 12px; color: var(--tm); line-height: 1.75; }
+.info-card-body h4 { font-size: 12px; font-weight: 600; color: var(--dk); margin: 10px 0 4px; }
+.info-card-body h4:first-child { margin-top: 0; }
+.info-card-body ul { padding-left: 14px; }
+.info-card-body ul li { margin-bottom: 3px; }
+.formula {
+  background: var(--bg); border: 1px solid var(--pl);
+  border-radius: 6px; padding: 8px 10px;
+  font-family: 'Courier New', monospace;
+  font-size: 11px; color: var(--pd);
+  margin: 6px 0; line-height: 1.6;
+}
+.quick-ref { padding: 0 !important; list-style: none !important; }
+.quick-ref li { display: flex; justify-content: space-between; align-items: center; padding: 4px 0; border-bottom: 1px solid var(--b); }
+.quick-ref li:last-child { border-bottom: none; }
+.qk { color: var(--tm); font-size: 11px; }
+.qv { font-weight: 600; color: var(--p); font-size: 12px; }
+
+/* ── SEO SECTION ── */
+.seo-section {
+  max-width: 900px; margin: 0 auto;
+  padding: 0 1rem 2rem;
+}
+.seo-section h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 22px; font-weight: 700; color: var(--dk);
+  margin-bottom: 10px; padding-bottom: 6px;
+  border-bottom: 2px solid var(--p);
+  display: inline-block;
+}
+.seo-section h3 { font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 700; color: var(--dk); margin: 14px 0 6px; }
+.seo-section p { font-size: 13px; color: var(--tm); line-height: 1.8; margin-bottom: 10px; }
+.seo-section ul { font-size: 13px; color: var(--tm); padding-left: 18px; margin-bottom: 10px; }
+.seo-section ul li { margin-bottom: 5px; line-height: 1.7; }
+.seo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 14px 0; }
+@media(max-width:600px) { .seo-grid { grid-template-columns: 1fr; } }
+.seo-box {
+  background: linear-gradient(135deg, #fff, #f0f9ff);
+  border: 2px solid var(--pl);
+  border-radius: var(--r2); padding: 14px 16px;
+  box-shadow: var(--shadow);
+}
+.seo-box h3 { margin-top: 0; }
+.faq-item { margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--b); }
+.faq-item:last-child { border-bottom: none; }
+.faq-q { font-size: 13px; font-weight: 600; color: var(--dk); margin-bottom: 4px; }
+.faq-a { font-size: 12.5px; color: var(--tm); line-height: 1.75; }
+
+/* spec info boxes */
+#mortar-info, #adh-info {
+  font-size: 11px; border-radius: 6px;
+  padding: 8px 10px; margin-bottom: 10px;
+  line-height: 1.5;
+}
+</style>
+</head>
+<body>
+
+<!-- MAIN CONTENT -->
+<main class="main-wrap" role="main">
+
+  <!-- LEFT: CALCULATOR -->
+  <div>
+    <div class="card">
+      <div class="card-head">
+        <div class="card-head-icon">🧱</div>
+        <h2>Tile Calculator <span>Flooring &amp; Skirting</span></h2>
+      </div>
+      <div class="card-body">
+
+        <!-- STEP 1: TILE TYPE -->
+        <div class="sec-label">Step 1 — Tile Type</div>
+        <div class="tab-row" role="group">
+          <button class="tab-btn on" id="btn-floor" onclick="setType('floor')">&#9632; Floor Tile</button>
+          <button class="tab-btn" id="btn-skirting" onclick="setType('skirting')">&#11835; Skirting Tile</button>
+        </div>
+
+        <!-- STEP 2: AREA -->
+        <div class="sec-label">Step 2 — Area / Dimensions</div>
+        <div id="floor-area">
+          <div class="grid2">
+            <div class="field"><label>Room Length</label><input type="number" id="rL" value="10" min="0" step="0.1" inputmode="decimal"></div>
+            <div class="field"><label>Room Width</label><input type="number" id="rW" value="12" min="0" step="0.1" inputmode="decimal"></div>
+          </div>
+        </div>
+        <div id="skirting-area" style="display:none">
+          <div class="grid2">
+            <div class="field"><label>Perimeter Length (running)</label><input type="number" id="skL" value="20" min="0" step="0.1" inputmode="decimal"></div>
+            <div class="field"><label>Skirting Height</label><input type="number" id="skH" value="0.1" min="0.05" step="0.01" inputmode="decimal"></div>
+          </div>
+        </div>
+        <div class="field" style="margin-bottom:12px">
+          <label>Unit</label>
+          <div class="pill-group" id="unit-group" role="group">
+            <button class="on" onclick="setUnit(this,'ft')">Feet</button>
+            <button onclick="setUnit(this,'m')">Metres</button>
+            <button onclick="setUnit(this,'inch')">Inches</button>
+          </div>
+        </div>
+
+        <!-- STEP 3: TILE SIZE -->
+        <div class="sec-label">Step 3 — Tile Size</div>
+        <div class="field">
+          <label>Standard Size</label>
+          <select id="stdSize" onchange="applyStd()">
+            <option value="">— Custom size —</option>
+            <option value="300,300">300 × 300 mm</option>
+            <option value="400,400">400 × 400 mm</option>
+            <option value="450,450">450 × 450 mm</option>
+            <option value="600,300">600 × 300 mm</option>
+            <option value="600,600" selected>600 × 600 mm</option>
+            <option value="800,800">800 × 800 mm</option>
+            <option value="1000,1000">1000 × 1000 mm</option>
+            <option value="600,1200">600 × 1200 mm</option>
+            <option value="1200,1200">1200 × 1200 mm</option>
+          </select>
+        </div>
+        <div class="grid3">
+          <div class="field"><label>Tile Length (mm)</label><input type="number" id="tL" value="600" min="1" inputmode="numeric"></div>
+          <div class="field"><label>Tile Width (mm)</label><input type="number" id="tW" value="600" min="1" inputmode="numeric"></div>
+          <div class="field"><label>Joint Gap (mm)</label><input type="number" id="gap" value="3" min="0" max="20" inputmode="numeric"></div>
+        </div>
+
+        <!-- STEP 4: BOX & PRICE -->
+        <div class="sec-label">Step 4 — Box &amp; Price (Optional)</div>
+        <div class="grid3">
+          <div class="field"><label>Tiles per Box</label><input type="number" id="tpb" value="" min="1" placeholder="e.g. 4" inputmode="numeric"></div>
+          <div class="field"><label>Price per Tile (₹)</label><input type="number" id="tprice" value="" min="0" placeholder="e.g. 60" inputmode="decimal"></div>
+          <div class="field"><label>Labour (₹/sq ft)</label><input type="number" id="labour" value="" min="0" placeholder="e.g. 35" inputmode="decimal"></div>
+        </div>
+
+        <!-- STEP 5: METHOD -->
+        <div class="sec-label">Step 5 — Installation Method</div>
+        <div class="method-row">
+          <div class="method-card on" id="mc-mortar" onclick="setMethod('mortar')">
+            <span class="m-icon">&#129521;</span>
+            <div class="m-title">Cement Mortar</div>
+            <div class="m-sub" id="mortar-sub-desc">1:4, 20mm bed</div>
+          </div>
+          <div class="method-card" id="mc-adhesive" onclick="setMethod('adhesive')">
+            <span class="m-icon">&#129739;</span>
+            <div class="m-title">Tile Adhesive</div>
+            <div class="m-sub" id="adh-sub-desc">Quick-set, 6mm bed</div>
+          </div>
+        </div>
+
+        <div id="mortar-info" style="color:var(--text3);background:#f4f8fc;border:1px solid var(--border);">
+          <span id="mortar-spec-text">Floor: 20mm mortar bed, mix 1:4 → 12.42 kg cement + 0.02568 m³ coarse sand per m²</span>
+        </div>
+        <div id="adh-info" style="display:none;color:#1a5a2a;background:#eafaf2;border:1px solid #90dbb0;">
+          <span id="adh-spec-text">Floor: 6mm quick-set tile adhesive → 10 kg per m²</span>
+        </div>
+
+        <!-- WASTAGE -->
+        <div class="field">
+          <label>Wastage (%)</label>
+          <div class="pill-group" id="waste-group" role="group">
+            <button class="on" onclick="setWaste(this,10)">10%</button>
+            <button onclick="setWaste(this,12)">12%</button>
+            <button onclick="setWaste(this,15)">15%</button>
+          </div>
+        </div>
+
+        <button class="calc-btn" onclick="calculate()">CALCULATE NOW &#9654;</button>
+
+        <!-- RESULTS -->
+        <div class="result-section" id="results">
+          <div class="divider"></div>
+
+          <div class="sec-label">Results — Area &amp; Tiles</div>
+          <div class="result-grid">
+            <div class="rcard hi"><div class="rl">Total Area</div><div class="rv" id="r-area">—</div><div class="ru">sq ft | m²</div></div>
+            <div class="rcard hi"><div class="rl">Tiles Required</div><div class="rv" id="r-tiles">—</div><div class="ru">nos (incl. wastage)</div></div>
+            <div class="rcard" id="r-box-card" style="display:none"><div class="rl">Boxes</div><div class="rv" id="r-boxes">—</div><div class="ru">boxes</div></div>
+          </div>
+
+          <!-- AD BETWEEN RESULTS — HORIZONTAL -->
+          <div style="text-align:center;margin:12px 0;">
+            <div class="ad-label">Advertisement</div>
+            
+            
+          </div>
+
+          <div class="sec-label" style="margin-top:4px">Material Quantities</div>
+          <table class="mat-table" role="table">
+            <thead><tr><th>Material</th><th>Quantity</th><th>Equivalent</th><th>Type</th></tr></thead>
+            <tbody id="mat-tbody"></tbody>
+          </table>
+
+          <div id="cost-block" style="display:none;margin-top:12px">
+            <div class="sec-label">Cost Estimate</div>
+            <div class="result-grid" id="cost-grid"></div>
+          </div>
+
+          <div class="note-box" role="note">
+            <strong>Important Note</strong>
+            Quantities are as per IS Code specifications. Always procure 10–15% extra tiles for cuts, breakage and future repairs. Cement density = 1440 kg/m³. Dry volume factor = 1.54.
+          </div>
+        </div>
+
+      </div><!-- card-body -->
+    </div><!-- card -->
+  </div><!-- left col -->
+
+  <!-- RIGHT: SIDEBAR -->
+  <aside class="sidebar" aria-label="Reference information">
+
+    <div class="info-card">
+      <div class="info-card-head"><h3>&#9432; IS Code Specifications</h3></div>
+      <div class="info-card-body">
+        <h4>Floor — Mortar</h4>
+        <div class="formula">Mix: 1:4 (Cement:Coarse Sand)<br>Bed: 20 mm thick<br>Cement: 12.42 kg/m²<br>Sand: 0.02568 m³/m²</div>
+        <h4>Floor — Adhesive</h4>
+        <div class="formula">Quick-set tile adhesive<br>Thickness: 6 mm<br>Consumption: 10 kg/m²</div>
+        <h4>Skirting — Mortar</h4>
+        <div class="formula">Mix: 1:3 (Cement:Coarse Sand)<br>Bed: 12 mm thick<br>Cement: 10.44 kg/m²<br>Sand: 0.01498 m³/m²</div>
+        <h4>Skirting — Adhesive</h4>
+        <div class="formula">Quick-set tile adhesive<br>Thickness: 6 mm<br>Consumption: 10 kg/m²</div>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <div class="info-card-head"><h3>&#128218; Quick Reference</h3></div>
+      <div class="info-card-body">
+        <ul class="quick-ref">
+          <li><span class="qk">1 m²</span><span class="qv">10.764 sq ft</span></li>
+          <li><span class="qk">1 cft</span><span class="qv">0.0283 m³</span></li>
+          <li><span class="qk">Cement bag</span><span class="qv">50 kg</span></li>
+          <li><span class="qk">Cement density</span><span class="qv">1440 kg/m³</span></li>
+          <li><span class="qk">Dry vol. factor</span><span class="qv">1.54</span></li>
+          <li><span class="qk">Adhesive bag</span><span class="qv">20 kg</span></li>
+          <li><span class="qk">Wastage (std)</span><span class="qv">10–15%</span></li>
+        </ul>
+      </div>
+    </div>
+
+  </aside>
+</main>
+
+<!-- AD — BELOW CALCULATOR HORIZONTAL -->
+<div class="ad-unit">
+  <div class="ad-label">Advertisement</div>
+  
+  
+</div>
+
+<!-- SEO CONTENT -->
+<section class="seo-section" aria-label="Educational content">
+
+  <h2>How to Use This Tile Calculator</h2>
+  <p>This free online tile calculator helps homeowners, contractors, and civil engineers accurately estimate the number of tiles required for flooring and skirting work. Enter your room dimensions, select tile size, and choose whether you are laying tiles with cement mortar or quick-set tile adhesive — the calculator instantly gives you tile count, cement quantity, coarse sand volume, and adhesive bags required.</p>
+
+  <div class="seo-grid">
+    <div class="seo-box">
+      <h3>Flooring Tile — Mortar Method</h3>
+      <p>Standard 20mm thick mortar bed in <strong>1:4 mix (1 cement : 4 coarse sand)</strong> as per IS specifications.</p>
+      <ul>
+        <li>Cement: <strong>12.42 kg/m²</strong></li>
+        <li>Coarse Sand: <strong>0.02568 m³/m²</strong></li>
+      </ul>
+    </div>
+    <div class="seo-box">
+      <h3>Flooring Tile — Adhesive Method</h3>
+      <p><strong>6mm thick adhesive bed</strong> using quick-set tile adhesive.</p>
+      <ul>
+        <li>Tile Adhesive: <strong>10 kg/m²</strong></li>
+        <li>Ideal for large-format tiles (600×1200, 1200×1200)</li>
+      </ul>
+    </div>
+    <div class="seo-box">
+      <h3>Skirting Tile — Mortar Method</h3>
+      <p><strong>12mm thick mortar bed in 1:3 mix</strong> (1 cement : 3 coarse sand).</p>
+      <ul>
+        <li>Cement: <strong>10.44 kg/m²</strong></li>
+        <li>Coarse Sand: <strong>0.01498 m³/m²</strong></li>
+      </ul>
+    </div>
+    <div class="seo-box">
+      <h3>Skirting Tile — Adhesive Method</h3>
+      <p><strong>6mm adhesive layer</strong> for vertical skirting surfaces.</p>
+      <ul>
+        <li>Tile Adhesive: <strong>10 kg/m²</strong></li>
+        <li>Better bond on vertical surfaces</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Tile Calculation Formula</h2>
+  <p>Number of tiles = Total area ÷ (Tile area including joint gap). Add 10–15% extra for wastage, cuts, and breakage. The effective tile area accounts for the grout joint gap added to each tile dimension — this is a commonly overlooked factor that leads to material shortage on site.</p>
+
+
+  <!-- AD — BEFORE FAQ -->
+  <div class="ad-unit" style="margin:1.5rem 0 1rem;">
+    <div class="ad-label">Advertisement</div>
+    
+    
+  </div>
+
+  <h2>Frequently Asked Questions</h2>
+  <div>
+    <div class="faq-item" itemscope itemtype="https://schema.org/Question">
+      <div class="faq-q" itemprop="name">How much cement is required for tiling 100 sq ft of flooring?</div>
+      <div class="faq-a" itemscope itemtype="https://schema.org/Answer" itemprop="acceptedAnswer">
+        <span itemprop="text">For 100 sq ft (≈9.29 m²) using cement mortar 1:4, 20mm bed: approximately 115.4 kg cement (≈ 2.31 bags of 50 kg) and 0.2386 m³ (≈ 8.42 cft) of coarse sand.</span>
+      </div>
+    </div>
+    <div class="faq-item" itemscope itemtype="https://schema.org/Question">
+      <div class="faq-q" itemprop="name">What is the difference between mortar and tile adhesive?</div>
+      <div class="faq-a" itemscope itemtype="https://schema.org/Answer" itemprop="acceptedAnswer">
+        <span itemprop="text">Cement mortar uses a thick 12–20mm bed of cement and coarse sand — cost-effective and good for uneven surfaces. Tile adhesive is a thin-bed (4–6mm) polymer-modified product that offers faster installation and is preferred for large-format tiles and wall tiles.</span>
+      </div>
+    </div>
+    <div class="faq-item" itemscope itemtype="https://schema.org/Question">
+      <div class="faq-q" itemprop="name">How many tiles are needed for a 10×12 feet room?</div>
+      <div class="faq-a" itemscope itemtype="https://schema.org/Answer" itemprop="acceptedAnswer">
+        <span itemprop="text">A 10×12 ft room = 120 sq ft (11.15 m²). For 600×600mm tiles with 3mm joint: approximately 327 tiles before wastage, 360 tiles with 10% wastage, and about 90 boxes (4 tiles/box).</span>
+      </div>
+    </div>
+    <div class="faq-item" itemscope itemtype="https://schema.org/Question">
+      <div class="faq-q" itemprop="name">How much tile adhesive is needed per square metre?</div>
+      <div class="faq-a" itemscope itemtype="https://schema.org/Answer" itemprop="acceptedAnswer">
+        <span itemprop="text">For a 6mm quick-set tile adhesive bed: 10 kg/m². For a 20 m² room you need approximately 200 kg = 10 bags of 20 kg each (plus 10% wastage = 11 bags).</span>
+      </div>
+    </div>
+    <div class="faq-item" itemscope itemtype="https://schema.org/Question">
+      <div class="faq-q" itemprop="name">What size tiles are best for large rooms?</div>
+      <div class="faq-a" itemscope itemtype="https://schema.org/Answer" itemprop="acceptedAnswer">
+        <span itemprop="text">For large halls and living rooms, 1200×1200mm or 800×800mm tiles create a spacious look with fewer grout lines. The 600×1200mm format is popular for a modern plank aesthetic. Large-format tiles should be fixed with tile adhesive to avoid lippage.</span>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- BOTTOM AD -->
+<div class="ad-unit" style="padding-bottom:1.5rem;">
+  <div class="ad-label">Advertisement</div>
+  
+  
+</div>
+
+<script>
+var unit='ft', method='mortar', tileType='floor', waste=10;
+
+var SPECS = {
+  floor: {
+    mortar: { cement_kgm2:12.42, sand_cum2:0.02568, label:'1:4 mix, 20mm bed' },
+    adhesive: { adh_kgm2:10, label:'Quick-set, 6mm bed' }
+  },
+  skirting: {
+    mortar: { cement_kgm2:10.44, sand_cum2:0.01498, label:'1:3 mix, 12mm bed' },
+    adhesive: { adh_kgm2:10, label:'Quick-set, 6mm bed' }
+  }
+};
+
+function setType(t) {
+  tileType = t;
+  document.getElementById('btn-floor').classList.toggle('on', t==='floor');
+  document.getElementById('btn-skirting').classList.toggle('on', t==='skirting');
+  document.getElementById('floor-area').style.display = t==='floor' ? '' : 'none';
+  document.getElementById('skirting-area').style.display = t==='skirting' ? '' : 'none';
+  updateSpecLabels();
+  document.getElementById('results').classList.remove('show');
+}
+
+function setUnit(btn, u) {
+  unit = u;
+  document.querySelectorAll('#unit-group button').forEach(function(b){ b.classList.remove('on'); });
+  btn.classList.add('on');
+}
+
+function setMethod(m) {
+  method = m;
+  document.getElementById('mc-mortar').classList.toggle('on', m==='mortar');
+  document.getElementById('mc-adhesive').classList.toggle('on', m==='adhesive');
+  document.getElementById('mortar-info').style.display = m==='mortar' ? '' : 'none';
+  document.getElementById('adh-info').style.display = m==='adhesive' ? '' : 'none';
+  updateSpecLabels();
+}
+
+function setWaste(btn, w) {
+  waste = w;
+  document.querySelectorAll('#waste-group button').forEach(function(b){ b.classList.remove('on'); });
+  btn.classList.add('on');
+}
+
+function updateSpecLabels() {
+  var sp = SPECS[tileType][method];
+  var prefix = tileType==='floor' ? 'Floor' : 'Skirting';
+  if(method==='mortar') {
+    document.getElementById('mortar-spec-text').textContent = prefix+': '+sp.label+' → '+sp.cement_kgm2+' kg cement + '+sp.sand_cum2+' m³ coarse sand per m²';
+    document.getElementById('mortar-sub-desc').textContent = sp.label;
+  } else {
+    document.getElementById('adh-spec-text').textContent = prefix+': '+sp.label+' → '+sp.adh_kgm2+' kg per m²';
+    document.getElementById('adh-sub-desc').textContent = sp.label;
+  }
+}
+
+function applyStd() {
+  var v = document.getElementById('stdSize').value;
+  if(!v) return;
+  var p = v.split(',');
+  document.getElementById('tL').value = p[0];
+  document.getElementById('tW').value = p[1];
+}
+
+function toM(val) {
+  var v = parseFloat(val)||0;
+  if(unit==='ft') return v * 0.3048;
+  if(unit==='inch') return v * 0.0254;
+  return v;
+}
+
+function calculate() {
+  var areaM2;
+  if(tileType==='floor') {
+    areaM2 = toM(document.getElementById('rL').value) * toM(document.getElementById('rW').value);
+  } else {
+    areaM2 = toM(document.getElementById('skL').value) * toM(document.getElementById('skH').value);
+  }
+
+  var tL = parseFloat(document.getElementById('tL').value)||600;
+  var tW = parseFloat(document.getElementById('tW').value)||600;
+  var gap = parseFloat(document.getElementById('gap').value)||3;
+  var tpb = parseFloat(document.getElementById('tpb').value)||0;
+  var tprice = parseFloat(document.getElementById('tprice').value)||0;
+  var labourRate = parseFloat(document.getElementById('labour').value)||0;
+
+  var tileArea = ((tL+gap)/1000) * ((tW+gap)/1000);
+  var tilesTotal = Math.ceil((areaM2/tileArea) * (1+waste/100));
+  var areaFt2 = areaM2 * 10.764;
+
+  document.getElementById('r-area').textContent = areaFt2.toFixed(1)+' | '+areaM2.toFixed(2);
+  document.getElementById('r-tiles').textContent = tilesTotal;
+
+  if(tpb > 0) {
+    document.getElementById('r-boxes').textContent = Math.ceil(tilesTotal/tpb);
+    document.getElementById('r-box-card').style.display = '';
+  } else {
+    document.getElementById('r-box-card').style.display = 'none';
+  }
+
+  var sp = SPECS[tileType][method];
+  var tbody = document.getElementById('mat-tbody');
+  tbody.innerHTML = '';
+  var rows = [];
+
+  if(method==='mortar') {
+    var cementKg = sp.cement_kgm2 * areaM2;
+    var sandCum = sp.sand_cum2 * areaM2;
+    var sandCft = sandCum * 35.315;
+    rows = [
+      ['Cement', cementKg.toFixed(2)+' kg', Math.ceil(cementKg/50)+' bags (50 kg)', 'cement'],
+      ['Coarse Sand', sandCum.toFixed(4)+' m³', sandCft.toFixed(2)+' cft', 'sand']
+    ];
+  } else {
+    var adhKg = sp.adh_kgm2 * areaM2 * (1+waste/100);
+    rows = [
+      ['Tile Adhesive', adhKg.toFixed(2)+' kg', Math.ceil(adhKg/20)+' bags (20 kg)', 'adh']
+    ];
+  }
+
+  rows.forEach(function(r) {
+    var tr = document.createElement('tr');
+    tr.innerHTML = '<td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td><span class="tag tag-'+r[3]+'">'+r[3].charAt(0).toUpperCase()+r[3].slice(1)+'</span></td>';
+    tbody.appendChild(tr);
+  });
+
+  var costBlock = document.getElementById('cost-block');
+  if(tprice || labourRate) {
+    var tileCost = tprice ? tilesTotal * tprice : 0;
+    var labCost = labourRate ? areaFt2 * labourRate : 0;
+    var total = tileCost + labCost;
+    var grid = document.getElementById('cost-grid');
+    grid.innerHTML = '';
+    var items = [];
+    if(tileCost) items.push(['Tile Cost','₹'+Math.round(tileCost).toLocaleString('en-IN')]);
+    if(labCost) items.push(['Labour','₹'+Math.round(labCost).toLocaleString('en-IN')]);
+    items.push(['Grand Total','₹'+Math.round(total).toLocaleString('en-IN')]);
+    items.forEach(function(it,i){
+      var d = document.createElement('div');
+      d.className = 'rcard'+(i===items.length-1?' gold':'');
+      d.innerHTML = '<div class="rl">'+it[0]+'</div><div class="rv" style="font-size:18px">'+it[1]+'</div>';
+      grid.appendChild(d);
+    });
+    costBlock.style.display = '';
+  } else {
+    costBlock.style.display = 'none';
+  }
+
+  var rs = document.getElementById('results');
+  rs.classList.add('show');
+  setTimeout(function(){ rs.scrollIntoView({behavior:'smooth', block:'nearest'}); }, 50);
+}
+
+updateSpecLabels();
+</script>
+</body>
+</html>

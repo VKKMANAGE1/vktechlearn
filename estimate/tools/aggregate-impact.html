@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body style="margin:0;padding:14px;background:#f4f8fc;">
+  
+         <meta charset="UTF-8">
+         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+         <title>Aggregate Impact Value Test — IS 2386 Part IV</title>
+         <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap');
+:root{--p:#1a56db;--pd:#1340a8;--pl:#e8f0fe;--a:#f59e0b;--s:#10b981;--d:#ef4444;--dk:#0f172a;--t:#1e293b;--tm:#64748b;--b:#e2e8f0;--bg:#f8fafc}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--t);line-height:1.6}
+
+/* ── SECTION DIVIDERS ── */
+.sec-title{text-align:center;padding:3rem 1.2rem 1.5rem;max-width:1080px;margin:0 auto}
+.sec-title h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(1.4rem,3vw,2rem);font-weight:700;color:var(--dk);margin-bottom:.4rem}
+.sec-title p{color:var(--tm);font-size:.92rem;max-width:560px;margin:0 auto}
+.sec-label{display:inline-flex;align-items:center;gap:7px;background:var(--pl);color:var(--p);border-radius:50px;padding:4px 14px;font-size:.72rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin-bottom:.8rem;border:1px solid #c7d9fb}
+.divider{height:3px;background:linear-gradient(90deg,transparent,var(--p),var(--a),transparent);border:none;margin:0;opacity:.25}
+
+/* ── TIMELINE (WALKTHROUGH) ── */
+.wt-wrap{background:linear-gradient(180deg,#f0f5ff 0%,var(--bg) 100%);padding-bottom:2.5rem}
+.tl{position:relative;padding:.8rem 0;max-width:1080px;margin:0 auto;padding-left:1.2rem;padding-right:1.2rem}
+.tl::before{content:'';position:absolute;left:50%;transform:translateX(-50%);top:0;bottom:0;width:3px;background:linear-gradient(to bottom,var(--pl),var(--p) 40%,var(--a) 80%,var(--pl));border-radius:3px}
+.ti{display:grid;grid-template-columns:1fr 62px 1fr;margin-bottom:2rem;align-items:start;opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.ti.vis{opacity:1;transform:translateY(0)}
+.ti:nth-child(odd) .tleft{grid-column:1;grid-row:1;text-align:right}
+.ti:nth-child(odd) .tright{grid-column:3;grid-row:1}
+.ti:nth-child(even) .tleft{grid-column:3;grid-row:1;text-align:left}
+.ti:nth-child(even) .tright{grid-column:1;grid-row:1;display:flex;justify-content:flex-end}
+.ti .tn{grid-column:2;grid-row:1;display:flex;justify-content:center;padding-top:.85rem}
+.tni{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--p),var(--pd));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1rem;font-family:'Space Grotesk',sans-serif;box-shadow:0 0 0 5px #fff,0 0 0 8px var(--pl),0 4px 14px rgba(26,86,219,.28);transition:transform .2s}
+.tni:hover{transform:scale(1.1)}
+.tc{background:#fff;border-radius:13px;padding:1.2rem 1.4rem;box-shadow:0 2px 18px rgba(0,0,0,.07);border:1px solid var(--b);margin:0 .8rem;max-width:360px}
+.ti:nth-child(odd) .tc{margin-right:.8rem;margin-left:0}
+.ti:nth-child(even) .tc{margin-left:.8rem;margin-right:0}
+.tc h3{font-size:.95rem;font-weight:700;color:var(--dk);margin-bottom:.4rem;display:flex;align-items:center;gap:7px}
+.tc p{font-size:.82rem;color:var(--tm);line-height:1.65}
+.dc{display:inline-block;background:var(--pl);color:var(--p);border-radius:5px;padding:2px 8px;font-size:.71rem;font-weight:600;margin:2px 2px 0 0}
+.dc-y{background:#fef3c7;color:#d97706}
+.dc-g{background:#d1fae5;color:#059669}
+.dc-r{background:#fee2e2;color:#dc2626}
+.tv{display:flex;align-items:center;justify-content:center;min-height:110px;margin:0 .8rem}
+.sv{width:150px;height:auto;filter:drop-shadow(0 3px 8px rgba(0,0,0,.1))}
+/* SVG animations */
+@keyframes hf{0%{transform:translateY(-55px)}38%,58%{transform:translateY(0)}82%{transform:translateY(-38px)}100%{transform:translateY(-55px)}}
+@keyframes ss{0%,100%{transform:translateX(0) rotate(0)}25%{transform:translateX(-5px) rotate(-1.5deg)}75%{transform:translateX(5px) rotate(1.5deg)}}
+@keyframes ws{0%,100%{transform:rotate(0)}50%{transform:rotate(-7deg)}}
+@keyframes og{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes pw{0%,100%{transform:scale(1);opacity:.2}50%{transform:scale(1.35);opacity:.5}}
+@keyframes pu{0%,100%{transform:scale(1)}50%{transform:scale(1.4)}}
+.step-num-badge{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;background:var(--p);color:#fff;border-radius:50%;font-size:.7rem;font-weight:700;flex-shrink:0}
+
+/* ── CALCULATOR SECTION ── */
+.calc-wrap{background:#fff;padding-bottom:3rem}
+.calc-inner{max-width:860px;margin:0 auto;padding:0 1.2rem}
+.fbox{background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 100%);border-radius:14px;padding:1.6rem 2rem;text-align:center;color:#fff;margin-bottom:1.6rem;position:relative;overflow:hidden}
+.fbox::before{content:'';position:absolute;top:-40px;right:-40px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.04)}
+.fbox::after{content:'';position:absolute;bottom:-30px;left:-30px;width:100px;height:100px;border-radius:50%;background:rgba(99,179,237,.08)}
+.fl{font-size:.72rem;color:rgba(255,255,255,.55);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.6rem;position:relative;z-index:1}
+.fe{font-family:'Space Grotesk',sans-serif;font-size:clamp(1.1rem,2.5vw,1.6rem);font-weight:600;position:relative;z-index:1}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 3px}
+.fn{border-bottom:2px solid rgba(255,255,255,.55);padding-bottom:2px}
+.fd{padding-top:2px;color:rgba(255,255,255,.72)}
+.fv{margin-top:.75rem;display:flex;gap:1.2rem;justify-content:center;flex-wrap:wrap;font-size:.76rem;color:rgba(255,255,255,.62);position:relative;z-index:1}
+.fv strong{color:var(--a)}
+/* CARDS */
+.card{background:#fff;border-radius:14px;box-shadow:0 3px 22px rgba(0,0,0,.07);border:1px solid var(--b);margin-bottom:1.3rem;overflow:hidden;transition:box-shadow .25s}
+.card:hover{box-shadow:0 10px 36px rgba(26,86,219,.12)}
+.ch{padding:1rem 1.4rem;background:linear-gradient(to right,var(--pl),#eff4ff);border-bottom:1px solid var(--b);display:flex;align-items:center;gap:10px}
+.ci{width:34px;height:34px;background:var(--p);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.95rem;color:#fff;flex-shrink:0}
+.ch h2{font-size:.95rem;font-weight:600;color:var(--dk)}
+.ch small{display:block;font-size:.74rem;color:var(--tm);margin-top:1px}
+.cb{padding:1.4rem}
+/* FORM */
+.gr4{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem}
+.gp{display:flex;flex-direction:column;gap:5px}
+.gp label{font-size:.79rem;font-weight:600;color:var(--t);display:flex;align-items:center;gap:5px}
+.lh{font-size:.71rem;color:var(--tm);margin-left:auto}
+.inp{position:relative}
+.fc{padding:.65rem .9rem;border:1.5px solid var(--b);border-radius:9px;font-size:.9rem;font-family:'Inter',sans-serif;color:var(--t);background:#fafbff;transition:all .18s;outline:none;width:100%}
+.fc:focus{border-color:var(--p);background:#fff;box-shadow:0 0 0 3px rgba(26,86,219,.1)}
+.inp .fc{padding-right:2.7rem}
+.un{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:.73rem;font-weight:600;color:var(--tm);pointer-events:none}
+/* BUTTONS */
+.btn{padding:.65rem 1.4rem;border:none;border-radius:9px;font-size:.87rem;font-weight:600;font-family:'Inter',sans-serif;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:6px}
+.bp{background:linear-gradient(135deg,var(--p),var(--pd));color:#fff;box-shadow:0 4px 12px rgba(26,86,219,.28)}
+.bp:hover{transform:translateY(-2px);box-shadow:0 7px 18px rgba(26,86,219,.34)}
+.bs{background:var(--bg);color:var(--tm);border:1.5px solid var(--b)}
+.bs:hover{background:var(--b)}
+.ba{background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff}
+.btnr{display:flex;gap:8px;flex-wrap:wrap;margin-top:1.2rem}
+/* RESULTS */
+.rd{display:none}
+.rd.on{display:block;animation:up .5s ease}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.rmain{background:linear-gradient(135deg,#0f172a,#1e3a8a);border-radius:14px;padding:1.8rem;color:#fff;text-align:center;margin-bottom:1.2rem;position:relative;overflow:hidden}
+.rmain::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 25% 50%,rgba(99,179,237,.15),transparent 60%)}
+.ri{position:relative;z-index:1}
+.rl{font-size:.8rem;color:rgba(255,255,255,.6);font-weight:500;text-transform:uppercase;letter-spacing:.06em}
+.rv{font-family:'Space Grotesk',sans-serif;font-size:3.8rem;font-weight:700;color:#fff;line-height:1;margin:.25rem 0}
+.rv span{font-size:1.3rem;color:rgba(255,255,255,.65)}
+.rg{display:inline-block;padding:5px 18px;border-radius:50px;font-size:.85rem;font-weight:600;margin-top:.4rem}
+.ge{background:rgba(16,185,129,.22);color:#6ee7b7;border:1px solid rgba(16,185,129,.38)}
+.gg{background:rgba(245,158,11,.22);color:#fcd34d;border:1px solid rgba(245,158,11,.38)}
+.gp2{background:rgba(239,68,68,.22);color:#fca5a5;border:1px solid rgba(239,68,68,.38)}
+/* GAUGE */
+.gw{text-align:center;margin:1.2rem 0}
+/* RESULT CARDS ROW */
+.rcg{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.9rem;margin-bottom:1.2rem}
+.rcc{background:#fff;border:1.5px solid var(--b);border-radius:11px;padding:1rem;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.rcv{font-family:'Space Grotesk',sans-serif;font-size:1.5rem;font-weight:700;color:var(--p)}
+.rcl{font-size:.71rem;color:var(--tm);font-weight:500;margin-top:3px}
+/* OBS TABLE */
+.dt{width:100%;border-collapse:separate;border-spacing:0;font-size:.84rem}
+.dt thead tr{background:linear-gradient(to right,var(--pl),#eff4ff)}
+.dt th{padding:.6rem .9rem;text-align:left;font-weight:600;color:var(--dk);font-size:.77rem;border-bottom:2px solid var(--b)}
+.dt td{padding:.6rem .9rem;border-bottom:1px solid #f1f5f9}
+.dt tr:hover td{background:#f8faff}
+.dt tr:last-child td{border-bottom:none}
+/* PROGRESS */
+.pb{background:var(--b);border-radius:50px;height:9px;overflow:hidden;margin-top:4px}
+.pf{height:100%;border-radius:50px;transition:width 1.4s cubic-bezier(.4,0,.2,1);background:linear-gradient(90deg,var(--p),var(--a))}
+/* VALIDATION */
+.vok{background:#d1fae5;border:1.5px solid #10b981;border-radius:8px;padding:.5rem .9rem;color:#059669;font-size:.79rem;font-weight:500;margin-top:.7rem}
+.vfail{background:#fee2e2;border:1.5px solid #ef4444;border-radius:8px;padding:.5rem .9rem;color:#dc2626;font-size:.79rem;font-weight:500;margin-top:.7rem}
+/* NOTIFY */
+.nf{position:fixed;top:20px;right:20px;background:var(--dk);color:#fff;padding:.85rem 1.1rem;border-radius:11px;font-size:.84rem;font-weight:500;box-shadow:0 8px 28px rgba(0,0,0,.22);display:flex;align-items:center;gap:8px;z-index:9999;transform:translateX(140%);transition:transform .32s cubic-bezier(.34,1.56,.64,1)}
+.nf.on{transform:translateX(0)}
+/* TOOLTIP */
+[data-tip]{position:relative;cursor:help}
+[data-tip]::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:#1e293b;color:#fff;border-radius:7px;padding:5px 10px;font-size:.71rem;white-space:nowrap;opacity:0;transition:opacity .18s;z-index:50;pointer-events:none}
+[data-tip]:hover::after{opacity:1}
+/* RESPONSIVE */
+@media(max-width:700px){
+  .tl::before{left:24px;transform:none}
+  .ti{grid-template-columns:50px 1fr;grid-template-rows:auto auto}
+  .ti .tn{grid-column:1;grid-row:1;padding-top:0;align-items:flex-start}
+  .ti:nth-child(odd) .tleft,.ti:nth-child(even) .tleft{grid-column:2;grid-row:1;text-align:left;margin:0 0 0 .4rem}
+  .ti:nth-child(odd) .tright,.ti:nth-child(even) .tright{grid-column:2;grid-row:2;justify-content:flex-start;margin:.6rem 0 0 0}
+  .tc{margin:0!important}
+  .rv{font-size:3rem}
+}
+@media print{.nf,.btnr{display:none}}
+</style> 
+         <div class="nf" id="nf">
+          <span id="ni">✅</span>&nbsp;<span id="nm">Done!</span>
+         </div>
+         <!-- ═══════════════════════════════════════════
+     PART 1 — ANIMATED WALKTHROUGH
+═══════════════════════════════════════════ -->
+         <div class="wt-wrap">
+          <div class="sec-title">
+           <div class="sec-label">🎬 Step-by-Step Procedure</div>
+           <h2>Aggregate Impact Value Test</h2>
+           <p>IS 2386 (Part IV) — Complete lab procedure with animated illustrations</p>
+          </div>
+          <div class="tl" id="tl">
+           <!-- STEP 1 -->
+           <div class="ti">
+            <div class="tleft tv">
+             <svg class="sv" viewBox="0 0 120 115" style="animation:ss 2.2s ease-in-out infinite">
+              <rect x="10" y="38" width="100" height="11" rx="4" fill="#1a56db" opacity=".92" /> <line x1="16" y1="44" x2="104" y2="44" stroke="#fff" stroke-width="1.5" stroke-dasharray="5,4" /> <text x="60" y="30" text-anchor="middle" font-size="8.5" fill="#1340a8" font-weight="700">12.5 mm IS Sieve</text> <rect x="15" y="63" width="90" height="9" rx="4" fill="#f59e0b" opacity=".92" /> <line x1="20" y1="68" x2="100" y2="68" stroke="#fff" stroke-width="1.5" stroke-dasharray="5,3" /> <text x="60" y="58" text-anchor="middle" font-size="8.5" fill="#d97706" font-weight="700">10 mm IS Sieve</text> <ellipse cx="28" cy="22" rx="7" ry="7" fill="#94a3b8" /> <ellipse cx="52" cy="16" rx="9" ry="9" fill="#64748b" /> <ellipse cx="78" cy="20" rx="6" ry="6" fill="#94a3b8" /> <ellipse cx="42" cy="51" rx="7" ry="6" fill="#64748b" /> <ellipse cx="72" cy="53" rx="6" ry="5" fill="#94a3b8" /> <circle cx="33" cy="88" r="3" fill="#94a3b8" opacity=".6" /> <circle cx="58" cy="94" r="2.5" fill="#64748b" opacity=".6" /> <circle cx="82" cy="87" r="2" fill="#94a3b8" opacity=".5" /> <text x="60" y="110" text-anchor="middle" font-size="8" fill="#64748b">Retained fraction on 10mm</text>
+             </svg>
+            </div>
+            <div class="tn">
+             <div class="tni">1</div>
+            </div>
+            <div class="tright tc">
+             <h3><span class="step-num-badge">1</span>Sample Preparation — Sieving</h3>
+             <p>The aggregate sample must <strong>pass a 12.5 mm IS Sieve</strong> and be <strong>retained on a 10 mm IS Sieve</strong>. This provides a uniform, single-size fraction suitable for the impact test.</p>
+             <div style="margin-top:.6rem">
+              <span class="dc">12.5 mm passing</span> <span class="dc">10 mm retained</span> <span class="dc">Uniform grading</span>
+             </div>
+            </div>
+           </div>
+           <!-- STEP 2 -->
+           <div class="ti">
+            <div class="tleft tc">
+             <h3><span class="step-num-badge">2</span>Oven Drying</h3>
+             <p>Dry the sieved aggregates in a <strong>thermostatically controlled oven at 100°C to 110°C for four hours</strong>. Allow to cool completely before testing to eliminate moisture effects.</p>
+             <div style="margin-top:.6rem">
+              <span class="dc dc-y">100–110°C</span> <span class="dc dc-y">4 hours minimum</span> <span class="dc">Cool before use</span>
+             </div>
+            </div>
+            <div class="tn">
+             <div class="tni">2</div>
+            </div>
+            <div class="tright tv">
+             <svg class="sv" viewBox="0 0 120 115">
+              <rect x="14" y="28" width="92" height="72" rx="9" fill="#374151" /> <rect x="22" y="36" width="76" height="52" rx="5" fill="#1f2937" /> <rect x="22" y="36" width="76" height="52" rx="5" fill="#f59e0b" opacity=".14" style="animation:og 2s ease-in-out infinite" /> <rect x="30" y="74" width="60" height="10" rx="3" fill="#6b7280" /> <ellipse cx="42" cy="69" rx="6" ry="5" fill="#9ca3af" /> <ellipse cx="60" cy="68" rx="5" ry="4" fill="#6b7280" /> <ellipse cx="77" cy="70" rx="5" ry="4" fill="#9ca3af" /> <path d="M43 58 Q46 51 49 58 Q52 65 55 58" fill="none" stroke="#f59e0b" stroke-width="1.5" style="animation:og 1.5s ease-in-out infinite" /> <path d="M62 56 Q65 49 68 56 Q71 63 74 56" fill="none" stroke="#ef4444" stroke-width="1.5" style="animation:og 2s ease-in-out infinite .5s" /> <rect x="48" y="97" width="24" height="4" rx="2" fill="#9ca3af" /> <text x="60" y="112" text-anchor="middle" font-size="8" fill="#64748b">Oven 100–110°C</text>
+             </svg>
+            </div>
+           </div>
+           <!-- STEP 3 -->
+           <div class="ti">
+            <div class="tleft tv">
+             <svg class="sv" viewBox="0 0 120 115" style="animation:ws 3s ease-in-out infinite">
+              <rect x="54" y="54" width="12" height="42" rx="3" fill="#374151" /> <rect x="28" y="51" width="64" height="5" rx="2.5" fill="#4b5563" /> <line x1="35" y1="56" x2="22" y2="72" stroke="#6b7280" stroke-width="1.5" /> <line x1="42" y1="56" x2="54" y2="72" stroke="#6b7280" stroke-width="1.5" /> <ellipse cx="38" cy="73" rx="17" ry="4" fill="#9ca3af" /> <ellipse cx="33" cy="69" rx="5" ry="4" fill="#64748b" /> <ellipse cx="44" cy="67" rx="4" ry="3.5" fill="#6b7280" /> <line x1="78" y1="56" x2="66" y2="72" stroke="#6b7280" stroke-width="1.5" /> <line x1="85" y1="56" x2="98" y2="72" stroke="#6b7280" stroke-width="1.5" /> <ellipse cx="82" cy="73" rx="17" ry="4" fill="#9ca3af" /> <rect x="74" y="64" width="16" height="8" rx="2" fill="#1a56db" /> <text x="82" y="71" text-anchor="middle" font-size="7" fill="#fff" font-weight="600">500g</text> <rect x="44" y="94" width="32" height="6" rx="3" fill="#374151" /> <text x="60" y="112" text-anchor="middle" font-size="8" fill="#64748b">Balance accurate to ±0.1g</text>
+             </svg>
+            </div>
+            <div class="tn">
+             <div class="tni">3</div>
+            </div>
+            <div class="tright tc">
+             <h3><span class="step-num-badge">3</span>Fill &amp; Weigh — Weight A</h3>
+             <p>Fill the <strong>cylindrical measure (Ø75 mm × 50 mm deep)</strong> in three layers, each tamped with <strong>25 strokes</strong> of the tamping rod. Strike off surplus. Weigh to <strong>±0.1 g — this is Weight A</strong>.</p>
+             <div style="margin-top:.6rem">
+              <span class="dc">Measure: Ø75 × 50 mm</span> <span class="dc">3 layers × 25 tamps</span> <span class="dc dc-g">Record Weight A (±0.1g)</span>
+             </div>
+            </div>
+           </div>
+           <!-- STEP 4 -->
+           <div class="ti">
+            <div class="tleft tc">
+             <h3><span class="step-num-badge">4</span>Load the Impact Machine</h3>
+             <p>Fix the <strong>cup (Ø102 mm × 50 mm, case-hardened)</strong> firmly on the base. Transfer the full sample into the cup and compact with a <strong>single round of 25 tamping strokes</strong>. Machine must be level and rigid — guides vertical.</p>
+             <div style="margin-top:.6rem">
+              <span class="dc">Cup: Ø102 × 50 mm</span> <span class="dc">Case-hardened inner</span> <span class="dc">25 tamps to seat sample</span>
+             </div>
+            </div>
+            <div class="tn">
+             <div class="tni">4</div>
+            </div>
+            <div class="tright tv">
+             <svg class="sv" viewBox="0 0 120 128">
+              <rect x="10" y="98" width="100" height="12" rx="4" fill="#374151" /> <rect x="36" y="74" width="48" height="26" rx="4" fill="#4b5563" /> <rect x="40" y="78" width="40" height="20" rx="2" fill="#6b7280" opacity=".45" /> <ellipse cx="52" cy="88" rx="6" ry="5" fill="#9ca3af" /> <ellipse cx="68" cy="86" rx="5" ry="4" fill="#6b7280" /> <ellipse cx="59" cy="82" rx="4" ry="3.5" fill="#94a3b8" /> <rect x="20" y="14" width="7" height="86" rx="3" fill="#374151" /> <rect x="93" y="14" width="7" height="86" rx="3" fill="#374151" /> <rect x="36" y="26" width="48" height="22" rx="9" fill="#1a56db" style="animation:hf 2.5s ease-in-out infinite" /> <rect x="46" y="46" width="28" height="22" fill="#1340a8" /> <!-- 380mm dimension arrow -->
+              <line x1="11" y1="48" x2="18" y2="48" stroke="#ef4444" stroke-width="1" stroke-dasharray="2,2" /> <line x1="11" y1="76" x2="18" y2="76" stroke="#ef4444" stroke-width="1" stroke-dasharray="2,2" /> <line x1="13" y1="48" x2="13" y2="76" stroke="#ef4444" stroke-width="1.5" stroke-linecap="round" /> <path d="M10 51 L13 48 L16 51 M10 73 L13 76 L16 73" fill="none" stroke="#ef4444" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" /> <text x="5" y="64" font-size="6.5" fill="#ef4444" font-weight="700" transform="rotate(-90,5,64)">380mm</text> <!-- drop arrow -->
+              <path d="M110 38 L110 62 L115 55 M110 62 L105 55" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+             </svg>
+            </div>
+           </div>
+           <!-- STEP 5 -->
+           <div class="ti">
+            <div class="tleft tv">
+             <svg class="sv" viewBox="0 0 120 128">
+              <rect x="10" y="98" width="100" height="12" rx="4" fill="#374151" /> <rect x="36" y="74" width="48" height="26" rx="4" fill="#4b5563" /> <!-- impact pulses -->
+              <ellipse cx="60" cy="75" rx="36" ry="7" fill="#f59e0b" opacity=".18" style="animation:pw 1.4s ease-in-out infinite" /> <ellipse cx="60" cy="75" rx="24" ry="4.5" fill="#f59e0b" opacity=".28" style="animation:pw 1.4s ease-in-out infinite .28s" /> <!-- blow counter -->
+              <rect x="4" y="14" width="32" height="24" rx="6" fill="#1a56db" /> <text x="20" y="30" text-anchor="middle" font-size="13" fill="#fff" font-weight="700">15</text> <text x="20" y="46" text-anchor="middle" font-size="7.5" fill="var(--tm)">BLOWS</text> <rect x="20" y="14" width="7" height="86" rx="3" fill="#374151" opacity=".4" /> <rect x="93" y="14" width="7" height="86" rx="3" fill="#374151" opacity=".4" /> <!-- hammer falling -->
+              <rect x="36" y="18" width="48" height="22" rx="9" fill="#1a56db" style="animation:hf 1.1s ease-in-out infinite" /> <!-- crushed particles -->
+              <circle cx="48" cy="86" r="3" fill="#6b7280" /> <circle cx="61" cy="82" r="2.5" fill="#94a3b8" /> <circle cx="73" cy="87" r="2" fill="#6b7280" /> <circle cx="54" cy="91" r="2" fill="#94a3b8" />
+             </svg>
+            </div>
+            <div class="tn">
+             <div class="tni">5</div>
+            </div>
+            <div class="tright tc">
+             <h3><span class="step-num-badge">5</span>Deliver 15 Blows at 380 mm</h3>
+             <p>Raise the <strong>13.5–14.0 kg hammer</strong> (Ø100 mm, case-hardened) to exactly <strong>380 ± 5 mm above the aggregate surface</strong> and release freely. Apply a total of <strong>15 blows</strong>, each with an interval of <strong>not less than 1 second</strong>.</p>
+             <div style="margin-top:.6rem">
+              <span class="dc">Hammer: 13.5–14 kg</span> <span class="dc dc-r">Height: 380 ±5 mm</span> <span class="dc dc-r">15 blows total</span> <span class="dc">Interval ≥ 1 sec</span>
+             </div>
+            </div>
+           </div>
+           <!-- STEP 6 -->
+           <div class="ti">
+            <div class="tleft tc">
+             <h3><span class="step-num-badge">6</span>Sieve on 2.36 mm IS Sieve</h3>
+             <p>Remove all crushed material from the cup. Sieve through a <strong>2.36 mm IS Sieve for at least 1 minute</strong>. Weigh the <strong>fraction passing = Weight B</strong> and the <strong>fraction retained = Weight C</strong>. If (B+C) differs from A by more than 1 g — discard and repeat.</p>
+             <div style="margin-top:.6rem">
+              <span class="dc dc-y">2.36 mm IS Sieve</span> <span class="dc">Sieve ≥ 1 minute</span> <span class="dc dc-g">Weigh B and C</span> <span class="dc dc-r">Check: (B+C) − A ≤ 1g</span>
+             </div>
+            </div>
+            <div class="tn">
+             <div class="tni">6</div>
+            </div>
+            <div class="tright tv">
+             <svg class="sv" viewBox="0 0 120 115" style="animation:ss 1.9s ease-in-out infinite">
+              <rect x="10" y="36" width="100" height="13" rx="5" fill="#f59e0b" opacity=".92" /> <line x1="16" y1="43" x2="104" y2="43" stroke="#fff" stroke-width="1.5" stroke-dasharray="4,3" /> <text x="60" y="28" text-anchor="middle" font-size="8.5" fill="#d97706" font-weight="700">2.36 mm IS Sieve</text> <!-- Coarse particles on sieve -->
+              <circle cx="32" cy="24" r="5" fill="#6b7280" /> <circle cx="50" cy="20" r="6" fill="#9ca3af" /> <circle cx="70" cy="22" r="5" fill="#6b7280" /> <circle cx="88" cy="21" r="4" fill="#94a3b8" /> <!-- Fines falling through -->
+              <circle cx="28" cy="62" r="2.2" fill="#94a3b8" opacity=".72" /> <circle cx="48" cy="68" r="1.8" fill="#6b7280" opacity=".7" /> <circle cx="65" cy="60" r="2" fill="#94a3b8" opacity=".72" /> <circle cx="84" cy="66" r="1.6" fill="#6b7280" opacity=".7" /> <!-- Labels -->
+              <rect x="10" y="80" width="42" height="18" rx="5" fill="#e8f0fe" stroke="#1a56db" stroke-width="1" /> <text x="31" y="93" text-anchor="middle" font-size="9" fill="#1a56db" font-weight="700">Weight B</text> <rect x="68" y="8" width="42" height="18" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1" /> <text x="89" y="21" text-anchor="middle" font-size="9" fill="#d97706" font-weight="700">Weight C</text>
+             </svg>
+            </div>
+           </div>
+           <!-- STEP 7 -->
+           <div class="ti">
+            <div class="tleft tv">
+             <svg class="sv" viewBox="0 0 120 115">
+              <rect x="22" y="12" width="76" height="96" rx="7" fill="#fff" stroke="var(--b)" stroke-width="2" /> <!-- lines -->
+              <rect x="30" y="25" width="60" height="5" rx="2" fill="#1a56db" opacity=".25" /> <rect x="30" y="35" width="44" height="4" rx="2" fill="#e2e8f0" /> <rect x="30" y="45" width="54" height="4" rx="2" fill="#e2e8f0" /> <rect x="30" y="55" width="38" height="4" rx="2" fill="#e2e8f0" /> <!-- formula highlight -->
+              <rect x="26" y="64" width="68" height="28" rx="5" fill="#fef9ec" stroke="#f59e0b" stroke-width="1.2" /> <text x="60" y="76" text-anchor="middle" font-size="9" fill="#d97706" font-weight="700">AIV = (B ÷ A) × 100</text> <text x="60" y="88" text-anchor="middle" font-size="8" fill="#92400e">Mean of 2 Trials</text> <!-- checkmark badge -->
+              <circle cx="94" cy="20" r="13" fill="#10b981" /> <path d="M87 20 L93 26 L102 13" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+             </svg>
+            </div>
+            <div class="tn">
+             <div class="tni">7</div>
+            </div>
+            <div class="tright tc">
+             <h3><span class="step-num-badge">7</span>Calculate &amp; Report AIV</h3>
+             <p>Calculate <strong>AIV = (B/A) × 100</strong> for each trial, recorded to 1 decimal place. The <strong>mean of the two trial values rounded to the nearest whole number</strong> is reported as the Aggregate Impact Value.</p>
+             <div style="margin-top:.6rem">
+              <span class="dc dc-g">AIV = (B / A) × 100</span> <span class="dc">2 trials required</span> <span class="dc dc-g">Report mean (whole number)</span>
+             </div>
+            </div>
+           </div>
+          </div>
+          <!-- /tl -->
+         </div>
+         <!-- /wt-wrap -->
+         <hr class="divider">
+         <!-- ═══════════════════════════════════════════
+     PART 2 — CALCULATOR (SINGLE SAMPLE)
+═══════════════════════════════════════════ -->
+         <div class="calc-wrap">
+          <div class="sec-title">
+           <div class="sec-label">🧮 Lab Calculator</div>
+           <h2>Calculate Aggregate Impact Value</h2>
+           <p>Enter your lab observations below — results and classification are computed instantly as per IS 2386 Part IV</p>
+          </div>
+          <div class="calc-inner">
+           <!-- FORMULA -->
+           <div class="fbox">
+            <div class="fl">IS 2386 (Part IV) — Standard Formula</div>
+            <div class="fe">
+             AIV &nbsp;=&nbsp; <span class="fr"><span class="fn">B</span><span class="fd">A</span></span> &nbsp;× 100
+            </div>
+            <div class="fv">
+             <span><strong>AIV</strong> = Aggregate Impact Value (%)</span> <span><strong>B</strong> = Weight passing 2.36 mm sieve (g)</span> <span><strong>A</strong> = Weight of oven-dried sample (g)</span>
+            </div>
+           </div>
+           <!-- INPUT CARD -->
+           <div class="card">
+            <div class="ch">
+             <div class="ci">📥</div>
+             <div>
+              <h2>Test Observations</h2>
+              <small>Enter weights recorded during the test</small>
+             </div>
+            </div>
+            <div class="cb">
+             <div class="gr4">
+              <div class="gp">
+               <label>Weight of Empty Measure <span class="lh">Tared</span></label>
+               <div class="inp">
+                <input type="number" id="we" class="fc" value="0" min="0" step="0.1" placeholder="0"> <span class="un">g</span>
+               </div>
+              </div>
+              <div class="gp">
+               <label data-tip="Measure + aggregate before impact test">Weight A — Measure + Sample</label>
+               <div class="inp">
+                <input type="number" id="wA" class="fc" placeholder="e.g. 398.2" min="0.1" step="0.1"> <span class="un">g</span>
+               </div>
+              </div>
+              <div class="gp">
+               <label data-tip="Fraction passing 2.36 mm IS Sieve after 15 blows">Weight B — Fines &lt; 2.36 mm</label>
+               <div class="inp">
+                <input type="number" id="wB" class="fc" placeholder="e.g. 74.6" min="0" step="0.1"> <span class="un">g</span>
+               </div>
+              </div>
+              <div class="gp">
+               <label data-tip="Fraction retained on 2.36 mm IS Sieve after 15 blows">Weight C — Retained &gt; 2.36 mm</label>
+               <div class="inp">
+                <input type="number" id="wC" class="fc" placeholder="e.g. 322.4" min="0" step="0.1"> <span class="un">g</span>
+               </div>
+              </div>
+             </div>
+             <div id="vloss"></div>
+            </div>
+           </div>
+           <!-- SAMPLE INFO CARD -->
+           <div class="card">
+            <div class="ch">
+             <div class="ci">📝</div>
+             <div>
+              <h2>Sample Information</h2>
+              <small>Optional — for report generation</small>
+             </div>
+            </div>
+            <div class="cb">
+             <div class="gr4">
+              <div class="gp">
+               <label>Sample ID</label> <input type="text" id="sid" class="fc" placeholder="e.g. AGG-2024-01">
+              </div>
+              <div class="gp">
+               <label>Source / Location</label> <input type="text" id="ssrc" class="fc" placeholder="e.g. Crusher Plant, Site A">
+              </div>
+              <div class="gp">
+               <label>Test Date</label> <input type="date" id="sdt" class="fc">
+              </div>
+              <div class="gp">
+               <label>Tested By</label> <input type="text" id="sby" class="fc" placeholder="Engineer / Technician">
+              </div>
+             </div>
+            </div>
+           </div>
+           <div class="btnr">
+            <button class="btn bp" onclick="go()">⚡ Calculate AIV</button> <button class="btn bs" onclick="rst()">🔄 Reset</button> <button class="btn ba" onclick="exa()">📂 Load Example</button>
+           </div>
+           <!-- RESULTS -->
+           <div class="rd" id="res">
+            <!-- MAIN RESULT -->
+            <div class="rmain">
+             <div class="ri">
+              <div class="rl">Aggregate Impact Value</div>
+              <div class="rv" id="raiv">
+               —<span>%</span>
+              </div>
+              <div class="rg" id="rgr">—</div>
+             </div>
+            </div>
+            <!-- GAUGE -->
+            <div class="gw">
+             <svg style="width:210px;height:125px;overflow:visible" viewBox="0 0 220 130">
+              <defs>
+               <linearGradient id="ggrd" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#10b981" /> <stop offset="40%" stop-color="#f59e0b" /> <stop offset="100%" stop-color="#ef4444" />
+               </linearGradient>
+              </defs>
+              <path d="M20 110 A90 90 0 0 1 200 110" fill="none" stroke="#e2e8f0" stroke-width="13" stroke-linecap="round" /> <path d="M20 110 A90 90 0 0 1 200 110" fill="none" stroke="url(#ggrd)" stroke-width="13" stroke-linecap="round" opacity=".25" /> <path d="M20 110 A90 90 0 0 1 200 110" fill="none" stroke="url(#ggrd)" stroke-width="13" stroke-linecap="round" stroke-dasharray="283" stroke-dashoffset="283" id="ga" style="transition:stroke-dashoffset 1.4s cubic-bezier(.4,0,.2,1)" /> <line id="gn" x1="110" y1="110" x2="110" y2="32" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round" style="transform-origin:110px 110px;transition:transform 1.4s cubic-bezier(.4,0,.2,1)" /> <circle cx="110" cy="110" r="6" fill="#1e293b" /> <text x="14" y="128" font-size="10" fill="#10b981" font-weight="700">0</text> <text x="50" y="34" font-size="10" fill="#64748b">10</text> <text x="100" y="20" font-size="10" fill="#64748b">20</text> <text x="148" y="34" font-size="10" fill="#64748b">30</text> <text x="192" y="128" font-size="10" fill="#ef4444" font-weight="700">50</text> <text x="110" y="100" font-size="9" fill="#94a3b8" text-anchor="middle">AIV %</text>
+             </svg>
+             <div style="font-size:.72rem;color:var(--tm);margin-top:-4px">IS 2386 Part IV — Impact Value Gauge</div>
+            </div>
+            <!-- QUICK STATS -->
+            <div class="rcg">
+             <div class="rcc">
+              <div class="rcv" id="rs_A">—</div>
+              <div class="rcl">Net Sample Weight A (g)</div>
+             </div>
+             <div class="rcc">
+              <div class="rcv" id="rs_B">—</div>
+              <div class="rcl">Weight B — Fines (g)</div>
+             </div>
+             <div class="rcc">
+              <div class="rcv" id="rs_C">—</div>
+              <div class="rcl">Weight C — Retained (g)</div>
+             </div>
+             <div class="rcc">
+              <div class="rcv" id="rs_loss">—</div>
+              <div class="rcl">Loss (A − B − C) (g)</div>
+             </div>
+            </div>
+            <!-- OBSERVATION TABLE -->
+            <div class="card">
+             <div class="ch">
+              <div class="ci">📋</div>
+              <div>
+               <h2>Observation Sheet</h2>
+               <small>IS 2386 Part IV — Single Test</small>
+              </div>
+             </div>
+             <div style="overflow-x:auto">
+              <table class="dt">
+               <thead>
+                <tr>
+                 <th>Observation</th>
+                 <th>Symbol</th>
+                 <th>Value</th>
+                 <th>Unit</th>
+                </tr>
+               </thead>
+               <tbody id="obs"></tbody>
+              </table>
+             </div>
+            </div>
+            <!-- PROGRESS BAR -->
+            <div class="card">
+             <div class="ch">
+              <div class="ci">📈</div>
+              <div>
+               <h2>AIV Indicator</h2>
+               <small>Scale: 0% (Strongest) → 50% (Rejected)</small>
+              </div>
+             </div>
+             <div class="cb">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">
+               <span style="font-size:.85rem;font-weight:600">Aggregate Impact Value</span> <span style="font-size:.85rem;font-weight:700;color:var(--p)" id="lbaiv">—</span>
+              </div>
+              <div class="pb">
+               <div class="pf" id="baiv" style="width:0%"></div>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:.7rem;color:var(--tm);margin-top:5px">
+               <span>0% — Excellent</span><span>30% — Limit</span><span>50% — Rejected</span>
+              </div>
+             </div>
+            </div>
+            <!-- CLASSIFICATION -->
+            <div class="card" id="cls-card">
+             <div class="ch">
+              <div class="ci">🏷️</div>
+              <div>
+               <h2>Classification Result</h2>
+               <small>As per IS 2386 Part IV &amp; MORTH guidelines</small>
+              </div>
+             </div>
+             <div class="cb" id="cls-body"></div>
+            </div>
+            <div class="btnr">
+             <button class="btn bp" onclick="window.print()">🖨️ Print Report</button> <button class="btn bs" onclick="cpr()">📋 Copy Report</button>
+            </div>
+           </div>
+           <!-- /results -->
+          </div>
+          <!-- /calc-inner -->
+         </div>
+         <!-- /calc-wrap -->
+         <script>
+// ── TIMELINE scroll animation ──
+(function(){
+  const items = document.querySelectorAll('.ti');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('vis'); });
+  }, { threshold: 0.12 });
+  items.forEach(i => {
+    obs.observe(i);
+    if(i.getBoundingClientRect().top < window.innerHeight) i.classList.add('vis');
+  });
+})();
+
+// ── NOTIFY ──
+function nfy(msg, ic='✅'){
+  document.getElementById('nm').textContent = msg;
+  document.getElementById('ni').textContent = ic;
+  const n = document.getElementById('nf');
+  n.classList.add('on');
+  setTimeout(() => n.classList.remove('on'), 3000);
+}
+
+// ── GRADE ──
+function grade(v){
+  if(v <= 10) return { t:'Exceptionally Strong', c:'ge', desc:'Suitable for any application including high-strength concrete and heavy-duty pavements.' };
+  if(v <= 20) return { t:'Strong Aggregate', c:'ge', desc:'Suitable for structural concrete, road surfaces, and railway ballast. Meets IS 383 requirements.' };
+  if(v <= 30) return { t:'Satisfactory for Roads', c:'gg', desc:'Acceptable for road base courses and general concrete. Not recommended for high-strength concrete (M40+).' };
+  if(v <= 35) return { t:'Weak — Not for Wearing Course', c:'gp2', desc:'Marginal quality. Cannot be used for bituminous wearing courses or structural concrete.' };
+  return { t:'Unsuitable Aggregate', c:'gp2', desc:'Fails all standard limits. Rejected for roads, concrete, and structural use as per MORTH / IS 383.' };
+}
+
+// ── GAUGE ──
+function setGauge(v){
+  const pct = Math.min(v / 50, 1);
+  document.getElementById('ga').style.strokeDashoffset = 283 * (1 - pct);
+  document.getElementById('gn').style.transform = `rotate(${-90 + pct * 180}deg)`;
+}
+
+// ── CALCULATE ──
+function go(){
+  const we  = parseFloat(document.getElementById('we').value) || 0;
+  const wAm = parseFloat(document.getElementById('wA').value);
+  const wB  = parseFloat(document.getElementById('wB').value);
+  const wC  = parseFloat(document.getElementById('wC').value);
+
+  if([wAm, wB, wC].some(v => isNaN(v) || v < 0)){
+    nfy('Please fill in Weight A, B and C.', '⚠️'); return;
+  }
+
+  const wA = wAm - we;
+  if(wA <= 0){ nfy('Net sample weight must be positive — check tare.', '❌'); return; }
+
+  const loss = wA - wB - wC;
+  const lossEl = document.getElementById('vloss');
+  if(Math.abs(loss) > 1){
+    lossEl.innerHTML = `<div class="vfail">⚠️ Loss check FAILED — B + C = ${(wB+wC).toFixed(1)} g vs A = ${wA.toFixed(1)} g (difference = ${Math.abs(loss).toFixed(2)} g &gt; 1 g). As per IS 2386 Cl. 4.4.4 — discard this result and repeat the test.</div>`;
+  } else {
+    lossEl.innerHTML = `<div class="vok">✅ Loss check passed — (B + C) − A = ${Math.abs(loss).toFixed(2)} g ≤ 1 g</div>`;
+  }
+
+  const aiv = (wB / wA) * 100;
+  const aivR = Math.round(aiv * 10) / 10; // 1 decimal
+  const g = grade(Math.round(aiv));
+
+  // Main display
+  document.getElementById('raiv').innerHTML = `${aivR.toFixed(1)}<span>%</span>`;
+  const gel = document.getElementById('rgr');
+  gel.textContent = g.t;
+  gel.className = 'rg ' + g.c;
+
+  // Quick stats
+  document.getElementById('rs_A').textContent = wA.toFixed(1);
+  document.getElementById('rs_B').textContent = wB.toFixed(1);
+  document.getElementById('rs_C').textContent = wC.toFixed(1);
+  document.getElementById('rs_loss').textContent = loss.toFixed(2);
+
+  // Observation table
+  const rows = [
+    ['Weight of empty measure (tare)', '—', we.toFixed(1), 'g'],
+    ["Weight of measure + sample (A')", "A'", wAm.toFixed(1), 'g'],
+    ['Net weight of oven-dried sample', 'A', wA.toFixed(1), 'g'],
+    ['Weight passing 2.36 mm IS Sieve (fines)', 'B', wB.toFixed(1), 'g'],
+    ['Weight retained on 2.36 mm IS Sieve', 'C', wC.toFixed(1), 'g'],
+    ['Total after test (B + C)', 'B+C', (wB+wC).toFixed(1), 'g'],
+    ['Loss check (A − B − C)', '—', loss.toFixed(2), 'g'],
+    ['Aggregate Impact Value = (B/A) × 100', 'AIV', aivR.toFixed(1), '%'],
+  ];
+  document.getElementById('obs').innerHTML =
+    rows.map(r => `<tr><td>${r[0]}</td><td style="font-weight:600;color:var(--p)">${r[1]}</td><td style="font-weight:600">${r[2]}</td><td style="color:var(--tm)">${r[3]}</td></tr>`).join('') +
+    `<tr style="background:#f0f4ff;font-weight:700"><td colspan="2">Reported AIV (to 1 decimal)</td><td colspan="2" style="color:var(--p);font-size:1.05rem">${aivR.toFixed(1)} %</td></tr>`;
+
+  // Progress bar
+  const pct = Math.min(aivR / 50 * 100, 100);
+  document.getElementById('baiv').style.width = pct + '%';
+  document.getElementById('lbaiv').textContent = aivR.toFixed(1) + '%';
+
+  // Classification card
+  const morthLimit = aivR <= 30 ? '✅ Passes MORTH limit (≤ 30%)' : '❌ Fails MORTH limit (> 30%)';
+  const m40Limit   = aivR <= 20 ? '✅ Suitable for M40+ concrete (≤ 20%)' : '❌ Not suitable for M40+ concrete (> 20%)';
+  document.getElementById('cls-body').innerHTML = `
+    <div style="display:grid;gap:.8rem">
+      <div style="background:${aivR<=30?'#d1fae5':'#fee2e2'};border-radius:10px;padding:1rem 1.2rem;display:flex;align-items:center;gap:10px">
+        <span style="font-size:1.3rem">${aivR<=30?'✅':'❌'}</span>
+        <div><div style="font-weight:700;font-size:.9rem;color:var(--dk)">${morthLimit}</div><div style="font-size:.77rem;color:var(--tm);margin-top:2px">MORTH / IRC Road Construction — Max. permissible AIV = 30%</div></div>
+      </div>
+      <div style="background:${aivR<=20?'#d1fae5':'#fef3c7'};border-radius:10px;padding:1rem 1.2rem;display:flex;align-items:center;gap:10px">
+        <span style="font-size:1.3rem">${aivR<=20?'✅':'⚠️'}</span>
+        <div><div style="font-weight:700;font-size:.9rem;color:var(--dk)">${m40Limit}</div><div style="font-size:.77rem;color:var(--tm);margin-top:2px">IS 383 Appendix A — High-Strength Concrete (M40 and above)</div></div>
+      </div>
+      <div style="background:#f0f4ff;border-radius:10px;padding:1rem 1.2rem;border-left:4px solid var(--p)">
+        <div style="font-weight:700;font-size:.9rem;color:var(--dk);margin-bottom:3px">Classification: ${g.t}</div>
+        <div style="font-size:.8rem;color:var(--tm)">${g.desc}</div>
+      </div>
+    </div>`;
+
+  // Gauge
+  setTimeout(() => setGauge(aivR), 250);
+
+  // Show results
+  const rd = document.getElementById('res');
+  rd.classList.add('on');
+  rd.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  nfy(`AIV = ${aivR.toFixed(1)}% — ${g.t}`, '✅');
+}
+
+// ── RESET ──
+function rst(){
+  ['we','wA','wB','wC','sid','ssrc','sby'].forEach(id => {
+    const el = document.getElementById(id);
+    if(el) el.value = id === 'we' ? '0' : '';
+  });
+  document.getElementById('sdt').value = new Date().toISOString().split('T')[0];
+  document.getElementById('vloss').innerHTML = '';
+  document.getElementById('res').classList.remove('on');
+  nfy('Form reset.', '🔄');
+}
+
+// ── EXAMPLE DATA ──
+function exa(){
+  document.getElementById('we').value  = '0';
+  document.getElementById('wA').value  = '398.2';
+  document.getElementById('wB').value  = '74.6';
+  document.getElementById('wC').value  = '322.4';
+  document.getElementById('sid').value  = 'AGG-2024-NSR-01';
+  document.getElementById('ssrc').value = 'Crusher Plant, Delhi NCR';
+  document.getElementById('sby').value  = 'VK Tech Learn Lab';
+  document.getElementById('sdt').value  = new Date().toISOString().split('T')[0];
+  nfy('Example loaded — click Calculate AIV!', '📂');
+}
+
+// ── COPY REPORT ──
+function cpr(){
+  const aiv = document.getElementById('raiv').textContent.replace(/\s/g,'');
+  const gr2 = document.getElementById('rgr').textContent;
+  const A   = document.getElementById('rs_A').textContent;
+  const B   = document.getElementById('rs_B').textContent;
+  const C   = document.getElementById('rs_C').textContent;
+  const txt =
+`AGGREGATE IMPACT VALUE TEST REPORT
+IS 2386 (Part IV)
+${'─'.repeat(38)}
+Sample ID   : ${document.getElementById('sid').value||'N/A'}
+Source      : ${document.getElementById('ssrc').value||'N/A'}
+Date        : ${document.getElementById('sdt').value||'N/A'}
+Tested By   : ${document.getElementById('sby').value||'N/A'}
+${'─'.repeat(38)}
+Weight A    : ${A} g   (oven-dried sample)
+Weight B    : ${B} g   (passing 2.36mm)
+Weight C    : ${C} g   (retained 2.36mm)
+${'─'.repeat(38)}
+AIV         : ${aiv}
+Grade       : ${gr2}
+${'─'.repeat(38)}
+Formula: AIV = (B / A) × 100
+Standard: IS 2386 Part IV`;
+  navigator.clipboard.writeText(txt).then(() => nfy('Report copied!', '📋'));
+}
+
+// ── INIT ──
+document.getElementById('sdt').value = new Date().toISOString().split('T')[0];
+</script>
+        
+</body>
+</html>

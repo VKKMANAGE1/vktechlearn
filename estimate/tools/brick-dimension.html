@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body style="margin:0;padding:14px;background:#f4f8fc;">
+<style>
+:root{
+  --blue:#1e73be;
+  --blue-dark:#155a96;
+  --blue-light:#2a8fd4;
+  --blue-pale:#e8f3fb;
+  --orange:#e07b39;
+  --orange-light:#f59c5a;
+  --white:#ffffff;
+  --offwhite:#f5f8fc;
+  --gray:#5a6a7a;
+  --border:#c5d8ed;
+  --green:#2e7d50;
+  --red:#c0392b;
+  --text:#1c2d3e;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Hind',sans-serif;
+  color:var(--text);
+  background:var(--offwhite);
+  font-size:16px;
+  line-height:1.7;
+}
+
+/* ══ HERO ══ */
+.hero{
+  background:linear-gradient(135deg,var(--blue-dark) 0%,var(--blue) 60%,var(--blue-light) 100%);
+  color:#fff;
+  padding:60px 24px 80px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.hero::before{
+  content:'';
+  position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Crect x='0' y='0' width='28' height='13' rx='1'/%3E%3Crect x='30' y='0' width='28' height='13' rx='1'/%3E%3Crect x='15' y='16' width='28' height='13' rx='1'/%3E%3Crect x='0' y='32' width='28' height='13' rx='1'/%3E%3Crect x='30' y='32' width='28' height='13' rx='1'/%3E%3Crect x='15' y='48' width='28' height='13' rx='1'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.hero .badge{
+  display:inline-block;
+  background:var(--orange);
+  color:#fff;
+  font-family:'Rajdhani',sans-serif;
+  font-size:12px;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;
+  padding:5px 16px;border-radius:20px;
+  margin-bottom:20px;
+  animation:fadeDown .6s ease both;
+}
+.hero h1{
+  font-family:'Rajdhani',sans-serif;
+  font-size:clamp(26px,5vw,46px);
+  font-weight:700;line-height:1.2;
+  max-width:780px;margin:0 auto 14px;
+  animation:fadeDown .7s ease both;
+}
+.hero p{
+  font-size:15px;opacity:.88;
+  max-width:600px;margin:0 auto;
+  animation:fadeDown .8s ease both;
+}
+.hero .spec-tag{
+  display:inline-block;margin-top:18px;
+  background:rgba(255,255,255,.15);
+  border:1px solid rgba(255,255,255,.3);
+  border-radius:6px;padding:6px 18px;
+  font-size:13px;font-weight:600;
+  animation:fadeDown .9s ease both;
+}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:none}}
+
+/* ══ LAYOUT ══ */
+.container{max-width:940px;margin:0 auto;padding:0 20px}
+.card{
+  background:#fff;border-radius:12px;
+  box-shadow:0 4px 28px rgba(30,115,190,.1);
+  padding:36px 40px;margin-bottom:32px;
+  animation:fadeUp .6s ease both;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@media(max-width:640px){.card{padding:22px 16px}}
+
+/* ══ SECTION HEADINGS ══ */
+.section-head{
+  display:flex;align-items:center;gap:12px;
+  margin-bottom:22px;
+}
+.section-head .circle{
+  width:36px;height:36px;border-radius:50%;
+  background:var(--blue);color:#fff;
+  font-family:'Rajdhani',sans-serif;
+  font-size:16px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+.section-head h2{
+  font-family:'Rajdhani',sans-serif;
+  font-size:22px;font-weight:700;
+  color:var(--blue-dark);
+}
+
+/* ══ ANIMATED WALKTHROUGH ══ */
+.walkthrough{display:flex;gap:0;flex-wrap:wrap;margin:24px 0}
+.step-btn{
+  flex:1;min-width:130px;
+  padding:14px 10px;
+  background:#fff;border:2px solid var(--border);
+  cursor:pointer;font-family:'Rajdhani',sans-serif;
+  font-size:15px;font-weight:600;color:var(--gray);
+  transition:all .3s;text-align:center;
+  border-right:none;
+}
+.step-btn:first-child{border-radius:8px 0 0 8px}
+.step-btn:last-child{border-radius:0 8px 8px 0;border-right:2px solid var(--border)}
+.step-btn.active{
+  background:var(--blue);color:#fff;
+  border-color:var(--blue);
+}
+.step-btn:hover:not(.active){background:var(--blue-pale);color:var(--blue)}
+
+.step-panel{display:none;animation:panelIn .4s ease}
+.step-panel.active{display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap}
+@keyframes panelIn{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+
+.step-content{flex:1;min-width:220px}
+.step-content h3{
+  font-family:'Rajdhani',sans-serif;
+  font-size:20px;font-weight:700;color:var(--blue-dark);
+  margin-bottom:10px;
+}
+.step-content p{font-size:15px;color:#3a4e60;margin-bottom:10px}
+.step-svg{flex:0 0 auto;width:260px}
+@media(max-width:600px){.step-svg{width:100%}}
+
+/* ══ BRICK SVG DIAGRAM — FIX: white background ══ */
+.brick-3d-wrap{
+  background:#ffffff;
+  border-radius:10px;padding:12px;
+  display:flex;justify-content:center;align-items:center;
+  min-height:180px;
+  border:1px solid var(--border);
+}
+.brick-3d-wrap svg{width:100%;height:auto;display:block}
+
+/* ══ TABLES ══ */
+.tbl-wrap{overflow-x:auto;margin:16px 0}
+table{
+  width:100%;border-collapse:collapse;
+  font-size:14px;border-radius:8px;overflow:hidden;
+  box-shadow:0 0 0 1px var(--border);
+}
+thead tr{background:var(--blue);color:#fff}
+th{padding:11px 14px;text-align:left;font-family:'Rajdhani',sans-serif;font-size:15px;font-weight:600;letter-spacing:.3px}
+td{padding:10px 14px;border-top:1px solid var(--border)}
+tbody tr:nth-child(even){background:#f3f8fd}
+tbody tr:hover{background:#dceef9}
+.pass{color:var(--green);font-weight:700}
+.fail{color:var(--red);font-weight:700}
+td.dim{font-family:'Rajdhani',sans-serif;font-weight:600;font-size:15px}
+.sub-head td{
+  background:#d0e8f7;color:var(--blue-dark);
+  font-family:'Rajdhani',sans-serif;font-weight:700;
+  font-size:14px;letter-spacing:.5px;text-transform:uppercase;
+}
+
+/* ══ PROGRESS BARS (tolerance viz) ══ */
+.tol-viz{margin:20px 0 8px}
+.tol-viz-title{
+  font-family:'Rajdhani',sans-serif;
+  font-size:15px;font-weight:700;color:var(--blue-dark);
+  margin:20px 0 12px;
+  display:flex;align-items:center;gap:8px;
+}
+.tol-row{margin-bottom:18px}
+.tol-label{
+  display:flex;justify-content:space-between;
+  font-size:13px;font-weight:600;color:var(--blue-dark);
+  margin-bottom:6px;
+}
+.tol-track{
+  height:28px;background:#e0ecf7;border-radius:6px;
+  position:relative;overflow:hidden;
+}
+.tol-range{
+  position:absolute;top:4px;bottom:4px;
+  background:var(--blue);border-radius:4px;
+  transition:width 1s ease,left 1s ease;
+}
+.tol-center{
+  position:absolute;top:0;bottom:0;width:2px;
+  background:var(--orange);
+}
+.tol-tick{
+  position:absolute;top:50%;transform:translateY(-50%);
+  font-size:10px;font-weight:700;color:#fff;
+  white-space:nowrap;pointer-events:none;
+  padding:0 5px;
+}
+.tol-legend{
+  display:flex;gap:18px;margin-top:6px;
+  font-size:12px;color:var(--gray);align-items:center;
+}
+.tol-legend span{display:flex;align-items:center;gap:5px}
+.leg-blue{display:inline-block;width:14px;height:10px;background:var(--blue);border-radius:2px}
+.leg-orange{display:inline-block;width:3px;height:14px;background:var(--orange)}
+
+/* ══ CALCULATOR ══ */
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px}
+@media(max-width:540px){.calc-grid{grid-template-columns:1fr}}
+.calc-group label{
+  display:block;font-size:13px;font-weight:600;
+  color:var(--blue-dark);margin-bottom:6px;
+}
+.calc-group select,
+.calc-group input{
+  width:100%;padding:10px 12px;
+  border:2px solid var(--border);border-radius:7px;
+  font-family:'Hind',sans-serif;font-size:15px;
+  color:var(--text);background:#fff;
+  transition:border .2s;outline:none;
+}
+.calc-group select:focus,
+.calc-group input:focus{border-color:var(--blue)}
+
+.calc-row-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:20px}
+@media(max-width:600px){.calc-row-3{grid-template-columns:1fr}}
+
+.btn-calc{
+  display:block;width:100%;padding:14px;
+  background:var(--blue);color:#fff;
+  border:none;border-radius:8px;cursor:pointer;
+  font-family:'Rajdhani',sans-serif;font-size:18px;font-weight:700;
+  letter-spacing:.5px;transition:background .2s,transform .1s;
+}
+.btn-calc:hover{background:var(--blue-dark)}
+.btn-calc:active{transform:scale(.98)}
+
+.result-box{
+  display:none;margin-top:22px;
+  border-radius:10px;overflow:hidden;
+  border:2px solid var(--border);
+  animation:panelIn .4s ease;
+}
+.result-box.show{display:block}
+.result-header{
+  padding:14px 20px;font-family:'Rajdhani',sans-serif;
+  font-size:18px;font-weight:700;
+}
+.result-header.pass-bg{background:#d4edda;color:#1a5c2e}
+.result-header.fail-bg{background:#fde8e8;color:#7b1010}
+.result-body{padding:18px 20px;background:#fff}
+.result-row{
+  display:flex;justify-content:space-between;
+  align-items:center;padding:8px 0;
+  border-bottom:1px dashed var(--border);font-size:14px;
+}
+.result-row:last-child{border-bottom:none}
+.result-row .rlabel{color:var(--gray)}
+.result-row .rval{font-weight:700;font-family:'Rajdhani',sans-serif;font-size:16px}
+.result-row .rval.ok{color:var(--green)}
+.result-row .rval.no{color:var(--red)}
+
+/* ══ NOTE BOX ══ */
+.note{
+  background:#fff8e8;border-left:4px solid var(--orange);
+  border-radius:6px;padding:13px 17px;
+  font-size:14px;color:#5a3d0a;margin:18px 0;
+}
+.note strong{color:var(--orange)}
+
+/* ══ SPECIAL NOTE — Engineer-in-Charge ══ */
+.note-eic{
+  background:#e8f3fb;border-left:4px solid var(--blue);
+  border-radius:6px;padding:14px 18px;
+  font-size:14px;color:#1c2d3e;margin:20px 0 0;
+  line-height:1.7;
+}
+.note-eic strong{color:var(--blue-dark)}
+.note-eic .eic-title{
+  font-family:'Rajdhani',sans-serif;
+  font-size:16px;font-weight:700;color:var(--blue-dark);
+  margin-bottom:8px;display:flex;align-items:center;gap:8px;
+}
+
+/* ══ CONFORMITY BANNER ══ */
+.conformity-banner{
+  background:linear-gradient(90deg,var(--blue-dark),var(--blue));
+  color:#fff;border-radius:10px;padding:22px 28px;
+  display:flex;align-items:center;gap:18px;margin-top:10px;
+}
+.conformity-banner .icon{font-size:36px}
+.conformity-banner p{font-size:15px;line-height:1.6;opacity:.95}
+.conformity-banner strong{font-size:17px}
+
+/* ══ FOOTER ══ */
+footer{text-align:center;padding:28px;color:var(--gray);font-size:13px}
+
+/* ══ SCROLL REVEAL ══ */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:none}
+
+/* ══ PAGE LAYOUT ══ */
+.page-wrap{display:block}
+
+/* ══ HORIZONTAL AD STRIP ══ */
+.ad-strip{
+  background:#fff;
+  border-radius:10px;
+  border:1px dashed var(--border);
+  padding:8px 12px;
+  margin-bottom:28px;
+  overflow:hidden;
+  min-height:90px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.ad-strip-label{
+  font-size:11px;color:#aaa;text-align:center;
+  font-family:'Rajdhani',sans-serif;letter-spacing:1px;
+  text-transform:uppercase;margin-bottom:4px;
+}
+
+/* ══ RELATED LINKS CARD ══ */
+.related-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+  margin-top:18px;
+}
+@media(max-width:540px){.related-grid{grid-template-columns:1fr}}
+.related-link{
+  display:flex;align-items:center;gap:12px;
+  padding:14px 16px;
+  background:var(--blue-pale);
+  border:1px solid var(--border);
+  border-radius:10px;
+  text-decoration:none;
+  color:var(--text);
+  transition:background .2s,transform .15s,box-shadow .2s;
+  font-size:14px;font-weight:600;
+}
+.related-link:hover{
+  background:#d0e6f5;
+  transform:translateY(-2px);
+  box-shadow:0 4px 14px rgba(30,115,190,.15);
+  color:var(--blue-dark);
+}
+.related-link .rel-icon{
+  font-size:24px;flex-shrink:0;
+  width:40px;height:40px;
+  background:#fff;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 2px 6px rgba(30,115,190,.12);
+}
+.related-link .rel-text{line-height:1.4}
+.related-link .rel-text small{
+  display:block;font-size:12px;
+  color:var(--gray);font-weight:400;
+}
+</style>
+    </p>
+    <!-- HERO -->
+    <div class="hero">
+     <span class="badge">CPWD Specifications 2019 — Appendix A</span>
+     <h1>Brick Dimension Tolerance Test</h1>
+     <p>Step-by-step guide to testing dimensional tolerance of bricks as per CPWD Clause 6.1.3.3 — for field engineers and quality inspectors</p>
+     <span class="spec-tag">📋 Ref: CPWD Specifications 2019</span>
+    </div>
+    <div style="background: linear-gradient(90deg,var(--orange),var(--blue),var(--orange)); height: 6px;"></div>
+    <div class="page-wrap">
+     <div class="container" style="margin-top: -32px;">
+      <!-- STEP 1: SAMPLING -->
+      <div class="card reveal" style="animation-delay: .1s;">
+       <div class="section-head">
+        <div class="circle">A1</div>
+        <h2>Sampling</h2>
+       </div>
+       <p>Sampling shall be carried out as per <strong>CPWD Spec para 6.1.3.1 and 6.1.3.2</strong>. A representative sample lot is selected from the consignment before the dimensional test begins.</p>
+       <div class="note">
+        <strong>Field Tip:</strong> Always select bricks randomly from different parts of the stack/consignment to ensure a truly representative sample.
+       </div>
+      </div>
+      <!-- AD: After Sampling -->
+      <div class="ad-strip">
+       <div style="width:100%">
+        <div class="ad-strip-label">Advertisement</div>
+        
+        <!-- Blog page ad 2 -->
+        
+        
+       </div>
+      </div>
+      <!-- STEP 2: PROCEDURE WALKTHROUGH -->
+      <div class="card reveal" style="animation-delay: .2s;">
+       <div class="section-head">
+        <div class="circle">A2</div>
+        <h2>Procedure — How to Measure</h2>
+       </div>
+       <p style="margin-bottom: 18px;">Before measuring, <strong>remove all blisters, loose clay particles and small projections</strong> from brick surfaces. Then arrange <strong>20 bricks in a straight line</strong> on a level surface — in three orientations (A, B, C) — and measure total length with a steel tape in one stretch.</p>
+       <!-- TAB BUTTONS -->
+       <div class="walkthrough">
+        <button class="step-btn active" onclick="showStep('A',this)">📏 Fig A — Length</button> <button class="step-btn" onclick="showStep('B',this)">📐 Fig B — Width</button> <button class="step-btn" onclick="showStep('C',this)">📦 Fig C — Height</button>
+       </div>
+       <!-- PANEL A — LENGTH -->
+       <div id="panel-A" class="step-panel active">
+        <div class="step-content">
+         <h3>Fig A — Measurement of Length</h3>
+         <p>Arrange 20 bricks laid flat, end-to-end along their <strong>length</strong> in a straight line on a level surface. Measure the total length of the assembled row in one stretch using a steel tape.</p>
+         <p><strong>What you measure:</strong> The overall length of 20 bricks placed length-wise (longest dimension horizontal).</p>
+         <div class="note" style="margin-top: 12px;">
+          <strong>Note:</strong> Bricks must be in contact with each other — no gaps allowed.
+         </div>
+        </div>
+        <div class="step-svg">
+         <div class="brick-3d-wrap">
+          <!-- SVG: 20 bricks in a row — LENGTH (long side horizontal) -->
+          <svg viewBox="0 0 260 160" xmlns="http://www.w3.org/2000/svg" font-family="Rajdhani,sans-serif">
+           <!-- Ground line -->
+           <line x1="10" y1="110" x2="250" y2="110" stroke="#c5d8ed" stroke-width="1.5" /> <!-- 10 bricks representing 20 (long side = 22px, height = 18px) -->
+           <!-- Brick fill: alternating shades -->
+           <rect x="12" y="88" width="22" height="22" fill="#e8c97a" stroke="#b89040" stroke-width="1" /> <rect x="34" y="88" width="22" height="22" fill="#d4b560" stroke="#b89040" stroke-width="1" /> <rect x="56" y="88" width="22" height="22" fill="#e8c97a" stroke="#b89040" stroke-width="1" /> <rect x="78" y="88" width="22" height="22" fill="#d4b560" stroke="#b89040" stroke-width="1" /> <rect x="100" y="88" width="22" height="22" fill="#e8c97a" stroke="#b89040" stroke-width="1" /> <!-- ellipsis dots -->
+           <text x="130" y="103" font-size="14" fill="#888" text-anchor="middle">···</text> <rect x="148" y="88" width="22" height="22" fill="#d4b560" stroke="#b89040" stroke-width="1" /> <rect x="170" y="88" width="22" height="22" fill="#e8c97a" stroke="#b89040" stroke-width="1" /> <rect x="192" y="88" width="22" height="22" fill="#d4b560" stroke="#b89040" stroke-width="1" /> <rect x="214" y="88" width="22" height="22" fill="#e8c97a" stroke="#b89040" stroke-width="1" /> <rect x="236" y="88" width="22" height="22" fill="#d4b560" stroke="#b89040" stroke-width="1" /> <!-- Label: 20 bricks -->
+           <text x="130" y="78" font-size="11" fill="#1e73be" font-weight="700" text-anchor="middle">← 20 BRICKS IN A ROW →</text> <!-- Measurement arrow line -->
+           <line x1="12" y1="125" x2="258" y2="125" stroke="#1e73be" stroke-width="1.5" stroke-dasharray="4,2" /> <polygon points="12,122 12,128 4,125" fill="#1e73be" /> <polygon points="258,122 258,128 266,125" fill="#1e73be" /> <!-- Label: TOTAL LENGTH -->
+           <text x="130" y="140" font-size="11" fill="#1e73be" font-weight="700" text-anchor="middle">TOTAL LENGTH (Steel Tape)</text> <!-- Label A badge -->
+           <rect x="110" y="50" width="40" height="20" rx="4" fill="#1e73be" /> <text x="130" y="64" font-size="12" fill="#fff" font-weight="700" text-anchor="middle">FIG ‘A’</text> <!-- Dimension label on brick -->
+           <text x="23" y="101" font-size="7" fill="#5a3000" text-anchor="middle">L</text>
+          </svg>
+         </div>
+        </div>
+       </div>
+       <!-- PANEL B — WIDTH -->
+       <div id="panel-B" class="step-panel">
+        <div class="step-content">
+         <h3>Fig B — Measurement of Width</h3>
+         <p>Arrange 20 bricks laid flat, side-by-side along their <strong>width</strong> in a straight line. Measure the total length of the assembled row.</p>
+         <p><strong>What you measure:</strong> The overall span of 20 bricks placed width-wise (shorter horizontal dimension).</p>
+         <div class="note" style="margin-top: 12px;">
+          <strong>Note:</strong> The brick orientation is turned 90° compared to Fig A — shorter side faces outward.
+         </div>
+        </div>
+        <div class="step-svg">
+         <div class="brick-3d-wrap">
+          <!-- SVG: 20 bricks width-wise — shorter side horizontal (width = 10px, height = 22px) -->
+          <svg viewBox="0 0 260 160" xmlns="http://www.w3.org/2000/svg" font-family="Rajdhani,sans-serif">
+           <line x1="10" y1="110" x2="250" y2="110" stroke="#c5d8ed" stroke-width="1.5" /> <!-- Bricks turned 90° — narrower width shown -->
+           <rect x="12" y="84" width="11" height="26" fill="#e8c97a" stroke="#b89040" stroke-width="1" /> <rect x="23" y="84" width="11" height="26" fill="#d4b560" stroke="#b89040" stroke-width="1" /> <rect x="34" y="84" width="11" height="26" fill="#e8c97a" stroke="#b89040" stroke-width="1" /> <rect x="45" y="84" width="11" height="26" fill="#d4b560" stroke="#b89040" stroke-width="1" /> <rect x="56" y="84" width="11" height="26" fill="#e8c97a" stroke="#b89040" stroke-width="1" /> <rect x="67" y="84" width="11" height="26" fill="#d4b560" stroke="#b89040" stroke-width="1" /> <rect x="78" y="84" width="11" height="26" fill="#e8c97a" stroke="#b89040" stroke-width="1" /> <text x="108" y="101" font-size="14" fill="#888" text-anchor="middle">···</text> <rect x="138" y="84" width="11" height="26" fill="#d4b560" stroke="#b89040" stroke-width="1" /> <rect x="149" y="84" width="11" height="26" fill="#e8c97a" stroke="#b89040" stroke-width="1" /> <rect x="160" y="84" width="11" height="26" fill="#d4b560" stroke="#b89040" stroke-width="1" /> <rect x="171" y="84" width="11" height="26" fill="#e8c97a" stroke="#b89040" stroke-width="1" /> <rect x="182" y="84" width="11" height="26" fill="#d4b560" stroke="#b89040" stroke-width="1" /> <!-- Wider bricks on right to show 20 -->
+           <text x="130" y="78" font-size="11" fill="#1e73be" font-weight="700" text-anchor="middle">← 20 BRICKS (WIDTH-WISE) →</text> <line x1="12" y1="125" x2="200" y2="125" stroke="#1e73be" stroke-width="1.5" stroke-dasharray="4,2" /> <polygon points="12,122 12,128 4,125" fill="#1e73be" /> <polygon points="200,122 200,128 208,125" fill="#1e73be" /> <text x="108" y="140" font-size="11" fill="#1e73be" font-weight="700" text-anchor="middle">TOTAL WIDTH (Steel Tape)</text> <rect x="110" y="50" width="40" height="20" rx="4" fill="#1e73be" /> <text x="130" y="64" font-size="12" fill="#fff" font-weight="700" text-anchor="middle">FIG ‘B’</text> <!-- W label -->
+           <text x="17" y="101" font-size="7" fill="#5a3000" text-anchor="middle">W</text>
+          </svg>
+         </div>
+        </div>
+       </div>
+       <!-- PANEL C — HEIGHT -->
+       <div id="panel-C" class="step-panel">
+        <div class="step-content">
+         <h3>Fig C — Measurement of Height</h3>
+         <p>Stack 20 bricks <strong>one on top of another</strong> (vertically) on a level surface. Measure the total height of the stack from base to top in one stretch.</p>
+         <p><strong>What you measure:</strong> The combined height of 20 bricks stacked upright.</p>
+         <div class="note" style="margin-top: 12px;">
+          <strong>Note:</strong> Ensure bricks are stable and the stack is perfectly vertical before measuring.
+         </div>
+        </div>
+        <div class="step-svg">
+         <div class="brick-3d-wrap">
+          <!-- SVG: stacked bricks vertical -->
+          <svg viewBox="0 0 260 160" xmlns="http://www.w3.org/2000/svg" font-family="Rajdhani,sans-serif">
+           <!-- Stack of 8 bricks (representing 20) centered -->
+           <rect x="80" y="112" width="60" height="14" fill="#e8c97a" stroke="#b89040" stroke-width="1" /> <rect x="80" y="98" width="60" height="14" fill="#d4b560" stroke="#b89040" stroke-width="1" /> <rect x="80" y="84" width="60" height="14" fill="#e8c97a" stroke="#b89040" stroke-width="1" /> <rect x="80" y="70" width="60" height="14" fill="#d4b560" stroke="#b89040" stroke-width="1" /> <!-- dots -->
+           <text x="110" y="62" font-size="12" fill="#888" text-anchor="middle">···</text> <rect x="80" y="44" width="60" height="14" fill="#e8c97a" stroke="#b89040" stroke-width="1" /> <rect x="80" y="30" width="60" height="14" fill="#d4b560" stroke="#b89040" stroke-width="1" /> <!-- Ground -->
+           <line x1="70" y1="126" x2="150" y2="126" stroke="#c5d8ed" stroke-width="1.5" /> <!-- Height arrow -->
+           <line x1="165" y1="126" x2="165" y2="30" stroke="#1e73be" stroke-width="1.5" stroke-dasharray="4,2" /> <polygon points="162,30 168,30 165,22" fill="#1e73be" /> <polygon points="162,126 168,126 165,134" fill="#1e73be" /> <text x="185" y="82" font-size="11" fill="#1e73be" font-weight="700" text-anchor="start">TOTAL</text> <text x="185" y="95" font-size="11" fill="#1e73be" font-weight="700" text-anchor="start">HEIGHT</text> <!-- 20 bricks label -->
+           <text x="110" y="18" font-size="11" fill="#1e73be" font-weight="700" text-anchor="middle">20 BRICKS STACKED</text> <rect x="90" y="148" width="40" height="18" rx="4" fill="#1e73be" /> <text x="110" y="161" font-size="12" fill="#fff" font-weight="700" text-anchor="middle">FIG ‘C’</text>
+          </svg>
+         </div>
+        </div>
+       </div>
+      </div>
+      <!-- TOLERANCE TABLES + VISUALIZERS -->
+      <div class="card reveal" style="animation-delay: .3s;">
+       <div class="section-head">
+        <div class="circle">A3</div>
+        <h2>Permissible Tolerance Limits (per 20 Bricks)</h2>
+       </div>
+       <p style="margin-bottom: 20px;">The measured overall dimensions of 20 assembled bricks must fall within these limits:</p>
+       <!-- ── MODULAR BRICKS ── -->
+       <h3 style="font-family: Rajdhani,sans-serif; font-size: 17px; color: var(--blue-dark); margin-bottom: 10px;">🧱 Modular Bricks</h3>
+       <div class="tbl-wrap">
+        <table>
+         <thead>
+          <tr>
+           <th>Dimension</th>
+           <th>Individual Brick Size</th>
+           <th>Min (20 bricks)</th>
+           <th>Nominal (20 bricks)</th>
+           <th>Max (20 bricks)</th>
+           <th>Tolerance</th>
+          </tr>
+         </thead>
+         <tbody>
+          <tr>
+           <td class="dim">Length</td>
+           <td>190 mm</td>
+           <td class="dim">3720 mm</td>
+           <td class="dim">3800 mm</td>
+           <td class="dim">3880 mm</td>
+           <td>± 80 mm</td>
+          </tr>
+          <tr>
+           <td class="dim">Width</td>
+           <td>90 mm</td>
+           <td class="dim">1760 mm</td>
+           <td class="dim">1800 mm</td>
+           <td class="dim">1840 mm</td>
+           <td>± 40 mm</td>
+          </tr>
+          <tr>
+           <td class="dim">Height (90 mm brick)</td>
+           <td>90 mm</td>
+           <td class="dim">1760 mm</td>
+           <td class="dim">1800 mm</td>
+           <td class="dim">1840 mm</td>
+           <td>± 40 mm</td>
+          </tr>
+          <tr>
+           <td class="dim">Height (40 mm brick)</td>
+           <td>40 mm</td>
+           <td class="dim">760 mm</td>
+           <td class="dim">800 mm</td>
+           <td class="dim">840 mm</td>
+           <td>± 40 mm</td>
+          </tr>
+         </tbody>
+        </table>
+       </div>
+       <!-- Tolerance visualizer — Modular -->
+       <div class="tol-viz-title">📊 Tolerance Range Visualizer — Modular Bricks</div>
+       <div class="tol-viz">
+        <div class="tol-row">
+         <div class="tol-label">
+          <span>Length (20 bricks)</span><span>3720 — <b>3800</b> — 3880 mm</span>
+         </div>
+         <div class="tol-track">
+          <div class="tol-range" style="left: 10%; width: 80%;"></div>
+          <div class="tol-center" style="left: 50%;"></div>
+          <span class="tol-tick" style="left: 10%;">3720</span> <span class="tol-tick" style="right: 10%;">3880</span>
+         </div>
+        </div>
+        <div class="tol-row">
+         <div class="tol-label">
+          <span>Width (20 bricks)</span><span>1760 — <b>1800</b> — 1840 mm</span>
+         </div>
+         <div class="tol-track">
+          <div class="tol-range" style="left: 20%; width: 60%;"></div>
+          <div class="tol-center" style="left: 50%;"></div>
+          <span class="tol-tick" style="left: 20%;">1760</span> <span class="tol-tick" style="right: 20%;">1840</span>
+         </div>
+        </div>
+        <div class="tol-row">
+         <div class="tol-label">
+          <span>Height 90mm (20 bricks)</span><span>1760 — <b>1800</b> — 1840 mm</span>
+         </div>
+         <div class="tol-track">
+          <div class="tol-range" style="left: 20%; width: 60%;"></div>
+          <div class="tol-center" style="left: 50%;"></div>
+          <span class="tol-tick" style="left: 20%;">1760</span> <span class="tol-tick" style="right: 20%;">1840</span>
+         </div>
+        </div>
+        <div class="tol-row">
+         <div class="tol-label">
+          <span>Height 40mm (20 bricks)</span><span>760 — <b>800</b> — 840 mm</span>
+         </div>
+         <div class="tol-track">
+          <div class="tol-range" style="left: 20%; width: 60%;"></div>
+          <div class="tol-center" style="left: 50%;"></div>
+          <span class="tol-tick" style="left: 20%;">760</span> <span class="tol-tick" style="right: 20%;">840</span>
+         </div>
+        </div>
+       </div>
+       <div class="tol-legend">
+        <span><span class="leg-blue"></span> Acceptable range</span><span><span class="leg-orange"></span> Nominal value</span>
+       </div>
+       <!-- ── NON-MODULAR CLASS 10 ── -->
+       <h3 style="font-family: Rajdhani,sans-serif; font-size: 17px; color: var(--blue-dark); margin: 32px 0 10px;">🧱 Non-Modular Bricks — Class 10</h3>
+       <div class="tbl-wrap">
+        <table>
+         <thead>
+          <tr>
+           <th>Dimension</th>
+           <th>Individual Brick Size</th>
+           <th>Min (20 bricks)</th>
+           <th>Nominal (20 bricks)</th>
+           <th>Max (20 bricks)</th>
+           <th>Tolerance</th>
+          </tr>
+         </thead>
+         <tbody>
+          <tr>
+           <td class="dim">Length</td>
+           <td>230 mm</td>
+           <td class="dim">4520 mm</td>
+           <td class="dim">4600 mm</td>
+           <td class="dim">4680 mm</td>
+           <td>± 80 mm</td>
+          </tr>
+          <tr>
+           <td class="dim">Width</td>
+           <td>110 mm</td>
+           <td class="dim">2160 mm</td>
+           <td class="dim">2200 mm</td>
+           <td class="dim">2240 mm</td>
+           <td>± 40 mm</td>
+          </tr>
+          <tr>
+           <td class="dim">Height (70 mm brick)</td>
+           <td>70 mm</td>
+           <td class="dim">1360 mm</td>
+           <td class="dim">1400 mm</td>
+           <td class="dim">1440 mm</td>
+           <td>± 40 mm</td>
+          </tr>
+          <tr>
+           <td class="dim">Height (30 mm brick)</td>
+           <td>30 mm</td>
+           <td class="dim">560 mm</td>
+           <td class="dim">600 mm</td>
+           <td class="dim">640 mm</td>
+           <td>± 40 mm</td>
+          </tr>
+         </tbody>
+        </table>
+       </div>
+       <!-- Tolerance visualizer — Non-Modular Class 10 -->
+       <div class="tol-viz-title">📊 Tolerance Range Visualizer — Non-Modular Bricks (Class 10)</div>
+       <div class="tol-viz">
+        <div class="tol-row">
+         <div class="tol-label">
+          <span>Length (20 bricks)</span><span>4520 — <b>4600</b> — 4680 mm</span>
+         </div>
+         <div class="tol-track">
+          <div class="tol-range" style="left: 10%; width: 80%;"></div>
+          <div class="tol-center" style="left: 50%;"></div>
+          <span class="tol-tick" style="left: 10%;">4520</span> <span class="tol-tick" style="right: 10%;">4680</span>
+         </div>
+        </div>
+        <div class="tol-row">
+         <div class="tol-label">
+          <span>Width (20 bricks)</span><span>2160 — <b>2200</b> — 2240 mm</span>
+         </div>
+         <div class="tol-track">
+          <div class="tol-range" style="left: 20%; width: 60%;"></div>
+          <div class="tol-center" style="left: 50%;"></div>
+          <span class="tol-tick" style="left: 20%;">2160</span> <span class="tol-tick" style="right: 20%;">2240</span>
+         </div>
+        </div>
+        <div class="tol-row">
+         <div class="tol-label">
+          <span>Height 70mm (20 bricks)</span><span>1360 — <b>1400</b> — 1440 mm</span>
+         </div>
+         <div class="tol-track">
+          <div class="tol-range" style="left: 20%; width: 60%;"></div>
+          <div class="tol-center" style="left: 50%;"></div>
+          <span class="tol-tick" style="left: 20%;">1360</span> <span class="tol-tick" style="right: 20%;">1440</span>
+         </div>
+        </div>
+        <div class="tol-row">
+         <div class="tol-label">
+          <span>Height 30mm (20 bricks)</span><span>560 — <b>600</b> — 640 mm</span>
+         </div>
+         <div class="tol-track">
+          <div class="tol-range" style="left: 20%; width: 60%;"></div>
+          <div class="tol-center" style="left: 50%;"></div>
+          <span class="tol-tick" style="left: 20%;">560</span> <span class="tol-tick" style="right: 20%;">640</span>
+         </div>
+        </div>
+       </div>
+       <div class="tol-legend">
+        <span><span class="leg-blue"></span> Acceptable range</span><span><span class="leg-orange"></span> Nominal value</span>
+       </div>
+       <!-- ── NON-MODULAR OTHER CLASSES ── -->
+       <h3 style="font-family: Rajdhani,sans-serif; font-size: 17px; color: var(--blue-dark); margin: 32px 0 10px;">🧱 Non-Modular Bricks — Other Classes</h3>
+       <div class="tbl-wrap">
+        <table>
+         <thead>
+          <tr>
+           <th>Dimension</th>
+           <th>Min (20 bricks)</th>
+           <th>Max (20 bricks)</th>
+          </tr>
+         </thead>
+         <tbody>
+          <tr>
+           <td class="dim">Length</td>
+           <td class="dim">4320 mm</td>
+           <td class="dim">4680 mm</td>
+          </tr>
+          <tr>
+           <td class="dim">Width</td>
+           <td class="dim">2130 mm</td>
+           <td class="dim">2310 mm</td>
+          </tr>
+          <tr>
+           <td class="dim">Height (70 mm brick)</td>
+           <td class="dim">1340 mm</td>
+           <td class="dim">1460 mm</td>
+          </tr>
+          <tr>
+           <td class="dim">Height (44 mm brick)</td>
+           <td class="dim">840 mm</td>
+           <td class="dim">920 mm</td>
+          </tr>
+         </tbody>
+        </table>
+       </div>
+       <!-- Tolerance visualizer — Non-Modular Other Classes -->
+       <div class="tol-viz-title">📊 Tolerance Range Visualizer — Non-Modular Bricks (Other Classes)</div>
+       <div class="tol-viz">
+        <div class="tol-row">
+         <div class="tol-label">
+          <span>Length (20 bricks)</span><span>4320 — <b>4500</b> — 4680 mm</span>
+         </div>
+         <div class="tol-track">
+          <div class="tol-range" style="left: 10%; width: 80%;"></div>
+          <div class="tol-center" style="left: 50%;"></div>
+          <span class="tol-tick" style="left: 10%;">4320</span> <span class="tol-tick" style="right: 10%;">4680</span>
+         </div>
+        </div>
+        <div class="tol-row">
+         <div class="tol-label">
+          <span>Width (20 bricks)</span><span>2130 — <b>2220</b> — 2310 mm</span>
+         </div>
+         <div class="tol-track">
+          <div class="tol-range" style="left: 15%; width: 70%;"></div>
+          <div class="tol-center" style="left: 50%;"></div>
+          <span class="tol-tick" style="left: 15%;">2130</span> <span class="tol-tick" style="right: 15%;">2310</span>
+         </div>
+        </div>
+        <div class="tol-row">
+         <div class="tol-label">
+          <span>Height 70mm (20 bricks)</span><span>1340 — <b>1400</b> — 1460 mm</span>
+         </div>
+         <div class="tol-track">
+          <div class="tol-range" style="left: 20%; width: 60%;"></div>
+          <div class="tol-center" style="left: 50%;"></div>
+          <span class="tol-tick" style="left: 20%;">1340</span> <span class="tol-tick" style="right: 20%;">1460</span>
+         </div>
+        </div>
+        <div class="tol-row">
+         <div class="tol-label">
+          <span>Height 44mm (20 bricks)</span><span>840 — <b>880</b> — 920 mm</span>
+         </div>
+         <div class="tol-track">
+          <div class="tol-range" style="left: 20%; width: 60%;"></div>
+          <div class="tol-center" style="left: 50%;"></div>
+          <span class="tol-tick" style="left: 20%;">840</span> <span class="tol-tick" style="right: 20%;">920</span>
+         </div>
+        </div>
+       </div>
+       <div class="tol-legend">
+        <span><span class="leg-blue"></span> Acceptable range</span><span><span class="leg-orange"></span> Nominal value (midpoint)</span>
+       </div>
+       <!-- ── SPECIAL NOTE: Locally available size / Engineer-in-Charge ── -->
+       <div class="note-eic">
+        <div class="eic-title">📌 Special Note — Locally Available / Non-Standard Brick Sizes</div>
+        <p>As per <strong>CPWD Specification 2019 Vol. 1, Clause 6.1.3.3 — Dimensional Tolerances:</strong> The dimensions of modular bricks, when tested as described in <strong>Appendix A of Chapter 6</strong>, shall be within the limits specified above (per 20 bricks).</p>
+        <p style="margin-top: 10px;">The clause specifically allows for <strong>locally available brick sizes</strong> — i.e., <em>“or locally available size as approved by Engineer-in-Charge.”</em> This means:</p>
+        <ul style="margin: 10px 0 0 20px; line-height: 1.9; font-size: 14px;">
+         <li>If in a particular area it is common practice to manufacture bricks of a different thickness (for example, <strong>75 mm instead of the standard 70 mm</strong>), such bricks <strong>can be accepted</strong> with approval of the Engineer-in-Charge.</li>
+         <li>Once approved, the dimensional tolerance limits as per <strong>CPWD Specifications and the applicable IS Code</strong> shall apply to that locally available size.</li>
+         <li>This approval must be obtained <strong>in writing</strong> from the Engineer-in-Charge before procurement and use of such non-standard bricks.</li>
+        </ul>
+       </div>
+      </div>
+      <!-- /A3 card -->
+      <!-- AD: After Tolerance Tables -->
+      <div class="ad-strip">
+       <div style="width:100%">
+        <div class="ad-strip-label">Advertisement</div>
+        
+        <!-- Blog page ad 2 -->
+        
+        
+       </div>
+      </div>
+      <div class="card reveal" style="animation-delay: .4s;">
+       <div class="section-head">
+        <div class="circle" style="background: var(--orange);">🧮</div>
+        <h2>Dimension Test Calculator</h2>
+       </div>
+       <p style="margin-bottom: 22px;">Enter your measured values for 20 assembled bricks to instantly check if your lot <strong>passes or fails</strong> as per CPWD Specifications 2019.</p>
+       <div class="calc-grid">
+        <div class="calc-group">
+         <label>Brick Type</label> <select id="brickType" onchange="updateCalc()"> <option value="modular">Modular Bricks</option> <option value="nm-class10">Non-Modular — Class 10</option> <option value="nm-other">Non-Modular — Other Classes</option> </select>
+        </div>
+        <div class="calc-group">
+         <label>Height Variant</label> <select id="heightVariant" onchange="updateHtPlaceholder()"> <!-- populated dynamically by updateCalc() --> <option value="ht_90">Standard Height — 90 mm (Nominal: 1800 mm for 20)</option> <option value="ht_40">Low Height — 40 mm (Nominal: 800 mm for 20)</option> </select>
+        </div>
+       </div>
+       <div class="calc-row-3">
+        <div class="calc-group">
+         <label>Measured Length of 20 bricks (mm)</label><input id="measLen" min="0" type="number" placeholder="e.g. 3790">
+        </div>
+        <div class="calc-group">
+         <label>Measured Width of 20 bricks (mm)</label><input id="measWid" min="0" type="number" placeholder="e.g. 1800">
+        </div>
+        <div class="calc-group">
+         <label id="lbl-ht">Measured Height of 20 bricks (mm)</label><input id="measHt" min="0" type="number" placeholder="e.g. 1790">
+        </div>
+       </div>
+       <button class="btn-calc" onclick="calculate()">⚡ CHECK RESULT</button>
+       <div id="resultBox" class="result-box">
+        <div id="resultHeader" class="result-header"></div>
+        <div id="resultBody" class="result-body"></div>
+       </div>
+      </div>
+      <!-- CONFORMITY -->
+      <div class="card reveal" style="animation-delay: .5s;">
+       <div class="section-head">
+        <div class="circle">A4</div>
+        <h2>Criteria for Conformity</h2>
+       </div>
+       <div class="conformity-banner">
+        <span class="icon">✅</span>
+        <div>
+         <strong>A lot is declared CONFORMING</strong> if all groups of bricks tested meet the specified dimensional requirements as per CPWD Specifications 2019, Appendix A.
+         <br>
+         <span style="font-size:14px;opacity:.9;">If even one group (length, width, or height) fails the tolerance check, the entire lot is considered non-conforming.</span>
+        </div>
+       </div>
+      </div>
+      <!-- /conformity card -->
+      <!-- RELATED BRICK TESTS -->
+      <div class="card reveal" style="animation-delay: .6s;">
+       <div class="section-head">
+        <div class="circle" style="background: var(--orange);">🔗</div>
+        <h2>Related Brick Tests &amp; Calculators</h2>
+       </div>
+       <p style="font-size:14px;color:var(--gray);margin-bottom:4px;">Explore other brick quality tests and tools on VK Tech Learn:</p>
+       <div class="related-grid">
+        <a class="related-link" href="https://vkteachlearn.online/brick-masonry-calculator/?v=2" target="_blank" rel="noopener"> <span class="rel-icon">🧱</span> <span class="rel-text">Brick Masonry Calculator<small>Estimate bricks, mortar &amp; materials</small></span> </a> <a class="related-link" href="https://vkteachlearn.online/test-for-efflorescence-of-brick/?v=2" target="_blank" rel="noopener"> <span class="rel-icon">🔬</span> <span class="rel-text">Efflorescence Test<small>Salt deposit test as per IS 3495</small></span> </a> <a class="related-link" href="https://vkteachlearn.online/water-absorption-test/?v=2" target="_blank" rel="noopener"> <span class="rel-icon">💧</span> <span class="rel-text">Water Absorption Test<small>24-hr immersion test for bricks</small></span> </a> <a class="related-link" href="https://vkteachlearn.online/compressive-strength-test/?v=2" target="_blank" rel="noopener"> <span class="rel-icon">⚙️</span> <span class="rel-text">Compressive Strength Test<small>Crushing strength as per IS 3495</small></span> </a>
+       </div>
+      </div>
+     </div>
+     <!-- /container -->
+    </div>
+    <!-- /page-wrap -->
+    <footer>
+     <p>Reference: <strong>CPWD Specifications 2019</strong> — Appendix A, Clause 6.1.3.3 | <a style="color: var(--blue);" href="https://vkteachlearn.online/brick-dimension-test/">vkteachlearn.online</a></p>
+     <p style="margin-top: 6px; font-size: 12px;">For educational and reference use. Always verify with the latest CPWD Specifications.</p>
+    </footer>
+    <p>
+     <script>
+// ── TAB WALKTHROUGH ──
+function showStep(fig, btn) {
+  document.querySelectorAll('.step-btn').forEach(function(b){ b.classList.remove('active'); });
+  document.querySelectorAll('.step-panel').forEach(function(p){ p.classList.remove('active'); });
+  btn.classList.add('active');
+  document.getElementById('panel-' + fig).classList.add('active');
+}
+
+// ── TOLERANCE DATA — individual height keys per brick type ──
+var tol = {
+  modular: {
+    len: {min:3720, max:3880, nom:3800},
+    wid: {min:1760, max:1840, nom:1800},
+    ht_90: {min:1760, max:1840, nom:1800, label:'90 mm'},
+    ht_40: {min:760,  max:840,  nom:800,  label:'40 mm'}
+  },
+  'nm-class10': {
+    len: {min:4520, max:4680, nom:4600},
+    wid: {min:2160, max:2240, nom:2200},
+    ht_70: {min:1360, max:1440, nom:1400, label:'70 mm'},
+    ht_30: {min:560,  max:640,  nom:600,  label:'30 mm'}
+  },
+  'nm-other': {
+    len: {min:4320, max:4680, nom:4500},
+    wid: {min:2130, max:2310, nom:2220},
+    ht_70: {min:1340, max:1460, nom:1400, label:'70 mm'},
+    ht_44: {min:840,  max:920,  nom:880,  label:'44 mm'}
+  }
+};
+
+// Height dropdown options per brick type
+var htOptions = {
+  modular: [
+    {key:'ht_90', text:'Standard Height — 90 mm  (Nominal: 1800 mm for 20 bricks)'},
+    {key:'ht_40', text:'Low Height — 40 mm  (Nominal: 800 mm for 20 bricks)'}
+  ],
+  'nm-class10': [
+    {key:'ht_70', text:'Standard Height — 70 mm  (Nominal: 1400 mm for 20 bricks)'},
+    {key:'ht_30', text:'Low Height — 30 mm  (Nominal: 600 mm for 20 bricks)'}
+  ],
+  'nm-other': [
+    {key:'ht_70', text:'Standard Height — 70 mm  (Nominal: 1400 mm for 20 bricks)'},
+    {key:'ht_44', text:'Low Height — 44 mm  (Nominal: 880 mm for 20 bricks)'}
+  ]
+};
+
+// Length/width placeholders per type
+var lenWidPlaceholders = {
+  modular:      {len:'e.g. 3790', wid:'e.g. 1800'},
+  'nm-class10': {len:'e.g. 4600', wid:'e.g. 2200'},
+  'nm-other':   {len:'e.g. 4500', wid:'e.g. 2220'}
+};
+
+function updateCalc() {
+  var t = document.getElementById('brickType').value;
+  // Repopulate height dropdown
+  var sel = document.getElementById('heightVariant');
+  sel.innerHTML = '';
+  htOptions[t].forEach(function(o) {
+    var opt = document.createElement('option');
+    opt.value = o.key;
+    opt.textContent = o.text;
+    sel.appendChild(opt);
+  });
+  // Update length/width placeholders
+  var p = lenWidPlaceholders[t];
+  document.getElementById('measLen').placeholder = p.len;
+  document.getElementById('measWid').placeholder = p.wid;
+  // Update height placeholder to match first option of new type
+  updateHtPlaceholder();
+  // Hide result on type change
+  document.getElementById('resultBox').classList.remove('show');
+}
+
+function updateHtPlaceholder() {
+  var t   = document.getElementById('brickType').value;
+  var key = document.getElementById('heightVariant').value;
+  var d   = tol[t][key];
+  if (d) document.getElementById('measHt').placeholder = 'e.g. ' + d.nom;
+}
+
+function dimCheck(val, min, max) {
+  if (val === '' || isNaN(val)) return null;
+  val = parseFloat(val);
+  return {val: val, pass: val >= min && val <= max, min: min, max: max};
+}
+
+function rowHTML(label, c) {
+  if (!c) return '<div class="result-row"><span class="rlabel">' + label + '</span><span class="rval" style="color:#aaa">—</span></div>';
+  var icon = c.pass ? '✅' : '❌';
+  var cls  = c.pass ? 'ok' : 'no';
+  return '<div class="result-row"><span class="rlabel">' + label + '</span>'
+       + '<span class="rval ' + cls + '">' + icon + ' ' + c.val + ' mm &nbsp;<small style="font-size:12px;font-weight:400">(' + c.min + '–' + c.max + ')</small></span></div>';
+}
+
+function calculate() {
+  var t   = document.getElementById('brickType').value;
+  var key = document.getElementById('heightVariant').value;
+  var d   = tol[t];
+  var htData = d[key];
+
+  var len = dimCheck(document.getElementById('measLen').value, d.len.min, d.len.max);
+  var wid = dimCheck(document.getElementById('measWid').value, d.wid.min, d.wid.max);
+  var ht  = dimCheck(document.getElementById('measHt').value,  htData.min, htData.max);
+
+  var checks = [len, wid, ht].filter(function(c){ return c !== null; });
+  if (checks.length === 0) { alert('Please enter at least one measurement.'); return; }
+
+  var allPass = checks.every(function(c){ return c.pass; });
+
+  var box    = document.getElementById('resultBox');
+  var header = document.getElementById('resultHeader');
+  var body   = document.getElementById('resultBody');
+
+  header.className = 'result-header ' + (allPass ? 'pass-bg' : 'fail-bg');
+  header.innerHTML = allPass
+    ? '✅ RESULT: LOT CONFORMS — All dimensions within permissible limits'
+    : '❌ RESULT: LOT DOES NOT CONFORM — One or more dimensions out of tolerance';
+
+  body.innerHTML = rowHTML('Length of 20 bricks', len)
+                 + rowHTML('Width of 20 bricks', wid)
+                 + rowHTML('Height of 20 bricks (' + htData.label + ')', ht)
+                 + '<div class="result-row" style="padding-top:12px;border-top:2px solid var(--border);margin-top:6px">'
+                 + '<span class="rlabel" style="font-weight:600">Reference</span>'
+                 + '<span style="font-size:13px;color:var(--gray)">CPWD Spec 2019, Appendix A, Cl. 6.1.3.3</span></div>';
+
+  box.classList.add('show');
+  box.scrollIntoView({behavior: 'smooth', block: 'nearest'});
+}
+
+// ── INIT on load ──
+window.addEventListener('load', function() {
+  updateCalc();
+});
+
+// ── SCROLL REVEAL ──
+var observer = new IntersectionObserver(function(entries) {
+  entries.forEach(function(e){ if (e.isIntersecting) e.target.classList.add('visible'); });
+}, {threshold: 0.12});
+document.querySelectorAll('.reveal').forEach(function(el){ observer.observe(el); });
+</script>
+</body>
+</html>

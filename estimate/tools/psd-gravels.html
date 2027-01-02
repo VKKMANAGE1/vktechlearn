@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body style="margin:0;padding:14px;background:#f4f8fc;">
+
+			
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800&#038;family=Poppins:wght@700;800;900&#038;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+    #nsrc-wrap { font-family: 'DM Sans', sans-serif; font-size: 14px; line-height: 1.6; color: #1a2332; max-width: 850px; margin: 0 auto; padding: 10px 0 40px; }
+    #nsrc-wrap *, #nsrc-wrap *::before, #nsrc-wrap *::after { box-sizing: border-box; }
+
+    /* HERO SECTION */
+    .nsrc-hero { background: linear-gradient(135deg,#1e73be 0%,#1562a8 46%,#0d4082 100%); border-radius: 16px; padding: 26px 28px; margin-bottom: 18px; position: relative; overflow: hidden; color: #fff; }
+    .nsrc-hero::before { content:''; position:absolute; top:0; left:0; right:0; bottom:0; background-image: linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px), linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px); background-size:38px 38px; pointer-events:none; }
+    .nsrc-hi { position:relative; z-index:1; }
+    .nsrc-badge { display:inline-flex; align-items:center; gap:6px; background:rgba(255,255,255,.13); border:1px solid rgba(255,255,255,.22); color:rgba(255,255,255,.9); font-size:10px; font-weight:700; padding:3px 12px; border-radius:50px; margin-bottom:11px; text-transform:uppercase; letter-spacing: 0.5px; }
+    .nsrc-h1 { font-family:'Poppins',sans-serif; font-size:clamp(1.15rem, 3.2vw, 1.75rem); font-weight:900; margin:0 0 5px 0; line-height:1.2; }
+    .nsrc-h1 em { color:#f59e0b; font-style:normal; }
+    .nsrc-hsub { font-size: 13px; opacity: 0.9; color: #e8f2fb; }
+
+    /* CARDS */
+    .nsrc-card { background:#fff; border:1px solid #dde5ef; border-radius:13px; padding:20px 22px; margin-bottom:14px; box-shadow:0 2px 16px rgba(30,115,190,.09); }
+    .nsrc-card-title { display:flex; align-items:center; gap:9px; font-family:'Poppins',sans-serif; font-size:13.5px; font-weight:800; color:#155a99; margin:0 0 16px 0; padding-bottom:12px; border-bottom:2px solid #e8f2fb; }
+    .nsrc-cico { width:30px; height:30px; border-radius:8px; background:#1e73be; color:#fff; display:flex; align-items:center; justify-content:center; font-size:13px; }
+
+    /* FORM INPUTS */
+    .nsrc-row2 { display:grid; grid-template-columns: 1fr 1fr; gap:15px; margin-bottom: 15px; }
+    .nsrc-row3 { display:grid; grid-template-columns: 1fr 1fr 1fr; gap:15px; margin-bottom: 15px; }
+    .nsrc-lbl { font-size:11px; font-weight:700; color:#155a99; text-transform:uppercase; display:block; margin-bottom:5px; letter-spacing: 0.3px; }
+    .nsrc-inp { width:100%; padding:10px 13px; border:2px solid #dde5ef; border-radius:9px; font-family:'DM Sans',sans-serif; font-size:13px; outline:none; transition: 0.2s; background: #fff; }
+    .nsrc-inp:focus { border-color:#1e73be; box-shadow: 0 0 0 3px rgba(30,115,190,0.1); }
+
+    /* TABLE */
+    .nsrc-tbl-wrap { overflow-x:auto; }
+    .nsrc-stbl { width:100%; border-collapse:collapse; min-width:600px; }
+    .nsrc-stbl thead th { background:#e8f2fb; color:#155a99; padding:12px 10px; font-size:11px; font-weight:800; text-align:center; text-transform:uppercase; border: 1px solid #bee3f8; }
+    .nsrc-stbl tbody td { padding:8px; border: 1px solid #edf3fa; text-align: center; font-size: 13px; }
+    .nsrc-stbl tbody tr:nth-child(even) { background: #fcfdfe; }
+
+    /* STATUS COLORS */
+    .pass-tag { color: #16a34a; font-weight: 800; }
+    .fail-tag { color: #dc2626; font-weight: 800; }
+
+    /* BUTTONS */
+    .btn-group { display: flex; gap: 10px; margin-top: 15px; }
+    .btn-calc { flex: 2; padding:14px; background:linear-gradient(90deg,#1e73be,#155a99); color:#fff; border:none; border-radius:10px; font-family:'Poppins',sans-serif; font-size:14px; font-weight:800; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px; }
+    .btn-print { flex: 1; padding:14px; background: #16a34a; color:#fff; border:none; border-radius:10px; font-family:'Poppins',sans-serif; font-size:14px; font-weight:800; cursor:pointer; display:none; align-items:center; justify-content:center; gap:8px; }
+
+    /* FOOTER */
+    .nsrc-footer { margin-top: 25px; padding: 15px; border-top: 1px dashed #dde5ef; text-align: center; }
+    .nsrc-footer p { font-size: 11px; color: #64748b; margin: 0; }
+    .nsrc-footer strong { color: #1e73be; }
+
+    /* PRINT */
+    @media print {
+        body * { visibility: hidden; }
+        #nsrc-wrap, #nsrc-wrap * { visibility: visible; }
+        #nsrc-wrap { position: absolute; left: 0; top: 0; width: 100%; padding: 0; }
+        .btn-group, .nsrc-badge { display: none !important; }
+        .nsrc-hero { background: #fff !important; color: #000 !important; border-bottom: 3px solid #1e73be; border-radius: 0; padding: 15px 0; }
+        .nsrc-h1 { color: #1e73be !important; }
+        .nsrc-card { box-shadow: none; border: 1px solid #eee; margin-bottom: 10px; }
+        .nsrc-inp { border: none; padding: 0; font-weight: 600; }
+        select.nsrc-inp { -webkit-appearance: none; appearance: none; }
+    }
+</style>
+
+<div id="nsrc-wrap">
+    <div class="nsrc-hero">
+        <div class="nsrc-hi">
+            <div class="nsrc-badge"><i class="fas fa-mountain"></i> Coarse Aggregate Test</div>
+            <h2 class="nsrc-h1">Particle Size <em>Distribution</em></h2>
+            <p class="nsrc-hsub">Graded Stone Aggregate / Gravel Analysis</p>
+        </div>
+    </div>
+
+    <div class="nsrc-card">
+        <div class="nsrc-card-title"><span class="nsrc-cico"><i class="fas fa-file-signature"></i></span> Project Details</div>
+        <div class="nsrc-row2">
+            <div>
+                <label class="nsrc-lbl">Name of Work</label>
+                <input type="text" id="work_name" class="nsrc-inp" placeholder="Project Name">
+            </div>
+            <div>
+                <label class="nsrc-lbl">Source of Material</label>
+                <input type="text" id="source_mat" class="nsrc-inp" placeholder="Quarry / Supplier Name">
+            </div>
+        </div>
+        <div class="nsrc-row3">
+            <div>
+                <label class="nsrc-lbl">Date of Testing</label>
+                <input type="date" id="test_date" class="nsrc-inp">
+            </div>
+            <div>
+                <label class="nsrc-lbl">Aggregate Size</label>
+                <select id="aggregateSize" class="nsrc-inp" onchange="populateTable()">
+                    <option value="">Select Size</option>
+                    <option value="40mm">40 mm Graded</option>
+                    <option value="20mm">20 mm Graded</option>
+                    <option value="16mm">16 mm Graded</option>
+                    <option value="12.5mm">12.5 mm Graded</option>
+                </select>
+            </div>
+            <div>
+                <label class="nsrc-lbl">Sample Weight (gm)</label>
+                <input type="number" id="sampleWeight" class="nsrc-inp" placeholder="e.g. 5000">
+            </div>
+        </div>
+    </div>
+
+    <div class="nsrc-card">
+        <div class="nsrc-card-title"><span class="nsrc-cico"><i class="fas fa-table"></i></span> Sieve Analysis Data</div>
+        <div class="nsrc-tbl-wrap">
+            <table id="sieveTable" class="nsrc-stbl">
+                <thead>
+                    <tr>
+                        <th>IS Sieve Size</th>
+                        <th>Wt. Retained (gm)</th>
+                        <th>Wt. Passed (gm)</th>
+                        <th>% Passing</th>
+                        <th>Acceptability Limit</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    </tbody>
+            </table>
+        </div>
+
+        <div class="btn-group">
+            <button class="btn-calc" onclick="calculate()"><i class="fas fa-calculator"></i> Run Analysis</button>
+            <button class="btn-print" id="printBtn" onclick="window.print()"><i class="fas fa-print"></i> Print Report</button>
+        </div>
+    </div>
+
+    <div class="nsrc-footer">
+        <p>Results Generated by <strong>VK Tech Learn Digital Calculators</strong></p>
+        <p style="font-size: 10px; margin-top: 5px;">Visit: <a href="https://vkteachlearn.online" style="color:#1e73be; text-decoration:none;">www.vkteachlearn.online</a></p>
+    </div>
+</div>
+
+<script>
+    const sieveData = {
+        "40mm": ["80mm", "40mm", "20mm", "10mm", "4.75mm"],
+        "20mm": ["40mm", "20mm", "10mm", "4.75mm"],
+        "16mm": ["20mm", "16mm", "10mm", "4.75mm"],
+        "12.5mm": ["20mm", "12.5mm", "10mm", "4.75mm"]
+    };
+
+    const acceptabilityData = {
+        "40mm": ["100", "95-100", "30-70", "10-35", "0-5"],
+        "20mm": ["100", "95-100", "25-55", "0-10"],
+        "16mm": ["100", "90-100", "30-70", "0-10"],
+        "12.5mm": ["100", "90-100", "40-85", "0-10"]
+    };
+
+    function populateTable() {
+        const aggregateSize = document.getElementById('aggregateSize').value;
+        const tableBody = document.querySelector('#sieveTable tbody');
+        tableBody.innerHTML = "";
+        document.getElementById('printBtn').style.display = 'none';
+
+        if (sieveData[aggregateSize]) {
+            const sieves = sieveData[aggregateSize];
+            const limits = acceptabilityData[aggregateSize];
+
+            sieves.forEach((sieve, index) => {
+                const row = `<tr>
+                    <td style="font-weight:700; color:#155a99;">${sieve}</td>
+                    <td><input type="number" class="nsrc-inp weightRetained" style="text-align:center; padding:5px;" placeholder="0"></td>
+                    <td class="weightPassed" style="color:#64748b;">-</td>
+                    <td class="percentPassing" style="font-weight:800;">-</td>
+                    <td style="background:#f8fbfe; font-size:11px; color:#155a99; font-weight:600;">${limits[index]}%</td>
+                </tr>`;
+                tableBody.insertAdjacentHTML('beforeend', row);
+            });
+        }
+    }
+
+    function calculate() {
+        const sampleWeight = parseFloat(document.getElementById('sampleWeight').value);
+        if (!sampleWeight || sampleWeight <= 0) {
+            alert('Please enter a valid Total Sample Weight.');
+            return;
+        }
+
+        const rows = document.querySelectorAll('#sieveTable tbody tr');
+        let cumulativeWeight = 0;
+
+        rows.forEach((row) => {
+            const weightRetained = parseFloat(row.querySelector('.weightRetained').value) || 0;
+            cumulativeWeight += weightRetained;
+            
+            const weightPassed = sampleWeight - cumulativeWeight;
+            const percentPassing = (weightPassed / sampleWeight) * 100;
+
+            row.querySelector('.weightPassed').textContent = weightPassed.toFixed(2);
+            const percentCell = row.querySelector('.percentPassing');
+            percentCell.textContent = percentPassing.toFixed(2) + "%";
+
+            const limits = row.cells[4].textContent.replace('%', '');
+            let isOk = false;
+
+            if (limits.includes('-')) {
+                const [min, max] = limits.split('-').map(Number);
+                if (percentPassing >= min && percentPassing <= max) isOk = true;
+            } else {
+                if (Math.abs(percentPassing - parseFloat(limits)) < 0.01) isOk = true;
+            }
+
+            percentCell.className = isOk ? "percentPassing pass-tag" : "percentPassing fail-tag";
+        });
+
+        document.getElementById('printBtn').style.display = 'flex';
+    }
+</script>
+		
+</body>
+</html>

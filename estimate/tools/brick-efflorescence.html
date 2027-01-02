@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body style="margin:0;padding:14px;background:#f4f8fc;">
+  
+         <meta charset="UTF-8">
+         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+         <title>Brick Efflorescence Test — CPWD Specification</title>
+         <!-- SEO Meta Tags -->
+         <meta name="title" content="Brick Efflorescence Test | CPWD Masonry Standards | vkteachlearn.online">
+         <meta name="description" content="Complete guide to Brick Efflorescence Test as per CPWD Clause 6.1.3.6. Includes animated step-by-step procedure, rating classification (Nil to Serious), and conformity criteria.">
+         <meta name="keywords" content="brick efflorescence test, CPWD masonry, brick quality test, efflorescence rating, salt deposits in bricks, brick testing procedure, construction quality control, masonry work standards, building materials testing">
+         <meta name="author" content="VK Tech Learn">
+         <meta name="robots" content="index, follow">
+         <!-- Open Graph -->
+         <meta property="og:type" content="website">
+         <meta property="og:title" content="Brick Efflorescence Test | CPWD Specification">
+         <meta property="og:description" content="Step-by-step animated guide to testing brick efflorescence as per CPWD standards. Free educational resource for civil engineers.">
+         <meta property="og:site_name" content="VK Tech Learn">
+         <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap');
+:root{--p:#c2410c;--pd:#9a3412;--pl:#fed7aa;--a:#f59e0b;--s:#10b981;--d:#ef4444;--dk:#0f172a;--t:#1e293b;--tm:#64748b;--b:#e2e8f0;--bg:#fef3c7;--brick:#b91c1c;--water:#3b82f6}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:linear-gradient(180deg,#fffbeb 0%,#fef3c7 100%);color:var(--t);line-height:1.6}
+
+/* ══ HERO ══ */
+.hero{background:linear-gradient(135deg,#7c2d12 0%,#c2410c 50%,#ea580c 100%);color:#fff;padding:2.5rem 1.5rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-60px;right:-60px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.06)}
+.hero::after{content:'';position:absolute;bottom:-40px;left:-40px;width:140px;height:140px;border-radius:50%;background:rgba(251,146,60,.1)}
+.hero-inner{position:relative;z-index:1;max-width:1200px;margin:0 auto;text-align:center}
+.hero h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(1.8rem,4vw,2.8rem);font-weight:700;margin-bottom:.6rem;line-height:1.2}
+.hero h1 em{color:#fbbf24;font-style:normal}
+.hero p{color:rgba(255,255,255,.85);font-size:1rem;max-width:680px;margin:0 auto 1rem}
+.hero-tags{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:1.2rem}
+.htag{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);border-radius:7px;padding:6px 15px;font-size:.8rem;font-weight:500;backdrop-filter:blur(8px)}
+
+/* ══ INTRO SECTION ══ */
+.intro{background:#fff;padding:2.5rem 1.5rem;border-bottom:3px solid var(--pl)}
+.intro-inner{max-width:1000px;margin:0 auto;text-align:center}
+.intro h2{font-family:'Space Grotesk',sans-serif;font-size:1.8rem;font-weight:700;color:var(--dk);margin-bottom:1rem}
+.intro p{font-size:1rem;color:var(--tm);line-height:1.75;max-width:800px;margin:0 auto 1.5rem}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.2rem;margin-top:2rem}
+.info-card{background:linear-gradient(135deg,#fff5f5,#fff);border:2px solid var(--pl);border-radius:12px;padding:1.3rem;text-align:center;transition:transform .2s,box-shadow .2s}
+.info-card:hover{transform:translateY(-4px);box-shadow:0 8px 24px rgba(194,65,12,.15)}
+.info-icon{width:50px;height:50px;background:linear-gradient(135deg,var(--p),var(--pd));border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin:0 auto 1rem}
+.info-card h3{font-size:1rem;font-weight:700;color:var(--dk);margin-bottom:.4rem}
+.info-card p{font-size:.85rem;color:var(--tm);line-height:1.6}
+
+/* ══ WALKTHROUGH SECTION ══ */
+.walkthrough{background:#fff;padding:3rem 1.5rem}
+.walk-inner{max-width:1200px;margin:0 auto}
+.section-title{text-align:center;margin-bottom:3rem}
+.section-label{display:inline-flex;align-items:center;gap:8px;background:var(--pl);color:var(--p);border-radius:50px;padding:6px 18px;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:1rem;border:1px solid #fdba74}
+.section-title h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(1.6rem,3vw,2.2rem);font-weight:700;color:var(--dk);margin-bottom:.6rem}
+.section-title p{color:var(--tm);font-size:.95rem;max-width:600px;margin:0 auto}
+
+/* ══ TIMELINE ══ */
+.timeline{position:relative;padding:1rem 0}
+.timeline::before{content:'';position:absolute;left:50%;transform:translateX(-50%);top:0;bottom:0;width:4px;background:linear-gradient(to bottom,var(--pl) 0%,var(--p) 40%,var(--brick) 70%,var(--pl) 100%);border-radius:4px}
+.step{display:grid;grid-template-columns:1fr 80px 1fr;margin-bottom:3rem;align-items:start;opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+.step.vis{opacity:1;transform:translateY(0)}
+.step:nth-child(odd) .step-left{grid-column:1;grid-row:1;text-align:right}
+.step:nth-child(odd) .step-right{grid-column:3;grid-row:1}
+.step:nth-child(even) .step-left{grid-column:3;grid-row:1;text-align:left}
+.step:nth-child(even) .step-right{grid-column:1;grid-row:1;display:flex;justify-content:flex-end}
+.step-node{grid-column:2;grid-row:1;display:flex;justify-content:center;padding-top:1rem}
+.step-badge{width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,var(--p),var(--pd));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.3rem;font-family:'Space Grotesk',sans-serif;box-shadow:0 0 0 6px #fff,0 0 0 10px var(--pl),0 6px 20px rgba(194,65,12,.3);position:relative;z-index:1}
+.step-content{background:#fff;border-radius:16px;padding:1.8rem 2rem;box-shadow:0 4px 24px rgba(0,0,0,.08);border:2px solid var(--pl);margin:0 1rem;max-width:450px;transition:transform .3s,box-shadow .3s}
+.step-content:hover{transform:translateY(-4px);box-shadow:0 12px 36px rgba(194,65,12,.15)}
+.step:nth-child(odd) .step-content{margin-right:1rem;margin-left:0}
+.step:nth-child(even) .step-content{margin-left:1rem;margin-right:0}
+.step-content h3{font-size:1.15rem;font-weight:700;color:var(--dk);margin-bottom:.8rem;display:flex;align-items:center;gap:10px}
+.step-num{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;background:var(--p);color:#fff;border-radius:50%;font-size:.8rem;font-weight:700}
+.step-content p{font-size:.92rem;color:var(--tm);line-height:1.75;margin-bottom:1rem}
+.step-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:.8rem}
+.tag{display:inline-block;background:var(--pl);color:var(--p);border-radius:6px;padding:4px 11px;font-size:.74rem;font-weight:600}
+.tag-temp{background:#dbeafe;color:#1e40af}
+.tag-time{background:#fef3c7;color:#d97706}
+.tag-imp{background:#fee2e2;color:#dc2626}
+.tag-note{background:#d1fae5;color:#059669}
+
+/* ══ VISUAL (SVG ILLUSTRATIONS) ══ */
+.step-visual{display:flex;align-items:center;justify-content:center;min-height:140px;margin:0 1rem}
+.step-svg{width:200px;height:auto;filter:drop-shadow(0 6px 16px rgba(0,0,0,.1))}
+
+/* SVG Animations */
+@keyframes water-rise{0%{transform:translateY(20px);opacity:0}100%{transform:translateY(0);opacity:1}}
+@keyframes brick-sink{0%{transform:translateY(-10px)}100%{transform:translateY(0)}}
+@keyframes evaporate{0%{opacity:.8}100%{opacity:0;transform:translateY(-15px) scale(1.2)}}
+@keyframes salt-appear{0%{opacity:0;transform:scale(.8)}100%{opacity:1;transform:scale(1)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+/* ══ RATING SECTION ══ */
+.rating-section{background:linear-gradient(180deg,#fff 0%,#fffbeb 100%);padding:3rem 1.5rem}
+.rating-inner{max-width:1200px;margin:0 auto}
+.rating-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;margin-top:2rem}
+.rating-card{background:#fff;border-radius:14px;padding:1.8rem;box-shadow:0 4px 20px rgba(0,0,0,.08);border-left:6px solid;transition:transform .3s,box-shadow .3s;position:relative;overflow:hidden}
+.rating-card::before{content:'';position:absolute;top:-20px;right:-20px;width:100px;height:100px;border-radius:50%;opacity:.08}
+.rating-card:hover{transform:translateY(-5px);box-shadow:0 12px 32px rgba(0,0,0,.12)}
+.rating-nil{border-left-color:#10b981}.rating-nil::before{background:#10b981}
+.rating-slight{border-left-color:#3b82f6}.rating-slight::before{background:#3b82f6}
+.rating-moderate{border-left-color:#f59e0b}.rating-moderate::before{background:#f59e0b}
+.rating-heavy{border-left-color:#f97316}.rating-heavy::before{background:#f97316}
+.rating-serious{border-left-color:#ef4444}.rating-serious::before{background:#ef4444}
+.rating-header{display:flex;align-items:center;gap:12px;margin-bottom:1rem;position:relative;z-index:1}
+.rating-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.4rem}
+.rating-nil .rating-icon{background:#d1fae5;color:#059669}
+.rating-slight .rating-icon{background:#dbeafe;color:#1e40af}
+.rating-moderate .rating-icon{background:#fef3c7;color:#d97706}
+.rating-heavy .rating-icon{background:#ffedd5;color:#ea580c}
+.rating-serious .rating-icon{background:#fee2e2;color:#dc2626}
+.rating-title{font-size:1.2rem;font-weight:700;color:var(--dk)}
+.rating-subtitle{font-size:.8rem;color:var(--tm);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.rating-desc{font-size:.9rem;color:var(--tm);line-height:1.7;position:relative;z-index:1}
+
+/* ══ CONFORMITY SECTION ══ */
+.conformity{background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff;padding:3rem 1.5rem;position:relative;overflow:hidden}
+.conformity::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 30% 50%,rgba(194,65,12,.15),transparent 70%)}
+.conformity-inner{max-width:900px;margin:0 auto;text-align:center;position:relative;z-index:1}
+.conformity h2{font-family:'Space Grotesk',sans-serif;font-size:1.9rem;font-weight:700;margin-bottom:1.2rem}
+.conformity-box{background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.2);border-radius:16px;padding:2rem 2.5rem;margin-top:2rem;backdrop-filter:blur(10px)}
+.conformity-formula{font-family:'Space Grotesk',sans-serif;font-size:1.3rem;font-weight:600;margin-bottom:1.5rem;color:#fbbf24}
+.conformity-points{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.2rem;text-align:left;margin-top:1.5rem}
+.conf-point{display:flex;align-items:start;gap:10px;background:rgba(255,255,255,.06);border-radius:10px;padding:1rem;border:1px solid rgba(255,255,255,.1)}
+.conf-check{width:28px;height:28px;background:#10b981;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.conf-point p{font-size:.88rem;color:rgba(255,255,255,.85);line-height:1.6}
+
+/* ══ FOOTER NOTE ══ */
+.footer-note{background:#fff;padding:2rem 1.5rem;border-top:3px solid var(--pl);text-align:center}
+.footer-note p{font-size:.9rem;color:var(--tm);max-width:800px;margin:0 auto}
+.footer-note strong{color:var(--p)}
+
+/* ══ RESPONSIVE ══ */
+@media(max-width:900px){
+  .timeline::before{left:30px;transform:none}
+  .step{grid-template-columns:60px 1fr;grid-template-rows:auto auto}
+  .step-node{grid-column:1;grid-row:1;padding-top:0}
+  .step:nth-child(odd) .step-left,.step:nth-child(even) .step-left{grid-column:2;grid-row:1;text-align:left;margin:0 0 0 .5rem}
+  .step:nth-child(odd) .step-right,.step:nth-child(even) .step-right{grid-column:2;grid-row:2;justify-content:flex-start;margin:1rem 0 0 0}
+  .step-content{margin:0!important;max-width:none}
+  .step-badge{width:50px;height:50px;font-size:1.1rem}
+}
+@media print{
+  .hero,.footer-note{display:none}
+  body{background:#fff}
+}
+</style> 
+         <!-- HERO -->
+         <div class="hero">
+          <div class="hero-inner">
+           <h1>Brick <em>Efflorescence</em> Test</h1>
+           <p>Comprehensive guide to testing salt deposits in bricks as per CPWD Specification — Appendix D, Clause 6.1.3.6</p>
+           <div class="hero-tags">
+            <span class="htag">🧱 CPWD Masonry Standards</span> <span class="htag">📋 Appendix D</span> <span class="htag">🔬 Quality Control</span>
+           </div>
+          </div>
+         </div>
+         <!-- INTRO -->
+         <div class="intro">
+          <div class="intro-inner">
+           <h2>What is Efflorescence?</h2>
+           <p>Efflorescence is the appearance of white crystalline salt deposits on the brick surface caused by water-soluble salts migrating to the surface and crystallizing upon evaporation. This test determines the extent of salt content in bricks, which can affect both aesthetics and durability of masonry work.</p>
+           <div class="info-grid">
+            <div class="info-card">
+             <div class="info-icon">🧱</div>
+             <h3>5 Bricks Required</h3>
+             <p>Five whole bricks shall be taken as specimens for this standardized test procedure</p>
+            </div>
+            <div class="info-card">
+             <div class="info-icon">💧</div>
+             <h3>Distilled Water</h3>
+             <p>Uses distilled water in shallow dish to simulate natural moisture conditions</p>
+            </div>
+            <div class="info-card">
+             <div class="info-icon">🌡️</div>
+             <h3>Controlled Environment</h3>
+             <p>Warm (18°C to 30°C) and well-ventilated room conditions required</p>
+            </div>
+            <div class="info-card">
+             <div class="info-icon">📊</div>
+             <h3>5 Rating Levels</h3>
+             <p>Results rated from Nil, Slight, Moderate, Heavy to Serious based on coverage</p>
+            </div>
+           </div>
+          </div>
+         </div>
+         <!-- WALKTHROUGH -->
+         <div class="walkthrough">
+          <div class="walk-inner">
+           <div class="section-title">
+            <div class="section-label">🎬 Animated Procedure</div>
+            <h2>Step-by-Step Test Procedure</h2>
+            <p>Follow this detailed walkthrough to conduct the brick efflorescence test as per CPWD standards</p>
+           </div>
+           <div class="timeline" id="timeline">
+            <!-- STEP 1 -->
+            <div class="step">
+             <div class="step-left step-visual">
+              <svg class="step-svg" viewBox="0 0 200 160">
+               <!-- Table/Surface -->
+               <rect x="10" y="120" width="180" height="12" rx="4" fill="#94a3b8" /> <!-- Bricks in a row -->
+               <rect x="20" y="80" width="30" height="40" rx="2" fill="#b91c1c" stroke="#7f1d1d" stroke-width="2" /> <rect x="55" y="80" width="30" height="40" rx="2" fill="#b91c1c" stroke="#7f1d1d" stroke-width="2" /> <rect x="90" y="80" width="30" height="40" rx="2" fill="#b91c1c" stroke="#7f1d1d" stroke-width="2" /> <rect x="125" y="80" width="30" height="40" rx="2" fill="#b91c1c" stroke="#7f1d1d" stroke-width="2" /> <rect x="160" y="80" width="30" height="40" rx="2" fill="#b91c1c" stroke="#7f1d1d" stroke-width="2" /> <!-- Brick texture lines -->
+               <line x1="20" y1="100" x2="50" y2="100" stroke="#991b1b" stroke-width="1" opacity=".4" /> <line x1="55" y1="100" x2="85" y2="100" stroke="#991b1b" stroke-width="1" opacity=".4" /> <line x1="90" y1="100" x2="120" y2="100" stroke="#991b1b" stroke-width="1" opacity=".4" /> <line x1="125" y1="100" x2="155" y2="100" stroke="#991b1b" stroke-width="1" opacity=".4" /> <line x1="160" y1="100" x2="190" y2="100" stroke="#991b1b" stroke-width="1" opacity=".4" /> <!-- Label -->
+               <text x="100" y="150" text-anchor="middle" font-size="12" fill="#475569" font-weight="600">5 Whole Bricks</text> <!-- Number badges -->
+               <circle cx="35" cy="70" r="8" fill="#f59e0b" /> <text x="35" y="74" text-anchor="middle" font-size="9" fill="#fff" font-weight="700">1</text> <circle cx="70" cy="70" r="8" fill="#f59e0b" /> <text x="70" y="74" text-anchor="middle" font-size="9" fill="#fff" font-weight="700">2</text> <circle cx="105" cy="70" r="8" fill="#f59e0b" /> <text x="105" y="74" text-anchor="middle" font-size="9" fill="#fff" font-weight="700">3</text> <circle cx="140" cy="70" r="8" fill="#f59e0b" /> <text x="140" y="74" text-anchor="middle" font-size="9" fill="#fff" font-weight="700">4</text> <circle cx="175" cy="70" r="8" fill="#f59e0b" /> <text x="175" y="74" text-anchor="middle" font-size="9" fill="#fff" font-weight="700">5</text> <!-- Title -->
+               <text x="100" y="25" text-anchor="middle" font-size="13" fill="#0f172a" font-weight="700">SPECIMEN SELECTION</text>
+              </svg>
+             </div>
+             <div class="step-node">
+              <div class="step-badge">1</div>
+             </div>
+             <div class="step-right step-content">
+              <h3><span class="step-num">1</span>Select Specimen Bricks</h3>
+              <p>Take <strong>five (5) whole bricks</strong> as specimens for the test. Ensure bricks are representative samples from the lot being tested. Bricks should be clean and dry before starting the test.</p>
+              <div class="step-tags">
+               <span class="tag">5 Whole Bricks</span> <span class="tag">Representative Sample</span> <span class="tag">Clean &amp; Dry</span>
+              </div>
+             </div>
+            </div>
+            <!-- STEP 2 -->
+            <div class="step">
+             <div class="step-left step-content">
+              <h3><span class="step-num">2</span>Prepare Apparatus</h3>
+              <p>Arrange a <strong>shallow flat-bottom dish</strong> containing <strong>distilled water</strong>. The dish should be large enough to accommodate bricks placed vertically. Ensure the testing room is warm (18°C to 30°C) and well-ventilated.</p>
+              <div class="step-tags">
+               <span class="tag">Shallow Dish</span> <span class="tag">Distilled Water</span> <span class="tag-temp">18–30°C</span> <span class="tag">Well Ventilated</span>
+              </div>
+             </div>
+             <div class="step-node">
+              <div class="step-badge">2</div>
+             </div>
+             <div class="step-right step-visual">
+              <svg class="step-svg" viewBox="0 0 200 160">
+               <!-- Dish -->
+               <ellipse cx="100" cy="120" rx="80" ry="12" fill="#cbd5e1" /> <rect x="20" y="100" width="160" height="20" fill="#94a3b8" /> <ellipse cx="100" cy="100" rx="80" ry="12" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2" /> <!-- Water -->
+               <ellipse cx="100" cy="105" rx="75" ry="10" fill="#3b82f6" opacity=".6" /> <!-- Water drops -->
+               <circle cx="50" cy="60" r="4" fill="#3b82f6" opacity=".5" style="animation:water-rise 2s ease-in-out infinite" /> <circle cx="80" cy="50" r="5" fill="#3b82f6" opacity=".5" style="animation:water-rise 2s ease-in-out infinite .3s" /> <circle cx="120" cy="55" r="4" fill="#3b82f6" opacity=".5" style="animation:water-rise 2s ease-in-out infinite .6s" /> <circle cx="150" cy="65" r="5" fill="#3b82f6" opacity=".5" style="animation:water-rise 2s ease-in-out infinite .9s" /> <!-- Label -->
+               <text x="100" y="145" text-anchor="middle" font-size="12" fill="#475569" font-weight="600">Shallow Dish + Distilled Water</text> <text x="100" y="25" text-anchor="middle" font-size="13" fill="#0f172a" font-weight="700">APPARATUS SETUP</text>
+              </svg>
+             </div>
+            </div>
+            <!-- STEP 3 -->
+            <div class="step">
+             <div class="step-left step-visual">
+              <svg class="step-svg" viewBox="0 0 200 180">
+               <!-- Dish with water -->
+               <ellipse cx="100" cy="145" rx="75" ry="10" fill="#cbd5e1" /> <rect x="25" y="130" width="150" height="15" fill="#94a3b8" /> <ellipse cx="100" cy="130" rx="75" ry="10" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2" /> <ellipse cx="100" cy="133" rx="72" ry="9" fill="#3b82f6" opacity=".65" /> <!-- Brick standing vertically -->
+               <rect x="80" y="70" width="40" height="60" rx="2" fill="#b91c1c" stroke="#7f1d1d" stroke-width="2" style="animation:brick-sink 1.5s ease-in-out infinite" /> <line x1="80" y1="90" x2="120" y2="90" stroke="#991b1b" stroke-width="1" opacity=".4" /> <line x1="80" y1="110" x2="120" y2="110" stroke="#991b1b" stroke-width="1" opacity=".4" /> <!-- Water level indicator (2.5 cm) -->
+               <line x1="65" y1="125" x2="135" y2="125" stroke="#ef4444" stroke-width="2" stroke-dasharray="4,2" /> <text x="145" y="128" font-size="9" fill="#dc2626" font-weight="700">2.5 cm</text> <!-- Arrow showing immersion -->
+               <path d="M140 115 L140 125 L135 120 M140 125 L145 120" fill="none" stroke="#dc2626" stroke-width="1.5" stroke-linecap="round" /> <text x="100" y="165" text-anchor="middle" font-size="12" fill="#475569" font-weight="600">Brick Placed Vertically</text> <text x="100" y="25" text-anchor="middle" font-size="13" fill="#0f172a" font-weight="700">BRICK PLACEMENT</text>
+              </svg>
+             </div>
+             <div class="step-node">
+              <div class="step-badge">3</div>
+             </div>
+             <div class="step-right step-content">
+              <h3><span class="step-num">3</span>Place Bricks in Water</h3>
+              <p>Place each brick <strong>vertically in the dish</strong> with <strong>2.5 cm (25 mm) of the brick immersed</strong> in distilled water. Ensure bricks are standing upright and stable. Do not remove bricks until all water is absorbed.</p>
+              <div class="step-tags">
+               <span class="tag-imp">2.5 cm Immersion</span> <span class="tag">Vertical Position</span> <span class="tag-imp">Do Not Remove</span>
+              </div>
+             </div>
+            </div>
+            <!-- STEP 4 -->
+            <div class="step">
+             <div class="step-left step-content">
+              <h3><span class="step-num">4</span>First Water Absorption</h3>
+              <p>Allow the brick to absorb water completely. Keep in <strong>warm (18–30°C) and well-ventilated room</strong>. The brick should remain in place until it appears <strong>completely dry</strong> after absorbing all the water. This may take several hours to a day.</p>
+              <div class="step-tags">
+               <span class="tag-temp">18–30°C Room</span> <span class="tag-time">Several Hours</span> <span class="tag">Until Dry</span> <span class="tag">Well Ventilated</span>
+              </div>
+             </div>
+             <div class="step-node">
+              <div class="step-badge">4</div>
+             </div>
+             <div class="step-right step-visual">
+              <svg class="step-svg" viewBox="0 0 200 180">
+               <!-- Dish -->
+               <ellipse cx="100" cy="145" rx="75" ry="10" fill="#cbd5e1" /> <rect x="25" y="130" width="150" height="15" fill="#94a3b8" /> <ellipse cx="100" cy="130" rx="75" ry="10" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2" /> <!-- Less water (being absorbed) -->
+               <ellipse cx="100" cy="135" rx="70" ry="7" fill="#3b82f6" opacity=".4" /> <!-- Brick with water absorption arrows -->
+               <rect x="80" y="75" width="40" height="55" rx="2" fill="#b91c1c" stroke="#7f1d1d" stroke-width="2" /> <line x1="80" y1="95" x2="120" y2="95" stroke="#991b1b" stroke-width="1" opacity=".4" /> <line x1="80" y1="110" x2="120" y2="110" stroke="#991b1b" stroke-width="1" opacity=".4" /> <!-- Upward arrows showing absorption -->
+               <path d="M70 120 L70 100 L65 105 M70 100 L75 105" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" opacity=".7" /> <path d="M130 120 L130 100 L125 105 M130 100 L135 105" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" opacity=".7" /> <!-- Evaporation -->
+               <circle cx="85" cy="50" r="3" fill="#94a3b8" opacity=".3" style="animation:evaporate 2s ease-in-out infinite" /> <circle cx="100" cy="45" r="4" fill="#94a3b8" opacity=".3" style="animation:evaporate 2s ease-in-out infinite .5s" /> <circle cx="115" cy="52" r="3" fill="#94a3b8" opacity=".3" style="animation:evaporate 2s ease-in-out infinite 1s" /> <text x="100" y="165" text-anchor="middle" font-size="12" fill="#475569" font-weight="600">Water Absorbing + Evaporating</text> <text x="100" y="25" text-anchor="middle" font-size="13" fill="#0f172a" font-weight="700">FIRST ABSORPTION CYCLE</text>
+              </svg>
+             </div>
+            </div>
+            <!-- STEP 5 -->
+            <div class="step">
+             <div class="step-left step-visual">
+              <svg class="step-svg" viewBox="0 0 200 180">
+               <!-- Dish -->
+               <ellipse cx="100" cy="145" rx="75" ry="10" fill="#cbd5e1" /> <rect x="25" y="130" width="150" height="15" fill="#94a3b8" /> <ellipse cx="100" cy="130" rx="75" ry="10" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2" /> <!-- Fresh water -->
+               <ellipse cx="100" cy="133" rx="72" ry="9" fill="#3b82f6" opacity=".7" style="animation:water-rise 2s ease-in-out" /> <!-- Brick -->
+               <rect x="80" y="75" width="40" height="55" rx="2" fill="#b91c1c" stroke="#7f1d1d" stroke-width="2" /> <!-- Water drops being added -->
+               <circle cx="60" cy="50" r="5" fill="#3b82f6" style="animation:water-rise 1.5s ease-in-out infinite" /> <circle cx="140" cy="55" r="4" fill="#3b82f6" style="animation:water-rise 1.5s ease-in-out infinite .5s" /> <text x="100" y="165" text-anchor="middle" font-size="12" fill="#475569" font-weight="600">Add Similar Quantity Again</text> <text x="100" y="25" text-anchor="middle" font-size="13" fill="#0f172a" font-weight="700">SECOND WATER ADDITION</text>
+              </svg>
+             </div>
+             <div class="step-node">
+              <div class="step-badge">5</div>
+             </div>
+             <div class="step-right step-content">
+              <h3><span class="step-num">5</span>Add Second Water Dose</h3>
+              <p>When the brick appears dry after the first cycle, place a <strong>similar quantity of distilled water</strong> in the dish again. Allow this second dose to evaporate completely as before. This second cycle helps bring more salts to the surface.</p>
+              <div class="step-tags">
+               <span class="tag">Same Quantity</span> <span class="tag-imp">Second Cycle</span> <span class="tag">Allow to Evaporate</span>
+              </div>
+             </div>
+            </div>
+            <!-- STEP 6 -->
+            <div class="step">
+             <div class="step-left step-content">
+              <h3><span class="step-num">6</span>Examine After Second Evaporation</h3>
+              <p>After the <strong>second water evaporation is complete</strong>, carefully examine the brick surface for any white crystalline deposits (efflorescence). Observe the coverage area, thickness of deposit, and any surface deterioration like powdering or flaking.</p>
+              <div class="step-tags">
+               <span class="tag-imp">After 2nd Cycle</span> <span class="tag">Visual Inspection</span> <span class="tag-note">Note Coverage %</span>
+              </div>
+             </div>
+             <div class="step-node">
+              <div class="step-badge">6</div>
+             </div>
+             <div class="step-right step-visual">
+              <svg class="step-svg" viewBox="0 0 200 180">
+               <!-- Brick with efflorescence -->
+               <rect x="60" y="50" width="80" height="100" rx="3" fill="#b91c1c" stroke="#7f1d1d" stroke-width="2" /> <line x1="60" y1="85" x2="140" y2="85" stroke="#991b1b" stroke-width="1" opacity=".4" /> <line x1="60" y1="115" x2="140" y2="115" stroke="#991b1b" stroke-width="1" opacity=".4" /> <!-- White salt deposits -->
+               <ellipse cx="80" cy="70" rx="12" ry="8" fill="#fff" opacity=".9" style="animation:salt-appear 1.5s ease-in-out infinite" /> <ellipse cx="110" cy="95" rx="15" ry="10" fill="#fff" opacity=".85" style="animation:salt-appear 1.5s ease-in-out infinite .3s" /> <ellipse cx="90" cy="125" rx="10" ry="7" fill="#fff" opacity=".9" style="animation:salt-appear 1.5s ease-in-out infinite .6s" /> <ellipse cx="120" cy="135" rx="8" ry="6" fill="#fff" opacity=".85" style="animation:salt-appear 1.5s ease-in-out infinite .9s" /> <!-- Magnifying glass -->
+               <circle cx="155" cy="80" r="20" fill="none" stroke="#475569" stroke-width="2" /> <line x1="170" y1="95" x2="185" y2="110" stroke="#475569" stroke-width="3" stroke-linecap="round" /> <text x="100" y="170" text-anchor="middle" font-size="12" fill="#475569" font-weight="600">Examine for Salt Deposits</text> <text x="100" y="30" text-anchor="middle" font-size="13" fill="#0f172a" font-weight="700">INSPECTION</text>
+              </svg>
+             </div>
+            </div>
+            <!-- STEP 7 -->
+            <div class="step">
+             <div class="step-left step-visual">
+              <svg class="step-svg" viewBox="0 0 200 160">
+               <!-- Clipboard/Report -->
+               <rect x="50" y="20" width="100" height="130" rx="6" fill="#fff" stroke="#94a3b8" stroke-width="2" /> <rect x="85" y="15" width="30" height="12" rx="4" fill="#94a3b8" /> <!-- Report lines -->
+               <rect x="60" y="40" width="80" height="6" rx="2" fill="#c2410c" opacity=".3" /> <rect x="60" y="55" width="60" height="4" rx="2" fill="#e2e8f0" /> <rect x="60" y="65" width="70" height="4" rx="2" fill="#e2e8f0" /> <rect x="60" y="75" width="55" height="4" rx="2" fill="#e2e8f0" /> <!-- Rating badges -->
+               <circle cx="75" cy="95" r="12" fill="#10b981" /> <text x="75" y="100" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">N</text> <circle cx="100" cy="95" r="12" fill="#3b82f6" /> <text x="100" y="100" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">S</text> <circle cx="125" cy="95" r="12" fill="#f59e0b" /> <text x="125" y="100" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">M</text> <circle cx="87" cy="120" r="12" fill="#f97316" /> <text x="87" y="125" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">H</text> <circle cx="112" cy="120" r="12" fill="#ef4444" /> <text x="112" y="125" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">SR</text> <!-- Checkmark -->
+               <path d="M155 50 L165 60 L180 40" fill="none" stroke="#10b981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /> <text x="100" y="155" text-anchor="middle" font-size="12" fill="#475569" font-weight="600">Rate &amp; Record Results</text>
+              </svg>
+             </div>
+             <div class="step-node">
+              <div class="step-badge">7</div>
+             </div>
+             <div class="step-right step-content">
+              <h3><span class="step-num">7</span>Rate &amp; Report Results</h3>
+              <p>Rate the efflorescence for each of the 5 bricks according to the standard classification: <strong>NIL, SLIGHT, MODERATE, HEAVY, or SERIOUS</strong>. Record observations including coverage percentage and any surface deterioration.</p>
+              <div class="step-tags">
+               <span class="tag-note">Rate All 5 Bricks</span> <span class="tag">Use Standard Scale</span> <span class="tag">Document Results</span>
+              </div>
+             </div>
+            </div>
+           </div>
+          </div>
+         </div>
+         <!-- RATING CLASSIFICATION -->
+         <div class="rating-section">
+          <div class="rating-inner">
+           <div class="section-title">
+            <div class="section-label">📊 Rating Classification</div>
+            <h2>Efflorescence Rating Scale</h2>
+            <p>Classification criteria in ascending order of severity as per CPWD standards</p>
+           </div>
+           <div class="rating-grid">
+            <div class="rating-card rating-nil">
+             <div class="rating-header">
+              <div class="rating-icon">✅</div>
+              <div>
+               <div class="rating-title">NIL</div>
+               <div class="rating-subtitle">No Efflorescence</div>
+              </div>
+             </div>
+             <p class="rating-desc">When there is <strong>no perceptible deposit</strong> of efflorescence on the brick surface. The brick appears clean with no visible salt crystallization.</p>
+            </div>
+            <div class="rating-card rating-slight">
+             <div class="rating-header">
+              <div class="rating-icon">ℹ️</div>
+              <div>
+               <div class="rating-title">SLIGHT</div>
+               <div class="rating-subtitle">≤ 10% Coverage</div>
+              </div>
+             </div>
+             <p class="rating-desc">When <strong>not more than 10%</strong> of the brick area is covered with a <strong>thin deposit of salts</strong>. Light, barely noticeable white patches.</p>
+            </div>
+            <div class="rating-card rating-moderate">
+             <div class="rating-header">
+              <div class="rating-icon">⚠️</div>
+              <div>
+               <div class="rating-title">MODERATE</div>
+               <div class="rating-subtitle">Up to 50% Coverage</div>
+              </div>
+             </div>
+             <p class="rating-desc">Heavier deposit covering <strong>up to 50%</strong> of the brick surface but <strong>unaccompanied by powdering or flaking</strong> of the surface.</p>
+            </div>
+            <div class="rating-card rating-heavy">
+             <div class="rating-header">
+              <div class="rating-icon">⛔</div>
+              <div>
+               <div class="rating-title">HEAVY</div>
+               <div class="rating-subtitle">≥ 50% Coverage</div>
+              </div>
+             </div>
+             <p class="rating-desc">Heavy deposit of salts covering <strong>50% or more</strong> of the brick surface but still <strong>unaccompanied by powdering or flaking</strong> of the surface.</p>
+            </div>
+            <div class="rating-card rating-serious">
+             <div class="rating-header">
+              <div class="rating-icon">🚫</div>
+              <div>
+               <div class="rating-title">SERIOUS</div>
+               <div class="rating-subtitle">With Surface Damage</div>
+              </div>
+             </div>
+             <p class="rating-desc">Heavy deposit of salts <strong>accompanied by powdering and/or flaking</strong> of the surface and tending to <strong>increase with repeated wetting</strong> of the specimen.</p>
+            </div>
+           </div>
+          </div>
+         </div>
+         <!-- CONFORMITY CRITERIA -->
+         <div class="conformity">
+          <div class="conformity-inner">
+           <h2>✓ Conformity Criteria</h2>
+           <p style="color:rgba(255,255,255,.85);font-size:1.05rem;margin-bottom:1.5rem">A lot shall be considered as having satisfied the requirements of efflorescence test when:</p>
+           <div class="conformity-box">
+            <div class="conformity-formula">4 out of 5 bricks ≤ “MODERATE” rating</div>
+            <div class="conformity-points">
+             <div class="conf-point">
+              <div class="conf-check">✓</div>
+              <p><strong>Test 5 specimens:</strong> All five bricks must be tested individually following the standard procedure</p>
+             </div>
+             <div class="conf-point">
+              <div class="conf-check">✓</div>
+              <p><strong>Pass Criteria:</strong> At least 4 bricks should have efflorescence rating of “MODERATE” or less</p>
+             </div>
+             <div class="conf-point">
+              <div class="conf-check">✓</div>
+              <p><strong>Maximum 1 failure:</strong> Only one brick may exceed “MODERATE” rating for the lot to pass</p>
+             </div>
+             <div class="conf-point">
+              <div class="conf-check">✓</div>
+              <p><strong>Rejection:</strong> If 2 or more bricks show “HEAVY” or “SERIOUS” rating, the lot is rejected</p>
+             </div>
+            </div>
+           </div>
+          </div>
+         </div>
+         <!-- FOOTER -->
+         <div class="footer-note">
+          <p><strong>Reference:</strong> CPWD Specification — Sub Head 6.0: Masonry Work, Appendix D — Test for Efflorescence (Clause 6.1.3.6) | Educational resource provided by <strong>vkteachlearn.online</strong></p>
+         </div>
+         <script>
+// Timeline animation on scroll
+(function(){
+  const steps = document.querySelectorAll('.step');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting) entry.target.classList.add('vis');
+    });
+  }, { threshold: 0.15 });
+  
+  steps.forEach((step, index) => {
+    observer.observe(step);
+    // Auto-animate on page load with stagger
+    if(step.getBoundingClientRect().top < window.innerHeight) {
+      setTimeout(() => step.classList.add('vis'), index * 150);
+    }
+  });
+})();
+
+// Smooth scroll for internal links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if(target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+</script>
+         <p class="wp-block-paragraph"></p>
+        
+</body>
+</html>

@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body style="margin:0;padding:14px;background:#f4f8fc;">
+  
+         <meta charset="UTF-8">
+         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+         <title>Slump Test for Fresh Concrete — CPWD Specification</title>
+         <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap');
+:root{--p:#2563eb;--pd:#1e40af;--pl:#dbeafe;--a:#f59e0b;--s:#10b981;--d:#ef4444;--dk:#0f172a;--t:#1e293b;--tm:#64748b;--b:#e2e8f0;--bg:#f8fafc}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--t);line-height:1.6}
+
+/* ══ HERO ══ */
+.hero{background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 55%,#2563eb 100%);color:#fff;padding:2rem 1.5rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-80px;right:-80px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.05)}
+.hero-inner{position:relative;z-index:1;max-width:1400px;margin:0 auto;text-align:center}
+.hero h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(1.6rem,3.5vw,2.4rem);font-weight:700;margin-bottom:.5rem;line-height:1.2}
+.hero h1 em{color:var(--a);font-style:normal}
+.hero p{color:rgba(255,255,255,.78);font-size:.95rem;max-width:600px;margin:0 auto}
+
+/* ══ MAIN CONTAINER ══ */
+.main-container{max-width:1400px;margin:0 auto;padding:2rem 1.2rem}
+
+/* ══ SIDE BY SIDE LAYOUT ══ */
+.split-view{display:grid;grid-template-columns:500px 1fr;gap:2rem;align-items:start}
+
+/* ══ LEFT PANEL - SELECTION TABS ══ */
+.left-panel{background:#fff;border-radius:14px;padding:0;box-shadow:0 3px 20px rgba(0,0,0,.08);border:1px solid var(--b);position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:hidden;display:flex;flex-direction:column}
+
+.tab-nav{display:flex;border-bottom:2px solid var(--b);background:#f8fafc}
+.tab-nav button{flex:1;padding:1rem;background:none;border:none;border-bottom:3px solid transparent;margin-bottom:-2px;color:var(--tm);cursor:pointer;font-size:.85rem;font-weight:600;font-family:'Inter',sans-serif;transition:all .2s}
+.tab-nav button:hover{background:#fff;color:var(--t)}
+.tab-nav button.active{color:var(--p);border-bottom-color:var(--p);background:#fff}
+
+.tab-content{flex:1;overflow-y:auto;padding:1.5rem}
+.tab-panel{display:none}
+.tab-panel.active{display:block;animation:fadeIn .3s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+/* ══ APPARATUS CONTENT ══ */
+.apparatus-item{margin-bottom:1.8rem}
+.apparatus-item h3{font-size:.95rem;font-weight:700;color:var(--dk);margin-bottom:.8rem;display:flex;align-items:center;gap:8px}
+.apparatus-item h3 span{font-size:1.2rem}
+.diagram-box{background:#f8fafc;border-radius:10px;padding:1.2rem;margin:1rem 0;text-align:center;border:1px solid var(--b)}
+.spec-list{list-style:none;padding-left:0}
+.spec-list li{font-size:.82rem;color:var(--t);padding:.3rem 0;padding-left:1.2rem;position:relative}
+.spec-list li::before{content:'▸';position:absolute;left:0;color:var(--p);font-weight:700}
+
+/* ══ PROCEDURE TIMELINE ══ */
+.timeline{position:relative;padding:.5rem 0}
+.timeline::before{content:'';position:absolute;left:24px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--pl),var(--p) 40%,var(--a) 70%,var(--pl));border-radius:2px}
+.timeline-item{display:flex;gap:.8rem;margin-bottom:1.3rem;opacity:0;transform:translateY(15px);transition:opacity .5s ease,transform .5s ease}
+.timeline-item.vis{opacity:1;transform:translateY(0)}
+.timeline-node{flex-shrink:0;width:50px;display:flex;justify-content:center;padding-top:.2rem}
+.timeline-badge{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--p),var(--pd));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.95rem;font-family:'Space Grotesk',sans-serif;box-shadow:0 0 0 4px #fff,0 0 0 6px var(--pl),0 3px 10px rgba(37,99,235,.2);z-index:1}
+.timeline-content{flex:1;background:#f8fafc;border-radius:9px;padding:.9rem 1.1rem;border:1px solid var(--b)}
+.timeline-content h4{font-size:.85rem;font-weight:700;color:var(--dk);margin-bottom:.3rem}
+.timeline-content p{font-size:.78rem;color:var(--tm);line-height:1.55}
+
+/* ══ RIGHT PANEL - CALCULATOR ══ */
+.right-panel{background:#fff;border-radius:14px;padding:2rem;box-shadow:0 3px 20px rgba(0,0,0,.08);border:1px solid var(--b)}
+.panel-title{font-family:'Space Grotesk',sans-serif;font-size:1.4rem;font-weight:700;color:var(--dk);margin-bottom:1.5rem;text-align:center}
+
+.info-box{background:linear-gradient(135deg,#0f172a,#1e3a8a);border-radius:12px;padding:1.5rem 1.8rem;text-align:center;color:#fff;margin-bottom:1.5rem;position:relative;overflow:hidden}
+.info-box::before{content:'';position:absolute;top:-25px;right:-25px;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.04)}
+.info-label{font-size:.7rem;color:rgba(255,255,255,.55);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.4rem;position:relative;z-index:1}
+.info-main{font-family:'Space Grotesk',sans-serif;font-size:1.1rem;font-weight:600;line-height:1.4;position:relative;z-index:1}
+
+.card{background:#fff;border-radius:12px;box-shadow:0 2px 16px rgba(0,0,0,.06);border:1px solid var(--b);margin-bottom:1.2rem;overflow:hidden}
+.ch{padding:.9rem 1.2rem;background:linear-gradient(to right,var(--pl),#eff6ff);border-bottom:1px solid var(--b);display:flex;align-items:center;gap:9px}
+.ci{width:30px;height:30px;background:var(--p);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:.85rem;color:#fff}
+.ch h3{font-size:.88rem;font-weight:600;color:var(--dk);margin:0}
+.ch small{display:block;font-size:.7rem;color:var(--tm);margin-top:2px}
+.cb{padding:1.2rem}
+
+.form-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.9rem;margin-bottom:.9rem}
+.fg{display:flex;flex-direction:column;gap:4px}
+.fg label{font-size:.76rem;font-weight:600;color:var(--t)}
+.inp{position:relative}
+.fc{padding:.58rem .8rem;border:1.5px solid var(--b);border-radius:8px;font-size:.85rem;font-family:'Inter',sans-serif;color:var(--t);background:#fafbff;transition:all .18s;outline:none;width:100%}
+.fc:focus{border-color:var(--p);background:#fff;box-shadow:0 0 0 3px rgba(37,99,235,.1)}
+.inp .fc{padding-right:2.5rem}
+.un{position:absolute;right:9px;top:50%;transform:translateY(-50%);font-size:.7rem;font-weight:600;color:var(--tm);pointer-events:none}
+
+.radio-group{display:flex;gap:.8rem;flex-wrap:wrap}
+.radio-opt{display:flex;align-items:center;gap:5px;cursor:pointer}
+.radio-opt input[type="radio"]{width:16px;height:16px;cursor:pointer;accent-color:var(--p)}
+.radio-opt label{cursor:pointer;font-size:.78rem;font-weight:500;color:var(--t)}
+
+.btn{padding:.6rem 1.3rem;border:none;border-radius:8px;font-size:.82rem;font-weight:600;font-family:'Inter',sans-serif;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:5px}
+.bp{background:linear-gradient(135deg,var(--p),var(--pd));color:#fff;box-shadow:0 3px 10px rgba(37,99,235,.25)}
+.bp:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(37,99,235,.3)}
+.bs{background:var(--bg);color:var(--tm);border:1.5px solid var(--b)}
+.bs:hover{background:var(--b)}
+.ba{background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff}
+.btnr{display:flex;gap:7px;flex-wrap:wrap;margin-top:1.1rem}
+
+/* ══ RESULTS ══ */
+.rd{display:none}
+.rd.on{display:block;animation:fadeIn .4s ease}
+.rmain{background:linear-gradient(135deg,#0f172a,#1e3a8a);border-radius:12px;padding:1.5rem;color:#fff;text-align:center;margin-bottom:1.1rem;position:relative;overflow:hidden}
+.rmain::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 25% 50%,rgba(99,179,237,.15),transparent 60%)}
+.ri{position:relative;z-index:1}
+.rl{font-size:.75rem;color:rgba(255,255,255,.6);font-weight:500;text-transform:uppercase;letter-spacing:.06em}
+.rv{font-family:'Space Grotesk',sans-serif;font-size:3.2rem;font-weight:700;color:#fff;line-height:1;margin:.2rem 0}
+.rv span{font-size:1.2rem;color:rgba(255,255,255,.65)}
+.rg{display:inline-block;padding:4px 16px;border-radius:50px;font-size:.8rem;font-weight:600;margin-top:.3rem}
+.ge{background:rgba(16,185,129,.22);color:#6ee7b7;border:1px solid rgba(16,185,129,.38)}
+.gg{background:rgba(245,158,11,.22);color:#fcd34d;border:1px solid rgba(245,158,11,.38)}
+.gp{background:rgba(239,68,68,.22);color:#fca5a5;border:1px solid rgba(239,68,68,.38)}
+
+.slump-vis{margin:1.2rem 0;text-align:center}
+.slump-compare{display:flex;justify-content:center;align-items:flex-end;gap:1.5rem;margin:1.2rem 0}
+.slump-item{text-align:center}
+.slump-cone{width:65px;height:98px;background:linear-gradient(to bottom,#cbd5e1,#94a3b8);clip-path:polygon(30% 0,70% 0,100% 100%,0 100%);margin:0 auto}
+.slump-concrete{width:65px;background:linear-gradient(to bottom,#78716c,#57534e);margin:4px auto 0;border-radius:0 0 3px 3px;transition:height .7s ease}
+.slump-arrow{margin-top:6px;color:var(--p);font-weight:700;font-size:.7rem}
+
+.class-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.8rem;margin-top:.8rem}
+.class-card{background:#fff;border:1.5px solid var(--b);border-radius:9px;padding:.85rem 1rem;box-shadow:0 2px 6px rgba(0,0,0,.04);transition:transform .2s}
+.class-card:hover{transform:translateY(-2px)}
+.class-range{font-size:.68rem;color:var(--tm);font-weight:600;margin-bottom:.3rem;text-transform:uppercase}
+.class-name{font-size:.82rem;font-weight:700;color:var(--dk);margin-bottom:.2rem}
+.class-use{font-size:.72rem;color:var(--tm);line-height:1.45}
+
+.dt{width:100%;border-collapse:separate;border-spacing:0;font-size:.78rem}
+.dt thead tr{background:linear-gradient(to right,var(--pl),#eff6ff)}
+.dt th{padding:.55rem .8rem;text-align:left;font-weight:600;color:var(--dk);font-size:.72rem;border-bottom:2px solid var(--b)}
+.dt td{padding:.55rem .8rem;border-bottom:1px solid #f1f5f9}
+.dt tr:hover td{background:#f8faff}
+.dt tr:last-child td{border-bottom:none}
+
+.alert{border-radius:9px;padding:.8rem 1rem;margin-top:.8rem;display:flex;align-items:start;gap:8px;font-size:.77rem;line-height:1.5}
+.alert-icon{font-size:1rem;flex-shrink:0}
+.alert-ok{background:#d1fae5;border:1.5px solid #10b981;color:#059669}
+.alert-warn{background:#fef3c7;border:1.5px solid #f59e0b;color:#92400e}
+.alert-err{background:#fee2e2;border:1.5px solid #ef4444;color:#dc2626}
+.alert-info{background:#dbeafe;border:1.5px solid #2563eb;color:#1e40af}
+
+.nf{position:fixed;top:20px;right:20px;background:var(--dk);color:#fff;padding:.8rem 1rem;border-radius:10px;font-size:.8rem;font-weight:500;box-shadow:0 8px 26px rgba(0,0,0,.22);display:flex;align-items:center;gap:7px;z-index:9999;transform:translateX(150%);transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.nf.on{transform:translateX(0)}
+
+/* ══ PRINT STYLES ══ */
+@media print{
+  body{background:#fff}
+  .hero,.left-panel,.btnr,.nf{display:none!important}
+  .main-container{padding:0;max-width:100%}
+  .split-view{display:block}
+  .right-panel{box-shadow:none;border:1px solid #ddd}
+  .print-header{display:block!important;text-align:center;padding:1rem 0;border-bottom:2px solid #000;margin-bottom:1.5rem}
+  .print-footer{display:block!important;text-align:center;padding:1rem 0;border-top:1px solid #ccc;margin-top:1.5rem;font-size:.75rem;color:#666}
+}
+.print-header,.print-footer{display:none}
+
+/* ══ RESPONSIVE ══ */
+@media(max-width:1200px){
+  .split-view{grid-template-columns:420px 1fr}
+}
+@media(max-width:1024px){
+  .split-view{grid-template-columns:1fr;gap:1.5rem}
+  .left-panel{position:relative;top:0;max-height:none}
+}
+@media(max-width:768px){
+  .rv{font-size:2.5rem}
+  .slump-compare{flex-direction:column;align-items:center}
+}
+</style> 
+         <div class="nf" id="nf">
+          <span id="ni">✅</span>&nbsp;<span id="nm">Done!</span>
+         </div>
+         <!-- HERO -->
+         <div class="hero">
+          <div class="hero-inner">
+           <h1>Slump Test for <em>Fresh Concrete</em></h1>
+           <p>Measure workability and consistency of freshly mixed concrete as per CPWD Specification (Clause 4.2.2)</p>
+          </div>
+         </div>
+         <!-- MAIN CONTAINER -->
+         <div class="main-container">
+          <div class="split-view">
+           <!-- ═══ LEFT PANEL - TABS ═══ -->
+           <div class="left-panel">
+            <div class="tab-nav">
+             <button class="active" onclick="switchTab('apparatus')">⚙️ Apparatus</button> <button onclick="switchTab('procedure')">📋 Procedure</button>
+            </div>
+            <!-- TAB: APPARATUS -->
+            <div class="tab-content">
+             <div class="tab-panel active" id="tab-apparatus">
+              <div class="apparatus-item">
+               <h3><span>🔺</span> Slump Cone</h3>
+               <div class="diagram-box">
+                <svg viewBox="0 0 140 170" style="max-width:200px;height:auto">
+                 <rect x="10" y="150" width="120" height="8" rx="3" fill="#64748b" />
+                 <defs>
+                  <linearGradient id="cg" x1="0%" y1="0%" x2="0%" y2="100%">
+                   <stop offset="0%" stop-color="#e2e8f0" /><stop offset="100%" stop-color="#cbd5e1" />
+                  </linearGradient>
+                 </defs>
+                 <path d="M40 150 L55 40 L85 40 L100 150 Z" fill="url(#cg)" stroke="#475569" stroke-width="2" /> <ellipse cx="70" cy="40" rx="22" ry="7" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5" /> <ellipse cx="70" cy="150" rx="30" ry="9" fill="#cbd5e1" stroke="#64748b" stroke-width="1.5" /> <rect x="25" y="80" width="8" height="30" rx="2" fill="#475569" /> <rect x="107" y="80" width="8" height="30" rx="2" fill="#475569" /> <line x1="105" y1="40" x2="125" y2="40" stroke="#2563eb" stroke-width="1" stroke-dasharray="2,2" /> <line x1="105" y1="150" x2="125" y2="150" stroke="#2563eb" stroke-width="1" stroke-dasharray="2,2" /> <line x1="118" y1="40" x2="118" y2="150" stroke="#2563eb" stroke-width="1.5" /> <text x="125" y="98" font-size="9" fill="#2563eb" font-weight="700">30cm</text> <line x1="50" y1="28" x2="90" y2="28" stroke="#f59e0b" stroke-width="1.5" /> <text x="70" y="23" text-anchor="middle" font-size="8" fill="#d97706" font-weight="600">Ø 10cm</text> <line x1="40" y1="163" x2="100" y2="163" stroke="#10b981" stroke-width="1.5" /> <text x="70" y="13" text-anchor="middle" font-size="10" fill="#0f172a" font-weight="700">SLUMP CONE</text>
+                </svg>
+               </div>
+               <ul class="spec-list">
+                <li><strong>Material:</strong> Metal (not brass/aluminium)</li>
+                <li><strong>Top Ø:</strong> 10 cm</li>
+                <li><strong>Bottom Ø:</strong> 20 cm</li>
+                <li><strong>Height:</strong> 30 cm (300 mm)</li>
+                <li><strong>Thickness:</strong> ≥ 1.6 mm (16 BG)</li>
+                <li>Smooth internal surface</li>
+                <li>Open top &amp; bottom, with handles</li>
+               </ul>
+              </div>
+              <div class="apparatus-item">
+               <h3><span>🔨</span> Tamping Rod</h3>
+               <div class="diagram-box">
+                <svg viewBox="0 0 140 50" style="max-width:260px;height:auto">
+                 <defs>
+                  <linearGradient id="rg" x1="0%" y1="0%" x2="100%" y2="0%">
+                   <stop offset="0%" stop-color="#94a3b8" /><stop offset="50%" stop-color="#cbd5e1" /><stop offset="100%" stop-color="#94a3b8" />
+                  </linearGradient>
+                 </defs>
+                 <rect x="10" y="18" width="120" height="14" rx="7" fill="url(#rg)" stroke="#475569" stroke-width="1.5" /> <circle cx="130" cy="25" r="8" fill="#94a3b8" stroke="#475569" stroke-width="1.5" /> <line x1="10" y1="42" x2="130" y2="42" stroke="#2563eb" stroke-width="1.2" /> <text x="70" y="48" text-anchor="middle" font-size="8" fill="#2563eb" font-weight="700">60 cm (600 mm)</text> <text x="70" y="10" text-anchor="middle" font-size="9" fill="#0f172a" font-weight="700">TAMPING ROD (Ø 16mm)</text>
+                </svg>
+               </div>
+               <ul class="spec-list">
+                <li><strong>Material:</strong> Steel</li>
+                <li><strong>Diameter:</strong> 16 mm</li>
+                <li><strong>Length:</strong> 60 cm (600 mm)</li>
+                <li><strong>End:</strong> Rounded at one end</li>
+               </ul>
+              </div>
+              <div class="apparatus-item">
+               <h3><span>📏</span> Other Equipment</h3>
+               <ul class="spec-list">
+                <li><strong>Base:</strong> Smooth, horizontal, rigid, non-absorbent (metal plate)</li>
+                <li><strong>Scale:</strong> Graduated in mm</li>
+                <li><strong>Trowel:</strong> For striking off</li>
+                <li><strong>Time:</strong> Complete within 2 minutes</li>
+               </ul>
+              </div>
+             </div>
+             <!-- TAB: PROCEDURE -->
+             <div class="tab-panel" id="tab-procedure">
+              <div class="timeline" id="timeline">
+               <div class="timeline-item">
+                <div class="timeline-node">
+                 <div class="timeline-badge">1</div>
+                </div>
+                <div class="timeline-content">
+                 <h4>Clean &amp; Position Mould</h4>
+                 <p>Clean internal surface. Place on smooth, horizontal, rigid, non-absorbent base. Hold firmly.</p>
+                </div>
+               </div>
+               <div class="timeline-item">
+                <div class="timeline-node">
+                 <div class="timeline-badge">2</div>
+                </div>
+                <div class="timeline-content">
+                 <h4>Fill Layer 1 (¼ Height ≈7.5cm)</h4>
+                 <p>Fill to ¼ height. Tamp with <strong>25 uniform strokes</strong>. Rod through full depth of bottom layer.</p>
+                </div>
+               </div>
+               <div class="timeline-item">
+                <div class="timeline-node">
+                 <div class="timeline-badge">3</div>
+                </div>
+                <div class="timeline-content">
+                 <h4>Fill Layer 2 (½ Height ≈15cm)</h4>
+                 <p>Add second layer to half height. Tamp with <strong>25 strokes</strong>. Rod must <strong>penetrate into layer 1</strong>.</p>
+                </div>
+               </div>
+               <div class="timeline-item">
+                <div class="timeline-node">
+                 <div class="timeline-badge">4</div>
+                </div>
+                <div class="timeline-content">
+                 <h4>Fill Layer 3 (¾ Height ≈22.5cm)</h4>
+                 <p>Add third layer. Tamp with <strong>25 strokes</strong>, penetrating into layer 2.</p>
+                </div>
+               </div>
+               <div class="timeline-item">
+                <div class="timeline-node">
+                 <div class="timeline-badge">5</div>
+                </div>
+                <div class="timeline-content">
+                 <h4>Fill Layer 4 &amp; Strike Off</h4>
+                 <p>Fill to slightly overfill. Tamp with <strong>25 strokes</strong>. <strong>Strike off excess</strong> level with top. Clean base.</p>
+                </div>
+               </div>
+               <div class="timeline-item">
+                <div class="timeline-node">
+                 <div class="timeline-badge">6</div>
+                </div>
+                <div class="timeline-content">
+                 <h4>Lift Mould Vertically</h4>
+                 <p><strong>Immediately</strong> remove mould by raising <strong>slowly &amp; vertically</strong>. No twisting. <strong>Within 2 minutes</strong> total.</p>
+                </div>
+               </div>
+               <div class="timeline-item">
+                <div class="timeline-node">
+                 <div class="timeline-badge">7</div>
+                </div>
+                <div class="timeline-content">
+                 <h4>Measure Slump</h4>
+                 <p><strong>Immediately</strong> measure: <strong>Slump = 300 mm − Height of concrete</strong>. Record in mm. If collapsed — discard and repeat.</p>
+                </div>
+               </div>
+              </div>
+             </div>
+            </div>
+           </div>
+           <!-- ═══ RIGHT PANEL - CALCULATOR ═══ -->
+           <div class="right-panel">
+            <!-- PRINT HEADER -->
+            <div class="print-header">
+             <h1 style="font-size:1.3rem;font-weight:700;margin-bottom:.2rem">Slump Test Report</h1>
+             <p style="font-size:.85rem;color:#666">CPWD Specification (Clause 4.2.2)</p>
+             <p style="font-size:.8rem;color:#999;margin-top:.2rem">vkteachlearn.online</p>
+            </div>
+            <h2 class="panel-title">🧮 Slump Test Calculator</h2>
+            <div class="info-box">
+             <div class="info-label">CPWD Specification (Clause 4.2.2)</div>
+             <div class="info-main">Slump = Height of Mould (300 mm) − Height of Subsided Concrete</div>
+            </div>
+            <div class="card">
+             <div class="ch">
+              <div class="ci">📏</div>
+              <div>
+               <h3>Test Measurement</h3>
+               <small>Enter slump observed after lifting mould</small>
+              </div>
+             </div>
+             <div class="cb">
+              <div class="form-row">
+               <div class="fg">
+                <label>Height of Mould</label>
+                <div class="inp">
+                 <input type="number" id="hm" class="fc" value="300" readonly style="background:#f1f5f9;cursor:not-allowed"><span class="un">mm</span>
+                </div>
+               </div>
+               <div class="fg">
+                <label>Height of Concrete</label>
+                <div class="inp">
+                 <input type="number" id="hc" class="fc" placeholder="e.g. 225" min="0" max="300" step="1"><span class="un">mm</span>
+                </div>
+               </div>
+               <div class="fg">
+                <label>Measured Slump</label>
+                <div class="inp">
+                 <input type="number" id="slp" class="fc" placeholder="Auto-calculated" readonly style="background:#f1f5f9"><span class="un">mm</span>
+                </div>
+               </div>
+              </div>
+              <div style="margin-top:.9rem" class="no-print">
+               <label style="font-size:.76rem;font-weight:600;color:var(--t);margin-bottom:.4rem;display:block">Quick Input:</label>
+               <div style="display:flex;gap:6px;flex-wrap:wrap">
+                <button class="btn bs" onclick="setSlump(25)">25mm</button> <button class="btn bs" onclick="setSlump(75)">75mm</button> <button class="btn bs" onclick="setSlump(125)">125mm</button> <button class="btn bs" onclick="setSlump(150)">150mm</button>
+               </div>
+              </div>
+             </div>
+            </div>
+            <div class="card no-print">
+             <div class="ch">
+              <div class="ci">✔️</div>
+              <div>
+               <h3>Test Validity</h3>
+              </div>
+             </div>
+             <div class="cb">
+              <div class="radio-group">
+               <div class="radio-opt">
+                <input type="radio" name="validity" id="v-true" value="true" checked><label for="v-true">✅ Valid</label>
+               </div>
+               <div class="radio-opt">
+                <input type="radio" name="validity" id="v-collapse" value="collapse"><label for="v-collapse">❌ Collapse</label>
+               </div>
+               <div class="radio-opt">
+                <input type="radio" name="validity" id="v-zero" value="zero"><label for="v-zero">⚪ Zero</label>
+               </div>
+              </div>
+             </div>
+            </div>
+            <div class="card no-print">
+             <div class="ch">
+              <div class="ci">📝</div>
+              <div>
+               <h3>Sample Info</h3>
+               <small>Optional</small>
+              </div>
+             </div>
+             <div class="cb">
+              <div class="form-row">
+               <div class="fg">
+                <label>Grade</label><input type="text" id="grade" class="fc" placeholder="e.g. M25">
+               </div>
+               <div class="fg">
+                <label>Mix Code</label><input type="text" id="mix" class="fc" placeholder="e.g. MIX-001">
+               </div>
+               <div class="fg">
+                <label>Date</label><input type="date" id="tdt" class="fc">
+               </div>
+               <div class="fg">
+                <label>Tested By</label><input type="text" id="tby" class="fc" placeholder="Technician">
+               </div>
+              </div>
+             </div>
+            </div>
+            <div class="btnr no-print">
+             <button class="btn bp" onclick="calc()">⚡ Calculate</button> <button class="btn bs" onclick="rst()">🔄 Reset</button> <button class="btn ba" onclick="exa()">📂 Example</button>
+            </div>
+            <!-- RESULTS -->
+            <div class="rd" id="res">
+             <div class="rmain">
+              <div class="ri">
+               <div class="rl">Measured Slump</div>
+               <div class="rv" id="rslp">
+                —<span>mm</span>
+               </div>
+               <div class="rg" id="rgr">—</div>
+              </div>
+             </div>
+             <div class="slump-vis">
+              <h3 style="text-align:center;font-size:.88rem;color:var(--dk);margin-bottom:.9rem">Visual Comparison</h3>
+              <div class="slump-compare">
+               <div class="slump-item">
+                <div style="font-size:.7rem;font-weight:600;color:var(--tm);margin-bottom:.3rem">Before</div>
+                <div class="slump-cone"></div>
+                <div style="margin-top:.3rem;font-size:.68rem;color:var(--tm)">300mm</div>
+               </div>
+               <div class="slump-item">
+                <div style="font-size:.7rem;font-weight:600;color:var(--p);margin-bottom:.3rem">After</div>
+                <div class="slump-concrete" id="scone" style="height:98px"></div>
+                <div class="slump-arrow">
+                 ↓ <span id="sarr">—</span>
+                </div>
+               </div>
+              </div>
+             </div>
+             <div class="card">
+              <div class="ch">
+               <div class="ci">🏷️</div>
+               <div>
+                <h3>Classification</h3>
+               </div>
+              </div>
+              <div class="cb">
+               <div class="class-grid" id="classgrid"></div>
+              </div>
+             </div>
+             <div class="card">
+              <div class="ch">
+               <div class="ci">🔍</div>
+               <div>
+                <h3>Suitability</h3>
+               </div>
+              </div>
+              <div class="cb" id="suit"></div>
+             </div>
+             <div class="card">
+              <div class="ch">
+               <div class="ci">📋</div>
+               <div>
+                <h3>Observation Sheet</h3>
+               </div>
+              </div>
+              <div style="overflow-x:auto">
+               <table class="dt">
+                <thead>
+                 <tr>
+                  <th>Parameter</th>
+                  <th>Value</th>
+                  <th>Remarks</th>
+                 </tr>
+                </thead>
+                <tbody id="obs"></tbody>
+               </table>
+              </div>
+             </div>
+             <div class="btnr no-print">
+              <button class="btn bp" onclick="window.print()">🖨️ Print</button> <button class="btn bs" onclick="cpr()">📋 Copy</button>
+             </div>
+            </div>
+            <!-- PRINT FOOTER -->
+            <div class="print-footer">
+             <p>Generated via <strong>vkteachlearn.online</strong> | CPWD Cl. 4.2.2 — Slump Test</p>
+            </div>
+           </div>
+          </div>
+         </div>
+         <script>
+// Tab switching
+function switchTab(tab){
+  document.querySelectorAll('.tab-nav button').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  event.target.classList.add('active');
+  document.getElementById('tab-'+tab).classList.add('active');
+  if(tab==='procedure')setTimeout(initTimeline,100);
+}
+
+// Timeline animation
+function initTimeline(){
+  const items=document.querySelectorAll('.timeline-item');
+  const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('vis')})},{threshold:.2});
+  items.forEach((i,idx)=>{obs.observe(i);setTimeout(()=>i.classList.add('vis'),idx*80)});
+}
+initTimeline();
+
+// Auto-calc
+document.getElementById('hc').addEventListener('input',function(){
+  const hm=parseFloat(document.getElementById('hm').value)||300;
+  const hc=parseFloat(this.value);
+  if(!isNaN(hc)&&hc>=0&&hc<=300){document.getElementById('slp').value=hm-hc}else{document.getElementById('slp').value=''}
+});
+
+function setSlump(v){document.getElementById('slp').value=v;document.getElementById('hc').value=300-v}
+function nfy(m,ic='✅'){document.getElementById('nm').textContent=m;document.getElementById('ni').textContent=ic;const n=document.getElementById('nf');n.classList.add('on');setTimeout(()=>n.classList.remove('on'),3000)}
+
+function classify(s){
+  if(s<=25)return{name:'Very Low (Stiff)',range:'0–25mm',class:'ge',use:'Roads, canal lining, mass concrete with vibration'};
+  if(s<=50)return{name:'Low',range:'25–50mm',class:'ge',use:'Foundations, slabs with vibration'};
+  if(s<=100)return{name:'Medium',range:'50–100mm',class:'gg',use:'Normal RCC, beams, columns'};
+  if(s<=150)return{name:'High',range:'100–150mm',class:'gg',use:'Thin sections, pumped concrete'};
+  return{name:'Very High',range:'>150mm',class:'gp',use:'Self-compacting — check segregation'};
+}
+
+function calc(){
+  const slump=parseFloat(document.getElementById('slp').value);
+  if(isNaN(slump)||slump<0){nfy('Enter valid slump','⚠️');return}
+  const validity=document.querySelector('input[name="validity"]:checked').value;
+  if(validity==='collapse'){document.getElementById('res').classList.add('on');document.getElementById('res').innerHTML=`<div class="alert alert-err"><span class="alert-icon">❌</span><div><strong>Invalid Test — Collapse</strong><br>Specimen collapsed. Test is invalid. Repeat with fresh sample.</div></div>`;nfy('Invalid Test','❌');return}
+  if(validity==='zero'&&slump<=10){document.getElementById('res').classList.add('on');document.getElementById('res').innerHTML=`<div class="alert alert-warn"><span class="alert-icon">⚪</span><div><strong>Zero Slump</strong><br>Test not suitable for very dry mixes. Use Compacting Factor Test.</div></div>`;nfy('Zero Slump','⚠️');return}
+  const cl=classify(slump);
+  document.getElementById('rslp').innerHTML=`${slump}<span>mm</span>`;
+  const gel=document.getElementById('rgr');gel.textContent=cl.name;gel.className='rg '+cl.class;
+  const height=Math.max(15,Math.min(98,98*(1-slump/300)));
+  document.getElementById('scone').style.height=height+'px';
+  document.getElementById('sarr').textContent=slump+'mm';
+  const allClasses=[classify(12),classify(37),classify(75),classify(125),classify(175)];
+  document.getElementById('classgrid').innerHTML=allClasses.map(c=>{const active=c.name===cl.name?'border:2px solid var(--p);background:#eff6ff':'';return`<div class="class-card" style="${active}"><div class="class-range">${c.range}</div><div class="class-name">${c.name}</div><div class="class-use">${c.use}</div></div>`}).join('');
+  let suitHtml=`<div class="alert alert-ok"><span class="alert-icon">✅</span><div><strong>Suitable:</strong> ${cl.use}</div></div>`;
+  if(slump>150)suitHtml+=`<div class="alert alert-warn" style="margin-top:.7rem"><span class="alert-icon">⚠️</span><div>Very high slump — check for segregation/bleeding.</div></div>`;
+  if(slump<25)suitHtml+=`<div class="alert alert-info" style="margin-top:.7rem"><span class="alert-icon">ℹ️</span><div>Low slump requires thorough vibration.</div></div>`;
+  document.getElementById('suit').innerHTML=suitHtml;
+  const grade=document.getElementById('grade').value||'N/A';
+  const mix=document.getElementById('mix').value||'N/A';
+  const rows=[['Grade',grade,''],['Mix Code',mix,''],['Mould Height','300mm','Standard'],['Concrete Height',document.getElementById('hc').value+'mm','Measured'],['<strong>Slump</strong>',`<strong>${slump}mm</strong>`,'<strong>300−Height</strong>'],['Class',cl.name,cl.range],['Validity',validity==='true'?'✅ Valid':'—','']];
+  document.getElementById('obs').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td style="font-weight:600;color:var(--p)">${r[1]}</td><td style="color:var(--tm)">${r[2]}</td></tr>`).join('');
+  document.getElementById('res').classList.add('on');
+  document.getElementById('res').scrollIntoView({behavior:'smooth',block:'start'});
+  nfy(`Slump = ${slump}mm — ${cl.name}`);
+}
+
+function rst(){
+  ['hc','slp','grade','mix','tby'].forEach(id=>{const el=document.getElementById(id);if(el&&id!=='slp')el.value=''});
+  document.getElementById('slp').value='';document.getElementById('v-true').checked=true;
+  document.getElementById('tdt').value=new Date().toISOString().split('T')[0];
+  document.getElementById('res').classList.remove('on');nfy('Reset','🔄');
+}
+
+function exa(){
+  setSlump(75);document.getElementById('grade').value='M25';
+  document.getElementById('mix').value='MIX-2024-01';
+  document.getElementById('tby').value='VK Tech Learn Lab';
+  document.getElementById('tdt').value=new Date().toISOString().split('T')[0];
+  document.getElementById('v-true').checked=true;nfy('Example loaded','📂');
+}
+
+function cpr(){
+  const slump=document.getElementById('rslp').textContent.replace(/\s/g,'');
+  const cl=document.getElementById('rgr').textContent;
+  const txt=`SLUMP TEST REPORT\nCPWD Cl. 4.2.2 | vkteachlearn.online\n${'─'.repeat(36)}\nGrade: ${document.getElementById('grade').value||'N/A'}\nMix: ${document.getElementById('mix').value||'N/A'}\nDate: ${document.getElementById('tdt').value||'N/A'}\nBy: ${document.getElementById('tby').value||'N/A'}\n${'─'.repeat(36)}\nMould: 300mm\nConcrete: ${document.getElementById('hc').value||'—'}mm\nSlump: ${slump}\n${'─'.repeat(36)}\nClass: ${cl}\nFormula: Slump = 300 − Height`;
+  navigator.clipboard.writeText(txt).then(()=>nfy('Copied','📋'));
+}
+
+document.getElementById('tdt').value=new Date().toISOString().split('T')[0];
+</script>
+         <p class="wp-block-paragraph"></p>
+        
+</body>
+</html>

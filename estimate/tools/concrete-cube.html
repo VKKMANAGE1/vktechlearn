@@ -1,0 +1,781 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Concrete Cube Register Calculator | VK Tech Learn</title>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&amp;family=Nunito+Sans:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+  :root {
+    --primary: #1a5276;
+    --secondary: #1e73be;
+    --accent: #d4ac0d;
+    --light-bg: #eaf2f8;
+    --card-bg: #ffffff;
+    --border: #aed6f1;
+    --text-main: #1a252f;
+    --text-muted: #566573;
+    --success: #1e8449;
+    --warning: #d35400;
+    --danger: #922b21;
+    --success-bg: #d5f5e3;
+    --warning-bg: #fdebd0;
+    --danger-bg: #fadbd8;
+    --radius: 10px;
+    --shadow: 0 4px 18px rgba(26,82,118,0.10);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { overflow-x: hidden; max-width: 100%; }
+  body { font-family: 'Nunito Sans', sans-serif; background: #f0f6fb; color: var(--text-main); min-height: 100vh; overflow-x: hidden; max-width: 100%; }
+
+  .tool-title-band {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    color: #fff; text-align: center; padding: 14px 24px;
+    font-size: 1rem; font-weight: 700; font-family: 'Merriweather', serif;
+  }
+  .tool-title-band span {
+    display: block; opacity: 0.82; font-weight: 400; font-size: 0.78rem;
+    margin-top: 4px; font-family: 'Nunito Sans', sans-serif; letter-spacing: 0.7px;
+  }
+
+  .main { max-width: 1000px; margin: 0 auto; padding: 24px 16px 48px; }
+
+  .card {
+    background: var(--card-bg); border-radius: var(--radius);
+    box-shadow: var(--shadow); border: 1px solid var(--border);
+    margin-bottom: 20px; overflow: visible;
+  }
+  .card-header {
+    background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+    color: #fff; padding: 11px 20px; font-size: 0.88rem; font-weight: 700;
+    letter-spacing: 0.5px; display: flex; align-items: center; gap: 9px;
+  }
+  .card-header .icon {
+    width: 20px; height: 20px; background: rgba(255,255,255,0.2);
+    border-radius: 5px; display: flex; align-items: center; justify-content: center; font-size: 0.85rem;
+  }
+  .card-body { padding: 20px; }
+
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 22px; }
+  .form-group { display: flex; flex-direction: column; gap: 5px; }
+  .form-group.full { grid-column: 1 / -1; }
+  label { font-size: 0.78rem; font-weight: 700; color: var(--primary); letter-spacing: 0.3px; text-transform: uppercase; }
+  input[type="text"], input[type="date"], input[type="number"], select {
+    border: 1.5px solid var(--border); border-radius: 7px; padding: 8px 12px;
+    font-family: 'Nunito Sans', sans-serif; font-size: 0.9rem; color: var(--text-main);
+    background: #f8fbff; outline: none; transition: border-color 0.2s, box-shadow 0.2s; width: 100%;
+  }
+  input:focus, select:focus { border-color: var(--secondary); box-shadow: 0 0 0 3px rgba(30,115,190,0.13); background: #fff; }
+
+  .toggle-group { display: flex; border-radius: 8px; overflow: hidden; border: 2px solid var(--primary); width: fit-content; }
+  .toggle-btn {
+    padding: 9px 28px; font-size: 0.88rem; font-weight: 700; cursor: pointer;
+    background: #fff; color: var(--primary); border: none;
+    font-family: 'Nunito Sans', sans-serif; transition: all 0.2s;
+  }
+  .toggle-btn.active { background: var(--primary); color: #fff; }
+
+  .cube-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin-top: 6px; }
+  .cube-table th {
+    background: var(--light-bg); color: var(--primary); font-weight: 700;
+    padding: 9px 12px; text-align: center; border: 1px solid var(--border);
+    font-size: 0.78rem; letter-spacing: 0.3px; text-transform: uppercase;
+  }
+  .cube-table td { border: 1px solid var(--border); padding: 7px 10px; text-align: center; background: #fff; }
+  .cube-table td.label-cell { text-align: left; font-weight: 600; color: var(--text-muted); background: #f8fbff; font-size: 0.82rem; }
+  .cube-table input[type="number"] {
+    border: 1.5px solid var(--border); border-radius: 5px; padding: 5px 8px;
+    width: 100%; max-width: 120px; text-align: center; background: #fffde7; font-size: 0.9rem;
+  }
+  .cube-table .calc-cell { font-weight: 700; color: var(--secondary); background: #eaf2f8; }
+  .unit-note { font-size: 0.72rem; color: var(--text-muted); display: block; margin-top: 2px; }
+
+  .btn-calc {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    color: #fff; border: none; border-radius: 8px; padding: 12px 40px;
+    font-family: 'Nunito Sans', sans-serif; font-size: 1rem; font-weight: 800;
+    cursor: pointer; letter-spacing: 0.5px; box-shadow: 0 4px 14px rgba(26,82,118,0.22);
+    transition: all 0.2s; display: flex; align-items: center; gap: 9px; margin: 0 auto;
+  }
+  .btn-calc:hover { transform: translateY(-2px); box-shadow: 0 7px 20px rgba(26,82,118,0.28); }
+
+  #results-section { display: none; }
+
+  .result-summary-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin-bottom: 18px; }
+  .result-chip { background: var(--light-bg); border-radius: 9px; padding: 13px 15px; border: 1.5px solid var(--border); text-align: center; }
+  .chip-label { font-size: 0.72rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 5px; }
+  .chip-value { font-family: 'Merriweather', serif; font-size: 1.4rem; font-weight: 700; color: var(--primary); }
+  .chip-unit { font-size: 0.72rem; color: var(--text-muted); margin-top: 2px; }
+
+  /* Detail Table */
+  .detail-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+  .detail-table th {
+    background: var(--primary); color: #fff; padding: 9px 13px;
+    text-align: left; font-size: 0.77rem; text-transform: uppercase; letter-spacing: 0.4px;
+  }
+  .detail-table td { padding: 8px 13px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  .detail-table tr:last-child td { border-bottom: none; }
+  .detail-table tr:nth-child(even) td { background: #f5faff; }
+  .detail-table td:first-child { font-weight: 700; color: var(--primary); white-space: nowrap; font-size: 0.82rem; }
+  .detail-table .ref-cell { font-size: 0.76rem; color: var(--text-muted); }
+  .val-cell { font-weight: 700; color: var(--secondary); }
+
+  /* Row coloring */
+  .row-section td { background: var(--light-bg) !important; font-weight: 800 !important; color: var(--primary) !important; font-size: 0.78rem !important; letter-spacing: 0.5px; text-transform: uppercase; }
+  .row-pass td { background: #edfaf3 !important; }
+  .row-fail td { background: #fdf0ef !important; }
+  .row-warn td { background: #fef9ec !important; }
+
+  /* Badges */
+  .badge { display: inline-block; padding: 2px 9px; border-radius: 12px; font-size: 0.74rem; font-weight: 800; letter-spacing: 0.4px; }
+  .badge-yes  { background: #d5f5e3; color: var(--success); }
+  .badge-no   { background: #fadbd8; color: var(--danger); }
+  .badge-na   { background: #eaf2f8; color: var(--text-muted); }
+  .badge-pass { background: #d5f5e3; color: var(--success); }
+  .badge-fail { background: #fadbd8; color: var(--danger); }
+  .badge-warn { background: #fdebd0; color: var(--warning); }
+
+  .btn-print {
+    background: var(--accent); color: #1a252f; border: none; border-radius: 8px;
+    padding: 10px 30px; font-family: 'Nunito Sans', sans-serif; font-size: 0.9rem;
+    font-weight: 800; cursor: pointer; display: flex; align-items: center; gap: 8px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1); transition: all 0.2s;
+  }
+  .btn-print:hover { transform: translateY(-1px); }
+  .results-actions { display: flex; gap: 12px; justify-content: flex-end; margin-top: 14px; }
+
+  .info-note {
+    background: #eaf2f8; border: 1px solid #aed6f1; border-radius: 7px;
+    padding: 10px 15px; font-size: 0.8rem; color: var(--text-muted);
+    display: flex; gap: 8px; margin-top: 12px;
+  }
+
+  /* ─── PRINT ─── */
+  @media print {
+    body { background: #fff; }
+    .tool-title-band, #calc-controls, .card:not(#results-card), .results-actions { display: none !important; }
+    #results-section { display: block !important; }
+    #results-card { box-shadow: none; border: 1px solid #aaa; }
+    .print-header { display: block !important; }
+    .print-meta-table { display: table !important; }
+    .detail-table td, .detail-table th { font-size: 8.5pt; padding: 5px 8px; }
+    @page { margin: 14mm; }
+  }
+  .print-header { display: none; margin-bottom: 14px; }
+  .print-header-top { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2.5px solid var(--primary); padding-bottom: 10px; margin-bottom: 10px; }
+  .print-header h2 { font-family: 'Merriweather', serif; font-size: 12pt; color: var(--primary); }
+  .print-header .sub { font-size: 8.5pt; color: var(--text-muted); margin-top: 3px; }
+  .print-branding { text-align: right; font-size: 8.5pt; color: var(--text-muted); }
+  .print-branding strong { color: var(--primary); font-size: 11pt; display: block; }
+
+  .print-meta-table { display: none; width: 100%; border-collapse: collapse; font-size: 8.5pt; margin-bottom: 14px; }
+  .print-meta-table td { padding: 4px 8px; border: 1px solid #ccc; }
+  .print-meta-table td:nth-child(odd) { font-weight: bold; background: #f0f6fb; color: var(--primary); width: 20%; }
+
+  .print-footer { display: none; }
+  @media print {
+    .print-footer { display: block !important; margin-top: 18px; border-top: 2px solid var(--primary); padding-top: 10px; }
+    .pf-brand { text-align: center; font-weight: bold; color: var(--primary); font-size: 9.5pt; }
+    .pf-ref { text-align: center; font-size: 8pt; color: var(--text-muted); margin-bottom: 16px; }
+    .pf-sigs { display: flex; justify-content: space-around; margin-top: 20px; }
+    .pf-sig { text-align: center; width: 20%; border-top: 1px solid #333; padding-top: 4px; font-size: 8.5pt; }
+  }
+
+  @media (max-width: 680px) {
+    .form-grid { grid-template-columns: 1fr; }
+    .result-summary-grid { grid-template-columns: 1fr 1fr; }
+    .toggle-btn { padding: 9px 16px; }
+    .detail-table th:last-child, .detail-table td:last-child { display: none; }
+    .date-row { flex-direction: column !important; }
+    .date-row > div { min-width: unset !important; width: 100% !important; }
+  }
+
+  /* Table scroll wrappers — mobile pe swipe karein */
+  .table-scroll {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border-radius: 0 0 var(--radius) var(--radius);
+  }
+  .table-scroll::-webkit-scrollbar { height: 4px; }
+  .table-scroll::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+</style>
+  
+  
+  
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+  
+  <meta name="robots" content="none">
+ </head>
+ <body>
+  
+  <div class="tool-title-band">
+   Concrete Cube Register Calculator — Nominal Mix <span>CPWD Specification Clause 5.4.10.3 &amp; 5.4.10.4 &nbsp;·&nbsp; IS: 456</span>
+  </div>
+  <main class="main">
+   <!-- General Info -->
+   <div class="card">
+    <div class="card-header">
+     <span class="icon">📋</span> General Information
+    </div>
+    <div class="card-body">
+     <div class="form-grid">
+      <div class="form-group full">
+       <label>Name of Work</label> <input type="text" id="nameOfWork" placeholder="e.g. Construction of Govt. Office Building at...">
+      </div>
+      <div class="form-group">
+       <label>Name of Contractor</label> <input type="text" id="contractor" placeholder="Contractor name">
+      </div>
+      <div class="form-group">
+       <label>Agreement No.</label> <input type="text" id="agreementNo" placeholder="e.g. AGR/2024-25/001">
+      </div>
+      <div class="form-group">
+       <label>Sample No.</label> <input type="text" id="sampleNo" placeholder="e.g. S-01">
+      </div>
+      <div class="form-group">
+       <label>Identification Mark</label> <input type="text" id="identMark" placeholder="e.g. Column C1, Grid A-3">
+      </div>
+      <div class="form-group full">
+       <label>Portion of Work &amp; Quantity Represented by Sample</label> <input type="text" id="portionWork" placeholder="e.g. RCC Column – 2.4 m³ concrete placed on 12/03/2025">
+      </div>
+      <div class="form-group">
+       <label>Date &amp; Time of Casting Cubes</label> <input type="date" id="castDate">
+      </div>
+      <div class="form-group">
+       <label>Grade of Concrete (Nominal Mix)</label> <select id="gradeOfConcrete"> <option value="">-- Select Grade --</option> <option value="M15">M15 (1:2:4)</option> <option value="M20">M20 (1:1.5:3)</option> <option value="M25">M25 (1:1:2)</option> </select>
+      </div>
+     </div>
+    </div>
+   </div>
+   <!-- Testing Details -->
+   <div class="card">
+    <div class="card-header">
+     <span class="icon">🧪</span> Testing Details
+    </div>
+    <div class="card-body">
+     <div style="display:flex; align-items:center; gap:20px; margin-bottom:20px; flex-wrap:wrap;" class="date-row">
+      <div>
+       <label style="margin-bottom:7px; display:block;">Testing Days</label>
+       <div class="toggle-group">
+        <button class="toggle-btn active" onclick="setTestingDay(7,this)">7 Days</button> <button class="toggle-btn" onclick="setTestingDay(28,this)">28 Days</button>
+       </div>
+      </div>
+      <div style="flex:1; min-width:200px;">
+       <div class="form-group">
+        <label id="due-label">Due Date of Test (7 Days)</label> <input type="date" id="testDueDate">
+       </div>
+      </div>
+      <div style="flex:1; min-width:200px;">
+       <div class="form-group">
+        <label id="actual-label">Actual Date of Test (7 Days)</label> <input type="date" id="testActualDate">
+       </div>
+      </div>
+     </div>
+     <div class="table-scroll">
+      <table class="cube-table">
+       <thead>
+        <tr>
+         <th style="width:28px;">#</th>
+         <th>Description</th>
+         <th>Cube 1</th>
+         <th>Cube 2</th>
+         <th>Cube 3</th>
+        </tr>
+       </thead>
+       <tbody>
+        <tr>
+         <td class="label-cell" style="text-align:center; font-weight:700; color:var(--primary);">—</td>
+         <td class="label-cell">Crushing Load (in N)</td>
+         <td><input type="number" id="load1" placeholder="0" min="0" oninput="calcStrength()"></td>
+         <td><input type="number" id="load2" placeholder="0" min="0" oninput="calcStrength()"></td>
+         <td><input type="number" id="load3" placeholder="0" min="0" oninput="calcStrength()"></td>
+        </tr>
+        <tr>
+         <td class="label-cell" style="text-align:center; font-weight:700; color:var(--secondary);">—</td>
+         <td class="label-cell">Compressive Strength (N/mm²) <span class="unit-note">= Crushing Load ÷ 22,500 mm² (150mm cube)</span></td>
+         <td class="calc-cell" id="str1">—</td>
+         <td class="calc-cell" id="str2">—</td>
+         <td class="calc-cell" id="str3">—</td>
+        </tr>
+       </tbody>
+      </table>
+     </div>
+     <div class="info-note">ℹ️ Standard 150 × 150 × 150 mm cube. Cross-section = 22,500 mm². Enter crushing load in Newtons (N). 1 kN = 1000 N.</div>
+    </div>
+   </div>
+   <!-- Calculate Button -->
+   <div id="calc-controls" style="display:flex; justify-content:center; margin:4px 0 8px;">
+    <button class="btn-calc" onclick="calculate()"> 
+     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+      <rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18M9 21V9M15 15h.01M15 18h.01" />
+     </svg> Calculate Results 
+    </button>
+   </div>
+   <!-- Results -->
+   <div id="results-section">
+    <div class="card" id="results-card">
+     <div class="card-header" style="justify-content:space-between;">
+      <span style="display:flex; align-items:center; gap:9px;"> <span class="icon">📊</span> Test Results &amp; Compliance Assessment </span> <span id="result-days-tag" style="background:rgba(255,255,255,0.2); padding:3px 10px; border-radius:12px; font-size:0.77rem;">7 Days Test</span>
+     </div>
+     <div class="card-body">
+      <!-- Print Header -->
+      <div class="print-header">
+       <div class="print-header-top">
+        <div>
+         <h2>Register of Work Test of Concrete (Nominal Mix)</h2>
+         <div class="sub">CPWD Specification Clause 5.4.10.3 &amp; 5.4.10.4 &nbsp;|&nbsp; IS: 456</div>
+        </div>
+        <div class="print-branding">
+         <strong>VK Tech Learn</strong> vkteachlearn.online &nbsp;·&nbsp; Digital Tool
+        </div>
+       </div>
+      </div>
+      <!-- Print Meta -->
+      <table class="print-meta-table">
+       <tbody>
+        <tr>
+         <td>Name of Work</td>
+         <td id="pm-work" colspan="3">—</td>
+        </tr>
+        <tr>
+         <td>Contractor</td>
+         <td id="pm-cont">—</td>
+         <td>Agreement No.</td>
+         <td id="pm-agr">—</td>
+        </tr>
+        <tr>
+         <td>Sample No.</td>
+         <td id="pm-sno">—</td>
+         <td>Identification Mark</td>
+         <td id="pm-ident">—</td>
+        </tr>
+        <tr>
+         <td>Portion of Work</td>
+         <td id="pm-port" colspan="3">—</td>
+        </tr>
+        <tr>
+         <td>Date of Casting</td>
+         <td id="pm-cast">—</td>
+         <td>Grade of Concrete</td>
+         <td id="pm-grade">—</td>
+        </tr>
+        <tr>
+         <td>Due Date of Test</td>
+         <td id="pm-due">—</td>
+         <td>Actual Date of Test</td>
+         <td id="pm-actual">—</td>
+        </tr>
+       </tbody>
+      </table>
+      <!-- Summary Chips -->
+      <div class="result-summary-grid">
+       <div class="result-chip">
+        <div class="chip-label">Min. Strength [3a]</div>
+        <div class="chip-value" id="r-min">—</div>
+        <div class="chip-unit">N/mm²</div>
+       </div>
+       <div class="result-chip">
+        <div class="chip-label">Max. Strength [3b]</div>
+        <div class="chip-value" id="r-max">—</div>
+        <div class="chip-unit">N/mm²</div>
+       </div>
+       <div class="result-chip">
+        <div class="chip-label">Average Strength [3c]</div>
+        <div class="chip-value" id="r-avg">—</div>
+        <div class="chip-unit">N/mm²</div>
+       </div>
+      </div>
+      <!-- Detail Table -->
+      <div class="table-scroll">
+       <table class="detail-table">
+        <thead>
+         <tr>
+          <th style="width:80px;">Point</th>
+          <th>Description</th>
+          <th style="width:32%;">Value / Result</th>
+          <th style="width:16%;" class="ref-cell">Reference</th>
+         </tr>
+        </thead>
+        <tbody id="detailTableBody"></tbody>
+       </table>
+      </div>
+      <!-- Print Footer -->
+      <div class="print-footer">
+       <div class="pf-brand">Results generated by VK Tech Learn &nbsp;|&nbsp; vkteachlearn.online</div>
+       <div class="pf-ref">Based on CPWD Specification Clause 5.4.10.3 &amp; 5.4.10.4 and IS: 456</div>
+       <div class="pf-sigs">
+        <div class="pf-sig">Contractor</div>
+        <div class="pf-sig">JE</div>
+        <div class="pf-sig">AE/AEE</div>
+        <div class="pf-sig">EE</div>
+       </div>
+      </div>
+      <!-- Actions -->
+      <div class="results-actions">
+       <button class="btn-print" onclick="window.print()">🖨️ Print / Save PDF</button>
+      </div>
+      <!-- Screen Branding -->
+      <div style="text-align:center; margin-top:14px; font-size:0.74rem; color:var(--text-muted); letter-spacing:0.4px;">
+       Results generated by <strong>VK Tech Learn</strong> &nbsp;|&nbsp; <a href="https://vkteachlearn.online/wp-content/uploads/2026/03/cube-register-calculator-1.html" target="_blank" style="color:var(--secondary); text-decoration:none;">vkteachlearn.online</a> &nbsp;|&nbsp; Based on CPWD Specification &amp; IS: 456
+      </div>
+     </div>
+    </div>
+   </div>
+  </main>
+  <script>
+// Grade specs from Excel IFS formulas
+// 7-day  (E22): M25→20.59, M20→17.16, M15→13.73
+// 28-day (O21): M25→30.89, M20→26.00, M15→20.59
+const GRADE_SPECS = {
+  M15: { mix:'1:2:4',   spec7:13.73, spec28:20.59 },
+  M20: { mix:'1:1.5:3', spec7:17.16, spec28:26.00 },
+  M25: { mix:'1:1:2',   spec7:20.59, spec28:30.89 },
+};
+
+let testingDays = 7;
+
+function setTestingDay(days, btn) {
+  testingDays = days;
+  document.querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const lbl = days === 7 ? '7 Days' : '28 Days';
+  document.getElementById('due-label').textContent    = 'Due Date of Test (' + lbl + ')';
+  document.getElementById('actual-label').textContent = 'Actual Date of Test (' + lbl + ')';
+}
+
+function round2(v) { return Math.round(v * 100) / 100; }
+
+function calcStrength() {
+  [1,2,3].forEach(function(n) {
+    var load = parseFloat(document.getElementById('load'+n).value);
+    var cell = document.getElementById('str'+n);
+    cell.textContent = (!isNaN(load) && load > 0) ? round2(load / 22.5) : '—';
+  });
+}
+
+function getStrengths() {
+  var loads = [1,2,3].map(function(n) { return parseFloat(document.getElementById('load'+n).value); });
+  if (loads.some(isNaN) || loads.some(function(l){return l<=0;})) return null;
+  return loads.map(function(l){ return round2(l/22.5); });
+}
+
+// Badge helpers
+function bYes()  { return '<span class="badge badge-yes">YES</span>'; }
+function bNo()   { return '<span class="badge badge-no">NO</span>'; }
+function bNA()   { return '<span class="badge badge-na">N/A</span>'; }
+function bPass() { return '<span class="badge badge-pass">PASS</span>'; }
+function bFail() { return '<span class="badge badge-fail">FAIL</span>'; }
+function bWarn() { return '<span class="badge badge-warn">CHECK</span>'; }
+
+function calculate() {
+  var grade = document.getElementById('gradeOfConcrete').value;
+  if (!grade) { alert('Please select Grade of Concrete.'); return; }
+  var strs = getStrengths();
+  if (!strs) { alert('Please enter valid Crushing Load (in N) for all 3 cubes.'); return; }
+
+  var spec = GRADE_SPECS[grade];
+  var s1=strs[0], s2=strs[1], s3=strs[2];
+
+  // 3(a) 3(b) 3(c)
+  var sMin = round2(Math.min(s1,s2,s3));   // E17
+  var sMax = round2(Math.max(s1,s2,s3));   // E18
+  var sAvg = round2((s1+s2+s3)/3);         // E19
+
+  // 3(d): E20 = E18 - E17
+  var diff = round2(sMax - sMin);
+
+  // 3(e): E21 = E20/E19  — raw ratio; multiply by 100 for display
+  var diffRatio   = sAvg > 0 ? diff/sAvg : 0;
+  var diffPctDisp = round2(diffRatio * 100);  // THIS is shown as % with 2 decimal places
+
+  // Summary chips
+  document.getElementById('r-min').textContent = sMin;
+  document.getElementById('r-max').textContent = sMax;
+  document.getElementById('r-avg').textContent = sAvg;
+  document.getElementById('result-days-tag').textContent = testingDays + ' Days Test';
+
+  // Print meta
+  document.getElementById('pm-work').textContent  = document.getElementById('nameOfWork').value  || '—';
+  document.getElementById('pm-cont').textContent  = document.getElementById('contractor').value   || '—';
+  document.getElementById('pm-agr').textContent   = document.getElementById('agreementNo').value  || '—';
+  document.getElementById('pm-sno').textContent   = document.getElementById('sampleNo').value     || '—';
+  document.getElementById('pm-ident').textContent = document.getElementById('identMark').value    || '—';
+  document.getElementById('pm-port').textContent  = document.getElementById('portionWork').value  || '—';
+  document.getElementById('pm-cast').textContent  = document.getElementById('castDate').value     || '—';
+  document.getElementById('pm-grade').textContent = grade + ' (' + spec.mix + ')';
+  document.getElementById('pm-due').textContent   = document.getElementById('testDueDate').value  || '—';
+  document.getElementById('pm-actual').textContent= document.getElementById('testActualDate').value || '—';
+
+  if (testingDays === 7) {
+    buildTable7(strs, sMin, sMax, sAvg, diff, diffRatio, diffPctDisp, spec, grade);
+  } else {
+    buildTable28(strs, sMin, sMax, sAvg, spec, grade);
+  }
+
+  document.getElementById('results-section').style.display = 'block';
+  document.getElementById('results-section').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+// ─────────────────────── 7 DAYS ───────────────────────────────────────────────
+function buildTable7(strs, sMin, sMax, sAvg, diff, diffRatio, diffPctDisp, spec, grade) {
+  var specStr = spec.spec7;   // E22
+
+  // E23: IF(E21>30%, "Sample is not acceptable...", "No")
+  var e21_gt30 = diffRatio > 0.30;
+  var e23 = e21_gt30
+    ? 'Sample is not acceptable, then 28 days strength test shall be carried out.'
+    : 'No';
+
+  // E24: IF(E23="No","Yes","")
+  var e24 = (e23 === 'No') ? 'Yes' : '';
+
+  // E25: E19 - E22
+  var e25 = round2(sAvg - specStr);
+
+  // E26: E25/E22  (ratio; × 100 for display)
+  var e26ratio = specStr > 0 ? e25/specStr : 0;
+  var e26pct   = round2(e26ratio * 100);
+
+  // E27: IF(AND(E25>0, E26<=15%), "Acceptable...", "")
+  var e27 = (e25 > 0 && e26ratio <= 0.15)
+    ? 'Acceptable & strength is considered in order'
+    : '';
+
+  var rows = [];
+
+  // Cube strengths
+  rows.push({sec:true, desc:'Cube-wise Crushing Load &amp; Compressive Strength'});
+  strs.forEach(function(s,i){
+    var load = document.getElementById('load'+(i+1)).value;
+    rows.push({point:'Cube '+(i+1), desc:'Crushing Load / Compressive Strength',
+      val:load+' N &nbsp;/&nbsp; <strong>'+s+' N/mm²</strong>', ref:'IS 456 Cl. 15.4'});
+  });
+
+  // 3. Parameters
+  rows.push({sec:true, desc:'3. Cube Strength Parameters'});
+  rows.push({point:'3(a)', desc:'Minimum Strength',
+    val:'<span class="val-cell">'+sMin+' N/mm²</span>', ref:'MIN of 3 cubes'});
+  rows.push({point:'3(b)', desc:'Maximum Strength',
+    val:'<span class="val-cell">'+sMax+' N/mm²</span>', ref:'MAX of 3 cubes'});
+  rows.push({point:'3(c)', desc:'Average Strength of Three Cubes',
+    val:'<span class="val-cell">'+sAvg+' N/mm²</span>', ref:'ROUND(AVG,2)'});
+  rows.push({point:'3(d)', desc:'Difference between 3(b) and 3(a)',
+    val:'<span class="val-cell">'+diff+' N/mm²</span>', ref:'3(b) − 3(a)'});
+
+  // 3(e) — THE KEY FIX: diffPctDisp.toFixed(2) shows correct decimal
+  rows.push({
+    cls: e21_gt30 ? 'row-fail' : 'row-pass',
+    point:'3(e)',
+    desc:'Difference in % of Average Strength &nbsp;<em style="font-weight:400;font-size:0.78rem;">[3(b)−3(a)] × 100 / 3(c)</em>',
+    val:'<span class="val-cell" style="font-size:1.05rem; color:'+(e21_gt30?'var(--danger)':'var(--success)')+';">'+
+        diffPctDisp.toFixed(2)+'%</span> &nbsp;'+
+        (e21_gt30
+          ? '<span style="color:var(--danger);font-weight:700;">▲ Exceeds 30%</span>'
+          : '<span style="color:var(--success);font-weight:700;">✔ Within 30%</span>'),
+    ref:'≤ 30% required'
+  });
+
+  // 4. Specified strength
+  rows.push({sec:true, desc:'4. Specified Compressive Strength (7 Days)'});
+  rows.push({point:'4', desc:'Specified compressive strength — '+grade+' (Mix '+spec.mix+')',
+    val:'<span class="val-cell">'+specStr+' N/mm²</span>', ref:'CPWD Spec / IS 456'});
+
+  // 5. Compliance
+  rows.push({sec:true, desc:'5. Compliance Checks (Clause 5.4.10.3)'});
+
+  // 5(a): Excel E23 — text if >30%, "No" if ≤30%
+  rows.push({
+    cls: e21_gt30 ? 'row-fail' : 'row-pass',
+    point:'5(a)',
+    desc:'If 3(e) is more than 30%',
+    val: e21_gt30
+      ? bFail()+' &nbsp;<span style="color:var(--danger);font-weight:700;">'+e23+'</span>'
+      : bNo()+' &nbsp;<span style="color:var(--success);">Variation is within permissible limit (30%)</span>',
+    ref:'Cl. 5.4.10.3'
+  });
+
+  // 5(b): Excel E24 — "Yes" if E23="No", else ""
+  rows.push({
+    cls: e24 === 'Yes' ? 'row-pass' : 'row-fail',
+    point:'5(b)',
+    desc:'If 3(e) is equal to or less than 30%, then proceed as below',
+    val: e24 === 'Yes'
+      ? bYes()+' &nbsp;<span style="color:var(--success);">Proceed with sub-checks 5(b)(i) to 5(b)(iii)</span>'
+      : bNA()+' &nbsp;<span style="color:var(--text-muted);">Not applicable — 3(e) exceeds 30%</span>',
+    ref:'Cl. 5.4.10.3'
+  });
+
+  if (e24 === 'Yes') {
+    // 5(b)(i): E25 = E19 - E22
+    var deltaCol = e25 >= 0 ? 'var(--success)' : 'var(--danger)';
+    rows.push({
+      cls: e25 >= 0 ? 'row-pass' : 'row-fail',
+      point:'5(b)(i)',
+      desc:'Difference between Col.4 Specified Strength and Col.3(c) Actual Average [denoted (+) if higher, (−) if less]',
+      val:'<span class="val-cell" style="color:'+deltaCol+'; font-size:1rem;">'+(e25>=0?'+':'')+e25+' N/mm²</span>',
+      ref:'3(c) − Col.4'
+    });
+
+    // 5(b)(ii): E26 = E25/E22 × 100
+    var e26cls = (e26pct >= 0 && e26ratio <= 0.15) ? 'row-pass' : (e26pct < 0 ? 'row-fail' : 'row-warn');
+    var e26col = (e26ratio <= 0.15 && e26pct >= 0) ? 'var(--success)' : (e26pct < 0 ? 'var(--danger)' : 'var(--warning)');
+    rows.push({
+      cls: e26cls,
+      point:'5(b)(ii)',
+      desc:'Difference in 5(b)(i) in terms of % of Specified Strength (Col.4)',
+      val:'<span class="val-cell" style="color:'+e26col+'; font-size:1rem;">'+(e26pct>=0?'+':'')+e26pct.toFixed(2)+'%</span>'+
+          ' &nbsp;<span style="font-size:0.78rem; color:var(--text-muted);">Within +15%? '+
+          (e26ratio<=0.15 ? '<span style="color:var(--success);">✔ Yes</span>' : '<span style="color:var(--danger);">✘ No</span>')+
+          '</span>',
+      ref:'≤ +15% for acceptance'
+    });
+
+    // 5(b)(iii): E27
+    rows.push({
+      cls: e27 ? 'row-pass' : 'row-fail',
+      point:'5(b)(iii)',
+      desc:'If the difference in 5(b)(i) is +ve and in terms of % of specified strength [5(b)(ii)] is within +15% range',
+      val: e27
+        ? bPass()+' &nbsp;<span style="color:var(--success);font-weight:700;">'+e27+'</span>'
+        : bFail()+' &nbsp;<span style="color:var(--danger);font-weight:700;">'+
+          (e25 < 0
+            ? 'Average strength is below specified — condition not met'
+            : 'Difference exceeds +15% of specified strength — condition not met')+
+          '</span>',
+      ref:'Cl. 5.4.10.3'
+    });
+  } else {
+    rows.push({point:'5(b)(i)',   desc:'Difference in actual average vs specified',     val:bNA()+' &nbsp;Not applicable', ref:'—'});
+    rows.push({point:'5(b)(ii)',  desc:'Difference in % of specified',                  val:bNA()+' &nbsp;Not applicable', ref:'—'});
+    rows.push({point:'5(b)(iii)', desc:'If 5(b)(i) is +ve and 5(b)(ii) within +15%',   val:bNA()+' &nbsp;Not applicable', ref:'—'});
+  }
+
+  renderTable(rows);
+}
+
+// ─────────────────────── 28 DAYS ──────────────────────────────────────────────
+function buildTable28(strs, sMin, sMax, sAvg, spec, grade) {
+  var specStr = spec.spec28;
+  var p70  = round2(specStr * 0.70);
+  var p130 = round2(specStr * 1.30);
+
+  var rows = [];
+
+  // Cubes
+  rows.push({sec:true, desc:'Cube-wise Crushing Load &amp; Compressive Strength'});
+  strs.forEach(function(s,i){
+    var load = document.getElementById('load'+(i+1)).value;
+    rows.push({point:'Cube '+(i+1), desc:'Crushing Load / Compressive Strength',
+      val:load+' N &nbsp;/&nbsp; <strong>'+s+' N/mm²</strong>', ref:'IS 456 Cl. 15.4'});
+  });
+
+  // 3. Parameters
+  rows.push({sec:true, desc:'3. Cube Strength Parameters'});
+  rows.push({point:'3(a)', desc:'Minimum Strength',           val:'<span class="val-cell">'+sMin+' N/mm²</span>', ref:'MIN of 3 cubes'});
+  rows.push({point:'3(b)', desc:'Maximum Strength',           val:'<span class="val-cell">'+sMax+' N/mm²</span>', ref:'MAX of 3 cubes'});
+  rows.push({point:'3(c)', desc:'Average Strength of Three Cubes', val:'<span class="val-cell">'+sAvg+' N/mm²</span>', ref:'ROUND(AVG,2)'});
+  rows.push({point:'3(d)', desc:'Specified Compressive Strength — '+grade+' ('+spec.mix+')', val:'<span class="val-cell">'+specStr+' N/mm²</span>', ref:'IS 456 / CPWD'});
+  rows.push({point:'3(e)', desc:'70% of Specified Strength [Minimum threshold]',  val:'<span class="val-cell">'+p70+' N/mm²</span>', ref:'3(d) × 70%'});
+  rows.push({point:'3(f)', desc:'130% of Specified Strength [Maximum cap]',       val:'<span class="val-cell">'+p130+' N/mm²</span>', ref:'3(d) × 130%'});
+
+  // Compliance
+  rows.push({sec:true, desc:'4–9. Compliance Results (Clause 5.4.10.4)'});
+
+  // 4: IF(AND(O19=O23, O18>O22), "Compressive Strength is...", "")
+  var c4 = (sMax === p130 && sMin > p70);
+  rows.push({
+    cls: c4 ? 'row-pass' : '',
+    point:'4',
+    desc:'If 3(b) = 3(f) and 3(a) > 3(e)',
+    val: c4
+      ? bPass()+' &nbsp;<span style="color:var(--success);font-weight:700;">Compressive Strength of Sample is '+sAvg+' N/mm²</span>'
+      : '<span style="color:var(--text-muted);">Condition not met</span>',
+    ref:'Cl. 5.4.10.4'
+  });
+
+  // 5: IF(O20>O23, "EE may order further investigation", "")
+  var c5 = sAvg > p130;
+  rows.push({
+    cls: c5 ? 'row-warn' : '',
+    point:'5',
+    desc:'If 3(c) is more than 3(f)',
+    val: c5
+      ? bWarn()+' &nbsp;<span style="color:var(--warning);font-weight:700;">EE may order further investigation</span>'
+      : '<span style="color:var(--text-muted);">Not applicable</span>',
+    ref:'Cl. 5.4.13'
+  });
+
+  // 6: Individual cube > 3(f)
+  var capLines = strs.map(function(s,i){
+    return s > p130
+      ? 'Cube '+(i+1)+' ('+s+' N/mm²) — strength restricted to <strong>'+p130+' N/mm²</strong>'
+      : null;
+  }).filter(Boolean);
+  rows.push({
+    cls: capLines.length > 0 ? 'row-warn' : '',
+    point:'6',
+    desc:'If any individual test value exceeds 3(f)',
+    val: capLines.length > 0
+      ? bWarn()+' &nbsp;'+capLines.join('<br>')
+      : '<span style="color:var(--text-muted);">No individual cube exceeds 130% cap</span>',
+    ref:'Cl. 5.4.10.4'
+  });
+
+  // 7: IF(AND(O20>=O21, O20<=O23), "Strength is in order...", "")
+  var c7 = sAvg >= specStr && sAvg <= p130;
+  rows.push({
+    cls: c7 ? 'row-pass' : '',
+    point:'7',
+    desc:'If 3(c) > 3(d) but &lt; 3(f)',
+    val: c7
+      ? bPass()+' &nbsp;<span style="color:var(--success);font-weight:700;">Strength is in order and concrete accepted at full rates.</span>'
+      : '<span style="color:var(--text-muted);">Condition not met</span>',
+    ref:'Cl. 5.4.10.4'
+  });
+
+  // 8: IF(AND(O20<O21, O20>O22), "reduced rates...", "")
+  var c8 = sAvg < specStr && sAvg > p70;
+  rows.push({
+    cls: c8 ? 'row-warn' : '',
+    point:'8',
+    desc:'If 3(c) &lt; 3(d) and &gt; 3(e)',
+    val: c8
+      ? bWarn()+' &nbsp;<span style="color:var(--warning);font-weight:700;">Concrete may be accepted at reduced rates in accordance with para 5.4.13.2</span>'
+      : '<span style="color:var(--text-muted);">Condition not met</span>',
+    ref:'Cl. 5.4.13.2'
+  });
+
+  // 9: IFS — O20<O22 → reject; AND(O20<O21, O20>O22) → reduced; TRUE → " "
+  var val9, cls9;
+  if (sAvg < p70) {
+    cls9 = 'row-fail';
+    val9 = bFail()+' &nbsp;<span style="color:var(--danger);font-weight:700;">Work represented by this sample shall be rejected and action taken as prescribed in Clause 5.4.10.4</span>';
+  } else if (sAvg < specStr && sAvg > p70) {
+    cls9 = 'row-warn';
+    val9 = bWarn()+' &nbsp;<span style="color:var(--warning);font-weight:700;">Concrete may be accepted at reduced rates in accordance with para 5.4.13.2</span>';
+  } else {
+    cls9 = '';
+    val9 = '<span style="color:var(--text-muted);">Not applicable</span>';
+  }
+  rows.push({cls:cls9, point:'9', desc:'If 3(c) &lt; 3(e)', val:val9, ref:'Cl. 5.4.10.4'});
+
+  renderTable(rows);
+}
+
+// ─── RENDER TABLE ──────────────────────────────────────────────────────────────
+function renderTable(rows) {
+  var tbody = document.getElementById('detailTableBody');
+  tbody.innerHTML = rows.map(function(r) {
+    if (r.sec) {
+      return '<tr class="row-section"><td colspan="4" style="padding:8px 13px;">'+r.desc+'</td></tr>';
+    }
+    var cls = r.cls ? ' class="'+r.cls+'"' : '';
+    return '<tr'+cls+'><td>'+r.point+'</td><td>'+r.desc+'</td><td>'+r.val+'</td><td class="ref-cell">'+r.ref+'</td></tr>';
+  }).join('');
+}
+</script>
+  <script>function gtElInit() {var lib = new google.translate.TranslateService();lib.translatePage('en', 'en', function () {});}</script>
+  
+ </body>
+</html>

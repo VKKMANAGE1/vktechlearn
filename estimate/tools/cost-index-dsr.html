@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body style="margin:0;padding:14px;background:#f4f8fc;">
+<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CPWD Building Cost Index Calculator – Calculate Cost Index over DSR for Your City | VK Tech Learn</title>
+    <meta name="description" content="Calculate CPWD Building Cost Index (BCI) as CI% for DSR 2018, DSR 2021, and DSR 2023. Enter your city's current Cost Index and DPAR base — instant results. Free tool by VK Tech Learn.">
+    <meta name="keywords" content="CPWD BCI calculator, Building Cost Index calculator, DSR 2023 cost index, DPAR 2021, DPAR 2023, CPWD cost index percentage, VK Tech Learn">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&amp;family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+    <!-- AdSense Script (load once) -->
+    
+    <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue: #185FA5;
+      --blue-dark: #0C447C;
+      --blue-light: #e6f1fb;
+      --green: #0F6E56;
+      --green-light: #e1f5ee;
+      --amber: #854F0B;
+      --amber-light: #faeeda;
+      --slate: #475569;
+      --slate-light: #f8fafc;
+      --border: #e2e8f0;
+      --text: #1e293b;
+      --muted: #64748b;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #f4f6fb;
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    /* Page Heading */
+    .page-heading {
+      background: linear-gradient(135deg, #0C447C 0%, #185FA5 60%, #1e73be 100%);
+      color: #fff;
+      padding: 28px 20px 24px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .page-heading::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+    }
+    .page-heading h1 {
+      font-family: 'Source Serif 4', serif;
+      font-size: clamp(20px, 5vw, 28px);
+      font-weight: 700;
+      line-height: 1.3;
+      position: relative;
+    }
+    .page-heading .tag {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.3);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+      position: relative;
+    }
+    .page-heading .sub {
+      font-size: 13px;
+      opacity: 0.82;
+      margin-top: 6px;
+      position: relative;
+    }
+
+    /* Container */
+    .container { max-width: 700px; margin: 0 auto; padding: 24px 16px 48px; }
+
+    /* Cards */
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    }
+
+    .section-title {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* Form */
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 480px) { .form-grid { grid-template-columns: 1fr; } }
+
+    .form-group { display: flex; flex-direction: column; gap: 5px; }
+    .form-group label { font-size: 12px; color: var(--slate); font-weight: 600; letter-spacing: 0.02em; }
+    .form-group input,
+    .form-group select {
+      height: 42px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: var(--slate-light);
+      color: var(--text);
+      font-size: 14px;
+      font-family: 'DM Sans', sans-serif;
+      padding: 0 12px;
+      width: 100%;
+      transition: border-color 0.15s, box-shadow 0.15s;
+      -webkit-appearance: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(24,95,165,0.13);
+    }
+
+    /* Buttons as divs — WordPress safe */
+    .nsr-btn-calc {
+      width: 100%;
+      height: 46px;
+      background: var(--blue);
+      color: #fff;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      font-family: 'DM Sans', sans-serif;
+      letter-spacing: 0.02em;
+      box-shadow: 0 2px 8px rgba(24,95,165,0.25);
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.15s, box-shadow 0.15s;
+    }
+    .nsr-btn-calc:hover { background: var(--blue-dark); box-shadow: 0 4px 14px rgba(24,95,165,0.3); }
+    .nsr-btn-calc:active { transform: scale(0.98); }
+
+    .nsr-btn-print {
+      width: 100%;
+      height: 38px;
+      background: transparent;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 13px;
+      font-family: 'DM Sans', sans-serif;
+      color: var(--slate);
+      cursor: pointer;
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      user-select: none;
+      transition: background 0.15s;
+    }
+    .nsr-btn-print:hover { background: var(--slate-light); }
+
+    /* Status */
+    .status-msg {
+      font-size: 12px;
+      text-align: center;
+      padding: 8px 12px;
+      margin-top: 10px;
+      border-radius: 6px;
+      display: none;
+    }
+    .status-msg.success { color: #0F6E56; background: #e1f5ee; }
+    .status-msg.error   { color: #A32D2D; background: #fcebeb; }
+
+    /* Results */
+    #results-section { display: none; }
+
+    .result-info {
+      font-size: 13px;
+      color: var(--muted);
+      background: var(--slate-light);
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      border-left: 3px solid var(--blue);
+    }
+
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 400px) { .results-grid { grid-template-columns: 1fr; } }
+
+    .result-card {
+      border-radius: 12px;
+      padding: 18px 12px;
+      text-align: center;
+    }
+    .result-card.dsr18 { background: var(--blue-light); }
+    .result-card.dsr21 { background: var(--green-light); }
+    .result-card.dsr23 { background: var(--amber-light); }
+
+    .result-label { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 8px; }
+    .result-card.dsr18 .result-label { color: var(--blue); }
+    .result-card.dsr21 .result-label { color: var(--green); }
+    .result-card.dsr23 .result-label { color: var(--amber); }
+
+    .result-value { font-size: 24px; font-weight: 700; font-family: 'Source Serif 4', serif; }
+    .result-card.dsr18 .result-value { color: var(--blue); }
+    .result-card.dsr21 .result-value { color: var(--green); }
+    .result-card.dsr23 .result-value { color: var(--amber); }
+
+    .result-sub { font-size: 10px; color: #94a3b8; margin-top: 4px; font-weight: 500; }
+
+    /* Ad Block */
+    .ad-block {
+      margin: 4px 0 20px;
+      min-height: 90px;
+      text-align: center;
+    }
+
+    /* SEO Content */
+    .seo-block {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    }
+    .seo-block h2 {
+      font-family: 'Source Serif 4', serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--blue-dark);
+      margin-bottom: 10px;
+    }
+    .seo-block p {
+      font-size: 13.5px;
+      color: var(--slate);
+      line-height: 1.7;
+      margin-bottom: 10px;
+    }
+    .seo-block p:last-child { margin-bottom: 0; }
+
+    /* FAQ */
+    .faq-block {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    }
+    .faq-block h2 {
+      font-family: 'Source Serif 4', serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--blue-dark);
+      margin-bottom: 18px;
+    }
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+    }
+    .faq-item:last-child { border-bottom: none; padding-bottom: 0; margin-bottom: 0; }
+
+    .faq-q {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0;
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      padding: 4px 0;
+    }
+    .faq-q .faq-icon {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      background: var(--blue-light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--blue);
+      margin-top: 2px;
+    }
+
+    /* FAQ answer — always visible */
+    .faq-a {
+      font-size: 13px;
+      color: var(--slate);
+      line-height: 1.7;
+      padding-left: 28px;
+      padding-top: 8px;
+      display: block;
+    }
+    .faq-a a { color: var(--blue); font-weight: 600; }
+
+    /* Print */
+    #print-header { display: none; }
+    #print-input-table { display: none; }
+    #print-footer { display: none; }
+
+    @media print {
+      @page { margin: 10mm; size: A4; }
+      html, body { margin: 0 !important; padding: 0 !important; background: #fff !important; }
+      .no-print, .ad-block, .page-heading, .seo-block, .faq-block { display: none !important; }
+      .container { margin: 0 !important; padding: 0 !important; max-width: 100% !important; }
+      .card { border: none !important; padding: 0 !important; box-shadow: none !important; margin-bottom: 12px !important; }
+      #results-section { display: block !important; }
+      #print-header { display: block !important; text-align: center; border-bottom: 2px solid #185FA5; padding-bottom: 12px; margin-bottom: 16px; }
+      #print-header .pname { font-size: 20px; font-weight: 700; color: #185FA5; }
+      #print-header .psub  { font-size: 11px; color: #64748b; margin-top: 3px; }
+      #print-input-table { display: table !important; width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 14px; }
+      #print-input-table td { padding: 5px 4px; }
+      #print-input-table td:first-child { color: #64748b; width: 160px; }
+      #print-input-table td:last-child { font-weight: 600; }
+      #print-footer { display: block !important; font-size: 11px; color: #94a3b8; text-align: center; margin-top: 20px; border-top: 1px solid #e2e8f0; padding-top: 8px; }
+      .result-value { font-size: 20px !important; }
+      .results-grid { grid-template-columns: repeat(3, 1fr) !important; gap: 10px !important; }
+      .result-card { padding: 14px 10px !important; }
+      .nsr-btn-print { display: none !important; }
+    }
+  </style>
+    <!-- FAQ Schema -->
+    <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is Building Cost Index (BCI) in CPWD?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Building Cost Index (BCI) is a city-specific number issued by CPWD through quarterly/half-yearly circulars. It reflects the change in construction costs relative to a base year (DPAR). Engineers use it to apply a Cost Index % over DSR rates while preparing estimates or rate analyses for CPWD works."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I use this BCI Calculator?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Enter your city name, the date mentioned in the CPWD BCI circular, the Cost Index value for your city, and select the DPAR on which that CI is based. Click Calculate to instantly get CI% for DSR 2018, DSR 2021, and DSR 2023."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is DPAR and why does it matter?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "DPAR stands for Delhi Para Rates — the base schedule published by CPWD for Delhi region from which all city BCI values are derived. Each DPAR edition (2019, 2021, 2023, 2025) has a different base Cost Index. Selecting the correct DPAR is essential for accurate CI% calculation."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which DSR edition should I use for my estimate?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It depends on your NIT or contract document. CPWD currently accepts estimates based on DSR 2018, DSR 2021, and DSR 2023. This calculator provides CI% for all three editions simultaneously."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How is CI% calculated from the Cost Index?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Formula: CI% = ((Current CI − Base CI for DSR) / Base CI for DSR) × 100. The Base CI values for each DSR edition against each DPAR are pre-loaded in this calculator from CPWD Headquarters circulars."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I print or save the results?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. After calculating, click the Print Report button. A clean print-optimised layout opens with your city, date, CI value, DPAR, and all three DSR Cost Index % values. Use Ctrl+P and Save as PDF in your browser."
+        }
+      }
+    ]
+  }
+  </script> 
+    <!-- Page Heading -->
+    <div class="page-heading no-print">
+     <div class="tag">CPWD Tool</div>
+     <h1>Calculate Cost Index over DSR
+      <br>
+      for Your City</h1>
+     <div class="sub">BCI → CI% for DSR 2018 · DSR 2021 · DSR 2023 &nbsp;|&nbsp; Supports DPAR 2019 to 2025</div>
+    </div>
+    <!-- Print Header (print only) -->
+    <div id="print-header">
+     <div class="pname">www.vkteachlearn.online</div>
+     <div class="psub">Building Cost Index Calculator — Official Report</div>
+    </div>
+    <div class="container">
+     <!-- Calculator Card -->
+     <div class="card no-print">
+      <div class="section-title">Input Details</div>
+      <div class="form-grid">
+       <div class="form-group">
+        <label>City Name</label> <input type="text" id="nsrCityName" placeholder="e.g. Mumbai" autocomplete="off">
+       </div>
+       <div class="form-group">
+        <label>Date (as on)</label> <input type="date" id="nsrCiDate">
+       </div>
+       <div class="form-group">
+        <label>Current Cost Index</label> <input type="number" id="nsrCiValue" placeholder="e.g. 105" step="0.01" inputmode="decimal">
+       </div>
+       <div class="form-group">
+        <label>CI is based on (DPAR)</label> <select id="nsrDparBase"> <option value="">— Select DPAR —</option> <option value="DPAR 2025">DPAR 2025</option> <option value="DPAR 2023">DPAR 2023</option> <option value="DPAR 2021">DPAR 2021</option> <option value="DPAR 2020">DPAR 2020</option> <option value="DPAR 2019">DPAR 2019</option> <option value="DPAR 2012">DPAR 2012</option> </select>
+       </div>
+      </div>
+      <div class="nsr-btn-calc" id="nsrCalcBtn">⟳ Calculate Cost Index</div>
+      <div id="nsrStatusMsg" class="status-msg"></div>
+     </div>
+     <!-- Print Input Table -->
+     <table id="print-input-table">
+      <tbody>
+       <tr>
+        <td>City</td>
+        <td id="p-city"></td>
+       </tr>
+       <tr>
+        <td>Date (as on)</td>
+        <td id="p-date"></td>
+       </tr>
+       <tr>
+        <td>Current Cost Index</td>
+        <td id="p-ci"></td>
+       </tr>
+       <tr>
+        <td>DPAR Base</td>
+        <td id="p-dpar"></td>
+       </tr>
+      </tbody>
+     </table>
+     <!-- Results -->
+     <div id="results-section" class="card">
+      <div class="section-title">Results</div>
+      <div class="result-info" id="nsrResultInfo"></div>
+      <div class="results-grid">
+       <div class="result-card dsr18">
+        <div class="result-label">DSR 2018</div>
+        <div class="result-value" id="r2018">—</div>
+        <div class="result-sub">Cost Index %</div>
+       </div>
+       <div class="result-card dsr21">
+        <div class="result-label">DSR 2021</div>
+        <div class="result-value" id="r2021">—</div>
+        <div class="result-sub">Cost Index %</div>
+       </div>
+       <div class="result-card dsr23">
+        <div class="result-label">DSR 2023</div>
+        <div class="result-value" id="r2023">—</div>
+        <div class="result-sub">Cost Index %</div>
+       </div>
+      </div>
+      <div class="nsr-btn-print no-print" id="nsrPrintBtn">🖶 Print Report</div>
+     </div>
+     <!-- Ad 1 — Below Calculator -->
+     <div class="ad-block no-print">
+      
+      
+     </div>
+     <!-- Ad 2 — Below Calculator -->
+     <div class="ad-block no-print">
+      
+      
+     </div>
+     <!-- SEO Content -->
+     <div class="seo-block no-print">
+      <h2>About CPWD Building Cost Index (BCI)</h2>
+      <p>The <strong>Building Cost Index (BCI)</strong> is a key parameter in CPWD contract administration. It is issued city-wise by CPWD Headquarters through regular circulars and reflects the current cost of construction relative to a base year known as the <strong>Delhi Para Rates (DPAR)</strong>.</p>
+      <p>When a project estimate is prepared using DSR 2018, DSR 2021, or DSR 2023 rates, the applicable Cost Index % (CI%) must be applied over the DSR base to arrive at the admissible market rate. Since different cities receive their CI values referenced to different DPAR editions, engineers often need to convert the circular CI into CI% applicable for their specific DSR.</p>
+      <p>This calculator automates that conversion. Enter the city’s current CI value from the latest CPWD circular, select the DPAR it is based on, and the tool instantly computes the equivalent CI% for DSR 2018, DSR 2021, and DSR 2023 — so you can apply the correct percentage in your Rate Analysis or Abstract of Cost.</p>
+     </div>
+     <!-- Ad — Above FAQ -->
+     <div class="ad-block no-print">
+      
+      
+     </div>
+     <!-- FAQ — all answers always visible -->
+     <div class="faq-block no-print">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-item">
+       <div class="faq-q">
+        <span class="faq-icon">Q</span> What is Building Cost Index (BCI) in CPWD?
+       </div>
+       <div class="faq-a">Building Cost Index (BCI) is a city-specific number issued by CPWD through quarterly/half-yearly circulars. It reflects the change in construction costs relative to a base year (DPAR). Engineers use it to apply a Cost Index % over DSR rates while preparing estimates or rate analyses for CPWD works.</div>
+      </div>
+      <div class="faq-item">
+       <div class="faq-q">
+        <span class="faq-icon">Q</span> How do I use this BCI Calculator?
+       </div>
+       <div class="faq-a">
+        It’s simple — 4 steps: (1) Enter your city name. (2) Enter the date mentioned in the CPWD BCI circular. (3) Enter the Cost Index value for your city from that circular — you can find your city’s latest Cost Index at <a href="https://vkteachlearn.online/cpwd-building-cost-index-states/" target="_blank">CPWD Building Cost Index – State-wise List</a>. (4) Select the DPAR on which that CI is based — it is mentioned in the circular header. Click Calculate and you instantly get CI% for DSR 2018, DSR 2021, and DSR 2023.
+       </div>
+      </div>
+      <div class="faq-item">
+       <div class="faq-q">
+        <span class="faq-icon">Q</span> What is DPAR and why does it matter?
+       </div>
+       <div class="faq-a">DPAR stands for Delhi Para Rates — the base schedule published by CPWD for Delhi region from which all city BCI values are derived. Each DPAR edition (2019, 2021, 2023, 2025) has a different base Cost Index. The same city CI value gives different CI% depending on which DPAR it is referenced to, so selecting the correct DPAR is essential for accurate results.</div>
+      </div>
+      <div class="faq-item">
+       <div class="faq-q">
+        <span class="faq-icon">Q</span> Which DSR edition should I use for my estimate?
+       </div>
+       <div class="faq-a">It depends on your NIT or contract document. CPWD currently accepts estimates based on DSR 2018, DSR 2021, and DSR 2023. Check the NIT conditions or your AE/EE’s instructions. This calculator provides CI% for all three editions simultaneously so you don’t need to recalculate separately.</div>
+      </div>
+      <div class="faq-item">
+       <div class="faq-q">
+        <span class="faq-icon">Q</span> How is CI% calculated from the Cost Index?
+       </div>
+       <div class="faq-a">Formula: CI% = ((Current CI − Base CI for DSR) ÷ Base CI for DSR) × 100. The Base CI values for each DSR edition against each DPAR are derived from CPWD Headquarters circulars and are pre-loaded in this calculator. No manual lookup needed.</div>
+      </div>
+      <div class="faq-item">
+       <div class="faq-q">
+        <span class="faq-icon">Q</span> Can I print or save the results?
+       </div>
+       <div class="faq-a">Yes. After calculating, click the Print Report button below the results. A clean print-optimised layout opens in a new tab showing your city, date, CI value, DPAR, and all three DSR Cost Index % values. Use Ctrl+P → Save as PDF in your browser to save a copy for your records.</div>
+      </div>
+     </div>
+     <!-- Ad — Below FAQ -->
+     <div class="ad-block no-print">
+      
+      
+     </div>
+    </div>
+    <!-- Print Footer -->
+    <div id="print-footer">
+     Generated by vkteachlearn.online &nbsp;|&nbsp; Building Cost Index Calculator &nbsp;|&nbsp; Report generated on <span id="p-gendate"></span>
+    </div>
+    <script>
+  var NSR_SHEET_URL = "https://script.google.com/macros/s/AKfycbx16xfQ1593Abe-cP_-7pWWQo9lec4xi_P0gXQIOx5U-FOmJb-DjDj5uwYP8wmE0fs4fw/exec";
+
+  var NSR_BASES = {
+    "DPAR 2012": { dsr2018: 118,    dsr2021: 125.14, dsr2023: 133.89 },
+    "DPAR 2019": { dsr2018: 99.05,    dsr2021: 106.20, dsr2023: 113.82 },
+    "DPAR 2020": { dsr2018: 101.82, dsr2021: 105,    dsr2023: 112.69 },
+    "DPAR 2021": { dsr2018: 96.92,  dsr2021: 100,    dsr2023: 107    },
+    "DPAR 2023": { dsr2018: 91.18,  dsr2021: 93.71,  dsr2023: 100    },
+    "DPAR 2025": { dsr2018: 89.26,  dsr2021: 91.62,  dsr2023: 97.72  }
+  };
+
+  function nsrFmt(val) { return val.toFixed(2) + "%"; }
+
+  function nsrCalculate() {
+    var city    = document.getElementById('nsrCityName').value.trim();
+    var dateVal = document.getElementById('nsrCiDate').value;
+    var ci      = parseFloat(document.getElementById('nsrCiValue').value);
+    var dpar    = document.getElementById('nsrDparBase').value;
+    var msg     = document.getElementById('nsrStatusMsg');
+
+    if (!city || !dateVal || isNaN(ci) || !dpar) {
+      msg.className = 'status-msg error';
+      msg.style.display = 'block';
+      msg.textContent = 'Please fill all fields before calculating.';
+      return;
+    }
+
+    var base  = NSR_BASES[dpar];
+    var r2018 = ((ci - base.dsr2018) / base.dsr2018) * 100;
+    var r2021 = ((ci - base.dsr2021) / base.dsr2021) * 100;
+    var r2023 = ((ci - base.dsr2023) / base.dsr2023) * 100;
+
+    document.getElementById('r2018').textContent = nsrFmt(r2018);
+    document.getElementById('r2021').textContent = nsrFmt(r2021);
+    document.getElementById('r2023').textContent = nsrFmt(r2023);
+
+    var displayDate = new Date(dateVal).toLocaleDateString('en-IN', {
+      day: '2-digit', month: 'short', year: 'numeric'
+    });
+
+    document.getElementById('nsrResultInfo').textContent =
+      city + '  |  As on: ' + displayDate + '  |  CI: ' + ci + '  |  Base: ' + dpar;
+
+    document.getElementById('results-section').style.display = 'block';
+
+    document.getElementById('p-city').textContent    = city;
+    document.getElementById('p-date').textContent    = displayDate;
+    document.getElementById('p-ci').textContent      = ci;
+    document.getElementById('p-dpar').textContent    = dpar;
+    document.getElementById('p-gendate').textContent = new Date().toLocaleDateString('en-IN');
+
+    msg.className     = 'status-msg success';
+    msg.style.display = 'block';
+    msg.textContent   = 'Saving to Google Sheets\u2026';
+
+    fetch(NSR_SHEET_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        city: city, date: displayDate, ci: ci, dpar: dpar,
+        dsr2018: nsrFmt(r2018), dsr2021: nsrFmt(r2021), dsr2023: nsrFmt(r2023)
+      })
+    }).then(function() {
+      msg.textContent = 'Data saved to Google Sheets successfully.';
+    }).catch(function() {
+      msg.className   = 'status-msg error';
+      msg.textContent = 'Could not save to Google Sheets. Results are correct.';
+    });
+  }
+
+  // ── Print in new blank tab — no WordPress header/footer ──
+  function nsrOpenPrint() {
+    var city    = document.getElementById('p-city').textContent;
+    var date    = document.getElementById('p-date').textContent;
+    var ci      = document.getElementById('p-ci').textContent;
+    var dpar    = document.getElementById('p-dpar').textContent;
+    var gendate = document.getElementById('p-gendate').textContent;
+    var r2018   = document.getElementById('r2018').textContent;
+    var r2021   = document.getElementById('r2021').textContent;
+    var r2023   = document.getElementById('r2023').textContent;
+    var info    = document.getElementById('nsrResultInfo').textContent;
+
+    var pw = window.open('', '_blank');
+    pw.document.write('<!DOCTYPE html><html><head><meta charset="UTF-8"><title>BCI Report \u2013 VK Tech Learn</title><style>');
+    pw.document.write('*{box-sizing:border-box;margin:0;padding:0;}');
+    pw.document.write('body{font-family:Arial,sans-serif;padding:20px;color:#1e293b;}');
+    pw.document.write('.ph{text-align:center;border-bottom:2px solid #185FA5;padding-bottom:12px;margin-bottom:20px;}');
+    pw.document.write('.ph .pname{font-size:22px;font-weight:700;color:#185FA5;}');
+    pw.document.write('.ph .psub{font-size:12px;color:#64748b;margin-top:3px;}');
+    pw.document.write('table{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:16px;}');
+    pw.document.write('td{padding:6px 4px;}');
+    pw.document.write('td:first-child{color:#64748b;width:160px;}');
+    pw.document.write('td:last-child{font-weight:600;}');
+    pw.document.write('.info{font-size:13px;color:#64748b;background:#f8fafc;border-radius:8px;padding:10px 14px;margin-bottom:16px;border-left:3px solid #185FA5;}');
+    pw.document.write('.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px;}');
+    pw.document.write('.rc{border-radius:10px;padding:16px 12px;text-align:center;}');
+    pw.document.write('.rc .rl{font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:8px;}');
+    pw.document.write('.rc .rv{font-size:26px;font-weight:700;}');
+    pw.document.write('.rc .rs{font-size:10px;color:#94a3b8;margin-top:4px;}');
+    pw.document.write('.d18{background:#e6f1fb;} .d18 .rl,.d18 .rv{color:#185FA5;}');
+    pw.document.write('.d21{background:#e1f5ee;} .d21 .rl,.d21 .rv{color:#0F6E56;}');
+    pw.document.write('.d23{background:#faeeda;} .d23 .rl,.d23 .rv{color:#854F0B;}');
+    pw.document.write('.pf{font-size:11px;color:#94a3b8;text-align:center;margin-top:24px;border-top:1px solid #e2e8f0;padding-top:10px;}');
+    pw.document.write('@media print{@page{margin:10mm;size:A4;}body{padding:0;}}');
+    pw.document.write('</style></head><body>');
+    pw.document.write('<div class="ph"><div class="pname">www.vkteachlearn.online</div><div class="psub">Building Cost Index Calculator \u2014 Official Report</div></div>');
+    pw.document.write('<table>');
+    pw.document.write('<tr><td>City</td><td>' + city + '</td></tr>');
+    pw.document.write('<tr><td>Date (as on)</td><td>' + date + '</td></tr>');
+    pw.document.write('<tr><td>Current Cost Index</td><td>' + ci + '</td></tr>');
+    pw.document.write('<tr><td>DPAR Base</td><td>' + dpar + '</td></tr>');
+    pw.document.write('</table>');
+    pw.document.write('<div class="info">' + info + '</div>');
+    pw.document.write('<div class="grid">');
+    pw.document.write('<div class="rc d18"><div class="rl">DSR 2018</div><div class="rv">' + r2018 + '</div><div class="rs">Cost Index %</div></div>');
+    pw.document.write('<div class="rc d21"><div class="rl">DSR 2021</div><div class="rv">' + r2021 + '</div><div class="rs">Cost Index %</div></div>');
+    pw.document.write('<div class="rc d23"><div class="rl">DSR 2023</div><div class="rv">' + r2023 + '</div><div class="rs">Cost Index %</div></div>');
+    pw.document.write('</div>');
+    pw.document.write('<div class="pf">Generated by vkteachlearn.online &nbsp;|&nbsp; Building Cost Index Calculator &nbsp;|&nbsp; Report generated on ' + gendate + '</div>');
+    pw.document.write('</body></html>');
+    pw.document.close();
+    pw.focus();
+    setTimeout(function() { pw.print(); }, 400);
+  }
+
+  // ── Attach all events after DOM ready — WordPress safe ──
+  document.addEventListener('DOMContentLoaded', function() {
+
+    var calcBtn = document.getElementById('nsrCalcBtn');
+    if (calcBtn) { calcBtn.addEventListener('click', nsrCalculate); }
+
+    var printBtn = document.getElementById('nsrPrintBtn');
+    if (printBtn) { printBtn.addEventListener('click', nsrOpenPrint); }
+
+    // Auto-fill from URL parameters (when arriving from blog mini-calculator)
+    var urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('auto') === '1') {
+      var pCity = urlParams.get('city');
+      var pDate = urlParams.get('date');
+      var pCi   = urlParams.get('ci');
+      var pDpar = urlParams.get('dpar');
+      if (pCity) document.getElementById('nsrCityName').value = pCity;
+      if (pDate) document.getElementById('nsrCiDate').value   = pDate;
+      if (pCi)   document.getElementById('nsrCiValue').value  = pCi;
+      if (pDpar) document.getElementById('nsrDparBase').value = pDpar;
+      if (pCity && pDate && pCi && pDpar) { nsrCalculate(); }
+    }
+
+  });
+</script>
+</body>
+</html>

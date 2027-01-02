@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CPWD Building Cost Index Calculator — VK Tech Learn</title>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+@media print {
+  @page { size: A3 landscape; margin: 10mm 8mm; }
+  html,body { background:#fff !important; }
+  .header,.setup-card,.par-tabs,.result-right,.footnote { display:none !important; }
+  .main { padding:0 !important; max-width:100% !important; }
+  .result-bar { background:#1a5276 !important; -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; border-radius:6px !important; padding:10px 16px !important; margin-bottom:8px !important; page-break-inside:avoid; }
+  .result-val { font-size:26px !important; }
+  .result-meta,.result-rounded { font-size:11px !important; }
+  .table-card { box-shadow:none !important; border:1px solid #ccc !important; border-radius:0 !important; }
+  .table-wrap { overflow:visible !important; }
+  table { font-size:7.5px !important; min-width:unset !important; width:100% !important; table-layout:fixed; }
+  thead tr:first-child,thead tr:last-child { -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; }
+  .th-base,.th-wt,.th-rev,.th-ci { -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; }
+  .calc-cell,.wt-cell,.ci-cell,.wt-comp-cell { -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; }
+  tr.group-hdr td,tr.total-row td { -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; }
+  thead th { padding:3px 4px !important; font-size:7px !important; white-space:normal !important; }
+  tbody td { padding:3px 4px !important; border-bottom:1px solid #e0e8f0 !important; }
+  input.rate-input { border:1px solid #ccc !important; background:#fffbea !important; -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; padding:2px 3px !important; font-size:7.5px !important; width:60px !important; }
+  .print-footer { display:block !important; }
+}
+.print-footer { display:none; text-align:center; font-size:8px; color:#666; margin-top:8px; font-family:sans-serif; border-top:1px solid #ddd; padding-top:6px; }
+</style>
+<style>
+:root{--primary:#1a5276;--accent:#1e73be;--border:#c5d9ed;--text:#2c3e50;--muted:#5d6d7e;--success:#1a7a4a;--card-shadow:0 4px 18px rgba(26,82,118,0.10);}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Nunito Sans',sans-serif;background:#f4f8fc;color:var(--text);font-size:15px;line-height:1.7;}
+.header{background:linear-gradient(135deg,#0d3349 0%,#1a5276 50%,#1e73be 100%);padding:32px 40px 28px;color:#fff;}
+.header-inner{max-width:1140px;margin:0 auto;display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-wrap:wrap;}
+.header-badge{font-size:11px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.25);padding:4px 12px;border-radius:20px;display:inline-block;margin-bottom:10px;}
+.header h1{font-family:'Merriweather',serif;font-size:clamp(18px,2.8vw,24px);font-weight:900;line-height:1.3;max-width:560px;}
+.header-sub{font-size:13.5px;opacity:0.8;margin-top:6px;}
+.nsrcivil-logo{font-family:'Merriweather',serif;font-size:13px;font-weight:700;color:rgba(255,255,255,0.85);white-space:nowrap;margin-top:4px;}
+.main{max-width:1140px;margin:0 auto;padding:28px 24px 60px;}
+.setup-card{background:#fff;border-radius:14px;box-shadow:var(--card-shadow);padding:24px 28px;margin-bottom:20px;border:1px solid var(--border);}
+.setup-card h2{font-family:'Merriweather',serif;font-size:16px;color:var(--primary);font-weight:700;margin-bottom:18px;}
+.setup-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;}
+.field-group{display:flex;flex-direction:column;gap:5px;}
+.field-group label{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:0.8px;color:var(--primary);}
+.field-group input,.field-group select{border:1.5px solid var(--border);border-radius:8px;padding:9px 12px;font-family:'Nunito Sans',sans-serif;font-size:14px;color:var(--text);background:#f8fbff;transition:border-color 0.2s;outline:none;}
+.field-group input:focus,.field-group select:focus{border-color:var(--accent);background:#fff;}
+.par-tabs{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap;}
+.par-tab{padding:8px 22px;border-radius:8px;font-weight:800;font-size:13px;cursor:pointer;border:2px solid var(--border);background:#f8fbff;color:var(--muted);transition:all 0.2s;}
+.par-tab.active{background:var(--primary);color:#fff;border-color:var(--primary);}
+.par-tab:hover:not(.active){border-color:var(--accent);color:var(--accent);}
+.result-bar{background:linear-gradient(135deg,#0d3349,#1a5276);border-radius:14px;padding:20px 28px;margin-bottom:20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;}
+.result-left{color:#fff;}
+.result-label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#7ab8d9;margin-bottom:4px;}
+.result-val{font-family:'Merriweather',serif;font-size:48px;font-weight:900;color:#fff;line-height:1;}
+.result-rounded{font-size:14px;color:rgba(255,255,255,0.75);margin-top:4px;}
+.result-rounded strong{color:#a8d8f0;font-size:22px;}
+.result-meta{font-size:12px;opacity:0.65;margin-top:6px;}
+.result-right{display:flex;gap:10px;flex-wrap:wrap;}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:10px 20px;border-radius:8px;font-family:'Nunito Sans',sans-serif;font-size:13.5px;font-weight:800;cursor:pointer;border:none;transition:all 0.2s;}
+.btn-excel{background:#1a7a4a;color:#fff;}
+.btn-excel:hover{background:#145c38;}
+.btn-pdf{background:#c0392b;color:#fff;}
+.btn-pdf:hover{background:#962d22;}
+.table-card{background:#fff;border-radius:14px;box-shadow:var(--card-shadow);border:1px solid var(--border);overflow:hidden;}
+.table-wrap{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:960px;}
+thead tr:first-child{background:var(--primary);color:#fff;}
+thead th{padding:9px 9px;text-align:center;font-weight:700;font-size:11.5px;white-space:nowrap;border-right:1px solid rgba(255,255,255,0.1);}
+thead th:nth-child(1),thead th:nth-child(2),thead th:nth-child(3){text-align:left;}
+.th-base{background:#0d3349!important;}
+.th-wt{background:#1e73be!important;}
+.th-rev{background:#1a7a4a!important;}
+.th-ci{background:#6c3483!important;}
+tbody td{padding:7px 9px;border-bottom:1px solid #e8f0f8;vertical-align:middle;text-align:right;}
+tbody td:nth-child(1){text-align:center;width:40px;}
+tbody td:nth-child(2){text-align:left;min-width:160px;}
+tbody td:nth-child(3),tbody td:nth-child(4){text-align:center;}
+tr.group-hdr td{background:#e8f2fb;font-weight:800;color:var(--primary);font-size:13px;text-align:left!important;padding-left:12px;}
+tr.sub-row td:nth-child(2){padding-left:22px;color:var(--muted);font-size:12px;}
+tr.sub-row td:nth-child(1){color:var(--muted);}
+tr:nth-child(even):not(.group-hdr):not(.total-row){background:#f8fbff;}
+tr:hover:not(.group-hdr):not(.total-row){background:#dceefa;}
+tr.total-row td{background:#0d3349!important;color:#fff!important;font-weight:800!important;font-size:13.5px;padding:11px 9px;}
+.calc-cell{background:#f0f9f4;color:var(--success);font-weight:700;}
+.wt-cell{background:#eaf4ff;color:var(--primary);font-weight:800;}
+.ci-cell{background:#f5eef8;color:#6c3483;font-weight:800;}
+.wt-comp-cell{background:#e8f4fd;color:var(--accent);font-weight:800;text-align:center!important;}
+.total-ci{background:#f5eef8!important;color:#6c3483!important;font-weight:900!important;font-size:15px!important;}
+.total-wt{background:#e8f4fd!important;color:var(--accent)!important;}
+input.rate-input{width:88px;border:1.5px solid #f0c040;border-radius:6px;padding:5px 7px;font-size:12.5px;text-align:right;font-family:'Nunito Sans',sans-serif;background:#fffbea;color:var(--text);outline:none;transition:border-color 0.15s;}
+input.rate-input:focus{border-color:var(--accent);background:#fff;}
+input.rate-input.filled{background:#f0f9f4;border-color:#a9dfbf;}
+.footnote{padding:12px 16px;font-size:12px;color:var(--muted);line-height:1.8;border-top:1px solid var(--border);}
+@media(max-width:640px){.header{padding:24px 18px;}.main{padding:16px 12px 40px;}.result-val{font-size:36px;}}
+
+/* ── PRINT / PDF ── */
+@media print {
+  @page { size: A3 landscape; margin: 8mm 6mm; }
+
+  /* Force color printing */
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; color-adjust: exact !important; }
+
+  /* Hide website chrome */
+  .header, .setup-card, .par-tabs, .result-right, .footnote { display: none !important; }
+  .main { padding: 0 !important; max-width: 100% !important; }
+
+  /* Print-only title block */
+  .print-only { display: block !important; }
+
+  /* Result bar — keep colors */
+  .result-bar {
+    border-radius: 4px !important;
+    margin: 0 0 5px 0 !important;
+    padding: 8px 14px !important;
+    page-break-inside: avoid;
+  }
+  .result-val { font-size: 32px !important; }
+
+  /* Table */
+  .table-card { box-shadow: none !important; border: 1px solid #ccc !important; border-radius: 4px !important; }
+  table { min-width: unset !important; font-size: 8.5px !important; page-break-inside: auto; }
+  tr { page-break-inside: avoid; }
+  thead { display: table-header-group; }
+
+  /* All colored cells keep color */
+  .th-base  { background: #0d3349 !important; color: #fff !important; }
+  .th-wt    { background: #1e73be !important; color: #fff !important; }
+  .th-rev   { background: #1a7a4a !important; color: #fff !important; }
+  .th-ci    { background: #6c3483 !important; color: #fff !important; }
+  tr.group-hdr td { background: #e8f2fb !important; color: #1a5276 !important; }
+  tr.total-row td { background: #0d3349 !important; color: #fff !important; }
+  .total-ci { background: #f5eef8 !important; color: #6c3483 !important; }
+  .total-wt { background: #e8f4fd !important; color: #1e73be !important; }
+  .calc-cell { background: #f0f9f4 !important; color: #1a7a4a !important; }
+  .wt-cell   { background: #eaf4ff !important; color: #1a5276 !important; }
+  .ci-cell   { background: #f5eef8 !important; color: #6c3483 !important; }
+  .wt-comp-cell { background: #e8f4fd !important; color: #1e73be !important; }
+
+  /* Input cells — show value, no spinner */
+  input.rate-input {
+    border: 1px solid #aaa !important;
+    background: #fffbea !important;
+    -webkit-appearance: none;
+    padding: 2px 4px !important;
+    font-size: 8.5px !important;
+    width: 70px !important;
+  }
+
+  /* Print footer */
+  .print-footer { display: block !important; text-align: center; font-size: 8px; color: #777; margin-top: 6px; font-style: italic; }
+}
+.print-only { display: none; }
+.print-footer { display: none; }
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-inner">
+    <div>
+      <div class="header-badge">🧮 Digital Tool</div>
+      <h1>CPWD Building Cost Index Calculator</h1>
+      <div class="header-sub">Enter current market rates — all calculations happen automatically</div>
+    </div>
+    <div class="nsrcivil-logo">VK Tech Learn · vkteachlearn.online</div>
+  </div>
+</div>
+<div class="main">
+  <div class="setup-card">
+    <h2>⚙️ Configure</h2>
+    <div class="setup-grid">
+      <div class="field-group">
+        <label>PAR Edition</label>
+        <select id="parSelect" onchange="changePAR()">
+          <option value="2021">PAR 2021 (Base: 01.04.2021)</option>
+          <option value="2023" selected>PAR 2023 (Base: 01.04.2023)</option>
+          <option value="2025">PAR 2025 (Base: 01.04.2025)</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label>Cost Index as on</label>
+        <input type="date" id="revDate" oninput="updateDateLabel()">
+      </div>
+      <div class="field-group">
+        <label>Station / Location</label>
+        <input type="text" id="stationInput" placeholder="e.g. Delhi, Mumbai..." oninput="updateMeta()">
+      </div>
+    </div>
+  </div>
+  <div class="par-tabs">
+    <div class="par-tab" onclick="setParTab('2021')">PAR 2021</div>
+    <div class="par-tab active" onclick="setParTab('2023')">PAR 2023</div>
+    <div class="par-tab" onclick="setParTab('2025')">PAR 2025</div>
+  </div>
+  <div class="print-only" style="background:#1a5276;color:#fff;padding:10px 14px;margin-bottom:0;font-family:sans-serif;">
+    <div style="font-size:13px;font-weight:bold;" id="printTitle">CALCULATION OF BUILDING COST INDEX</div>
+    <div style="font-size:9px;opacity:0.8;margin-top:3px;" id="printMeta"></div>
+  </div>
+  <div class="result-bar">
+    <div class="result-left">
+      <div class="result-label" id="activeParLabel">Building Cost Index — PAR 2023</div>
+      <div class="result-val" id="bciVal">—</div>
+      <div class="result-rounded">Rounded (CPWD Official) → <strong id="bciRound">—</strong></div>
+      <div class="result-meta" id="resultMeta"></div>
+    </div>
+    <div class="result-right">
+      <button class="btn btn-pdf" onclick="downloadPDF()">🖨 Save as PDF</button>
+    </div>
+  </div>
+
+  <!-- All 3 PAR results summary -->
+  <div id="allParResults" style="display:none;background:#fff;border-radius:14px;border:1px solid var(--border);box-shadow:var(--card-shadow);margin-bottom:20px;overflow:hidden;">
+    <div style="background:var(--primary);padding:11px 20px;display:flex;align-items:center;justify-content:space-between;">
+      <span style="color:#fff;font-weight:800;font-size:13px;letter-spacing:0.5px;">📊 Cost Index — All PAR Editions (same market rates)</span>
+      <span style="color:rgba(255,255,255,0.6);font-size:11px;" id="allParDateLabel"></span>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0;">
+      <div style="padding:16px 20px;border-right:1px solid var(--border);text-align:center;">
+        <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.8px;color:var(--muted);margin-bottom:6px;">PAR 2021</div>
+        <div style="font-family:'Merriweather',serif;font-size:32px;font-weight:900;color:var(--primary);line-height:1;" id="bci2021Raw">—</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:4px;">Rounded → <strong style="color:var(--primary);font-size:18px;" id="bci2021Round">—</strong></div>
+        <div style="font-size:11px;color:var(--accent);margin-top:4px;">Base: 01.04.2021</div>
+      </div>
+      <div style="padding:16px 20px;border-right:1px solid var(--border);text-align:center;background:#eaf3fb;">
+        <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.8px;color:var(--muted);margin-bottom:6px;">PAR 2023</div>
+        <div style="font-family:'Merriweather',serif;font-size:32px;font-weight:900;color:var(--primary);line-height:1;" id="bci2023Raw">—</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:4px;">Rounded → <strong style="color:var(--primary);font-size:18px;" id="bci2023Round">—</strong></div>
+        <div style="font-size:11px;color:var(--accent);margin-top:4px;">Base: 01.04.2023</div>
+      </div>
+      <div style="padding:16px 20px;text-align:center;">
+        <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.8px;color:var(--muted);margin-bottom:6px;">PAR 2025</div>
+        <div style="font-family:'Merriweather',serif;font-size:32px;font-weight:900;color:var(--primary);line-height:1;" id="bci2025Raw">—</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:4px;">Rounded → <strong style="color:var(--primary);font-size:18px;" id="bci2025Round">—</strong></div>
+        <div style="font-size:11px;color:var(--accent);margin-top:4px;">Base: 01.04.2025</div>
+      </div>
+    </div>
+    <div style="padding:8px 18px;background:#f8fbff;border-top:1px solid var(--border);font-size:11px;color:var(--muted);">
+      ℹ️ Calculated using same market rates entered above — only base rates (Col 7) differ by PAR edition. Partial results shown if not all rates are entered.
+    </div>
+  </div>
+  <div class="table-card">
+    <div class="table-wrap">
+      <table id="bciTable">
+        <thead>
+          <tr>
+            <th rowspan="2" style="vertical-align:middle;">S.N.</th>
+            <th rowspan="2" style="vertical-align:middle;text-align:left;min-width:160px;">Description</th>
+            <th rowspan="2" style="vertical-align:middle;">Unit</th>
+            <th rowspan="2" style="vertical-align:middle;">%age<br><span style="font-weight:400;opacity:.75;">(4)</span></th>
+            <th colspan="3" class="th-base" style="border-bottom:2px solid rgba(255,255,255,.2);" id="baseHeader">As on 01.04.2023 — PAR 2023 (Base)</th>
+            <th class="th-wt" rowspan="2" style="vertical-align:middle;">Wt.<br>Comp.<br><span style="font-weight:400;opacity:.8;">(8)</span></th>
+            <th colspan="3" class="th-rev" style="border-bottom:2px solid rgba(255,255,255,.2);" id="revHeader">Market Rate as on —</th>
+            <th class="th-ci" rowspan="2" style="vertical-align:middle;">Cost<br>Index<br><span style="font-weight:400;opacity:.8;">(12)</span></th>
+          </tr>
+          <tr>
+            <th class="th-base" style="font-size:10px;">Rate (Rs.)<br>(5)</th>
+            <th class="th-base" style="font-size:10px;">Prop. Value<br>(6)=(5)×(4)</th>
+            <th class="th-base" style="font-size:10px;">Wt. Rate<br>(7)=Σ(6)</th>
+            <th class="th-rev" style="font-size:10px;">Rate (Rs.)<br>(9)</th>
+            <th class="th-rev" style="font-size:10px;">Prop. Value<br>(10)=(9)×(4)</th>
+            <th class="th-rev" style="font-size:10px;">Wt. Rate<br>(11)=Σ(10)</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+    <div class="footnote">
+      <strong>How to use:</strong> Enter current market rates in the yellow input fields (Col 9). All proportionate values, weightage rates and cost index calculate automatically. &nbsp;|&nbsp; Col(12) = Col(11) × Col(8) / Col(7) &nbsp;|&nbsp; Final BCI = Σ Col(12) for all 13 items
+    </div>
+  </div>
+  <div class="print-footer">Generated by VK Tech Learn &nbsp;·&nbsp; vkteachlearn.online &nbsp;·&nbsp; For reference only &nbsp;·&nbsp; <span id="printMeta"></span></div>
+</div>
+
+<script>
+var PAR_DATA={
+  '2021':{label:'PAR 2021',baseDate:'01.04.2021',items:[
+    {sn:'1',desc:'Bricks (Fly Ash)',unit:'1000 nos.',subs:[{name:'',pct:1,br:4500}],wt:8},
+    {sn:'2',desc:'Cement (OPC)',unit:'qtl.',subs:[{name:'',pct:1,br:500}],wt:14.5},
+    {sn:'3',desc:'TMT Steel Reinforcement Bar',unit:'qtl',subs:[{name:'8 & 10 mm dia',pct:0.5,br:4900},{name:'12 & 16 mm dia',pct:0.5,br:4900}],wt:19.5},
+    {sn:'4',desc:'Aggregates 20mm',unit:'cum',subs:[{name:'Natural sources',pct:0.75,br:1400},{name:'Aggregates 20mm (RCA)',pct:0.25,br:957}],wt:6.5},
+    {sn:'5',desc:'Sand (Coarse Sand)',unit:'cum',subs:[{name:'Natural sources',pct:0.75,br:1500},{name:'Sand (Coarse Sand) RA',pct:0.25,br:741}],wt:3},
+    {sn:'6',desc:'Flooring Items',unit:'sqm',subs:[{name:'Vitrified Tiles',pct:0.5,br:560},{name:'Ceramic Tiles',pct:0.2,br:300},{name:'Kota Stone',pct:0.1,br:320},{name:'Granite Stone',pct:0.2,br:1800}],wt:5},
+    {sn:'7',desc:'Paints',unit:'litre',subs:[{name:'Synthetic Enamel Paint',pct:0.3333,br:175},{name:'Acrylic Washable Distemper',pct:0.3333,br:40},{name:'Premium Acrylic Paint',pct:0.3333,br:200}],wt:3},
+    {sn:'8',desc:'Door / Windows (Wooden/uPVC/Aluminium/Steel)',unit:'sqm',subs:[{name:'35mm Flush Door Shutters (both side commercial veneering)',pct:0.3,br:1000},{name:'Factory made Z-section Steel Windows',pct:0.15,br:1750},{name:'uPVC Windows',pct:0.2,br:3500},{name:'Aluminium Window',pct:0.35,br:2350}],wt:7},
+    {sn:'9',desc:'Pipes',unit:'metre',subs:[{name:'15mm GI Pipes',pct:0.1,br:95},{name:'100mm CI Pipes',pct:0.4,br:650},{name:'20mm Black Conduits',pct:0.2,br:70},{name:'20mm CPVC Pipes',pct:0.3,br:80}],wt:2.5},
+    {sn:'10',desc:'Lamps & Fans',unit:'each',subs:[{name:'Ceiling Fans 1200mm (5 Star)',pct:0.5,br:1590},{name:'1200mm LED Tube Lights with fittings',pct:0.4,br:640},{name:'LED Bulbs 9/11W',pct:0.1,br:90}],wt:4.5},
+    {sn:'11',desc:'Electrical Machinery, Motor 7.5HP (Pump Set) 1500 RPM',unit:'each',subs:[{name:'',pct:1,br:23010}],wt:2.5},
+    {sn:'12',desc:'Wires & Cables',unit:'100 mtr',subs:[{name:'Copper Wire 1.5 sqmm',pct:0.7,br:1335},{name:'Copper Wire 4.0 sqmm',pct:0.3,br:3180}],wt:4},
+    {sn:'13',desc:'Labour',unit:'Day',subs:[{name:'Skilled',pct:0.5,br:784},{name:'Unskilled',pct:0.5,br:645}],wt:20}
+  ]},
+  '2023':{label:'PAR 2023',baseDate:'01.04.2023',items:[
+    {sn:'1',desc:'Bricks (Fly Ash)',unit:'1000 nos.',subs:[{name:'',pct:1,br:4750}],wt:8},
+    {sn:'2',desc:'Cement (OPC)',unit:'qtl.',subs:[{name:'',pct:1,br:515.60}],wt:14.5},
+    {sn:'3',desc:'TMT Steel Reinforcement Bar',unit:'qtl',subs:[{name:'8 & 10 mm dia',pct:0.5,br:5550},{name:'12 & 16 mm dia',pct:0.5,br:5550}],wt:19.5},
+    {sn:'4',desc:'Aggregates 20mm',unit:'cum',subs:[{name:'Natural sources',pct:0.75,br:1425},{name:'Aggregates 20mm (RCA)',pct:0.25,br:957}],wt:6.5},
+    {sn:'5',desc:'Sand (Coarse Sand)',unit:'cum',subs:[{name:'Natural sources',pct:0.75,br:1450},{name:'Sand (Coarse Sand) RA',pct:0.25,br:957}],wt:3},
+    {sn:'6',desc:'Flooring Items',unit:'sqm',subs:[{name:'Vitrified Tiles',pct:0.5,br:550},{name:'Ceramic Tiles',pct:0.2,br:300},{name:'Kota Stone',pct:0.1,br:320},{name:'Granite Stone',pct:0.2,br:1800}],wt:5},
+    {sn:'7',desc:'Paints',unit:'litre',subs:[{name:'Synthetic Enamel Paint',pct:0.3333,br:178},{name:'Acrylic Washable Distemper',pct:0.3333,br:38},{name:'Premium Acrylic Paint',pct:0.3333,br:180}],wt:3},
+    {sn:'8',desc:'Door / Windows (Wooden/uPVC/Aluminium/Steel)',unit:'sqm',subs:[{name:'35mm Flush Door Shutters (both side commercial veneering)',pct:0.3,br:1050},{name:'Factory made Z-section Steel Windows',pct:0.15,br:1750},{name:'uPVC Windows',pct:0.2,br:3500},{name:'Aluminium Window',pct:0.35,br:2350}],wt:7},
+    {sn:'9',desc:'Pipes',unit:'metre',subs:[{name:'15mm GI Pipes',pct:0.1,br:95},{name:'100mm CI Pipes',pct:0.4,br:650},{name:'20mm Black Conduits',pct:0.2,br:80},{name:'20mm CPVC Pipes',pct:0.3,br:80}],wt:2.5},
+    {sn:'10',desc:'Lamps & Fans',unit:'each',subs:[{name:'Ceiling Fans 1200mm (5 Star)',pct:0.5,br:1584},{name:'1200mm LED Tube Lights with fittings',pct:0.4,br:467},{name:'LED Bulbs 9/11W',pct:0.1,br:86}],wt:4.5},
+    {sn:'11',desc:'Electrical Machinery, Motor 7.5HP (Pump Set) 1500 RPM',unit:'each',subs:[{name:'',pct:1,br:26631}],wt:2.5},
+    {sn:'12',desc:'Wires & Cables',unit:'100 mtr',subs:[{name:'Copper Wire 1.5 sqmm',pct:0.7,br:1600},{name:'Copper Wire 4.0 sqmm',pct:0.3,br:3700}],wt:4},
+    {sn:'13',desc:'Labour',unit:'Day',subs:[{name:'Skilled',pct:0.5,br:897},{name:'Unskilled',pct:0.5,br:736}],wt:20}
+  ]},
+  '2025':{label:'PAR 2025',baseDate:'01.04.2025',items:[
+    {sn:'1',desc:'Bricks (Fly Ash)',unit:'1000 nos.',subs:[{name:'',pct:1,br:4750}],wt:8},
+    {sn:'2',desc:'Cement (OPC)',unit:'qtl.',subs:[{name:'',pct:1,br:523.45}],wt:14.5},
+    {sn:'3',desc:'TMT Steel Reinforcement Bar',unit:'qtl',subs:[{name:'8 & 10 mm dia',pct:0.5,br:5430},{name:'12 & 16 mm dia',pct:0.5,br:5630}],wt:19.5},
+    {sn:'4',desc:'Aggregates 20mm',unit:'cum',subs:[{name:'Natural sources',pct:0.75,br:1500},{name:'Aggregates 20mm (RCA)',pct:0.25,br:1000}],wt:6.5},
+    {sn:'5',desc:'Sand (Coarse Sand)',unit:'cum',subs:[{name:'Natural sources',pct:0.75,br:1250},{name:'Sand (Coarse Sand) RA',pct:0.25,br:1290}],wt:3},
+    {sn:'6',desc:'Flooring Items',unit:'sqm',subs:[{name:'Vitrified Tiles',pct:0.5,br:380},{name:'Ceramic Tiles',pct:0.2,br:352},{name:'Kota Stone',pct:0.1,br:376.74},{name:'Granite Stone',pct:0.2,br:1800}],wt:5},
+    {sn:'7',desc:'Paints',unit:'litre',subs:[{name:'Synthetic Enamel Paint',pct:0.3333,br:178},{name:'Acrylic Washable Distemper',pct:0.3333,br:38},{name:'Premium Acrylic Paint',pct:0.3333,br:287}],wt:3},
+    {sn:'8',desc:'Door / Windows (Wooden/uPVC/Aluminium/Steel)',unit:'sqm',subs:[{name:'35mm Flush Door Shutters (both side commercial veneering)',pct:0.3,br:2120},{name:'Factory made Z-section Steel Windows',pct:0.15,br:1750},{name:'uPVC Windows',pct:0.2,br:4400},{name:'Aluminium Window',pct:0.35,br:2350}],wt:7},
+    {sn:'9',desc:'Pipes',unit:'metre',subs:[{name:'15mm GI Pipes',pct:0.1,br:110},{name:'100mm CI Pipes',pct:0.4,br:710},{name:'20mm Black Conduits',pct:0.2,br:80},{name:'20mm CPVC Pipes',pct:0.3,br:130}],wt:2.5},
+    {sn:'10',desc:'Lamps & Fans',unit:'each',subs:[{name:'Ceiling Fans 1200mm (5 Star)',pct:0.5,br:1315},{name:'1200mm LED Tube Lights with fittings',pct:0.4,br:383},{name:'LED Bulbs 9/11W',pct:0.1,br:57}],wt:4.5},
+    {sn:'11',desc:'Electrical Machinery, Motor 7.5HP (Pump Set) 1500 RPM',unit:'each',subs:[{name:'',pct:1,br:29500}],wt:2.5},
+    {sn:'12',desc:'Wires & Cables',unit:'100 mtr',subs:[{name:'Copper Wire 1.5 sqmm',pct:0.7,br:1280},{name:'Copper Wire 4.0 sqmm',pct:0.3,br:3218}],wt:4},
+    {sn:'13',desc:'Labour',unit:'Day',subs:[{name:'Skilled',pct:0.5,br:981},{name:'Unskilled',pct:0.5,br:805}],wt:20}
+  ]}
+};
+
+var currentPAR='2023';
+
+function n2(n){if(n===null||n===undefined||isNaN(n))return '—';return Number(n).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtPct(p){if(p===1)return '100%';var v=p*100;return (Math.abs(v-33.33)<0.01?'33.33':v.toFixed(0))+'%';}
+function getDateLabel(){var el=document.getElementById('revDate');if(!el||!el.value)return '—';var p=el.value.split('-');return p[2]+'.'+p[1]+'.'+p[0];}
+function getStation(){var el=document.getElementById('stationInput');return(el&&el.value.trim())||'—';}
+
+function setParTab(par){
+  currentPAR=par;
+  var sel=document.getElementById('parSelect');
+  if(sel)sel.value=par;
+  document.querySelectorAll('.par-tab').forEach(function(t){t.classList.toggle('active',t.textContent.trim().indexOf(par)>=0);});
+  buildTable();
+}
+function changePAR(){setParTab(document.getElementById('parSelect').value);}
+function updateMeta(){
+  var meta=document.getElementById('resultMeta');
+  var pmeta=document.getElementById('printMeta');
+  var s=getStation(),d=getDateLabel();
+  var txt=(s!=='—'?'Station: '+s+' | ':'')+(d!=='—'?'Date: '+d:'');
+  if(meta)meta.textContent=txt;
+  if(pmeta)pmeta.textContent=(s!=='—'?s+' | ':'')+PAR_DATA[currentPAR].label+(d!=='—'?' | '+d:'');
+}
+function updateDateLabel(){
+  var dl=getDateLabel();
+  var h=document.getElementById('revHeader');
+  if(h)h.textContent='Market Rate as on '+(dl==='—'?'—':dl);
+  updateMeta();
+  recalc();
+}
+
+function buildTable(){
+  var par=PAR_DATA[currentPAR];
+  var bh=document.getElementById('baseHeader');
+  if(bh)bh.textContent='As on '+par.baseDate+' — '+par.label+' (Base)';
+  updateDateLabel();
+  var tbody=document.getElementById('tableBody');
+  if(!tbody)return;
+  tbody.innerHTML='';
+
+  par.items.forEach(function(item){
+    var multi=item.subs.length>1;
+    var wt7=item.subs.reduce(function(s,x){return s+x.br*x.pct;},0);
+
+    if(multi){
+      var hdr=document.createElement('tr');
+      hdr.className='group-hdr';
+      hdr.innerHTML='<td colspan="12">'+item.sn+' &nbsp;&mdash;&nbsp; '+item.desc+'</td>';
+      tbody.appendChild(hdr);
+      item.subs.forEach(function(sub,si){
+        var letter=String.fromCharCode(97+si)+'.';
+        var b6=sub.br*sub.pct;
+        var rs=item.subs.length;
+        var tr=document.createElement('tr');
+        tr.className='sub-row';
+        var e1='',e2='',e3='',e4='';
+        if(si===0){
+          e1='<td class="wt-cell" rowspan="'+rs+'" id="wt7_'+item.sn+'">'+n2(wt7)+'</td>';
+          e2='<td class="wt-comp-cell" rowspan="'+rs+'">'+item.wt+'</td>';
+          e3='<td class="calc-cell" rowspan="'+rs+'" id="wt11_'+item.sn+'">—</td>';
+          e4='<td class="ci-cell" rowspan="'+rs+'" id="ci_'+item.sn+'">—</td>';
+        }
+        tr.innerHTML='<td>'+letter+'</td><td>'+sub.name+'</td><td style="text-align:center;">'+item.unit+'</td><td style="text-align:center;">'+fmtPct(sub.pct)+'</td><td>'+n2(sub.br)+'</td><td class="calc-cell">'+n2(b6)+'</td>'+e1+e2+'<td><input type="number" class="rate-input" id="inp_'+item.sn+'_'+si+'" placeholder="Enter" oninput="recalc()" min="0" step="0.01"></td><td class="calc-cell" id="prop10_'+item.sn+'_'+si+'">—</td>'+e3+e4;
+        tbody.appendChild(tr);
+      });
+    } else {
+      var sub=item.subs[0];
+      var tr=document.createElement('tr');
+      tr.innerHTML='<td>'+item.sn+'</td><td>'+item.desc+'</td><td style="text-align:center;">'+item.unit+'</td><td style="text-align:center;">100%</td><td>'+n2(sub.br)+'</td><td class="calc-cell">'+n2(sub.br)+'</td><td class="wt-cell" id="wt7_'+item.sn+'">'+n2(sub.br)+'</td><td class="wt-comp-cell">'+item.wt+'</td><td><input type="number" class="rate-input" id="inp_'+item.sn+'_0" placeholder="Enter" oninput="recalc()" min="0" step="0.01"></td><td class="calc-cell" id="prop10_'+item.sn+'_0">—</td><td class="calc-cell" id="wt11_'+item.sn+'">—</td><td class="ci-cell" id="ci_'+item.sn+'">—</td>';
+      tbody.appendChild(tr);
+    }
+  });
+
+  var trow=document.createElement('tr');
+  trow.className='total-row';
+  trow.innerHTML='<td colspan="7" style="text-align:left;padding-left:14px;">TOTAL</td><td class="total-wt" style="text-align:center;">100</td><td colspan="3"></td><td class="total-ci" id="totalCI">—</td>';
+  tbody.appendChild(trow);
+  recalc();
+}
+
+function calcBciForPar(parKey, inputVals){
+  // inputVals = {sn_si: value} map of entered rates
+  var par=PAR_DATA[parKey];
+  var totalCI=0, anyFilled=false, allFilled13=true;
+  par.items.forEach(function(item){
+    var wt7=item.subs.reduce(function(s,x){return s+x.br*x.pct;},0);
+    var wt11=0, itemAllFilled=true;
+    item.subs.forEach(function(sub,si){
+      var key=item.sn+'_'+si;
+      var v=inputVals[key];
+      if(v!=null&&!isNaN(v)&&v>0){
+        wt11+=v*sub.pct; anyFilled=true;
+      } else { itemAllFilled=false; allFilled13=false; }
+    });
+    if(itemAllFilled&&wt7>0){ totalCI+=(wt11*item.wt)/wt7; }
+  });
+  return anyFilled?totalCI:null;
+}
+
+function getInputVals(){
+  // Collect all currently entered rates keyed by sn_si
+  var vals={};
+  // We read from current PAR's inputs — same sn/si structure across all PARs
+  var par=PAR_DATA[currentPAR];
+  par.items.forEach(function(item){
+    item.subs.forEach(function(sub,si){
+      var inp=document.getElementById('inp_'+item.sn+'_'+si);
+      if(inp){
+        var v=parseFloat(inp.value);
+        if(!isNaN(v)&&v>0) vals[item.sn+'_'+si]=v;
+      }
+    });
+  });
+  return vals;
+}
+
+function recalc(){
+  var par=PAR_DATA[currentPAR];
+  var totalCI=0,anyFilled=false;
+  par.items.forEach(function(item){
+    var wt7=item.subs.reduce(function(s,x){return s+x.br*x.pct;},0);
+    var wt11=0,allFilled=true;
+    item.subs.forEach(function(sub,si){
+      var inp=document.getElementById('inp_'+item.sn+'_'+si);
+      var p10el=document.getElementById('prop10_'+item.sn+'_'+si);
+      if(!inp||!p10el)return;
+      var v=parseFloat(inp.value);
+      if(!isNaN(v)&&v>0){var p10=v*sub.pct;wt11+=p10;p10el.textContent=n2(p10);inp.classList.add('filled');anyFilled=true;}
+      else{p10el.textContent='—';inp.classList.remove('filled');allFilled=false;}
+    });
+    var w11el=document.getElementById('wt11_'+item.sn);
+    var ciel=document.getElementById('ci_'+item.sn);
+    if(!w11el||!ciel)return;
+    if(allFilled&&wt11>0&&wt7>0){var ci=(wt11*item.wt)/wt7;w11el.textContent=n2(wt11);ciel.textContent=n2(ci);totalCI+=ci;}
+    else{w11el.textContent='—';ciel.textContent='—';}
+  });
+  var bv=document.getElementById('bciVal');
+  var br=document.getElementById('bciRound');
+  var te=document.getElementById('totalCI');
+  if(anyFilled){if(bv)bv.textContent=n2(totalCI);if(br)br.textContent=Math.round(totalCI);if(te)te.textContent=n2(totalCI);}
+  else{if(bv)bv.textContent='—';if(br)br.textContent='—';if(te)te.textContent='—';}
+  updateMeta();
+
+  // Update active PAR label
+  var lbl=document.getElementById('activeParLabel');
+  if(lbl) lbl.textContent='Building Cost Index — '+par.label;
+
+  // Calculate and show all 3 PAR results
+  var inputVals=getInputVals();
+  var hasAny=Object.keys(inputVals).length>0;
+  var allParDiv=document.getElementById('allParResults');
+  if(allParDiv) allParDiv.style.display=hasAny?'block':'none';
+
+  if(hasAny){
+    ['2021','2023','2025'].forEach(function(pk){
+      var ci=calcBciForPar(pk,inputVals);
+      var rawEl=document.getElementById('bci'+pk+'Raw');
+      var rndEl=document.getElementById('bci'+pk+'Round');
+      if(rawEl) rawEl.textContent=ci!=null?n2(ci):'—';
+      if(rndEl) rndEl.textContent=ci!=null?Math.round(ci):'—';
+    });
+    var dl=document.getElementById('allParDateLabel');
+    var d=getDateLabel(), s=getStation();
+    if(dl) dl.textContent=(s!=='—'?s+' | ':'')+(d!=='—'?d:'');
+  }
+}
+
+function collectData(){
+  var par=PAR_DATA[currentPAR];
+  var rows=[];
+  par.items.forEach(function(item){
+    var multi=item.subs.length>1;
+    var wt7=item.subs.reduce(function(s,x){return s+x.br*x.pct;},0);
+    var wt11=0,allFilled=true,subVals=[];
+    item.subs.forEach(function(sub,si){
+      var inp=document.getElementById('inp_'+item.sn+'_'+si);
+      var v=inp?parseFloat(inp.value):NaN;
+      var p10=(!isNaN(v)&&v>0)?v*sub.pct:null;
+      if(p10===null)allFilled=false;else wt11+=p10;
+      subVals.push({rate:(!isNaN(v)&&v>0)?v:null,p10:p10});
+    });
+    rows.push({item:item,multi:multi,wt7:wt7,wt11:allFilled?wt11:null,allFilled:allFilled,ci:allFilled&&wt7>0?(wt11*item.wt/wt7):null,subVals:subVals});
+  });
+  return rows;
+}
+
+// Pre-built Excel template as base64 (generated by openpyxl with full colors/formulas)
+
+
+
+function downloadExcel(){
+  alert('Excel template download is not available. Use Save as PDF.');
+}
+
+function downloadPDF(){
+  var par=PAR_DATA[currentPAR];
+  var dateLabel=getDateLabel();
+  var station=getStation();
+  var bciRaw=document.getElementById('bciVal').textContent||'—';
+  var bciRnd=document.getElementById('bciRound').textContent||'—';
+  var pt=document.getElementById('printTitle');
+  var pm=document.getElementById('printMeta');
+  if(pt) pt.textContent='CALCULATION OF BUILDING COST INDEX — '+par.label;
+  if(pm) pm.textContent='PAR: '+par.label+' | Base Date: '+par.baseDate+' | Station: '+station+' | Cost Index as on: '+dateLabel+'   |   BCI = '+bciRaw+'  →  Rounded: '+bciRnd;
+  var pf=document.querySelector('.print-footer');
+  if(pf) pf.innerHTML='Generated by VK Tech Learn &nbsp;&bull;&nbsp; vkteachlearn.online &nbsp;&bull;&nbsp; For reference only &nbsp;&bull;&nbsp; '+par.label+' | Station: '+station+' | Date: '+dateLabel;
+  window.print();
+}
+
+window.addEventListener('DOMContentLoaded',function(){
+  var today=new Date();
+  var dd=String(today.getDate()).padStart(2,'0');
+  var mm=String(today.getMonth()+1).padStart(2,'0');
+  var yyyy=today.getFullYear();
+  document.getElementById('revDate').value=yyyy+'-'+mm+'-'+dd;
+  buildTable();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body style="margin:0;padding:14px;background:#f4f8fc;">
+  
+         <meta charset="UTF-8">
+         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+         <title>Silt Content of Sand – VK Tech Learn</title>
+         <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap" rel="stylesheet">
+         <style>
+    :root {
+      --primary:   #1a5276;
+      --accent:    #2e86c1;
+      --light-bg:  #eaf4fb;
+      --pass:      #1e8449;
+      --pass-bg:   #d5f5e3;
+      --fail:      #c0392b;
+      --fail-bg:   #fadbd8;
+      --border:    #aed6f1;
+      --text:      #1c2833;
+      --muted:     #5d6d7e;
+      --white:     #ffffff;
+      --section-bg:#f4f9fd;
+    }
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{font-family:'Source Sans 3',sans-serif;background:#f0f4f8;color:var(--text);font-size:15px;line-height:1.7;}
+    .container{max-width:900px;margin:28px auto;padding:0 16px 60px;}
+
+    /* PAGE TITLE */
+    .page-title{font-family:'Merriweather',serif;font-size:26px;font-weight:700;color:var(--primary);border-left:5px solid var(--accent);padding-left:14px;margin-bottom:6px;}
+    .page-subtitle{font-size:13px;color:var(--muted);margin-bottom:28px;padding-left:19px;}
+
+    /* CARDS */
+    .card{background:var(--white);border:1px solid var(--border);border-radius:6px;margin-bottom:24px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,0.06);}
+    .card-header{background:var(--primary);color:#fff;padding:11px 18px;font-family:'Merriweather',serif;font-size:15px;font-weight:700;}
+    .card-header.accent-header{background:var(--accent);}
+    .card-header.orange-header{background:#d35400;}
+    .card-body{padding:18px 20px;}
+
+    /* THEORY */
+    .theory-para{margin-bottom:12px;}
+    .cpwd-quote{background:#1a2a3a;color:#e8f4fc;border-radius:6px;padding:16px 20px;margin:16px 0;font-size:13.5px;line-height:1.8;border-left:4px solid #f39c12;}
+    .cpwd-quote .quote-label{font-size:10.5px;color:#f39c12;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;font-family:'Source Sans 3',sans-serif;}
+    .highlight-box{background:var(--light-bg);border-left:4px solid var(--accent);border-radius:4px;padding:12px 16px;margin:14px 0;font-size:14px;}
+    .highlight-box strong{color:var(--primary);}
+    .info-table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px;}
+    .info-table th,.info-table td{border:1px solid var(--border);padding:9px 13px;text-align:left;}
+    .info-table th{background:var(--primary);color:#fff;font-weight:600;}
+    .info-table tr:nth-child(even) td{background:var(--section-bg);}
+    .formula-box{background:#1a2a3a;color:#e8f4fc;font-family:'Courier New',monospace;font-size:15px;border-radius:6px;padding:16px 20px;margin:14px 0;text-align:center;}
+    .formula-label{font-size:11px;color:#7fb3d3;font-family:'Source Sans 3',sans-serif;margin-bottom:6px;text-transform:uppercase;letter-spacing:1px;}
+    .steps-list{counter-reset:step-counter;list-style:none;padding:0;margin:0;}
+    .steps-list li{counter-increment:step-counter;display:flex;align-items:flex-start;gap:12px;margin-bottom:10px;font-size:14px;}
+    .steps-list li::before{content:counter(step-counter);background:var(--accent);color:#fff;min-width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;flex-shrink:0;margin-top:2px;}
+    .ref-tag{display:inline-block;background:var(--light-bg);border:1px solid var(--border);border-radius:3px;padding:2px 9px;font-size:12px;color:var(--primary);font-weight:600;margin-right:6px;}
+    .diff-note{background:#fdf2e9;border-left:4px solid #e67e22;border-radius:4px;padding:11px 15px;margin:14px 0;font-size:13.5px;color:#6e2f0f;}
+    .diff-note strong{color:#a04000;}
+
+    /* WALKTHROUGH */
+    .walkthrough-intro{font-size:14px;color:var(--muted);margin-bottom:20px;}
+    .wt-steps-nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px;}
+    .wt-nav-btn{background:var(--section-bg);border:1px solid var(--border);border-radius:20px;padding:5px 14px;font-size:12.5px;font-weight:600;color:var(--muted);cursor:pointer;transition:all 0.2s;}
+    .wt-nav-btn.active{background:var(--primary);color:#fff;border-color:var(--primary);}
+    .wt-nav-btn:hover:not(.active){background:var(--light-bg);color:var(--primary);}
+    .wt-stage{display:none;animation:wt-fadein 0.45s ease;}
+    .wt-stage.active{display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap;}
+    @keyframes wt-fadein{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+    .wt-visual{flex:0 0 200px;min-width:160px;display:flex;flex-direction:column;align-items:center;}
+    .wt-visual svg{width:160px;height:270px;}
+    .wt-info{flex:1;min-width:220px;}
+    .wt-step-num{display:inline-block;background:var(--accent);color:#fff;border-radius:3px;font-size:11px;font-weight:700;padding:2px 9px;margin-bottom:8px;letter-spacing:0.5px;}
+    .wt-step-title{font-family:'Merriweather',serif;font-size:16px;font-weight:700;color:var(--primary);margin-bottom:8px;}
+    .wt-step-desc{font-size:14px;color:var(--text);margin-bottom:10px;}
+    .wt-tip{background:#fff8e1;border-left:3px solid #f39c12;border-radius:3px;padding:9px 13px;font-size:13px;color:#7d6608;margin-top:10px;}
+    .wt-tip strong{color:#a04000;}
+    .wt-cpwd{background:#1a2a3a;color:#aed6f1;font-size:12.5px;border-radius:4px;padding:9px 13px;margin-top:10px;font-style:italic;line-height:1.6;}
+    .wt-controls{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap;align-items:center;}
+    .btn-wt{background:var(--primary);color:#fff;border:none;border-radius:5px;padding:9px 22px;font-size:14px;font-weight:700;cursor:pointer;transition:background 0.2s;}
+    .btn-wt:hover{background:var(--accent);}
+    .btn-wt:disabled{background:#aaa;cursor:not-allowed;}
+    .btn-wt.outline{background:#fff;color:var(--primary);border:2px solid var(--primary);}
+    .btn-wt.outline:hover{background:var(--light-bg);}
+    .btn-wt.outline:disabled{background:#f0f0f0;color:#aaa;border-color:#aaa;}
+    .wt-progress-wrap{flex:1;min-width:140px;}
+    .wt-progress-label{font-size:12px;color:var(--muted);margin-bottom:4px;}
+    .wt-progress-bar{height:7px;background:#d5e8f5;border-radius:4px;overflow:hidden;}
+    .wt-progress-fill{height:100%;background:var(--accent);border-radius:4px;transition:width 0.5s ease;}
+
+    /* SVG ANIMATIONS */
+    @keyframes shake{0%,100%{transform:translateX(0) rotate(0deg);}20%{transform:translateX(-7px) rotate(-4deg);}40%{transform:translateX(7px) rotate(4deg);}50%{transform:translateX(0) rotate(0deg);}60%{transform:translateX(-5px) rotate(-2deg);}80%{transform:translateX(5px) rotate(2deg);}}
+    @keyframes shakeSide{0%,100%{transform:translateX(0);}25%{transform:translateX(-9px);}75%{transform:translateX(9px);}}
+    @keyframes bubble{0%{opacity:.85;}100%{transform:translateY(-60px);opacity:0;}}
+    @keyframes blink{0%,100%{opacity:1;}50%{opacity:0.2;}}
+    @keyframes siltSettle{0%{height:0;y:147;}100%{height:14px;y:133;}}
+    @keyframes dropFall{0%{transform:translateY(0);opacity:1;}100%{transform:translateY(30px);opacity:0;}}
+    .jar-shake{animation:shake 0.65s ease infinite;transform-origin:80px 220px;}
+    .jar-shake-side{animation:shakeSide 0.5s ease infinite;transform-origin:80px 220px;}
+    .bubble1{animation:bubble 1.3s ease-in-out infinite;}
+    .bubble2{animation:bubble 1.3s ease-in-out 0.45s infinite;}
+    .bubble3{animation:bubble 1.3s ease-in-out 0.9s infinite;}
+    .blink{animation:blink 1s ease infinite;}
+    .drop1{animation:dropFall 1s ease infinite;}
+    .drop2{animation:dropFall 1s ease 0.35s infinite;}
+    .drop3{animation:dropFall 1s ease 0.7s infinite;}
+
+    /* TABS */
+    .tab-bar{display:flex;border-bottom:2px solid var(--border);margin-bottom:20px;}
+    .tab-btn{background:var(--section-bg);border:1px solid var(--border);border-bottom:none;padding:9px 22px;cursor:pointer;font-size:13.5px;font-weight:600;color:var(--muted);border-radius:5px 5px 0 0;margin-right:4px;transition:all 0.2s;}
+    .tab-btn.active{background:var(--primary);color:#fff;border-color:var(--primary);}
+    .tab-content{display:none;}
+    .tab-content.active{display:block;}
+
+    /* FORM */
+    label{display:block;font-weight:600;font-size:13.5px;color:var(--primary);margin-bottom:5px;}
+    input[type="number"],input[type="text"]{width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:4px;font-size:14px;color:var(--text);background:#fff;outline:none;transition:border-color 0.2s;}
+    input:focus{border-color:var(--accent);box-shadow:0 0 0 2px rgba(46,134,193,0.15);}
+    .form-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:14px;}
+    @media(max-width:600px){.form-row{grid-template-columns:1fr;}}
+    .form-note{font-size:12px;color:var(--muted);margin-top:4px;}
+    .btn-calculate{background:var(--primary);color:#fff;border:none;border-radius:5px;padding:11px 30px;font-size:14.5px;font-weight:700;cursor:pointer;margin-top:8px;transition:background 0.2s;}
+    .btn-calculate:hover{background:var(--accent);}
+    .btn-reset{background:#e5e8ea;color:var(--muted);border:none;border-radius:5px;padding:11px 22px;font-size:14px;font-weight:600;cursor:pointer;margin-top:8px;margin-left:8px;}
+    .btn-reset:hover{background:#cdd3d8;}
+
+    /* RESULTS */
+    .result-box{border-radius:6px;padding:18px 20px;margin-top:20px;display:none;animation:fadeIn 0.3s ease;}
+    .result-box.pass{background:var(--pass-bg);border:1.5px solid var(--pass);}
+    .result-box.fail{background:var(--fail-bg);border:1.5px solid var(--fail);}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+    .result-verdict{font-size:20px;font-weight:700;font-family:'Merriweather',serif;margin-bottom:10px;}
+    .result-verdict.pass{color:var(--pass);}
+    .result-verdict.fail{color:var(--fail);}
+    .result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0;}
+    @media(max-width:560px){.result-grid{grid-template-columns:1fr 1fr;}}
+    .result-item{background:rgba(255,255,255,0.75);border-radius:5px;padding:10px 12px;border:1px solid rgba(0,0,0,0.07);}
+    .r-label{font-size:11px;text-transform:uppercase;letter-spacing:0.6px;color:var(--muted);margin-bottom:4px;}
+    .r-value{font-size:17px;font-weight:700;color:var(--primary);}
+    .r-unit{font-size:11px;color:var(--muted);}
+    .result-note{font-size:13px;color:var(--muted);margin-top:10px;border-top:1px solid rgba(0,0,0,0.08);padding-top:10px;}
+    .result-working{background:#fff;border:1px solid var(--border);border-radius:5px;padding:12px 15px;margin-top:12px;font-family:'Courier New',monospace;font-size:13px;color:#1a2a3a;line-height:2;}
+
+    /* MULTI TABLE */
+    .multi-table-wrap{overflow-x:auto;}
+    .multi-table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:680px;}
+    .multi-table th{background:var(--primary);color:#fff;padding:9px 11px;font-weight:600;text-align:center;border:1px solid #1a5276;}
+    .multi-table td{border:1px solid var(--border);padding:7px 9px;text-align:center;vertical-align:middle;}
+    .multi-table tr:nth-child(even) td{background:var(--section-bg);}
+    .multi-table input{width:100%;padding:6px 8px;font-size:13px;}
+    .badge-pass{background:var(--pass);color:#fff;border-radius:3px;padding:3px 10px;font-size:12px;font-weight:700;}
+    .badge-fail{background:var(--fail);color:#fff;border-radius:3px;padding:3px 10px;font-size:12px;font-weight:700;}
+    .badge-pending{background:#ccc;color:#555;border-radius:3px;padding:3px 10px;font-size:12px;}
+    .multi-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center;}
+    .btn-add-row{background:var(--accent);color:#fff;border:none;border-radius:4px;padding:8px 18px;font-size:13.5px;font-weight:600;cursor:pointer;}
+    .btn-add-row:hover{background:#1a6fa0;}
+    .btn-del-row{background:#e74c3c;color:#fff;border:none;border-radius:4px;padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer;}
+
+    /* MULTI REPORT */
+    #multi-report{margin-top:22px;display:none;animation:fadeIn 0.3s ease;}
+    .report-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px;}
+    @media(max-width:560px){.report-summary{grid-template-columns:1fr 1fr;}}
+    .summary-item{background:var(--white);border:1px solid var(--border);border-radius:6px;padding:12px;text-align:center;}
+    .s-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.6px;margin-bottom:5px;}
+    .s-val{font-size:22px;font-weight:700;}
+    .s-pass{color:var(--pass);}.s-fail{color:var(--fail);}.s-primary{color:var(--primary);}
+    #rpt-overall{margin-top:16px;padding:14px 18px;border-radius:5px;font-weight:700;font-size:15px;}
+
+    /* Print-only header (hidden on screen) */
+    .print-header{display:none;font-family:'Merriweather',serif;font-size:16px;color:#1a5276;font-weight:700;border-bottom:2px solid #aed6f1;padding-bottom:8px;margin-bottom:14px;}
+    .print-subheader{display:none;font-size:12px;color:#5d6d7e;margin-bottom:10px;}
+    .btn-print{background:#566573;color:#fff;border:none;border-radius:4px;padding:9px 20px;font-size:13.5px;font-weight:600;cursor:pointer;margin-top:12px;}
+    .btn-print:hover{background:#2c3e50;}
+
+    .footer-note{background:#1a2a3a;color:#8ea8bb;font-size:12px;text-align:center;padding:14px 20px;margin-top:40px;border-radius:6px;}
+    .footer-note a{color:#aed6f1;}
+
+    @media print{
+      /* Hide everything except calculator card */
+      .wt-controls,.wt-steps-nav,.tab-bar,.btn-calculate,.btn-reset,
+      .btn-add-row,.btn-del-row,.footer-note,.btn-wt,.btn-print{display:none!important;}
+
+      /* Hide theory and method of testing cards entirely */
+      .card.no-print{display:none!important;}
+
+      body{background:#fff;margin:0;padding:0;}
+      .container{margin:0;padding:10px;max-width:100%;}
+      .page-title,.page-subtitle{display:none!important;}
+
+      .card{box-shadow:none;border:1px solid #ccc;margin-bottom:12px;}
+      .card-header{background:#1a5276!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+
+      /* Keep badge colours on print */
+      .badge-pass{background:#1e8449!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+      .badge-fail{background:#c0392b!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+      .result-box.pass{background:#d5f5e3!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+      .result-box.fail{background:#fadbd8!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+
+      /* Print header line for the report */
+      .print-header{display:block!important;}
+
+      /* Show all tab contents for print (show both single & multi if filled) */
+      .tab-content{display:block!important;}
+
+      /* Hide empty / un-calculated result box */
+      .result-box[style*="display: none"]{display:none!important;}
+    }
+  </style> 
+         <div class="container">
+          <div class="page-title">Silt Content of Sand</div>
+          <div class="page-subtitle">(As Per CPWD Specification — Clause 3.1.3.2)</div>
+          <!-- ══ THEORY ══ -->
+          <div class="card no-print">
+           <div class="card-header">📘 Theory &amp; Background</div>
+           <div class="card-body">
+            <p class="theory-para">Silt content in sand refers to fine particles (smaller than 75 microns / 0.075 mm) present in natural or manufactured sand. Excessive silt weakens mortar and concrete by coating aggregate particles and reducing the bond between cement paste and aggregate, leading to reduced strength and durability of the structure.</p>
+            <div class="highlight-box">
+             <strong>Permissible Limit (CPWD Clause 3.1.3.2):</strong> Silt content shall not exceed <strong>8% by height</strong>. Sand with silt height ≤ 8% of sand height is <strong>PASS</strong>; above 8% is <strong>FAIL</strong>.
+            </div>
+            <div class="diff-note">
+             ⚠️ <strong>Important — Height Method, Not Volume:</strong> As per CPWD Clause 3.1.3.2, the silt percentage is calculated based on the <strong>height (in mm or cm)</strong> of the silt layer above the sand, expressed as a percentage of the <strong>height of the sand layer</strong> below — not by volume. Measure with a scale or use the graduation marks on the cylinder.
+            </div>
+            <h3 style="color:var(--primary);font-size:15px;margin:16px 0 10px;font-family:'Merriweather',serif;">Key Points of the CPWD Method</h3>
+            <table class="info-table">
+             <thead>
+              <tr>
+               <th>Parameter</th>
+               <th>CPWD Specification (Cl. 3.1.3.2)</th>
+              </tr>
+             </thead>
+             <tbody>
+              <tr>
+               <td>Permissible Silt Limit</td>
+               <td><strong>≤ 8% by height</strong></td>
+              </tr>
+              <tr>
+               <td>Cylinder Size</td>
+               <td><strong>200 mL measuring cylinder</strong></td>
+              </tr>
+              <tr>
+               <td>Sand Filled Up To</td>
+               <td><strong>100 mL mark</strong> (sand placed without drying)</td>
+              </tr>
+              <tr>
+               <td>Water Added Up To</td>
+               <td><strong>150 mL mark</strong> (clean water)</td>
+              </tr>
+              <tr>
+               <td>Salt Proportion</td>
+               <td><strong>1 teaspoon per half litre</strong> of water — dissolved in water</td>
+              </tr>
+              <tr>
+               <td>Shaking Method</td>
+               <td>Shake vigorously; <strong>last few shakes sideways</strong> to level the sand</td>
+              </tr>
+              <tr>
+               <td>Settling Time</td>
+               <td><strong>3 hours</strong></td>
+              </tr>
+              <tr>
+               <td>Measurement Basis</td>
+               <td><strong>Height</strong> of silt layer ÷ Height of sand layer × 100</td>
+              </tr>
+              <tr>
+               <td>Reference</td>
+               <td>CPWD Specification Clause 3.1.3.2</td>
+              </tr>
+             </tbody>
+            </table>
+            <div class="formula-box">
+             <div class="formula-label">Formula — Silt Content (%) as per CPWD Cl. 3.1.3.2</div>
+             Silt Content (%) = ( Height of Silt Layer ÷ Height of Sand Layer ) × 100
+            </div>
+            <p style="margin-top:10px;"><span class="ref-tag">CPWD Cl. 3.1.3.2</span><span class="ref-tag">IS 383</span><span class="ref-tag">IS 2386 Part II</span></p>
+           </div>
+          </div>
+          <!-- ══ ANIMATED WALKTHROUGH ══ -->
+          <div class="card no-print">
+           <div class="card-header orange-header">🔬 Method of Testing — As Per CPWD Clause 3.1.3.2</div>
+           <div class="card-body">
+            <p class="walkthrough-intro">Follow the steps below to understand how the Silt Content Field Test is performed as per <strong>CPWD Clause 3.1.3.2</strong>. Click any step number or use <strong>Next / Prev</strong> to navigate.</p>
+            <div class="wt-steps-nav" id="wtNav"></div>
+            <!-- ── STEP 1: Apparatus ── -->
+            <div class="wt-stage active" id="wt-1">
+             <div class="wt-visual">
+              <svg viewBox="0 0 160 270">
+               <!-- 200mL cylinder -->
+               <rect x="50" y="45" width="62" height="185" rx="6" fill="#e8f4fb" stroke="#2e86c1" stroke-width="2.5" /> <!-- grad lines -->
+               <line x1="73" y1="85" x2="112" y2="85" stroke="#aed6f1" stroke-width="1.2" stroke-dasharray="3,3" /> <line x1="73" y1="108" x2="112" y2="108" stroke="#aed6f1" stroke-width="1.2" stroke-dasharray="3,3" /> <line x1="73" y1="131" x2="112" y2="131" stroke="#aed6f1" stroke-width="1.2" stroke-dasharray="3,3" /> <line x1="73" y1="154" x2="112" y2="154" stroke="#aed6f1" stroke-width="1.2" stroke-dasharray="3,3" /> <line x1="73" y1="177" x2="112" y2="177" stroke="#aed6f1" stroke-width="1.2" stroke-dasharray="3,3" /> <line x1="73" y1="200" x2="112" y2="200" stroke="#aed6f1" stroke-width="1.2" stroke-dasharray="3,3" /> <text x="30" y="88" font-size="7.5" fill="#5d6d7e">200</text> <text x="30" y="111" font-size="7.5" fill="#5d6d7e">175</text> <text x="30" y="134" font-size="7.5" fill="#5d6d7e">150</text> <text x="30" y="157" font-size="7.5" fill="#5d6d7e">125</text> <text x="30" y="180" font-size="7.5" fill="#5d6d7e">100</text> <text x="30" y="203" font-size="7.5" fill="#5d6d7e">75</text> <text x="35" y="250" font-size="9" fill="#2e86c1" font-weight="bold">200 mL Cylinder</text> <!-- salt -->
+               <rect x="4" y="170" width="32" height="22" rx="3" fill="#f9e79f" stroke="#f39c12" stroke-width="1.5" /> <text x="8" y="184" font-size="7.5" fill="#7d6608" font-weight="bold">SALT</text> <!-- water bottle -->
+               <rect x="126" y="163" width="24" height="36" rx="5" fill="#aed6f1" stroke="#2e86c1" stroke-width="1.5" /> <rect x="131" y="157" width="14" height="8" rx="2" fill="#2e86c1" /> <text x="130" y="186" font-size="7.5" fill="#1a5276">H₂O</text> <!-- scale/ruler -->
+               <rect x="4" y="90" width="8" height="70" rx="1" fill="#e8e8e8" stroke="#888" stroke-width="1" /> <line x1="8" y1="100" x2="12" y2="100" stroke="#555" stroke-width="1" /> <line x1="8" y1="115" x2="12" y2="115" stroke="#555" stroke-width="1" /> <line x1="8" y1="130" x2="12" y2="130" stroke="#555" stroke-width="1" /> <line x1="8" y1="145" x2="12" y2="145" stroke="#555" stroke-width="1" />
+              </svg>
+             </div>
+             <div class="wt-info">
+              <div class="wt-step-num">STEP 1 OF 8</div>
+              <div class="wt-step-title">Gather Apparatus</div>
+              <p class="wt-step-desc">Collect all required materials before starting the test:</p>
+              <ul class="steps-list">
+               <li>A <strong>200 mL measuring cylinder</strong> (as specified in CPWD Cl. 3.1.3.2)</li>
+               <li>Clean water — approx. half a litre</li>
+               <li>Common salt (NaCl) — <strong>1 teaspoon per half litre of water</strong></li>
+               <li>Representative sand sample from site — <strong>not dried</strong></li>
+               <li>A scale/ruler for measuring layer heights</li>
+               <li>Pen and test register for recording readings</li>
+              </ul>
+              <div class="wt-tip">
+               <strong>💡 Tip:</strong> Sand must be tested in its natural (field) moisture condition — do NOT dry the sand before testing as per CPWD specification.
+              </div>
+             </div>
+            </div>
+            <!-- ── STEP 2: Prepare Salt Water ── -->
+            <div class="wt-stage" id="wt-2">
+             <div class="wt-visual">
+              <svg viewBox="0 0 160 270">
+               <!-- glass/bowl for mixing -->
+               <ellipse cx="80" cy="185" rx="45" ry="10" fill="#aed6f1" stroke="#2e86c1" stroke-width="1.5" opacity="0.7" /> <rect x="35" y="120" width="90" height="65" rx="5" fill="#c8eaf8" stroke="#2e86c1" stroke-width="2" /> <text x="50" y="160" font-size="9" fill="#1a5276">Clean Water</text> <text x="44" y="174" font-size="9" fill="#1a5276">½ litre approx.</text> <!-- salt spoon dropping -->
+               <ellipse cx="95" cy="88" rx="12" ry="5" fill="#f9e79f" stroke="#f39c12" stroke-width="1.5" /> <line x1="107" y1="88" x2="120" y2="75" stroke="#888" stroke-width="2" /> <circle cx="79" cy="108" r="2" fill="#f9e79f" stroke="#f39c12" stroke-width="1" class="drop1" /> <circle cx="86" cy="103" r="1.5" fill="#f9e79f" stroke="#f39c12" stroke-width="1" class="drop2" /> <circle cx="92" cy="110" r="2" fill="#f9e79f" stroke="#f39c12" stroke-width="1" class="drop3" /> <!-- spoon label -->
+               <text x="30" y="75" font-size="8.5" fill="#a04000" font-weight="bold">1 teaspoon</text> <text x="32" y="86" font-size="8.5" fill="#a04000">per ½ litre</text> <text x="32" y="250" font-size="8.5" fill="#2e86c1" font-weight="bold">Dissolve salt in water</text>
+              </svg>
+             </div>
+             <div class="wt-info">
+              <div class="wt-step-num">STEP 2 OF 8</div>
+              <div class="wt-step-title">Prepare Salt Water Solution</div>
+              <p class="wt-step-desc">As per CPWD Clause 3.1.3.2, dissolve salt in clean water in the proportion of <strong>1 teaspoon of salt per half litre of water</strong>. Stir until the salt is fully dissolved before use.</p>
+              <div class="wt-cpwd">
+               “Dissolve a little salt in the water in the proportion one tea spoon to half a litre.”
+               <br>
+               — CPWD Specification Cl. 3.1.3.2
+              </div>
+              <div class="wt-tip">
+               <strong>💡 Why salt?</strong> Salt (NaCl) promotes flocculation of fine silt particles, helping them settle as a distinct, measurable layer above the sand.
+              </div>
+             </div>
+            </div>
+            <!-- ── STEP 3: Fill Sand to 100 mL ── -->
+            <div class="wt-stage" id="wt-3">
+             <div class="wt-visual">
+              <svg viewBox="0 0 160 270">
+               <rect x="50" y="45" width="62" height="185" rx="6" fill="#e8f4fb" stroke="#2e86c1" stroke-width="2.5" /> <!-- Sand fill to 100mL -->
+               <rect x="51" y="180" width="60" height="49" rx="2" fill="#d4a843" opacity="0.92" /> <!-- sand grains -->
+               <circle cx="65" cy="195" r="2.5" fill="#b8860b" opacity="0.7" /> <circle cx="78" cy="190" r="2" fill="#b8860b" opacity="0.7" /> <circle cx="90" cy="198" r="3" fill="#b8860b" opacity="0.7" /> <circle cx="102" cy="192" r="2" fill="#b8860b" opacity="0.7" /> <circle cx="72" cy="205" r="2.5" fill="#b8860b" opacity="0.7" /> <circle cx="95" cy="208" r="2" fill="#b8860b" opacity="0.7" /> <!-- 100 mL blink line -->
+               <line x1="51" y1="180" x2="115" y2="180" stroke="#e74c3c" stroke-width="2.2" class="blink" /> <text x="118" y="184" font-size="9" fill="#e74c3c" font-weight="bold">100</text> <!-- other grad lines -->
+               <line x1="73" y1="131" x2="112" y2="131" stroke="#aed6f1" stroke-width="1" stroke-dasharray="3,3" /> <line x1="73" y1="154" x2="112" y2="154" stroke="#aed6f1" stroke-width="1" stroke-dasharray="3,3" /> <line x1="73" y1="200" x2="112" y2="200" stroke="#aed6f1" stroke-width="1" stroke-dasharray="3,3" /> <text x="30" y="134" font-size="7.5" fill="#5d6d7e">150</text> <text x="30" y="157" font-size="7.5" fill="#5d6d7e">125</text> <text x="30" y="183" font-size="7.5" fill="#5d6d7e">100</text> <text x="30" y="203" font-size="7.5" fill="#5d6d7e">75</text> <!-- pouring arrow -->
+               <text x="62" y="32" font-size="18" fill="#d4a843" opacity="0.8">⬇</text> <text x="30" y="250" font-size="8.5" fill="#2e86c1" font-weight="bold">Fill sand (undried) to 100 mL</text>
+              </svg>
+             </div>
+             <div class="wt-info">
+              <div class="wt-step-num">STEP 3 OF 8</div>
+              <div class="wt-step-title">Fill Sand (Without Drying) to 100 mL Mark</div>
+              <p class="wt-step-desc">Place the sand sample into the <strong>200 mL measuring cylinder</strong> such that it fills up to the <strong>100 mL mark</strong>. The sand must be used in its natural field condition — <strong>do not dry it</strong> before testing.</p>
+              <div class="wt-cpwd">
+               “A sample of sand to be tested shall be placed without drying in a 200 ml measuring cylinder. The volume of the sample shall be such that it fills the cylinder upto 100 ml mark.”
+               <br>
+               — CPWD Specification Cl. 3.1.3.2
+              </div>
+              <div class="wt-tip">
+               <strong>💡 Tip:</strong> Add sand in small portions and gently tap the cylinder to settle it to the 100 mL mark. Do not compress or compact the sand.
+              </div>
+             </div>
+            </div>
+            <!-- ── STEP 4: Add Water to 150 mL ── -->
+            <div class="wt-stage" id="wt-4">
+             <div class="wt-visual">
+              <svg viewBox="0 0 160 270">
+               <rect x="50" y="45" width="62" height="185" rx="6" fill="#e8f4fb" stroke="#2e86c1" stroke-width="2.5" /> <!-- water layer 100–150 -->
+               <rect x="51" y="131" width="60" height="49" rx="2" fill="#c8eaf8" opacity="0.75" /> <!-- sand layer -->
+               <rect x="51" y="180" width="60" height="49" rx="2" fill="#d4a843" opacity="0.9" /> <!-- 150 mL blinking -->
+               <line x1="51" y1="131" x2="115" y2="131" stroke="#e74c3c" stroke-width="2.2" class="blink" /> <text x="118" y="135" font-size="9" fill="#e74c3c" font-weight="bold">150</text> <line x1="73" y1="180" x2="112" y2="180" stroke="#aed6f1" stroke-width="1" stroke-dasharray="3,3" /> <line x1="73" y1="154" x2="112" y2="154" stroke="#aed6f1" stroke-width="1" stroke-dasharray="3,3" /> <text x="30" y="134" font-size="7.5" fill="#5d6d7e">150</text> <text x="30" y="157" font-size="7.5" fill="#5d6d7e">125</text> <text x="30" y="183" font-size="7.5" fill="#5d6d7e">100</text> <!-- water pouring -->
+               <path d="M104 28 Q107 42 102 52" stroke="#2e86c1" stroke-width="2.5" fill="none" opacity="0.8" /> <circle cx="103" cy="52" r="2.5" fill="#aed6f1" opacity="0.7" /> <text x="30" y="250" font-size="8.5" fill="#2e86c1" font-weight="bold">Add salt water to 150 mL</text>
+              </svg>
+             </div>
+             <div class="wt-info">
+              <div class="wt-step-num">STEP 4 OF 8</div>
+              <div class="wt-step-title">Add Salt Water Solution Up to 150 mL Mark</div>
+              <p class="wt-step-desc">Pour the prepared salt water solution into the cylinder until the total level reaches the <strong>150 mL mark</strong>. The salt should already be dissolved in the water before pouring.</p>
+              <div class="wt-cpwd">
+               “Clean water shall be added upto 150 ml mark. Dissolve a little salt in the water in the proportion one tea spoon to half a litre.”
+               <br>
+               — CPWD Specification Cl. 3.1.3.2
+              </div>
+              <div class="wt-tip">
+               <strong>💡 Note:</strong> The total liquid added is <strong>50 mL</strong> (from 100 mL mark to 150 mL mark). Ensure the salt is already dissolved in the water before adding it to the cylinder.
+              </div>
+             </div>
+            </div>
+            <!-- ── STEP 5: Shake Vigorously ── -->
+            <div class="wt-stage" id="wt-5">
+             <div class="wt-visual">
+              <svg viewBox="0 0 160 270">
+               <g class="jar-shake">
+                <rect x="50" y="45" width="62" height="185" rx="6" fill="#e8f4fb" stroke="#2e86c1" stroke-width="2.5" /> <!-- mixed contents -->
+                <rect x="51" y="131" width="60" height="98" rx="2" fill="#c8c07a" opacity="0.8" /> <!-- cap -->
+                <rect x="48" y="38" width="66" height="10" rx="4" fill="#1a5276" /> <!-- bubbles -->
+                <circle class="bubble1" cx="72" cy="160" r="3" fill="rgba(255,255,255,0.7)" /> <circle class="bubble2" cx="88" cy="170" r="2" fill="rgba(255,255,255,0.7)" /> <circle class="bubble3" cx="101" cy="155" r="2.5" fill="rgba(255,255,255,0.7)" />
+               </g>
+               <!-- shake arrows -->
+               <text x="6" y="148" font-size="22" fill="#e74c3c" opacity="0.65">↕</text> <text x="135" y="148" font-size="22" fill="#e74c3c" opacity="0.65">↕</text> <text x="6" y="175" font-size="22" fill="#2e86c1" opacity="0.65">↔</text> <text x="135" y="175" font-size="22" fill="#2e86c1" opacity="0.65">↔</text> <text x="25" y="250" font-size="8.5" fill="#2e86c1" font-weight="bold">Shake ↕ then level sideways ↔</text>
+              </svg>
+             </div>
+             <div class="wt-info">
+              <div class="wt-step-num">STEP 5 OF 8</div>
+              <div class="wt-step-title">Shake Vigorously — Last Few Shakes Sideways</div>
+              <p class="wt-step-desc">Close the cylinder and shake it vigorously. The <strong>last few shakes must be in a sideways direction</strong> to level off the sand at the bottom before settling.</p>
+              <div class="wt-cpwd">
+               “The mixture shall be shaken vigorously, the last few shakes being sidewise direction to level off the sand…”
+               <br>
+               — CPWD Specification Cl. 3.1.3.2
+              </div>
+              <div class="wt-tip">
+               <strong>💡 Why sideways?</strong> Sideways shaking levels the top surface of the sand flat — this ensures an accurate, even baseline for measuring the height of the silt layer above it.
+              </div>
+             </div>
+            </div>
+            <!-- ── STEP 6: Allow to Settle — 3 HOURS ── -->
+            <div class="wt-stage" id="wt-6">
+             <div class="wt-visual">
+              <svg viewBox="0 0 160 270">
+               <rect x="50" y="45" width="62" height="185" rx="6" fill="#e8f4fb" stroke="#2e86c1" stroke-width="2.5" /> <!-- clear water top -->
+               <rect x="51" y="85" width="60" height="46" rx="2" fill="#c8eaf8" opacity="0.5" /> <!-- silt layer (thin) -->
+               <rect x="51" y="131" width="60" height="20" rx="2" fill="#c2a15a" opacity="0.85" /> <!-- sand layer -->
+               <rect x="51" y="151" width="60" height="78" rx="2" fill="#d4a843" opacity="0.95" /> <!-- silt particles still falling -->
+               <circle cx="75" cy="118" r="1.5" fill="#c2a15a" opacity="0.55" /> <circle cx="90" cy="124" r="1" fill="#c2a15a" opacity="0.55" /> <circle cx="104" cy="116" r="1.5" fill="#c2a15a" opacity="0.55" /> <!-- grad lines -->
+               <line x1="73" y1="131" x2="112" y2="131" stroke="#aed6f1" stroke-width="1" stroke-dasharray="3,3" /> <line x1="73" y1="154" x2="112" y2="154" stroke="#aed6f1" stroke-width="1" stroke-dasharray="3,3" /> <text x="30" y="134" font-size="7.5" fill="#5d6d7e">150</text> <text x="30" y="157" font-size="7.5" fill="#5d6d7e">125</text> <!-- clock showing 3 hrs -->
+               <circle cx="128" cy="68" r="18" fill="#fff" stroke="#f39c12" stroke-width="2.2" /> <line x1="128" y1="68" x2="128" y2="55" stroke="#f39c12" stroke-width="2" /> <line x1="128" y1="68" x2="139" y2="73" stroke="#e74c3c" stroke-width="2" /> <text x="121" y="99" font-size="8" fill="#f39c12" font-weight="bold">3 hrs</text> <text x="28" y="250" font-size="8.5" fill="#2e86c1" font-weight="bold">Rest undisturbed — 3 hours</text>
+              </svg>
+             </div>
+             <div class="wt-info">
+              <div class="wt-step-num">STEP 6 OF 8</div>
+              <div class="wt-step-title">Allow to Settle — 3 Hours (Do Not Disturb)</div>
+              <p class="wt-step-desc">Place the cylinder on a flat, stable surface and leave it completely undisturbed for <strong>3 hours</strong>. Three distinct layers will form:</p>
+              <ul class="steps-list">
+               <li><strong>Bottom layer:</strong> Sand — heavy particles settle first and are level at the base</li>
+               <li><strong>Middle layer:</strong> Silt — finer particles settle above the sand as a visible thin layer</li>
+               <li><strong>Top layer:</strong> Clear salt water solution</li>
+              </ul>
+              <div class="wt-cpwd">
+               “…the contents allowed to settle for three hours.”
+               <br>
+               — CPWD Specification Cl. 3.1.3.2
+              </div>
+              <div class="wt-tip">
+               <strong>⚠️ Important:</strong> CPWD specifies <strong>3 hours</strong> settling time — not 1 hour. Do not disturb the cylinder at all during this period.
+              </div>
+             </div>
+            </div>
+            <!-- ── STEP 7: Measure Heights ── -->
+            <div class="wt-stage" id="wt-7">
+             <div class="wt-visual">
+              <svg viewBox="0 0 160 270">
+               <rect x="50" y="45" width="62" height="185" rx="6" fill="#e8f4fb" stroke="#2e86c1" stroke-width="2.5" /> <!-- water -->
+               <rect x="51" y="85" width="60" height="50" rx="2" fill="#c8eaf8" opacity="0.5" /> <!-- silt -->
+               <rect x="51" y="135" width="60" height="18" rx="2" fill="#c2a15a" opacity="0.9" /> <!-- sand -->
+               <rect x="51" y="153" width="60" height="76" rx="2" fill="#d4a843" opacity="0.95" /> <!-- HEIGHT MEASUREMENT ARROWS -->
+               <!-- top of silt (A) -->
+               <line x1="51" y1="135" x2="118" y2="135" stroke="#e74c3c" stroke-width="2" class="blink" /> <text x="120" y="139" font-size="8.5" fill="#e74c3c" font-weight="bold">A</text> <!-- bottom of silt / top of sand (B) -->
+               <line x1="51" y1="153" x2="118" y2="153" stroke="#1e8449" stroke-width="2" class="blink" /> <text x="120" y="157" font-size="8.5" fill="#1e8449" font-weight="bold">B</text> <!-- bottom of sand (C) -->
+               <line x1="51" y1="229" x2="118" y2="229" stroke="#1a5276" stroke-width="1.8" /> <text x="120" y="233" font-size="8.5" fill="#1a5276" font-weight="bold">C</text> <!-- double arrow for silt height (A-B) -->
+               <line x1="44" y1="135" x2="44" y2="153" stroke="#e74c3c" stroke-width="1.8" /> <polygon points="44,135 41,142 47,142" fill="#e74c3c" /> <polygon points="44,153 41,146 47,146" fill="#e74c3c" /> <text x="2" y="147" font-size="7" fill="#e74c3c" font-weight="bold">hs</text> <!-- double arrow for sand height (B-C) -->
+               <line x1="44" y1="155" x2="44" y2="228" stroke="#1e8449" stroke-width="1.8" /> <polygon points="44,155 41,162 47,162" fill="#1e8449" /> <polygon points="44,228 41,221 47,221" fill="#1e8449" /> <text x="2" y="196" font-size="7" fill="#1e8449" font-weight="bold">hsa</text> <!-- labels -->
+               <text x="58" y="148" font-size="7.5" fill="#7d4a00" font-weight="bold">SILT</text> <text x="58" y="195" font-size="7.5" fill="#7d4a00" font-weight="bold">SAND</text> <text x="25" y="250" font-size="8.5" fill="#2e86c1" font-weight="bold">Measure heights A–B and B–C</text>
+              </svg>
+             </div>
+             <div class="wt-info">
+              <div class="wt-step-num">STEP 7 OF 8</div>
+              <div class="wt-step-title">Measure Height of Silt &amp; Sand Layers</div>
+              <p class="wt-step-desc">After 3 hours, using a scale or the graduation marks, measure the <strong>heights</strong> of each layer:</p>
+              <ul class="steps-list">
+               <li><strong>Height of Silt (hs) = A − B</strong> — from top of sand to top of silt layer</li>
+               <li><strong>Height of Sand (hsa) = B − C</strong> — from bottom of sand to top of sand (bottom of silt)</li>
+              </ul>
+              <div class="wt-cpwd">
+               “The height of the silt visible as settled layer above the sand shall be expressed as a percentage of the height of sand below.”
+               <br>
+               — CPWD Specification Cl. 3.1.3.2
+              </div>
+              <div class="wt-tip">
+               <strong>💡 Example:</strong> If sand height = 100 mm and silt height = 5 mm:
+               <br>
+               Silt % = (5 ÷ 100) × 100 = <strong>5% → PASS ✅</strong>
+               <br>
+               If silt height = 10 mm: Silt % = 10% → <strong>FAIL ❌</strong>
+              </div>
+             </div>
+            </div>
+            <!-- ── STEP 8: Calculate & Record ── -->
+            <div class="wt-stage" id="wt-8">
+             <div class="wt-visual">
+              <svg viewBox="0 0 160 270">
+               <rect x="20" y="22" width="120" height="155" rx="5" fill="#fff" stroke="#2e86c1" stroke-width="2" /> <line x1="20" y1="48" x2="140" y2="48" stroke="#aed6f1" stroke-width="1.5" /> <text x="38" y="40" font-size="9.5" fill="#1a5276" font-weight="bold">TEST REPORT</text> <text x="28" y="65" font-size="7.5" fill="#5d6d7e">CPWD Cl. 3.1.3.2</text> <text x="28" y="82" font-size="8" fill="#5d6d7e">Height of Sand</text> <text x="103" y="82" font-size="8" fill="#1a5276" font-weight="bold">100 mm</text> <text x="28" y="98" font-size="8" fill="#5d6d7e">Height of Silt</text> <text x="103" y="98" font-size="8" fill="#1a5276" font-weight="bold">5 mm</text> <text x="28" y="114" font-size="8" fill="#5d6d7e">Silt Content</text> <text x="103" y="114" font-size="8" fill="#1a5276" font-weight="bold">5.00%</text> <text x="28" y="130" font-size="8" fill="#5d6d7e">Limit (CPWD)</text> <text x="103" y="130" font-size="8" fill="#1a5276" font-weight="bold">≤ 8%</text> <rect x="40" y="143" width="80" height="26" rx="3" fill="#d5f5e3" stroke="#1e8449" stroke-width="2" /> <text x="52" y="161" font-size="13" fill="#1e8449" font-weight="bold">✅ PASS</text> <!-- pen -->
+               <line x1="120" y1="210" x2="145" y2="185" stroke="#1a5276" stroke-width="3" stroke-linecap="round" /> <polygon points="118,215 123,207 129,212" fill="#1a5276" /> <text x="30" y="255" font-size="8.5" fill="#2e86c1" font-weight="bold">Record result in test register</text>
+              </svg>
+             </div>
+             <div class="wt-info">
+              <div class="wt-step-num">STEP 8 OF 8</div>
+              <div class="wt-step-title">Calculate, Record &amp; Declare Result</div>
+              <p class="wt-step-desc">Apply the CPWD formula and record all findings in your test register:</p>
+              <div style="background:#1a2a3a;color:#e8f4fc;font-family:'Courier New',monospace;font-size:14px;border-radius:5px;padding:12px 16px;margin:10px 0;">Silt % = (Height of Silt ÷ Height of Sand) × 100</div>
+              <ul class="steps-list">
+               <li>Silt % <strong>≤ 8%</strong> → Sand is <strong style="color:var(--pass)">ACCEPTABLE</strong> as per CPWD Spec.</li>
+               <li>Silt % <strong>&gt; 8%</strong> → Sand must be <strong style="color:var(--fail)">WASHED</strong> to bring silt within limits</li>
+               <li>Record: date, sample ID, location, heights, silt%, result</li>
+              </ul>
+              <div class="wt-cpwd">
+               “The sand containing more than the above allowable percentage of silt, shall be washed so as to bring the silt contents within allowable limits.”
+               <br>
+               — CPWD Specification Cl. 3.1.3.2
+              </div>
+             </div>
+            </div>
+            <!-- CONTROLS -->
+            <div class="wt-controls">
+             <button class="btn-wt outline" id="btnPrev" onclick="wtMove(-1)" disabled>◀ Prev</button> <button class="btn-wt" id="btnNext" onclick="wtMove(1)">Next ▶</button>
+             <div class="wt-progress-wrap">
+              <div class="wt-progress-label" id="wtProgLabel">Step 1 of 8</div>
+              <div class="wt-progress-bar">
+               <div class="wt-progress-fill" id="wtProgFill" style="width:12.5%"></div>
+              </div>
+             </div>
+            </div>
+           </div>
+          </div>
+          <!-- ══ CALCULATOR ══ -->
+          <div class="card">
+           <div class="card-header accent-header">🧮 Silt Content Calculator — CPWD Cl. 3.1.3.2 (Height Method)</div>
+           <div class="card-body">
+            <!-- Shown only when printing -->
+            <div class="print-header">Silt Content of Sand — Test Result Report</div>
+            <div class="print-subheader">As Per CPWD Specification Clause 3.1.3.2 &nbsp;|&nbsp; vkteachlearn.online</div>
+            <div class="highlight-box" style="margin-bottom:18px;">
+             <strong>Note:</strong> As per CPWD Clause 3.1.3.2, silt content is calculated by <strong>measuring the height</strong> (in mm or cm) of the silt layer above the sand and the sand layer below — using the same unit for both.
+            </div>
+            <div class="tab-bar">
+             <button class="tab-btn active" onclick="switchTab('single',this)">Single Sample</button> <button class="tab-btn" onclick="switchTab('multi',this)">Multiple Samples</button>
+            </div>
+            <!-- SINGLE -->
+            <div id="tab-single" class="tab-content active">
+             <div class="form-row">
+              <div>
+               <label>Sample / Location ID</label> <input type="text" id="sampleId" placeholder="e.g. Site-A or Sample-1">
+              </div>
+              <div>
+               <label>Height of Sand Layer (mm)</label> <input type="number" id="htSand" placeholder="e.g. 100" min="0" step="0.1">
+               <div class="form-note">Height of sand layer (B−C) after settlement</div>
+              </div>
+              <div>
+               <label>Height of Silt Layer (mm)</label> <input type="number" id="htSilt" placeholder="e.g. 5" min="0" step="0.1">
+               <div class="form-note">Height of silt layer (A−B) above sand</div>
+              </div>
+             </div>
+             <button class="btn-calculate" onclick="calcSingle()">Calculate &amp; Generate Report</button> <button class="btn-reset" onclick="resetSingle()">Reset</button>
+             <div id="single-result" class="result-box">
+              <div id="single-verdict" class="result-verdict"></div>
+              <div class="result-grid">
+               <div class="result-item">
+                <div class="r-label">Height of Sand</div>
+                <div class="r-value" id="r-sand">—</div>
+                <div class="r-unit">mm</div>
+               </div>
+               <div class="result-item">
+                <div class="r-label">Height of Silt</div>
+                <div class="r-value" id="r-silt">—</div>
+                <div class="r-unit">mm</div>
+               </div>
+               <div class="result-item">
+                <div class="r-label">Silt Content</div>
+                <div class="r-value" id="r-pct">—</div>
+                <div class="r-unit">%</div>
+               </div>
+               <div class="result-item">
+                <div class="r-label">Permissible Limit</div>
+                <div class="r-value">8</div>
+                <div class="r-unit">% (CPWD Cl.3.1.3.2)</div>
+               </div>
+               <div class="result-item">
+                <div class="r-label">Sample / Location</div>
+                <div class="r-value" id="r-id" style="font-size:14px;">—</div>
+               </div>
+               <div class="result-item">
+                <div class="r-label">Status</div>
+                <div class="r-value" id="r-status">—</div>
+               </div>
+              </div>
+              <div class="result-working" id="r-working"></div>
+              <div class="result-note" id="r-note"></div>
+              <button class="btn-print" onclick="window.print()">🖨 Print Report</button>
+             </div>
+            </div>
+            <!-- MULTI -->
+            <div id="tab-multi" class="tab-content">
+             <div class="multi-table-wrap">
+              <table class="multi-table">
+               <thead>
+                <tr>
+                 <th style="width:36px">#</th>
+                 <th>Sample / Location ID</th>
+                 <th>Height of Sand (mm)</th>
+                 <th>Height of Silt (mm)</th>
+                 <th>Silt Content (%)</th>
+                 <th>Status</th>
+                 <th style="width:46px">Del</th>
+                </tr>
+               </thead>
+               <tbody id="multiBody"></tbody>
+              </table>
+             </div>
+             <div class="multi-actions">
+              <button class="btn-add-row" onclick="addRow()">+ Add Row</button> <button class="btn-calculate" onclick="calcMulti()">Calculate All &amp; Report</button> <button class="btn-reset" onclick="resetMulti()">Reset</button>
+             </div>
+             <div id="multi-report">
+              <hr style="margin:22px 0;border-color:var(--border);">
+              <div style="font-family:'Merriweather',serif;font-size:17px;color:var(--primary);margin-bottom:16px;font-weight:700;">📋 Detailed Report — Multiple Samples (CPWD Cl. 3.1.3.2)</div>
+              <div class="report-summary">
+               <div class="summary-item">
+                <div class="s-label">Total Samples</div>
+                <div class="s-val s-primary" id="rpt-total">0</div>
+               </div>
+               <div class="summary-item">
+                <div class="s-label">Passed</div>
+                <div class="s-val s-pass" id="rpt-pass">0</div>
+               </div>
+               <div class="summary-item">
+                <div class="s-label">Failed</div>
+                <div class="s-val s-fail" id="rpt-fail">0</div>
+               </div>
+               <div class="summary-item">
+                <div class="s-label">Avg Silt %</div>
+                <div class="s-val s-primary" id="rpt-avg">—</div>
+               </div>
+              </div>
+              <div class="multi-table-wrap">
+               <table class="multi-table">
+                <thead>
+                 <tr>
+                  <th>#</th>
+                  <th>Sample ID</th>
+                  <th>Ht. Sand (mm)</th>
+                  <th>Ht. Silt (mm)</th>
+                  <th>Silt Content (%)</th>
+                  <th>Working</th>
+                  <th>Limit</th>
+                  <th>Result</th>
+                 </tr>
+                </thead>
+                <tbody id="reportBody"></tbody>
+               </table>
+              </div>
+              <div id="rpt-overall"></div>
+              <button class="btn-print" onclick="window.print()">🖨 Print Report</button>
+             </div>
+            </div>
+           </div>
+          </div>
+          <div class="footer-note">
+           <strong>Disclaimer:</strong> This calculator is for reference purposes only as per CPWD Clause 3.1.3.2. Always cross-verify with official CPWD Specifications before formal use. — <a href="https://vkteachlearn.online/silt-content-of-sand/">vkteachlearn.online</a>
+          </div>
+         </div>
+         <!-- /container -->
+         <script>
+/* ══ WALKTHROUGH ══ */
+const WT_TOTAL=8; let wtCurrent=1;
+const navEl=document.getElementById('wtNav');
+for(let i=1;i<=WT_TOTAL;i++){
+  const b=document.createElement('button');
+  b.className='wt-nav-btn'+(i===1?' active':'');
+  b.textContent='Step '+i; b.onclick=()=>wtGoTo(i); navEl.appendChild(b);
+}
+function wtGoTo(n){
+  document.getElementById('wt-'+wtCurrent).classList.remove('active');
+  document.querySelectorAll('.wt-nav-btn')[wtCurrent-1].classList.remove('active');
+  wtCurrent=n;
+  document.getElementById('wt-'+wtCurrent).classList.add('active');
+  document.querySelectorAll('.wt-nav-btn')[wtCurrent-1].classList.add('active');
+  document.getElementById('btnPrev').disabled=(wtCurrent===1);
+  document.getElementById('btnNext').disabled=(wtCurrent===WT_TOTAL);
+  document.getElementById('wtProgLabel').textContent='Step '+wtCurrent+' of '+WT_TOTAL;
+  document.getElementById('wtProgFill').style.width=((wtCurrent/WT_TOTAL)*100)+'%';
+  document.getElementById('btnNext').textContent=wtCurrent===WT_TOTAL?'✅ Complete':'Next ▶';
+}
+function wtMove(dir){const n=wtCurrent+dir;if(n>=1&&n<=WT_TOTAL)wtGoTo(n);}
+
+/* ══ TABS ══ */
+function switchTab(name,btn){
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active'); document.getElementById('tab-'+name).classList.add('active');
+}
+
+/* ══ SINGLE CALCULATOR ══ */
+function calcSingle(){
+  const sand=parseFloat(document.getElementById('htSand').value);
+  const silt=parseFloat(document.getElementById('htSilt').value);
+  const sid=document.getElementById('sampleId').value.trim()||'Sample-1';
+  if(isNaN(sand)||isNaN(silt)||sand<=0){alert('Please enter valid height values for Sand and Silt.');return;}
+  if(silt<0){alert('Height of Silt cannot be negative.');return;}
+  const pct=(silt/sand)*100, pass=pct<=8;
+  const box=document.getElementById('single-result');
+  box.className='result-box '+(pass?'pass':'fail'); box.style.display='block';
+  const v=document.getElementById('single-verdict');
+  v.className='result-verdict '+(pass?'pass':'fail');
+  v.innerHTML=pass?'✅ RESULT: PASS — Sand is acceptable as per CPWD Cl. 3.1.3.2':'❌ RESULT: FAIL — Sand exceeds permissible silt limit (CPWD Cl. 3.1.3.2)';
+  document.getElementById('r-sand').textContent=sand.toFixed(2);
+  document.getElementById('r-silt').textContent=silt.toFixed(2);
+  document.getElementById('r-pct').textContent=pct.toFixed(2);
+  document.getElementById('r-id').textContent=sid;
+  document.getElementById('r-status').innerHTML=pass
+    ?'<span style="color:var(--pass);font-size:15px;font-weight:700;">PASS</span>'
+    :'<span style="color:var(--fail);font-size:15px;font-weight:700;">FAIL</span>';
+  document.getElementById('r-working').innerHTML=
+    `<strong>Working:</strong><br/>
+     Silt % = (Height of Silt ÷ Height of Sand) × 100<br/>
+     Silt % = (${silt.toFixed(2)} ÷ ${sand.toFixed(2)}) × 100<br/>
+     Silt % = <strong>${pct.toFixed(2)}%</strong>`;
+  const note=document.getElementById('r-note');
+  if(pass){
+    note.innerHTML=`Silt content of <strong>${pct.toFixed(2)}%</strong> is within the CPWD permissible limit of <strong>8%</strong> (Clause 3.1.3.2). This sand batch is <strong>acceptable</strong> for use in construction.`;
+  } else {
+    note.innerHTML=`Silt content of <strong>${pct.toFixed(2)}%</strong> exceeds the CPWD permissible limit of <strong>8%</strong> by <strong>${(pct-8).toFixed(2)}%</strong>. This sand batch must be <strong>washed</strong> to bring silt content within allowable limits as per CPWD Cl. 3.1.3.2.`;
+  }
+}
+function resetSingle(){
+  ['sampleId','htSand','htSilt'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('single-result').style.display='none';
+}
+
+/* ══ MULTI CALCULATOR ══ */
+let rowCount=0;
+function addRow(){
+  rowCount++;
+  const tbody=document.getElementById('multiBody');
+  const tr=document.createElement('tr'); tr.id='row-'+rowCount;
+  tr.innerHTML=`
+    <td>${rowCount}</td>
+    <td><input type="text"   id="ms-id-${rowCount}"   placeholder="Sample ${rowCount}"/></td>
+    <td><input type="number" id="ms-sand-${rowCount}" placeholder="mm" min="0" step="0.1"/></td>
+    <td><input type="number" id="ms-silt-${rowCount}" placeholder="mm" min="0" step="0.1"/></td>
+    <td id="ms-pct-${rowCount}" style="font-weight:600;">—</td>
+    <td id="ms-status-${rowCount}"><span class="badge-pending">Pending</span></td>
+    <td><button class="btn-del-row" onclick="delRow(${rowCount})">✕</button></td>`;
+  tbody.appendChild(tr);
+}
+function delRow(id){const el=document.getElementById('row-'+id);if(el)el.remove();}
+function resetMulti(){
+  document.getElementById('multiBody').innerHTML='';
+  document.getElementById('multi-report').style.display='none';
+  rowCount=0; addRow();addRow();addRow();
+}
+function calcMulti(){
+  const rows=document.querySelectorAll('#multiBody tr');
+  if(!rows.length){alert('Please add at least one row.');return;}
+  let totalPass=0,totalFail=0,totalPct=0,validCount=0; const rr=[];
+  rows.forEach((tr,idx)=>{
+    const rid=tr.id.replace('row-','');
+    const idEl=document.getElementById('ms-id-'+rid);
+    const sandEl=document.getElementById('ms-sand-'+rid);
+    const siltEl=document.getElementById('ms-silt-'+rid);
+    const sid=idEl?idEl.value.trim()||('Sample-'+(idx+1)):'—';
+    const sand=sandEl?parseFloat(sandEl.value):NaN;
+    const silt=siltEl?parseFloat(siltEl.value):NaN;
+    const pC=document.getElementById('ms-pct-'+rid);
+    const sC=document.getElementById('ms-status-'+rid);
+    if(isNaN(sand)||isNaN(silt)||sand<=0){
+      if(pC)pC.textContent='—';
+      if(sC)sC.innerHTML='<span class="badge-pending">Invalid</span>';
+      rr.push({sid,sand:'—',silt:'—',pct:'—',working:'—',result:'Invalid'}); return;
+    }
+    const pct=(silt/sand)*100, pass=pct<=8;
+    if(pC)pC.textContent=pct.toFixed(2)+'%';
+    if(sC)sC.innerHTML=pass?'<span class="badge-pass">PASS</span>':'<span class="badge-fail">FAIL</span>';
+    pass?totalPass++:totalFail++; totalPct+=pct; validCount++;
+    rr.push({sid,sand:sand.toFixed(2),silt:silt.toFixed(2),pct:pct.toFixed(2),
+      working:`(${silt.toFixed(2)}÷${sand.toFixed(2)})×100`,result:pass?'PASS':'FAIL'});
+  });
+  document.getElementById('rpt-total').textContent=rows.length;
+  document.getElementById('rpt-pass').textContent=totalPass;
+  document.getElementById('rpt-fail').textContent=totalFail;
+  document.getElementById('rpt-avg').textContent=validCount>0?(totalPct/validCount).toFixed(2)+'%':'—';
+  const rb=document.getElementById('reportBody'); rb.innerHTML='';
+  rr.forEach((r,i)=>{
+    const tr=document.createElement('tr');
+    const badge=r.result==='PASS'?'<span class="badge-pass">PASS</span>'
+               :r.result==='FAIL'?'<span class="badge-fail">FAIL</span>'
+               :'<span class="badge-pending">Invalid</span>';
+    tr.innerHTML=`<td>${i+1}</td><td>${r.sid}</td><td>${r.sand}</td><td>${r.silt}</td>
+      <td><strong>${r.pct!=='—'?r.pct+'%':'—'}</strong></td>
+      <td style="font-family:'Courier New',monospace;font-size:12px;">${r.working}</td>
+      <td>≤ 8%</td><td>${badge}</td>`;
+    rb.appendChild(tr);
+  });
+  const ov=document.getElementById('rpt-overall');
+  if(totalFail===0&&validCount>0){
+    ov.style.cssText='background:var(--pass-bg);border:1.5px solid var(--pass);color:var(--pass);';
+    ov.innerHTML=`✅ Overall Verdict: ALL ${totalPass} samples PASSED — Sand is acceptable as per CPWD Cl. 3.1.3.2.`;
+  } else if(totalPass===0&&totalFail>0){
+    ov.style.cssText='background:var(--fail-bg);border:1.5px solid var(--fail);color:var(--fail);';
+    ov.innerHTML=`❌ Overall Verdict: ALL ${totalFail} samples FAILED — Sand must be washed to bring silt within allowable limits.`;
+  } else {
+    ov.style.cssText='background:#fdf2e9;border:1.5px solid #e67e22;color:#a04000;';
+    ov.innerHTML=`⚠️ Overall Verdict: ${totalPass} sample(s) PASSED and ${totalFail} sample(s) FAILED. Failed batches must be washed as per CPWD Cl. 3.1.3.2.`;
+  }
+  document.getElementById('multi-report').style.display='block';
+  document.getElementById('multi-report').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+window.addEventListener('DOMContentLoaded',()=>{addRow();addRow();addRow();});
+</script>
+         <p class="wp-block-paragraph"></p>
+        
+</body>
+</html>
