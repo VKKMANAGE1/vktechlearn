@@ -3079,6 +3079,69 @@
         .disclaimer-ok { padding: 0.55rem 2.4rem; border-radius: 10px; border: none; background: linear-gradient(135deg, #f59e0b, #d97706); color: #1c1917; font-weight: 700; font-size: 0.9rem; cursor: pointer; }
         .disclaimer-ok:hover { filter: brightness(1.05); }
 
+        /* Info / About & Feedback button beside the profile avatar */
+        .profile-info-btn {
+            width: 38px;
+            height: 38px;
+            flex: 0 0 38px;
+            padding: 0;
+            border-radius: 50%;
+            border: 2px solid var(--border-color);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.05rem;
+            line-height: 1;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            box-shadow: 0 1px 4px rgba(15, 23, 42, 0.12);
+        }
+        .profile-info-btn:hover {
+            border-color: var(--accent-strong);
+            background: var(--bg-secondary);
+        }
+        #infoDropdown { min-width: 190px; }
+
+        /* Feedback form (nsrcivil survey style, site theme) */
+        .fb-box { max-width: 820px; width: 95%; padding: 0; display: flex; flex-direction: column; max-height: 90vh; overflow: hidden; }
+        .fb-body { padding: 1rem 1.25rem 1.25rem; overflow-y: auto; font-size: 0.88rem; line-height: 1.65; color: var(--text-primary); }
+        .disclaimer-body .fb-intro { margin: 0 0 1rem; color: var(--text-primary); text-align: left; }
+        .fb-field { margin: 0 0 1rem; }
+        .fb-label { display: block; font-size: 0.86rem; font-weight: 700; color: var(--text-primary); margin: 0 0 0.3rem; }
+        .fb-req { color: #dc2626; font-weight: 700; }
+        .fb-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+        .fb-sublabel { display: block; font-size: 0.72rem; color: var(--text-secondary); margin-top: 0.15rem; }
+        .fb-input, .fb-textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 0.5rem 0.6rem;
+            border: 1.5px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font: inherit;
+            font-size: 0.86rem;
+        }
+        .fb-input:focus, .fb-textarea:focus { outline: none; border-color: var(--accent-strong); box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.15); }
+        .fb-textarea { min-height: 78px; resize: vertical; }
+        .fb-choices { display: flex; flex-direction: column; gap: 0.3rem; margin-top: 0.15rem; }
+        .fb-choice { display: flex; align-items: flex-start; gap: 0.45rem; font-size: 0.85rem; font-weight: 500; color: var(--text-primary); cursor: pointer; margin: 0; }
+        .fb-choice input { flex: 0 0 auto; width: 16px; height: 16px; margin: 0.15rem 0 0; padding: 0; accent-color: #d97706; }
+        .fb-inline { display: flex; flex-wrap: wrap; gap: 0.45rem 1rem; }
+        .disclaimer-body .fb-desc { font-size: 0.76rem; color: var(--text-secondary); margin: 0.2rem 0 0; text-align: left; }
+        .fb-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-top: 1rem; padding-top: 0.85rem; border-top: 1px solid var(--border-color); }
+        .fb-submit { padding: 0.55rem 1.6rem; border-radius: 10px; border: 1.5px solid #d97706; background: linear-gradient(135deg, #f59e0b, #d97706); color: #1c1917; font-weight: 700; font-size: 0.9rem; cursor: pointer; }
+        .fb-submit:hover { filter: brightness(1.05); }
+        .fb-reset { padding: 0.55rem 1.1rem; border-radius: 10px; border: 1.5px solid var(--border-color); background: var(--bg-secondary); color: var(--text-primary); font-weight: 600; font-size: 0.86rem; cursor: pointer; }
+        .fb-msg { margin-top: 0.7rem; font-size: 0.82rem; font-weight: 600; color: var(--success-color); min-height: 1.2em; }
+        .fb-msg.err { color: var(--error-color); }
+        @media (max-width: 640px) {
+            .fb-row { grid-template-columns: 1fr; }
+            .fb-body { padding: 0.8rem 0.85rem 1rem; }
+        }
+
         @media print {
             .vk-footer {
                 display: none !important;
@@ -3374,6 +3437,8 @@
             right: 8px;
             z-index: 950;
             display: none;
+            align-items: center;
+            gap: 0.35rem;
         }
         .profile-dropdown {
             display: none;
@@ -4151,10 +4216,19 @@
 
     <!-- Profile avatar: fixed at the top-right corner of the page -->
     <div class="profile-menu-wrap" id="profileMenuWrap">
+        <button type="button" class="profile-info-btn" id="profileInfoBtn" onclick="toggleInfoMenu(event)" title="About & Feedback" aria-label="About and Feedback menu" aria-haspopup="true" aria-expanded="false">ℹ️</button>
         <button type="button" class="profile-avatar-btn" id="profileAvatarBtn" onclick="toggleProfileMenu(event)" title="Account menu" aria-haspopup="true" aria-expanded="false"><img id="profileAvatarImg" alt="Profile photo" style="display:none;"><span id="profileAvatarInitial">👤</span></button>
         <div class="profile-dropdown" id="profileDropdown" role="menu">
             <button type="button" role="menuitem" onclick="openProfileFromMenu()">👤 Edit Profile</button>
+            <button type="button" role="menuitem" onclick="openAboutFromMenu()">ℹ️ About Us</button>
+            <button type="button" role="menuitem" onclick="openDisclaimerFromMenu()">📜 Disclaimer</button>
+            <button type="button" role="menuitem" onclick="openFeedbackFromMenu()">📝 Feedback</button>
             <button type="button" role="menuitem" class="menu-logout" onclick="logoutFromMenu()">↪ Logout</button>
+        </div>
+        <div class="profile-dropdown" id="infoDropdown" role="menu">
+            <button type="button" role="menuitem" onclick="openAboutFromMenu()">ℹ️ About Us</button>
+            <button type="button" role="menuitem" onclick="openDisclaimerFromMenu()">📜 Disclaimer</button>
+            <button type="button" role="menuitem" onclick="openFeedbackFromMenu()">📝 Feedback</button>
         </div>
     </div>
 
@@ -4666,6 +4740,424 @@
             </div>
             <div class="disclaimer-foot">
                 <button type="button" class="disclaimer-ok" onclick="closeLoginDisclaimer()">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Us Modal (Hindi / English) -->
+    <div class="modal" id="aboutModal">
+        <div class="modal-content disclaimer-box">
+            <div class="disclaimer-head">
+                <h3 class="disclaimer-title" id="aboutTitle">About Us</h3>
+                <div class="disclaimer-tools">
+                    <button type="button" class="disclaimer-lang" id="aboutLangBtn" onclick="toggleAboutLang()">हिंदी में पढ़ें</button>
+                    <button type="button" class="close-btn" onclick="closeAboutModal()" title="Close">&times;</button>
+                </div>
+            </div>
+            <div class="disclaimer-body" id="aboutBodyScroll">
+                <div id="aboutEn">
+                    <h2>About VK Tech Learn (About Us)</h2>
+                    <p><strong>Better engineering information and easier workflows for engineers.</strong></p>
+                    <p><strong>VK Tech Learn</strong> is an independent technical and educational platform. Its aim is to make useful Engineering Resources, Estimation Tools and technical information available in one place for civil engineers, site engineers, departmental staff, contractors and other professionals in the technical field.</p>
+                    <p>We believe that the valuable time of engineers should not go into searching for information, doing repeated calculations and collecting data from different documents. With this thinking, the aim of VK Tech Learn is to make technical work simpler, more organised and time-saving.</p>
+                    <hr>
+                    <h2>Our Beginning and Purpose (Our Mission)</h2>
+                    <p>In civil engineering, preparing Estimates, making BOQ, preparing Measurement Sheets, working out Analysis of Rates, preparing Abstract of Cost and doing Billing-related work are an important part of daily working.</p>
+                    <p>During these tasks, engineers need CPWD DSR, DAR, Specifications, Cost Indices, Material Rates, Labour Rates and various technical documents.</p>
+                    <p>Often the related information is available in different books, PDF files, government websites and office records. Because of this, a lot of time is spent in finding information and doing calculations.</p>
+                    <p><strong>The basic purpose of establishing VK Tech Learn is to reduce this problem.</strong></p>
+                    <p>We want to develop a platform where engineers can find useful information and digital tools for Estimation, Billing, Rate Analysis, Quantity Calculation and other technical work in one place.</p>
+                    <hr>
+                    <h2>What We Are Trying to Provide (What We Provide)</h2>
+                    <h3>1. CPWD DSR and DAR Resources</h3>
+                    <p>We try to make technical information related to CPWD Delhi Schedule of Rates (DSR) and Analysis of Rates (DAR) available in an organised and easily searchable form.</p>
+                    <p>It mainly includes:</p>
+                    <ul>
+                        <li>DSR Items and Item Description.</li>
+                        <li>Schedule of Rates and related Specifications.</li>
+                        <li>Analysis of Rates.</li>
+                        <li>DSR Correction Slips and information about amendments.</li>
+                        <li>Material and Labour Components.</li>
+                        <li>Analysis of Rates for Non-DSR Items.</li>
+                    </ul>
+                    <h3>2. Non-DSR Items and Analysis of Rates</h3>
+                    <p>In construction work, there are many items that are not available in the normal DSR. In such situations, engineers have to prepare the Analysis of Rates themselves.</p>
+                    <p>The aim of VK Tech Learn is to make the Rate Analysis of such Non-DSR Items available on an organised reference platform.</p>
+                    <p>Useful Rate Analysis received from various engineers, technical sources and available departmental documents can be included for review.</p>
+                    <p><strong>Note:</strong> Rates of Non-DSR Items are only for reference. Before official use, independent verification is necessary as per current Material Rates, Labour Rates and departmental provisions.</p>
+                    <h3>3. Engineering Estimation and Billing Tools</h3>
+                    <p>One of our main aims is to develop digital tools for engineers that can make the process of Estimation and Billing simpler and more organised.</p>
+                    <p>We aim to include mainly the following facilities:</p>
+                    <ul>
+                        <li>Detailed Estimate Preparation.</li>
+                        <li>DSR Item Selection.</li>
+                        <li>Measurement Sheet Preparation.</li>
+                        <li>Automatic Quantity Calculation.</li>
+                        <li>Abstract of Cost Generation.</li>
+                        <li>BOQ and Schedule of Quantities.</li>
+                        <li>Analysis of Rates Calculator.</li>
+                        <li>Material and Labour Consumption.</li>
+                        <li>Steel Measurement and Bar Bending Schedule.</li>
+                        <li>Helper tools related to RA Bill and Final Bill.</li>
+                    </ul>
+                    <p>Our effort is to reduce manual calculation and repeated data entry, so that a required report can be prepared from work done at one place.</p>
+                    <h3>4. Cost Indices and Departmental References</h3>
+                    <p>While preparing any Estimate or Escalation Statement, Cost Index and other related indices are needed.</p>
+                    <p>Therefore, based on available official sources, we aim to present the following information in an organised way:</p>
+                    <ul>
+                        <li>Building Cost Index (BCI).</li>
+                        <li>Service Cost Index.</li>
+                        <li>Repair &amp; Maintenance Cost Index.</li>
+                        <li>10CC and 10CA Indices.</li>
+                        <li>Cost Index References related to various places and stations.</li>
+                    </ul>
+                    <p>Where available, a reference to the related official Circular and original document will also be given.</p>
+                    <h3>5. Concrete Design Mix and Technical Resources</h3>
+                    <p>Concrete Design Mix, Material Specifications and Quality Control have special importance in construction work.</p>
+                    <p>Our effort is to provide engineers useful information related to various Concrete Grades and technical tests.</p>
+                    <p>In this area, the following resources are important:</p>
+                    <ul>
+                        <li>M10, M15, M20, M25, M30 and other Concrete Grades.</li>
+                        <li>Approved Design Mix Reference Documents.</li>
+                        <li>Information related to Cement, Sand and Aggregate.</li>
+                        <li>References related to Chemical Admixtures and their use.</li>
+                        <li>Concrete Cube Testing and Quality Control.</li>
+                        <li>Technical information related to Trial Mix and Laboratory Testing.</li>
+                    </ul>
+                    <p>The Design Mix available here should not be treated as an automatically approved Design Mix for the concerned project. Before use in actual work, necessary testing and departmental approval must be obtained.</p>
+                    <h3>6. Engineering Calculators and Practical Tools</h3>
+                    <p>To make the daily technical work of engineers easier, our aim is to provide such Calculators and Tools that can be used both in the office and at the construction site.</p>
+                    <p>Main useful Calculator Categories:</p>
+                    <ul>
+                        <li>Concrete Cube Test Calculator.</li>
+                        <li>Brick Testing Calculator.</li>
+                        <li>TMT Bar Weight Calculator.</li>
+                        <li>Sieve Analysis Calculator.</li>
+                        <li>Cement Consumption Calculator.</li>
+                        <li>Material Quantity Calculator.</li>
+                        <li>Rate Analysis Calculator.</li>
+                        <li>GST Correction Factor Calculator.</li>
+                        <li>Cost Index Calculator.</li>
+                    </ul>
+                    <p>The purpose of these tools is to reduce the time spent in calculation and to present technical results in an organised form.</p>
+                    <h3>7. IS Codes, Specifications and Technical Documents</h3>
+                    <p>In civil engineering work, various Indian Standards (IS Codes), CPWD Specifications, Manuals and technical publications play an important role.</p>
+                    <p>Our aim is to help make such useful technical references available at one organised place, so that engineers can find the required information easily.</p>
+                    <p>All documents should be used as per their original publication, applicable amendments and related departmental instructions.</p>
+                    <h3>8. Technical Articles and Knowledge Sharing</h3>
+                    <p>VK Tech Learn does not want to remain limited only to data and calculators.</p>
+                    <p>We want engineers to be able to share their real work experience, technical knowledge and solutions to practical problems with other engineers.</p>
+                    <p>We welcome the following types of contributions:</p>
+                    <ul>
+                        <li>Technical articles related to Civil Engineering.</li>
+                        <li>Practical information related to Estimation and Billing.</li>
+                        <li>Analysis of Rates for Non-DSR Items.</li>
+                        <li>Experience from construction sites.</li>
+                        <li>Articles related to Material Testing and Quality Control.</li>
+                        <li>Useful Engineering Calculations and suggestions.</li>
+                    </ul>
+                    <p>Suitable contributions may be published after review, with the contributor's name and reference to the available source.</p>
+                    <hr>
+                    <h2>Our Aim and Future Direction (Our Vision)</h2>
+                    <p>The goal of VK Tech Learn is to make engineering-related information more accessible, organised and practical.</p>
+                    <p>We are continuously working to develop such digital resources and tools that can help improve the time, labour and working efficiency of engineers.</p>
+                    <p>In future, our special focus will remain on the following areas:</p>
+                    <ul>
+                        <li>More useful Estimation and Billing Tools.</li>
+                        <li>Automated Measurement and BOQ Generation.</li>
+                        <li>Detailed Rate Analysis Database.</li>
+                        <li>Steel Measurement and BBS Management.</li>
+                        <li>Excel and PDF based Report Generation.</li>
+                        <li>AI based Engineering Assistance.</li>
+                        <li>More technical articles and Reference Resources.</li>
+                    </ul>
+                    <p>Our effort is to make daily technical work simpler by bringing technology and engineering knowledge together.</p>
+                    <hr>
+                    <h2>Contribution of Engineers is Welcome (Community Contribution)</h2>
+                    <p>The contribution of engineers and the technical community is important in making VK Tech Learn better.</p>
+                    <p>If you have the Analysis of Rates of any useful Non-DSR Item, a Technical Article, an Approved Design Mix, an Engineering Calculation or any other technical resource, you can share it with us.</p>
+                    <p>After reviewing your suggestions and contributions, suitable material may be published on the website.</p>
+                    <p><strong>Email:</strong> vkkmanage@gmail.com</p>
+                    <p><strong>Website:</strong> https://vktechlearn.online/</p>
+                    <p><strong>Technical Resources and Estimation:</strong><br>https://vktechlearn.online/estimate/</p>
+                    <hr>
+                    <h2>Our Commitment</h2>
+                    <p>We believe that correct technical information, organised data and useful digital tools can make engineering work more effective.</p>
+                    <p>The aim of VK Tech Learn is not to become a replacement for any government department, organisation or established standard. Its aim is to provide helpful technical resources to engineers in their daily work.</p>
+                    <p>We give priority to the quality of information, transparency and responsible use, and will keep trying to improve this platform continuously on the basis of user suggestions.</p>
+                    <p><strong>VK Tech Learn</strong><br><em>Engineering Knowledge | Practical Tools | Better Estimation</em></p>
+                    <p><em>An independent technical platform for the knowledge and convenience of engineers.</em></p>
+                </div>
+                <div id="aboutHi" style="display:none">
+                    <h2>VK Tech Learn के बारे में (About Us)</h2>
+                    <p><strong>इंजीनियरों के लिए, इंजीनियरिंग की बेहतर जानकारी और आसान कार्यप्रणाली।</strong></p>
+                    <p><strong>VK Tech Learn</strong> एक स्वतंत्र तकनीकी एवं शैक्षणिक मंच है, जिसका उद्देश्य सिविल इंजीनियरों, साइट इंजीनियरों, विभागीय कर्मचारियों, ठेकेदारों एवं तकनीकी क्षेत्र से जुड़े अन्य पेशेवरों को उपयोगी Engineering Resources, Estimation Tools और तकनीकी जानकारी एक ही स्थान पर उपलब्ध कराना है।</p>
+                    <p>हमारा मानना है कि इंजीनियरों का बहुमूल्य समय जानकारी खोजने, बार-बार गणना करने और अलग-अलग दस्तावेजों से डेटा एकत्र करने में खर्च नहीं होना चाहिए। इसी सोच के साथ VK Tech Learn का उद्देश्य तकनीकी कार्यों को अधिक सरल, व्यवस्थित और समय की बचत करने वाला बनाना है।</p>
+                    <hr>
+                    <h2>हमारी शुरुआत और उद्देश्य (Our Mission)</h2>
+                    <p>सिविल इंजीनियरिंग के क्षेत्र में Estimate तैयार करना, BOQ बनाना, Measurement Sheet तैयार करना, Analysis of Rates निकालना, Abstract of Cost बनाना तथा Billing से संबंधित कार्य करना दैनिक कार्यप्रणाली का महत्वपूर्ण हिस्सा है।</p>
+                    <p>इन कार्यों के दौरान इंजीनियरों को CPWD DSR, DAR, Specifications, Cost Indices, Material Rates, Labour Rates और विभिन्न तकनीकी दस्तावेजों की आवश्यकता पड़ती है।</p>
+                    <p>अक्सर संबंधित जानकारी अलग-अलग पुस्तकों, PDF फाइलों, सरकारी वेबसाइटों एवं कार्यालयीन अभिलेखों में उपलब्ध होती है। इसके कारण जानकारी खोजने और गणना करने में काफी समय लगता है।</p>
+                    <p><strong>VK Tech Learn की स्थापना का मूल उद्देश्य इसी समस्या को कम करना है।</strong></p>
+                    <p>हम एक ऐसा मंच विकसित करना चाहते हैं जहाँ इंजीनियरों को Estimation, Billing, Rate Analysis, Quantity Calculation और अन्य तकनीकी कार्यों के लिए उपयोगी जानकारी एवं डिजिटल टूल्स एक ही स्थान पर मिल सकें।</p>
+                    <hr>
+                    <h2>हम क्या उपलब्ध कराने का प्रयास कर रहे हैं (What We Provide)</h2>
+                    <h3>1. CPWD DSR एवं DAR Resources</h3>
+                    <p>CPWD Delhi Schedule of Rates (DSR) और Analysis of Rates (DAR) से संबंधित तकनीकी जानकारी को व्यवस्थित एवं आसानी से खोजने योग्य रूप में उपलब्ध कराने का प्रयास।</p>
+                    <p>इसमें प्रमुख रूप से शामिल हैं:</p>
+                    <ul>
+                        <li>DSR Items एवं Item Description।</li>
+                        <li>Schedule of Rates और संबंधित Specifications।</li>
+                        <li>Analysis of Rates।</li>
+                        <li>DSR Correction Slips एवं संशोधन संबंधी जानकारी।</li>
+                        <li>Material एवं Labour Components।</li>
+                        <li>Non-DSR Items का Analysis of Rates।</li>
+                    </ul>
+                    <h3>2. Non-DSR Items एवं Analysis of Rates</h3>
+                    <p>निर्माण कार्यों में कई ऐसे आइटम होते हैं जो सामान्य DSR में उपलब्ध नहीं होते। ऐसी परिस्थितियों में इंजीनियरों को स्वयं Analysis of Rates तैयार करना पड़ता है।</p>
+                    <p>VK Tech Learn का उद्देश्य ऐसे Non-DSR Items के Rate Analysis को एक व्यवस्थित संदर्भ मंच पर उपलब्ध कराना है।</p>
+                    <p>विभिन्न इंजीनियरों, तकनीकी स्रोतों एवं उपलब्ध विभागीय दस्तावेजों से प्राप्त उपयोगी Rate Analysis को समीक्षा हेतु शामिल किया जा सकता है।</p>
+                    <p><strong>नोट:</strong> Non-DSR Items के Rates केवल संदर्भ के लिए हैं। आधिकारिक उपयोग से पहले वर्तमान Material Rates, Labour Rates और विभागीय प्रावधानों के अनुसार उनका स्वतंत्र सत्यापन आवश्यक है।</p>
+                    <h3>3. Engineering Estimation एवं Billing Tools</h3>
+                    <p>हमारा एक प्रमुख उद्देश्य इंजीनियरों के लिए ऐसे डिजिटल टूल्स विकसित करना है जो Estimation एवं Billing की प्रक्रिया को सरल और अधिक व्यवस्थित बना सकें।</p>
+                    <p>इनमें प्रमुख रूप से निम्नलिखित सुविधाएँ शामिल करने का लक्ष्य है:</p>
+                    <ul>
+                        <li>Detailed Estimate Preparation।</li>
+                        <li>DSR Item Selection।</li>
+                        <li>Measurement Sheet Preparation।</li>
+                        <li>Automatic Quantity Calculation।</li>
+                        <li>Abstract of Cost Generation।</li>
+                        <li>BOQ एवं Schedule of Quantities।</li>
+                        <li>Analysis of Rates Calculator।</li>
+                        <li>Material एवं Labour Consumption।</li>
+                        <li>Steel Measurement एवं Bar Bending Schedule।</li>
+                        <li>RA Bill एवं Final Bill से संबंधित सहायक टूल्स।</li>
+                    </ul>
+                    <p>हमारा प्रयास है कि Manual Calculation और बार-बार डेटा दर्ज करने की आवश्यकता कम हो तथा एक ही स्थान पर किए गए कार्य से आवश्यक रिपोर्ट तैयार की जा सके।</p>
+                    <h3>4. Cost Indices एवं Departmental References</h3>
+                    <p>किसी भी Estimate अथवा Escalation Statement को तैयार करते समय Cost Index एवं अन्य संबंधित सूचकांकों की आवश्यकता पड़ती है।</p>
+                    <p>इसलिए हमारा उद्देश्य उपलब्ध आधिकारिक स्रोतों के आधार पर निम्नलिखित सूचनाओं को व्यवस्थित रूप से प्रस्तुत करना है:</p>
+                    <ul>
+                        <li>Building Cost Index (BCI)।</li>
+                        <li>Service Cost Index।</li>
+                        <li>Repair &amp; Maintenance Cost Index।</li>
+                        <li>10CC एवं 10CA Indices।</li>
+                        <li>विभिन्न स्थानों एवं स्टेशनों से संबंधित Cost Index References।</li>
+                    </ul>
+                    <p>जहाँ उपलब्ध हो, संबंधित आधिकारिक Circular एवं मूल दस्तावेज का संदर्भ भी दिया जाएगा।</p>
+                    <h3>5. Concrete Design Mix एवं Technical Resources</h3>
+                    <p>निर्माण कार्यों में Concrete Design Mix, Material Specifications एवं Quality Control का विशेष महत्व है।</p>
+                    <p>हमारा प्रयास है कि इंजीनियरों को विभिन्न Concrete Grades और तकनीकी परीक्षणों से संबंधित उपयोगी जानकारी उपलब्ध कराई जाए।</p>
+                    <p>इस क्षेत्र में निम्नलिखित संसाधन महत्वपूर्ण हैं:</p>
+                    <ul>
+                        <li>M10, M15, M20, M25, M30 एवं अन्य Concrete Grades।</li>
+                        <li>Approved Design Mix Reference Documents।</li>
+                        <li>Cement, Sand एवं Aggregate से संबंधित जानकारी।</li>
+                        <li>Chemical Admixtures एवं उनके उपयोग से संबंधित संदर्भ।</li>
+                        <li>Concrete Cube Testing एवं Quality Control।</li>
+                        <li>Trial Mix एवं Laboratory Testing से संबंधित तकनीकी जानकारी।</li>
+                    </ul>
+                    <p>यहाँ उपलब्ध Design Mix को संबंधित परियोजना के लिए स्वतः स्वीकृत Design Mix नहीं माना जाना चाहिए। वास्तविक कार्य में उपयोग से पहले आवश्यक परीक्षण एवं विभागीय स्वीकृति प्राप्त करना जरूरी है।</p>
+                    <h3>6. Engineering Calculators एवं Practical Tools</h3>
+                    <p>इंजीनियरों के दैनिक तकनीकी कार्यों को आसान बनाने के लिए हमारा उद्देश्य ऐसे Calculators और Tools उपलब्ध कराना है जिनका उपयोग कार्यालय एवं निर्माण स्थल दोनों जगह किया जा सके।</p>
+                    <p>प्रमुख उपयोगी Calculator Categories:</p>
+                    <ul>
+                        <li>Concrete Cube Test Calculator।</li>
+                        <li>Brick Testing Calculator।</li>
+                        <li>TMT Bar Weight Calculator।</li>
+                        <li>Sieve Analysis Calculator।</li>
+                        <li>Cement Consumption Calculator।</li>
+                        <li>Material Quantity Calculator।</li>
+                        <li>Rate Analysis Calculator।</li>
+                        <li>GST Correction Factor Calculator।</li>
+                        <li>Cost Index Calculator।</li>
+                    </ul>
+                    <p>इन टूल्स का उद्देश्य गणना में लगने वाला समय कम करना और तकनीकी परिणामों को व्यवस्थित रूप में प्रस्तुत करना है।</p>
+                    <h3>7. IS Codes, Specifications एवं Technical Documents</h3>
+                    <p>सिविल इंजीनियरिंग के कार्यों में विभिन्न Indian Standards (IS Codes), CPWD Specifications, Manuals एवं तकनीकी प्रकाशनों की महत्वपूर्ण भूमिका होती है।</p>
+                    <p>हमारा उद्देश्य ऐसे उपयोगी तकनीकी संदर्भों को एक व्यवस्थित स्थान पर उपलब्ध कराने में सहायता करना है, जिससे इंजीनियरों को आवश्यक जानकारी खोजने में आसानी हो।</p>
+                    <p>सभी दस्तावेजों का उपयोग उनके मूल प्रकाशन, लागू संशोधनों एवं संबंधित विभागीय निर्देशों के अनुसार किया जाना चाहिए।</p>
+                    <h3>8. Technical Articles एवं Knowledge Sharing</h3>
+                    <p>VK Tech Learn केवल डेटा और कैलकुलेटर तक सीमित नहीं रहना चाहता।</p>
+                    <p>हम चाहते हैं कि इंजीनियर अपने वास्तविक कार्य अनुभव, तकनीकी ज्ञान और व्यावहारिक समस्याओं के समाधान को अन्य इंजीनियरों के साथ साझा कर सकें।</p>
+                    <p>हम निम्नलिखित प्रकार के योगदान का स्वागत करते हैं:</p>
+                    <ul>
+                        <li>Civil Engineering से संबंधित तकनीकी लेख।</li>
+                        <li>Estimation एवं Billing से संबंधित व्यावहारिक जानकारी।</li>
+                        <li>Non-DSR Items के Rate Analysis।</li>
+                        <li>Construction Site के अनुभव।</li>
+                        <li>Material Testing एवं Quality Control से संबंधित लेख।</li>
+                        <li>उपयोगी Engineering Calculations एवं सुझाव।</li>
+                    </ul>
+                    <p>उपयुक्त योगदान को समीक्षा के बाद योगदानकर्ता के नाम एवं उपलब्ध स्रोत के संदर्भ के साथ प्रकाशित किया जा सकता है।</p>
+                    <hr>
+                    <h2>हमारा उद्देश्य और भविष्य की दिशा (Our Vision)</h2>
+                    <p>VK Tech Learn का लक्ष्य इंजीनियरिंग से संबंधित जानकारी को अधिक सुलभ, व्यवस्थित और व्यावहारिक बनाना है।</p>
+                    <p>हम लगातार ऐसे डिजिटल संसाधन और टूल्स विकसित करने की दिशा में प्रयासरत हैं जो इंजीनियरों के समय, श्रम और कार्यक्षमता को बेहतर बनाने में सहायता कर सकें।</p>
+                    <p>भविष्य में हमारा विशेष ध्यान निम्नलिखित क्षेत्रों पर रहेगा:</p>
+                    <ul>
+                        <li>अधिक उपयोगी Estimation एवं Billing Tools।</li>
+                        <li>Automated Measurement और BOQ Generation।</li>
+                        <li>विस्तृत Rate Analysis Database।</li>
+                        <li>Steel Measurement एवं BBS Management।</li>
+                        <li>Excel एवं PDF आधारित Report Generation।</li>
+                        <li>AI आधारित Engineering Assistance।</li>
+                        <li>अधिक तकनीकी लेख एवं Reference Resources।</li>
+                    </ul>
+                    <p>हमारा प्रयास है कि तकनीक और इंजीनियरिंग के ज्ञान को एक साथ लाकर दैनिक तकनीकी कार्यों को सरल बनाया जाए।</p>
+                    <hr>
+                    <h2>इंजीनियरों के योगदान का स्वागत है (Community Contribution)</h2>
+                    <p>VK Tech Learn को बेहतर बनाने में इंजीनियरों और तकनीकी समुदाय का योगदान महत्वपूर्ण है।</p>
+                    <p>यदि आपके पास कोई उपयोगी Non-DSR Item का Analysis of Rates, Technical Article, Approved Design Mix, Engineering Calculation अथवा अन्य तकनीकी संसाधन है, तो आप उसे हमारे साथ साझा कर सकते हैं।</p>
+                    <p>आपके सुझाव एवं योगदान की समीक्षा करने के बाद उपयुक्त सामग्री को वेबसाइट पर प्रकाशित किया जा सकता है।</p>
+                    <p><strong>ईमेल:</strong> vkkmanage@gmail.com</p>
+                    <p><strong>वेबसाइट:</strong> https://vktechlearn.online/</p>
+                    <p><strong>Technical Resources एवं Estimation:</strong><br>https://vktechlearn.online/estimate/</p>
+                    <hr>
+                    <h2>हमारा विश्वास (Our Commitment)</h2>
+                    <p>हम मानते हैं कि सही तकनीकी जानकारी, व्यवस्थित डेटा और उपयोगी डिजिटल टूल्स इंजीनियरिंग कार्यों को अधिक प्रभावी बना सकते हैं।</p>
+                    <p>VK Tech Learn का उद्देश्य किसी सरकारी विभाग, संगठन या स्थापित मानक का विकल्प बनना नहीं, बल्कि इंजीनियरों को उनके दैनिक कार्यों में सहायक तकनीकी संसाधन उपलब्ध कराना है।</p>
+                    <p>हम जानकारी की गुणवत्ता, पारदर्शिता और जिम्मेदार उपयोग को प्राथमिकता देते हैं तथा उपयोगकर्ताओं के सुझावों के आधार पर इस मंच को लगातार बेहतर बनाने का प्रयास करते रहेंगे।</p>
+                    <p><strong>VK Tech Learn</strong><br><em>Engineering Knowledge | Practical Tools | Better Estimation</em></p>
+                    <p><em>इंजीनियरों के ज्ञान और सुविधा के लिए एक स्वतंत्र तकनीकी मंच।</em></p>
+                </div>
+            </div>
+            <div class="disclaimer-foot">
+                <button type="button" class="disclaimer-ok" onclick="closeAboutModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Feedback Survey Modal -->
+    <div class="modal" id="feedbackModal">
+        <div class="modal-content fb-box">
+            <div class="disclaimer-head">
+                <h3 class="disclaimer-title">📝 VK Tech Learn User Feedback Form</h3>
+                <div class="disclaimer-tools">
+                    <button type="button" class="close-btn" onclick="closeFeedbackModal()" title="Close">&times;</button>
+                </div>
+            </div>
+            <div class="disclaimer-body fb-body">
+                <p class="fb-intro">Thank you for visiting VK Tech Learn. Your feedback is valuable in improving the website and providing better resources for Civil Engineers. Please take a few minutes to share your thoughts.</p>
+                <form id="feedbackForm" onsubmit="submitFeedback(event)">
+                    <div class="fb-field">
+                        <label class="fb-label">Name <span class="fb-req">*</span></label>
+                        <div class="fb-row">
+                            <div>
+                                <input type="text" class="fb-input" id="fbFirstName" name="fbFirstName" required autocomplete="given-name">
+                                <span class="fb-sublabel">First</span>
+                            </div>
+                            <div>
+                                <input type="text" class="fb-input" id="fbLastName" name="fbLastName" required autocomplete="family-name">
+                                <span class="fb-sublabel">Last</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="fb-field">
+                        <label class="fb-label" for="fbEmail">Email <span class="fb-req">*</span></label>
+                        <input type="email" class="fb-input" id="fbEmail" name="fbEmail" required spellcheck="false" autocomplete="email">
+                    </div>
+                    <div class="fb-field">
+                        <label class="fb-label" for="fbMobile">Mobile Number</label>
+                        <input type="tel" class="fb-input" id="fbMobile" name="fbMobile" inputmode="numeric" pattern="[0-9+ -]{0,15}">
+                    </div>
+                    <div class="fb-field">
+                        <span class="fb-label">Are you a Working Employee in a government / private organisation? <span class="fb-req">*</span></span>
+                        <div class="fb-choices">
+                            <label class="fb-choice"><input type="radio" name="fbOrg" value="CPWD" required> CPWD</label>
+                            <label class="fb-choice"><input type="radio" name="fbOrg" value="Railway"> Railway</label>
+                            <label class="fb-choice"><input type="radio" name="fbOrg" value="MES"> MES</label>
+                            <label class="fb-choice"><input type="radio" name="fbOrg" value="ESIC"> ESIC</label>
+                            <label class="fb-choice"><input type="radio" name="fbOrg" value="AAI"> AAI</label>
+                            <label class="fb-choice"><input type="radio" name="fbOrg" value="Private Company"> Private Company</label>
+                            <label class="fb-choice"><input type="radio" name="fbOrg" value="Any other Department"> Any other Department</label>
+                        </div>
+                    </div>
+                    <div class="fb-field">
+                        <span class="fb-label">1. Do you find VK Tech Learn beneficial for Civil Engineers? <span class="fb-req">*</span></span>
+                        <div class="fb-choices">
+                            <label class="fb-choice"><input type="radio" name="fbBenefit" value="Yes" required> Yes</label>
+                            <label class="fb-choice"><input type="radio" name="fbBenefit" value="No"> No</label>
+                            <label class="fb-choice"><input type="radio" name="fbBenefit" value="Somewhat"> Somewhat</label>
+                        </div>
+                    </div>
+                    <div class="fb-field">
+                        <span class="fb-label">2. Are you a new User or a repeat Visitor? <span class="fb-req">*</span></span>
+                        <div class="fb-choices">
+                            <label class="fb-choice"><input type="radio" name="fbVisitor" value="New User" required> New User</label>
+                            <label class="fb-choice"><input type="radio" name="fbVisitor" value="Repeat Visitor"> Repeat Visitor</label>
+                        </div>
+                    </div>
+                    <div class="fb-field">
+                        <span class="fb-label">3. If you are a repeat user, which section of the website do you use the most?</span>
+                        <div class="fb-choices">
+                            <label class="fb-choice"><input type="checkbox" name="fbUse" value="Estimation & Billing Tools"> Estimation &amp; Billing Tools</label>
+                            <label class="fb-choice"><input type="checkbox" name="fbUse" value="Non-DSR Items and their Analysis of Rates"> Non-DSR Items and their Analysis of Rates</label>
+                            <label class="fb-choice"><input type="checkbox" name="fbUse" value="Cost Indices"> Cost Indices</label>
+                            <label class="fb-choice"><input type="checkbox" name="fbUse" value="Material Testing Calculators"> Material Testing Calculators</label>
+                            <label class="fb-choice"><input type="checkbox" name="fbUse" value="Concrete Design Mix & Technical Resources"> Concrete Design Mix &amp; Technical Resources</label>
+                            <label class="fb-choice"><input type="checkbox" name="fbUse" value="IS Codes and Manuals"> IS Codes and Manuals</label>
+                            <label class="fb-choice"><input type="checkbox" name="fbUse" value="Technical Articles"> Technical Articles</label>
+                            <label class="fb-choice"><input type="checkbox" name="fbUse" value="Any Other"> Any Other</label>
+                        </div>
+                    </div>
+                    <div class="fb-field">
+                        <label class="fb-label" for="fbImprove">4. Which Section or Page of VK Tech Learn needs further improvement? (Please specify)</label>
+                        <input type="text" class="fb-input" id="fbImprove" name="fbImprove">
+                    </div>
+                    <div class="fb-field">
+                        <label class="fb-label" for="fbErrors">5. Have you encountered any errors or broken links on the website? If Yes, please describe them.</label>
+                        <input type="text" class="fb-input" id="fbErrors" name="fbErrors">
+                    </div>
+                    <div class="fb-field">
+                        <span class="fb-label">6. Would you be interested in contributing a blog post or sharing your experience related to civil engineering works? <span class="fb-req">*</span></span>
+                        <div class="fb-choices fb-inline">
+                            <label class="fb-choice"><input type="radio" name="fbContribute" value="Yes" required> Yes</label>
+                            <label class="fb-choice"><input type="radio" name="fbContribute" value="No"> No</label>
+                        </div>
+                    </div>
+                    <div class="fb-field">
+                        <span class="fb-label">7. Do you have any Analysis of Rate that you would like to submit for publication on VK Tech Learn? <span class="fb-req">*</span></span>
+                        <div class="fb-choices fb-inline">
+                            <label class="fb-choice"><input type="radio" name="fbAR" value="Yes" required> Yes</label>
+                            <label class="fb-choice"><input type="radio" name="fbAR" value="No"> No</label>
+                        </div>
+                        <p class="fb-desc">If yes, please email your analysis to vkkmanage@gmail.com for review.</p>
+                    </div>
+                    <div class="fb-field">
+                        <label class="fb-label" for="fbFeatures">8. What additional features, tools, or content would you like to see on VK Tech Learn?</label>
+                        <textarea class="fb-textarea" id="fbFeatures" name="fbFeatures"></textarea>
+                    </div>
+                    <div class="fb-field">
+                        <span class="fb-label">9. How would you rate the overall user experience of the website? (1 = Poor, 5 = Excellent) <span class="fb-req">*</span></span>
+                        <div class="fb-choices fb-inline">
+                            <label class="fb-choice"><input type="radio" name="fbRating" value="5" required> 5</label>
+                            <label class="fb-choice"><input type="radio" name="fbRating" value="4"> 4</label>
+                            <label class="fb-choice"><input type="radio" name="fbRating" value="3"> 3</label>
+                            <label class="fb-choice"><input type="radio" name="fbRating" value="2"> 2</label>
+                            <label class="fb-choice"><input type="radio" name="fbRating" value="1"> 1</label>
+                        </div>
+                    </div>
+                    <div class="fb-field">
+                        <span class="fb-label">10. How easy is it to navigate and find information on VK Tech Learn? <span class="fb-req">*</span></span>
+                        <div class="fb-choices">
+                            <label class="fb-choice"><input type="radio" name="fbEase" value="Very Easy" required> Very Easy</label>
+                            <label class="fb-choice"><input type="radio" name="fbEase" value="Somewhat Easy"> Somewhat Easy</label>
+                            <label class="fb-choice"><input type="radio" name="fbEase" value="Neutral"> Neutral</label>
+                            <label class="fb-choice"><input type="radio" name="fbEase" value="Somewhat Difficult"> Somewhat Difficult</label>
+                            <label class="fb-choice"><input type="radio" name="fbEase" value="Very Difficult"> Very Difficult</label>
+                        </div>
+                    </div>
+                    <div class="fb-field">
+                        <label class="fb-label" for="fbSuggestions">11. Any additional suggestions or comments to improve VK Tech Learn?</label>
+                        <textarea class="fb-textarea" id="fbSuggestions" name="fbSuggestions"></textarea>
+                    </div>
+                    <div class="fb-actions">
+                        <button type="submit" class="fb-submit">Submit Feedback</button>
+                        <button type="reset" class="fb-reset" onclick="setTimeout(function(){var m=document.getElementById('fbMsg'); if(m){m.textContent=''; m.className='fb-msg';}},0)">Reset</button>
+                    </div>
+                    <div class="fb-msg" id="fbMsg" role="status"></div>
+                </form>
             </div>
         </div>
     </div>
@@ -7657,6 +8149,7 @@
             const btn = document.getElementById('profileAvatarBtn');
             if (!menu || !btn) return;
             const willShow = !menu.classList.contains('show');
+            if (willShow && typeof closeInfoMenu === 'function') closeInfoMenu();
             menu.classList.toggle('show', willShow);
             btn.setAttribute('aria-expanded', willShow ? 'true' : 'false');
             if (willShow) {
@@ -7685,10 +8178,17 @@
 
         document.addEventListener('click', function (e) {
             const menu = document.getElementById('profileDropdown');
-            if (!menu || !menu.classList.contains('show')) return;
-            if (menu.contains(e.target)) return;
-            if (e.target.closest && e.target.closest('#profileAvatarBtn')) return;
-            closeProfileMenu();
+            if (menu && menu.classList.contains('show')) {
+                if (!menu.contains(e.target) && !(e.target.closest && e.target.closest('#profileAvatarBtn'))) {
+                    closeProfileMenu();
+                }
+            }
+            const infoMenu = document.getElementById('infoDropdown');
+            if (infoMenu && infoMenu.classList.contains('show')) {
+                if (!infoMenu.contains(e.target) && !(e.target.closest && e.target.closest('#profileInfoBtn'))) {
+                    closeInfoMenu();
+                }
+            }
         });
 
         function setCloudStatus(state) {
@@ -10506,6 +11006,148 @@
             if (seen) return;
             try { sessionStorage.setItem('vk_login_disclaimer_seen', '1'); } catch (e) {}
             setTimeout(openLoginDisclaimer, 350);
+        }
+
+
+        // ---- Info menu (About Us / Feedback) ----
+        function toggleInfoMenu(e) {
+            if (e) { e.stopPropagation(); }
+            var menu = document.getElementById('infoDropdown');
+            var btn = document.getElementById('profileInfoBtn');
+            if (!menu || !btn) return;
+            var willShow = !menu.classList.contains('show');
+            closeProfileMenu();
+            menu.classList.toggle('show', willShow);
+            btn.setAttribute('aria-expanded', willShow ? 'true' : 'false');
+            if (willShow) {
+                var r = btn.getBoundingClientRect();
+                menu.style.top = Math.round(r.bottom + 8) + 'px';
+                menu.style.left = Math.max(8, Math.round(r.left)) + 'px';
+            }
+        }
+
+        function closeInfoMenu() {
+            var menu = document.getElementById('infoDropdown');
+            var btn = document.getElementById('profileInfoBtn');
+            if (menu) menu.classList.remove('show');
+            if (btn) btn.setAttribute('aria-expanded', 'false');
+        }
+
+        function openAboutFromMenu() {
+            closeInfoMenu();
+            closeProfileMenu();
+            openAboutModal();
+        }
+
+        function openDisclaimerFromMenu() {
+            closeInfoMenu();
+            closeProfileMenu();
+            openLoginDisclaimer();
+        }
+
+        function openFeedbackFromMenu() {
+            closeInfoMenu();
+            closeProfileMenu();
+            openFeedbackModal();
+        }
+
+        // ---- About Us modal (Hindi / English) ----
+        var aboutLang = 'en';
+
+        function setAboutLang(lang) {
+            aboutLang = lang === 'hi' ? 'hi' : 'en';
+            var en = document.getElementById('aboutEn');
+            var hi = document.getElementById('aboutHi');
+            var title = document.getElementById('aboutTitle');
+            var btn = document.getElementById('aboutLangBtn');
+            if (en) en.style.display = aboutLang === 'en' ? '' : 'none';
+            if (hi) hi.style.display = aboutLang === 'hi' ? '' : 'none';
+            if (title) title.textContent = aboutLang === 'en' ? 'About Us' : 'हमारे बारे में (About Us)';
+            if (btn) btn.textContent = aboutLang === 'en' ? 'हिंदी में पढ़ें' : 'Read in English';
+            var scroll = document.getElementById('aboutBodyScroll');
+            if (scroll) scroll.scrollTop = 0;
+        }
+
+        function toggleAboutLang() {
+            setAboutLang(aboutLang === 'en' ? 'hi' : 'en');
+        }
+
+        function openAboutModal() {
+            var modal = document.getElementById('aboutModal');
+            if (!modal) return;
+            setAboutLang('en');
+            modal.classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeAboutModal() {
+            var modal = document.getElementById('aboutModal');
+            if (modal) modal.classList.remove('show');
+            var anyOpen = document.querySelectorAll('.modal.show');
+            if (!anyOpen.length) document.body.style.overflow = '';
+        }
+
+        // ---- Feedback survey modal ----
+        function openFeedbackModal() {
+            var modal = document.getElementById('feedbackModal');
+            if (!modal) return;
+            modal.classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeFeedbackModal() {
+            var modal = document.getElementById('feedbackModal');
+            if (modal) modal.classList.remove('show');
+            var anyOpen = document.querySelectorAll('.modal.show');
+            if (!anyOpen.length) document.body.style.overflow = '';
+        }
+
+        function submitFeedback(e) {
+            if (e) e.preventDefault();
+            var form = document.getElementById('feedbackForm');
+            if (!form) return;
+            if (form.reportValidity && !form.reportValidity()) return;
+            var val = function(id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; };
+            var radio = function(name) { var el = form.querySelector('input[name="' + name + '"]:checked'); return el ? el.value : ''; };
+            var uses = [];
+            var boxes = form.querySelectorAll('input[name="fbUse"]:checked');
+            for (var i = 0; i < boxes.length; i++) uses.push(boxes[i].value);
+            var name = (val('fbFirstName') + ' ' + val('fbLastName')).trim();
+            var lines = [
+                'VK Tech Learn - User Feedback Form',
+                '----------------------------------',
+                'Name: ' + name,
+                'Email: ' + val('fbEmail'),
+                'Mobile Number: ' + (val('fbMobile') || '-'),
+                'Working Employee (Govt / Private): ' + radio('fbOrg'),
+                '1. VK Tech Learn beneficial for Civil Engineers: ' + radio('fbBenefit'),
+                '2. User type: ' + radio('fbVisitor'),
+                '3. Most used section: ' + (uses.length ? uses.join(', ') : '-'),
+                '4. Section / Page needing improvement: ' + (val('fbImprove') || '-'),
+                '5. Errors or broken links: ' + (val('fbErrors') || '-'),
+                '6. Interested in contributing a blog post / experience: ' + radio('fbContribute'),
+                '7. Analysis of Rate to submit: ' + radio('fbAR'),
+                '8. Additional features / tools / content wanted: ' + (val('fbFeatures') || '-'),
+                '9. Overall user experience rating (1-5): ' + radio('fbRating'),
+                '10. Ease of navigation: ' + radio('fbEase'),
+                '11. Additional suggestions / comments: ' + (val('fbSuggestions') || '-')
+            ];
+            var subject = 'VK Tech Learn Feedback - ' + name;
+            var mailto = 'mailto:vkkmanage@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
+            var msg = document.getElementById('fbMsg');
+            try {
+                window.location.href = mailto;
+                if (msg) {
+                    msg.className = 'fb-msg';
+                    msg.textContent = 'Thank you! Your email app has opened with your feedback. Send that email to complete your feedback.';
+                }
+                if (typeof showToast === 'function') showToast('Feedback ready in your email app. Send it to complete.', 'success');
+            } catch (err) {
+                if (msg) {
+                    msg.className = 'fb-msg err';
+                    msg.textContent = 'Could not open the email app. Please email your feedback to vkkmanage@gmail.com.';
+                }
+            }
         }
 
         // ---- Calculators category (all tools) ----
