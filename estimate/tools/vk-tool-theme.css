@@ -325,7 +325,7 @@ th[class], td[class] {
   color: var(--text-primary) !important;
 }
 .divider { background: var(--border-color) !important; }
-.ad-label, [class*="advert"], .adsbygoogle { display: none !important; }
+.ad-label, [class*="advert"], .adsbygoogle, .ad-block, .ad-slot, .ad-banner, .ad-container { display: none !important; }
 
 /* Footers inside tools are not needed in the plaster-style card */
 footer, .nsrc-footer, .print-footer, .print-sign { display: none !important; }
