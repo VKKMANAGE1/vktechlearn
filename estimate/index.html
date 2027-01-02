@@ -9956,7 +9956,7 @@
                 const pSub = corr.s !== undefined ? corr.s : (b.s || b.t || '');
                 const pD = corr.d !== undefined ? corr.d : (b.d || '');
                 let html = '<section class="ar-print-item"' + (si < items.length - 1 ? ' style="page-break-after:always;"' : '') + '>';
-                html += '<table class="art"><colgroup><col style="width:7%;"><col style="width:43%;"><col style="width:6.5%;"><col style="width:7.5%;"><col style="width:22%;"><col style="width:14%;"></colgroup>';
+                html += '<table class="art"><colgroup><col style="width:9%;"><col style="width:51%;"><col style="width:6%;"><col style="width:7.5%;"><col style="width:12.5%;"><col style="width:14%;"></colgroup>';
                 html += '<tr><td colspan="6" class="art-title">ANALYSIS OF RATES</td></tr>';
                 html += `<tr><td class="art-code">${escHtml(b.c)}</td><td colspan="5">Description: ${escHtml(pSub)}</td></tr>`;
                 html += `<tr><td></td><td colspan="5">Details: ${escHtml(pD)}</td></tr>`;
@@ -10148,7 +10148,7 @@
                 const addr = XLSX.utils.encode_cell({ r: item.r, c: item.c });
                 ws[addr] = { t: 'n', f: item.f, v: Number(item.v) || 0, z: CURRENCY_FMT };
             });
-            ws['!cols'] = [{ wch: 7 }, { wch: 54 }, { wch: 8 }, { wch: 8 }, { wch: 27 }, { wch: 14 }];
+            ws['!cols'] = [{ wch: 8 }, { wch: 64 }, { wch: 8 }, { wch: 8 }, { wch: 15 }, { wch: 15 }];
             ws['!merges'] = merges;
             if (!ws['!rows']) ws['!rows'] = [];
             const THIN = { style: 'thin', color: { rgb: '000000' } };
