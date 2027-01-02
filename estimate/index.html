@@ -4151,6 +4151,7 @@
             <button class="btn-sm" onclick="openMyEstimates()" title="Open saved cloud estimates">☁️ My Estimates</button>
             <button class="btn-sm" onclick="newEstimate()" title="Create New Estimate">📋 New Estimate</button>
             <button class="btn-sm btn-primary" id="btnBrowseDsrBar" onclick="openDSRModal()" title="Browse DSR Items">📊 DSR Items</button>
+            <button class="btn-sm" id="btnPlasterCalculator" onclick="openPlasterModal()" title="Open Cement Plaster Calculator">🧱 Plaster Calculator</button>
             <button class="btn-sm" onclick="window.reloadFirebaseData()" title="Reload Firebase Data">🔄 Reload Data</button>
             <button class="btn-sm" onclick="toggleTheme()" title="Toggle Dark/Light Mode">🌙 Theme</button>
         </div>
@@ -4300,6 +4301,17 @@
         <div>&copy; 2026 VK Tech Learn &mdash; All rights reserved &middot; Design and code may not be reused without permission.</div>
         <div>DMCA Protected &middot; Crafted by <a href="https://vktechlearn.online/" target="_blank" rel="noopener">Vïnâý Kúshwâhå</a></div>
     </footer>
+    <!-- Cement Plaster Calculator Modal -->
+    <div class="modal" id="plasterModal">
+        <div class="modal-content" style="max-width: 1000px;">
+            <div class="modal-header">
+                <h3 class="modal-title">🧱 Cement Plaster Calculator</h3>
+                <button class="close-btn" onclick="closePlasterModal()" title="Close">&times;</button>
+            </div>
+            <div id="plasterModalBody"></div>
+        </div>
+    </div>
+
     <!-- DSR Import Modal -->
     <div class="modal" id="dsrModal">
         <div class="modal-content dsr-fullpage">
@@ -8574,6 +8586,7 @@
                     <div class="home-hero-actions">
                         ${currentEstimate && currentEstimate.id ? `<button class="btn-sm" onclick="switchSheetTab('estimate')" title="Open the estimate that is on screen">📋 Open Current Estimate</button>` : ''}
                         <button class="btn-sm" onclick="openMyEstimates()" title="Open saved cloud estimates">☁️ My Estimates</button>
+                        <button class="btn-sm" onclick="openPlasterModal()" title="Open Cement Plaster Calculator">🧱 Plaster Calculator</button>
                         <button class="btn-sm btn-primary" onclick="newEstimate()" title="Create New Estimate">📋 New Estimate</button>
                     </div>
                 </div>
@@ -8600,8 +8613,6 @@
                     <div class="home-stat-sub">Deleted estimates</div>
                 </div>
             </div>`;
-
-            html += plasCardHtml();
 
             html += `<div class="home-card">
                 <div class="home-section-head">
@@ -8667,7 +8678,6 @@
             html += `</div>`;
 
             panel.innerHTML = html;
-            plasSync();
             panel.querySelectorAll('[data-home-open]').forEach((btn) => {
                 btn.addEventListener('click', () => openCloudEstimate(btn.dataset.homeOpen));
             });
@@ -9781,13 +9791,14 @@
             return html;
         }
 
-        function plasCardHtml() {
-            return `
-                <div class="sheet-card pl-card">
+        function plasCardHtml(withHead) {
+            const head = withHead === false ? '' : `
                     <div class="ar-head">
                         <h3>🧱 Cement Plaster Calculator</h3>
                         <span class="sheet-note">Cement and sand quantity for plaster work from CPWD DSR Chapter 13. Select a DSR item, or choose thickness and mix ratio. Enter length × width, or enter the area directly.</span>
-                    </div>
+                    </div>`;
+            return `
+                <div class="sheet-card pl-card">${head}
                     <div class="pl-tabs">
                         <button type="button" class="pl-tab" data-pl-tab="dsr" onclick="plasSetMode('dsr')">By DSR Code (CPWD)</button>
                         <button type="button" class="pl-tab" data-pl-tab="custom" onclick="plasSetMode('custom')">By Thickness &amp; Ratio</button>
@@ -9865,6 +9876,23 @@
                 </div>`;
         }
 
+        function openPlasterModal() {
+            const modal = document.getElementById('plasterModal');
+            const body = document.getElementById('plasterModalBody');
+            if (!modal || !body) return;
+            if (body.dataset.ready !== '1') {
+                body.innerHTML = '<div class="sheet-note" style="margin:0 0 0.6rem;">Cement and sand quantity for plaster work from CPWD DSR Chapter 13. Select a DSR item, or choose thickness and mix ratio. Enter length × width, or enter the area directly.</div>' + plasCardHtml(false);
+                body.dataset.ready = '1';
+            }
+            modal.classList.add('show');
+            document.body.style.overflow = 'hidden';
+            plasSync();
+        }
+        function closePlasterModal() {
+            const modal = document.getElementById('plasterModal');
+            if (modal) modal.classList.remove('show');
+            document.body.style.overflow = '';
+        }
         function plasReadControls() {
             const val = id => { const el = document.getElementById(id); return el ? el.value : ''; };
             plasState.code = val('plasCode');
