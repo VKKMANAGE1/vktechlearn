@@ -1,0 +1,293 @@
+/* VK Tech Learn — shared tool skin (matches the Cement Plaster Calculator look) */
+:root {
+  --primary-color: #1e40af;
+  --primary-hover: #1d4ed8;
+  --secondary-color: #64748b;
+  --success-color: #059669;
+  --warning-color: #d97706;
+  --error-color: #dc2626;
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8fafc;
+  --bg-tertiary: #e2e8f0;
+  --text-primary: #1e293b;
+  --text-secondary: #64748b;
+  --border-color: #cbd5e1;
+  --accent-strong: #d97706;
+}
+
+html, body {
+  background: var(--bg-secondary) !important;
+  color: var(--text-primary) !important;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  font-size: 14px !important;
+  line-height: 1.6 !important;
+  margin: 0 !important;
+}
+body { padding: 14px !important; min-height: 0 !important; }
+body * { font-family: inherit !important; }
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 { color: var(--text-primary) !important; letter-spacing: 0 !important; }
+h1 { font-size: 1.05rem !important; font-weight: 700 !important; line-height: 1.35 !important; }
+h2 { font-size: 0.95rem !important; font-weight: 700 !important; }
+h3 { font-size: 0.88rem !important; font-weight: 700 !important; }
+h4 { font-size: 0.82rem !important; font-weight: 700 !important; }
+p, li, td, th, label, span, div, small, strong, em { color: inherit; }
+a { color: var(--primary-color) !important; }
+
+/* Flatten dark hero / title banners into plain headings */
+.hero, .header, .nsrc-hero, .tool-title-band, .page-heading, .page-header, .tool-header,
+.tool-hero, .topbar, .banner, .title-band, .hero-inner, .header-inner, .hero-tags,
+.nsrc-hi, .print-header {
+  background: transparent !important;
+  background-image: none !important;
+  color: var(--text-primary) !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  margin: 0 0 0.55rem !important;
+  text-align: left !important;
+  overflow: visible !important;
+  position: static !important;
+  height: auto !important;
+  min-height: 0 !important;
+}
+.hero::before, .hero::after, .header::before, .header::after, .nsrc-hero::before, .nsrc-hero::after,
+.tool-title-band::before, .tool-title-band::after, .page-heading::before, .page-heading::after {
+  display: none !important;
+  content: none !important;
+  animation: none !important;
+}
+.hero *, .header *, .nsrc-hero *, .tool-title-band *, .page-heading *, .page-header *, .tool-header *,
+.tool-hero *, .topbar *, .banner *, .title-band *, .print-header * {
+  color: var(--text-primary) !important;
+  text-shadow: none !important;
+}
+.hero p, .header p, .nsrc-hero p, .hero-sub, .page-heading .sub, .page-subtitle, .subtitle,
+.hero .sub, .header-sub, .nsrc-badge, .header-badge, .hero-badge {
+  color: var(--text-secondary) !important;
+}
+.hero h1 em, .hero h1 span, .nsrc-hi em, .nsrc-h1 span, .header h1 span, .page-heading h1 span {
+  color: var(--accent-strong) !important;
+}
+.hero h1, .header h1, .nsrc-h1, .tool-title-band h1, .page-heading h1, .page-title {
+  font-size: 1.05rem !important;
+  font-weight: 700 !important;
+  color: var(--text-primary) !important;
+  margin: 0 0 0.25rem !important;
+  display: block !important;
+}
+.nsrc-logo, .nsrcivil-logo, .header-badge, .hero-badge, .nsrc-badge, .brand {
+  display: none !important;
+}
+body > .nf, .nf { display: none !important; }
+
+/* Cards */
+.card, .nsrc-card, .sheet-card, .calc-card, .form-card, .section-card, .result-box,
+.result-section, .result-card, .result-item, .result-item, .res-card, .panel, .box,
+.table-card, .apparatus-item, .info-card, .faq-item, .calc-wrap, .calculator-card,
+.tool-card, .step-content, .timeline-content {
+  background: var(--bg-primary) !important;
+  background-image: none !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+}
+.card-header, .card-head, .nsrc-card-title, .section-title, .form-section-title, .sec-label {
+  background: transparent !important;
+  background-image: none !important;
+  color: var(--text-primary) !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--border-color) !important;
+  border-radius: 0 !important;
+  padding: 0 0 0.4rem !important;
+  margin: 0 0 0.6rem !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  font-size: 0.85rem !important;
+  font-weight: 700 !important;
+  box-shadow: none !important;
+}
+.card-header *, .card-head *, .nsrc-card-title *, .section-title * {
+  color: var(--text-primary) !important;
+  text-shadow: none !important;
+}
+.highlight-box, .note-box, .note, .form-note, .tip, .info-box, .alert, .wt-tip, .step-highlight,
+.note-eic, .eic-title, .note-box * {
+  background: var(--bg-secondary) !important;
+  background-image: none !important;
+  border: 1px dashed var(--border-color) !important;
+  color: var(--text-primary) !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+}
+
+/* Inputs */
+input, select, textarea {
+  background: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+  border: 1.5px solid var(--border-color) !important;
+  border-radius: 8px !important;
+  padding: 0.45rem 0.55rem !important;
+  font-size: 0.84rem !important;
+  box-shadow: none !important;
+  outline: none;
+}
+input:focus, select:focus, textarea:focus {
+  outline: none !important;
+  border-color: var(--accent-strong) !important;
+  box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.15) !important;
+}
+input::placeholder, textarea::placeholder { color: var(--text-secondary) !important; }
+input[type="checkbox"], input[type="radio"] {
+  width: auto !important;
+  padding: 0 !important;
+  accent-color: var(--accent-strong);
+}
+input[type="range"] { padding: 0 !important; border: 0 !important; background: transparent !important; }
+label { color: var(--text-primary) !important; font-weight: 600 !important; font-size: 0.78rem !important; }
+
+/* Buttons — primary orange like the plaster Calculate button, others neutral */
+button, .btn, input[type="submit"], input[type="button"], .add-btn, .del-btn, .del-btn:hover {
+  background: var(--bg-primary) !important;
+  background-image: none !important;
+  color: var(--text-primary) !important;
+  border: 1.5px solid var(--border-color) !important;
+  border-radius: 8px !important;
+  padding: 0.5rem 0.9rem !important;
+  font-size: 0.82rem !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  cursor: pointer;
+}
+button:hover, .btn:hover { border-color: var(--accent-strong) !important; }
+button.primary, .primary, .btn-primary, .btn.btn-primary, .btn-calc, .btn-success, .btn.btn-success,
+.btn-gold, .btn.btn-gold, .nsr-btn-calc, .nsr-btn-calc:hover, .nsr-btn-clear,
+button.btn-primary, .btn-primary:hover, .btn-calc:hover, .btn-success:hover, .btn.btn-success:hover {
+  background: linear-gradient(135deg, #f59e0b, #d97706) !important;
+  background-image: linear-gradient(135deg, #f59e0b, #d97706) !important;
+  color: #1c1917 !important;
+  border-color: #d97706 !important;
+}
+.btn-danger, .btn.btn-danger, .del-btn, .del-btn:hover {
+  background: #fee2e2 !important;
+  background-image: none !important;
+  color: #b91c1c !important;
+  border-color: #dc2626 !important;
+}
+.btn-print, .btn-pdf, .ghost, .btn-ghost, .tab-btn, .par-tab, .toggle-btn, .pill {
+  background: var(--bg-secondary) !important;
+  background-image: none !important;
+  color: var(--text-primary) !important;
+  border: 1.5px solid var(--border-color) !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+.tab-btn.on, .tab-btn.active, .par-tab.active, .toggle-btn.active, .pill.on, .pill.active,
+.tab-btn.on:hover, .par-tab.active:hover, .toggle-btn.active:hover {
+  background: linear-gradient(135deg, #f59e0b, #d97706) !important;
+  color: #1c1917 !important;
+  border-color: #d97706 !important;
+}
+button *, .btn * { color: inherit !important; }
+
+/* Tables */
+table {
+  border-collapse: collapse !important;
+  width: 100%;
+  background: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+}
+th {
+  background: var(--bg-secondary) !important;
+  background-image: none !important;
+  color: var(--text-secondary) !important;
+  border: 1px solid var(--border-color) !important;
+  font-size: 0.72rem !important;
+  font-weight: 700 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.2px;
+  padding: 0.4rem 0.45rem !important;
+}
+td {
+  background: transparent !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-color) !important;
+  padding: 0.4rem 0.45rem !important;
+}
+tr, tbody, thead, tfoot { background: transparent !important; }
+
+/* Result blocks — neutral cards with orange accent like the plaster result cards */
+.result-bar, .result-box, .result-header, .result-body, .result, #result, .result-panel,
+.result-section, .result-card, .result-item, .res-item, .res-card, .calc-result,
+.summary, .output, .output-box, .answer, .final-result, .summary-box, .working,
+.result-card *, .result-item *, .result-box *, .result *, #result *, .res-item *, .output *, .summary * {
+  background-color: transparent !important;
+  background-image: none !important;
+  color: var(--text-primary) !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+.result-bar, .result-box, .result-section, .result-card, .result-item, .res-item, .res-card,
+.calc-result, .summary, .output, .output-box, .answer, .final-result, .summary-box, .working {
+  background: var(--bg-primary) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: 12px !important;
+  padding: 0.65rem 0.75rem !important;
+}
+.result-value, .result-val, .r-value, .rv, .value, .big-value, .final-value, .res-val {
+  color: var(--text-primary) !important;
+  font-variant-numeric: tabular-nums;
+}
+.result-label, .result-val-label, .r-label, .rl, .lbl, .label {
+  color: var(--text-secondary) !important;
+}
+.result-card.dsr18, .result-card.dsr21, .result-card.dsr23, .result-card.dsr26,
+.result-card.dsr18 *, .result-card.dsr21 *, .result-card.dsr23 *, .result-card.dsr26 * {
+  background-color: transparent !important;
+  background-image: none !important;
+  color: var(--text-primary) !important;
+}
+
+/* Colored badges / tags -> soft neutral chips */
+.badge, .tag, .ref-tag, .dsr-tag, .tol-tick, .sno-badge, .step-badge, .step-num-badge,
+.timeline-badge, .htag, .info-icon {
+  background: var(--bg-secondary) !important;
+  background-image: none !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-color) !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+/* Decorative animations off to keep the clean plaster feel */
+.hero *, .header *, .nsrc-hero *, .tool-title-band * { animation: none !important; }
+
+/* Footers inside tools are not needed in the plaster-style card */
+footer, .nsrc-footer, .print-footer, .print-sign { display: none !important; }
+
+/* Misc small layout normalization */
+.container, .main, .main-wrap, .wrap, .main-container, .page-wrap {
+  max-width: 1040px !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+}
+.no-print { }
+[style*="color:#fff"], [style*="color: #fff"], [style*="color:#ffffff"], [style*="color: #ffffff"],
+[style*="color:white"], [style*="color: white"] {
+  color: var(--text-primary) !important;
+}
+[style*="background:#1e73be"], [style*="background: #1e73be"], [style*="background:#1560a0"],
+[style*="background:linear-gradient"], [style*="background-image:linear-gradient"] {
+  background: var(--bg-primary) !important;
+  background-image: none !important;
+  color: var(--text-primary) !important;
+}
+@media (max-width: 640px) {
+  body { padding: 10px !important; }
+}
