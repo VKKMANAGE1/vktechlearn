@@ -38,7 +38,7 @@ a { color: var(--primary-color) !important; }
 /* Flatten dark hero / title banners into plain headings */
 .hero, .header, .nsrc-hero, .tool-title-band, .page-heading, .page-header, .tool-header,
 .tool-hero, .topbar, .banner, .title-band, .hero-inner, .header-inner, .hero-tags,
-.nsrc-hi, .print-header {
+.nsrc-hi, .print-header, .tmt-hero {
   background: transparent !important;
   background-image: none !important;
   color: var(--text-primary) !important;
@@ -71,7 +71,7 @@ a { color: var(--primary-color) !important; }
 .hero h1 em, .hero h1 span, .nsrc-hi em, .nsrc-h1 span, .header h1 span, .page-heading h1 span {
   color: var(--accent-strong) !important;
 }
-.hero h1, .header h1, .nsrc-h1, .tool-title-band h1, .page-heading h1, .page-title {
+.hero h1, .header h1, .nsrc-h1, .tmt-h1, .tool-title-band h1, .page-heading h1, .page-title {
   font-size: 1.05rem !important;
   font-weight: 700 !important;
   color: var(--text-primary) !important;
@@ -222,6 +222,10 @@ td {
   padding: 0.4rem 0.45rem !important;
 }
 tr, tbody, thead, tfoot { background: transparent !important; }
+.row-section td, .row-pass td, .row-fail td, .row-warn td {
+  background: var(--bg-secondary) !important;
+  color: var(--text-primary) !important;
+}
 th[class], td[class] {
   background: var(--bg-secondary) !important;
   background-image: none !important;
